@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Question** | Across several days of a story, which expectations keep coming back and which stop? |
-| **By the end** | Children follow three expectations through a four-day story, place each story clue under the expectation it belongs to on a day grid, turn away a clue that only looks like one, decide sticks or fades from the clues alone (not from whether it came true), and say which expectation the story says mattered a lot to the character. |
+| **By the end** | Children follow three expectations through a four-day story, place each story clue under the expectation it belongs to on a day grid, turn away a clue that only looks like one, decide sticks or fades from the clues alone (not from whether it came true or whether the story says it mattered), and say why a line saying an expectation mattered a lot does not by itself decide sticking. |
 | **Source** | Teacher background: Core 2.3 Affective Salience as Gain Control; Core 2.1 Core Variables (second table, Affective state row); Core 4.1 Affective Salience and Persistent Thought (Persistence) |
 | **Before** | [Lesson 19 — Which Remember Card?](Lesson_19_Which_Remember_Card.md) |
 | **After** | [Lesson 21 — Three Questions About One Expectation](Lesson_21_Three_Questions_About_One_Expectation.md) |
@@ -28,7 +28,7 @@ We cannot see inside a character, so we decide by **story clues** only. The stic
 
 Today the clues are spread over several days and three expectations are running at once, so children must do three things together: hold each expectation, find which expectation each clue belongs to, and ignore what happened to the expectation (came true or not). Some lines in the story *look* like clues but are about something else (Tess looks out of the window to see the rain, not to think about the window washing). A clue belongs to an expectation only if the character is thinking of *that* expectation.
 
-Why does one expectation stick? In these stories the story tells us that one expectation **mattered a lot** to the character, and that one sticks. Mattering changes whether an expectation keeps coming back. It never changes *what* is expected: what Tess expects about the tricycle comes from something she noticed or remembered. Never tell children that a character expected something because it mattered. And the decision is always made from clues: if the story said the tricycle mattered a lot but showed no clue, we could not say it sticks.
+Why does one expectation stick? Sometimes a story tells us that an expectation **mattered a lot** to the character. Mattering makes an expectation more likely to keep coming back, and in Tess's week the one that mattered does stick. But more likely is not always: in Mr Fennel's week an expectation that mattered a lot fades, because the story shows he never thinks of it again. So the decision is always made from clues, never from a mattering line: if a story says something mattered a lot but shows no clue that it came back, we cannot say it sticks. Mattering never changes *what* is expected either: what Tess expects about the tricycle comes from something she noticed or remembered. Never tell children that a character expected something because it mattered.
 
 Teacher background. Core 2.3 says: "Affective intensity functions exclusively as a persistence condition. It does not contribute representational content to the integrated state and does not alter integration weighting." The illustrative table puts it as a tendency: "When intensity remains elevated, a simulation is more likely to continue; when it weakens, the simulation is more likely to fade." (Core 2.1, second table, Affective state row). Core 4.1 (Persistence) expects stronger affective support to maintain a simulation "across more successive windows and for longer durations". "Mattered a lot" is the class's word for this support; "more likely" is why the lesson says mattering *helps* an expectation stick, never that it decides.
 
@@ -71,7 +71,7 @@ Fill the day grid together, placing each clue card under the expectation it belo
 
 Then: "Which one does the story say mattered a lot to Tess?" The tricycle: she asked for it all term.
 
-Answer: the tricycle expectation sticks (looks, asks, tells); the window and whale-book expectations fade (never thought of again), one that came true and one that did not; the one that stuck is the one the story says mattered a lot.
+Answer: the tricycle expectation sticks (looks, asks, tells); the window and whale-book expectations fade (never thought of again), one that came true and one that did not. Here the one that mattered is also the one that stuck; the guided case shows that need not happen.
 
 ### Non-example
 
@@ -81,28 +81,28 @@ Make Tess shout once on Monday: "THE WINDOWS WILL BE WASHED ON TUESDAY!" and the
 
 ### Guided practice
 
-Mr Fennel's week (printed in the printout). Read aloud:
+Mr Fennel's week (printed in the printout). Read aloud, one day at a time (about 6 minutes with the grid):
 
-> **Monday.** Mr Fennel expects his new big oven will arrive on Friday. He has saved up for it for a long time; it matters a lot to him. He expects the sugar sacks will be delivered on Wednesday. He expects Nia will paint the bakery sign this week.
+> **Monday.** Mr Fennel expects his new big oven will arrive on Friday. He expects the sugar sacks will be delivered on Wednesday; he needs the sugar for a big cake order, and it matters a lot to him. He expects Nia will paint the bakery sign this week.
 > **Wednesday.** The sugar sacks arrive. Mr Fennel stacks them and does not think about them again. In the afternoon he looks out of the front window for the oven van.
 > **Thursday.** He looks out of the window for the oven van again. He tells Pip, "My new oven comes tomorrow!" Nia is busy all week and does not paint the sign. Mr Fennel never thinks about the sign again.
 
-Fill the printout day grid together. Expected: oven — eye (Wednesday), eye and speech bubble (Thursday) → **sticks**. Sugar — closed eye (Wednesday) → **fades** (came true). Sign — closed eye (Thursday) → **fades** (did not come true). Mattered a lot: the oven.
+Fill the printout day grid together. Expected: oven — eye (Wednesday), eye and speech bubble (Thursday) → **sticks**. Sugar — closed eye (Wednesday) → **fades** (it came true, and the story says it mattered a lot). Sign — closed eye (Thursday) → **fades** (did not come true).
 
-Point out: the sugar *did* come, and that expectation still fades. Whether it came true does not decide sticking.
+Point out: the sugar mattered a lot to Mr Fennel, and it *did* come, and that expectation still fades. Neither mattering nor coming true decides sticking; only the clues do.
 
 ### Independent application
 
-Nia's week (printed in the printout; the adult reads it twice):
+Nia's week (printed in the printout; the adult reads it twice). It is shorter than the guided case, about 4 minutes, with two expectations, and it is answered by circling only.
 
-> **Monday.** Nia expects her bus will be washed on Saturday. She has asked for a shiny bus for weeks; it matters a lot to her. She expects a new driver's cap will arrive on Wednesday. She expects the bus-stop sign will be painted this week.
-> **Wednesday.** The new cap arrives. Nia puts it on and does not think about the cap arriving again.
+> **Monday.** Nia expects her bus will be washed on Saturday. She expects a new driver's cap on Wednesday.
+> **Wednesday.** The cap arrives. Nia puts it on and never thinks about the cap arriving again.
 > **Thursday.** Nia asks Mr Fennel, "Is it Saturday soon?"
-> **Friday.** Nia stops at the bus-stop sign to read the timetable. She looks at the calendar and asks Pip, "Is the bus wash tomorrow?" Nobody paints the sign, and Nia never thinks about the painting again.
+> **Friday.** Nia stops at the bus-stop sign to read the timetable.
 
-Child does: places clue cards (or draws the clue symbol) under the right expectation on the day grid, circles sticks or fades for each expectation, and points to the expectation the story says mattered a lot.
+Child does: circles sticks or fades for the bus wash and for the cap, and circles the picture that is a clue for the bus wash (asking Mr Fennel · reading the timetable · putting on the cap). While the class works, the adult asks three or four children (a different few each lesson) why reading the timetable is not a clue, and writes their words down.
 
-Expected answer: bus wash — question mark (Thursday), eye and question mark (Friday) → sticks. Cap — closed eye (Wednesday) → fades (came true). Sign painting — closed eye (Friday) → fades (did not come true). Stopping at the sign to read the timetable is **not** a clue for the painting expectation: she is reading the times, not thinking about the painting. Mattered a lot: the bus wash.
+Expected answer: bus wash → sticks (clue: she asks Mr Fennel on Thursday). Cap → fades (came true, never thought of again). Reading the timetable is **not** a clue for the bus wash: she is reading the times, not thinking about the wash.
 
 ## Discussion (4 minutes)
 
@@ -114,13 +114,13 @@ Expected answer: bus wash — question mark (Thursday), eye and question mark (F
 
 *Response:* "That is true, but it is not our reason. Read the line again: 'to see if the rain has stopped'. What was Tess thinking about? The rain. So it is not a clue for the washing."
 
-**Prompt 2.** Point to the board note "it popped". "Pip's toast popped, just as he expected, and the window washing happened just as Tess expected. Did those expectations stick?"
+**Prompt 2.** Point to the board note "it popped". "Pip's toast popped, just as he expected. Mr Fennel's sugar came, and it mattered a lot to him. Did those expectations stick?"
 
-*Expected reasoning:* No. After they came true, the stories show they were never thought of again, so they faded. Coming true is not a sticking clue.
+*Expected reasoning:* No. After they came true, the stories show they were never thought of again, so they faded. Coming true is not a sticking clue, and a line saying something mattered is not a sticking clue either.
 
-*Common wrong answer:* "Yes, they were right, so they stuck."
+*Common wrong answer:* "The sugar stuck, it mattered so much," or "Yes, they were right, so they stuck."
 
-*Response:* "Our rule says we decide sticking only from story clues: looks again, asks again, talks about it again. Did Tess do any of those for the windows? No. Next lesson we keep 'came true' and 'sticks' fully apart."
+*Response:* "Our rule says we decide sticking only from story clues: looks again, asks again, talks about it again. Did Mr Fennel do any of those for the sugar? No: he stacked the sacks and never thought of them again. Mattering can make sticking more likely, but only the clues tell us. Next lesson we keep 'came true' and 'sticks' fully apart."
 
 **Prompt 3.** "Did Tess expect the tricycle on Friday *because* it mattered so much to her?"
 
@@ -152,7 +152,7 @@ Closing: "Sticks means it keeps coming back; fades means it stops. Each clue goe
 
 ## Homework notes
 
-Homework 20 (Freya and the village fair; 5 points). On Monday Freya expects three things about Saturday's village fair: pony rides (it matters a lot to her: she has saved her fair tokens for a pony ride); a cake table; and a brass band. On Tuesday she asks Olive, "Will there be ponies?" On Wednesday she polishes her tokens and asks again. On Thursday she looks at the fair poster to see what time it starts. She never thinks about the cake table or the band again.
+Homework 20 (Freya and the village fair; 5 points). On Monday Freya expects three things about Saturday's village fair: pony rides; a cake table; and a brass band. On Tuesday she asks Olive, "Will there be ponies?" On Wednesday she polishes her tokens and asks again. On Thursday she looks at the fair poster to see what time it starts. She never thinks about the cake table or the band again.
 
 - **Task 1 (2 points).** Pony rides sticks (1); one clue: asks Olive on Tuesday / asks again on Wednesday (1).
 - **Task 2 (2 points).** Cake table fades and band fades (1 each).

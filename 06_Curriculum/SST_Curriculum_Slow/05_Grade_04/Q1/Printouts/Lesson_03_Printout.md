@@ -25,23 +25,23 @@ What would you need to check the other one? ______________________________
 
 ## Worked example
 
-Felix took the class photo for Issue 2. These are his Photo Day notes.
+Luca took the class photo for Issue 2. These are his Photo Day notes.
 
 > 1. Theo blinked in 3 of the 4 photos.
 > 2. Theo hates having his photo taken.
 > 3. Amara said, "Can I stand at the end?"
 > 4. Amara wanted to hide.
 > 5. The sun came out at 10:15 and everyone squinted.
-> 6. Rosa was bossy.
-> 7. Rosa said "Taller people at the back" twice.
-> 8. Juniper looked bored.
+> 6. Yasmin was bossy.
+> 7. Yasmin said "Taller people at the back" twice.
+> 8. Gita looked bored.
 
 | Sentence | Label | Rewrite step |
 |---|---|---|
 | 1 | observation: the blinks are in the photos | — |
 | 2 | interpretation: a camera can't see "hates" | Built from sentence 1. Keep sentence 1. |
 
-**Hidden meaning:** Rosa said "Taller people at the back" in a bossy voice.
+**Hidden meaning:** Yasmin said "Taller people at the back" in a bossy voice.
 A microphone hears the words. It does not hear "bossy". That word is a meaning.
 
 ## Practice
@@ -57,11 +57,11 @@ A microphone hears the words. It does not hear "bossy". That word is a meaning.
 
 ## On your own
 
-Rosa's notes from the first newsroom meeting, before Issue 1:
+Yasmin's notes from the first newsroom meeting, before Issue 1:
 
 > 1. Theo read his lunchbox story out loud. It took 2 minutes.
-> 2. Felix was not listening.
-> 3. Juniper wrote "crossword?" on the board.
+> 2. Luca was not listening.
+> 3. Gita wrote "crossword?" on the board.
 > 4. Mr Lindqvist said, "Let's try it for four issues."
 > 5. Mr Lindqvist liked the plan.
 > 6. Amara was shy about her cartoon.
@@ -79,6 +79,6 @@ Rosa's notes from the first newsroom meeting, before Issue 1:
 
 Write **O** (observation) or **I** (interpretation).
 
-1. Felix's camera clicked 12 times. ____
-2. Felix was proud of his photos. ____
-3. Felix said, "One more, everybody!" ____
+1. Luca's camera clicked 12 times. ____
+2. Luca was proud of his photos. ____
+3. Luca said, "One more, everybody!" ____

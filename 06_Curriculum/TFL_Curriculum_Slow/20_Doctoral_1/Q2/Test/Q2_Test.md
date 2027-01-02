@@ -1,45 +1,98 @@
-# Quarter 2 Test
+# Quarter 2 Test — The Cawdell Rendering Family and the Dornick Matrix
+**Doctoral Year 1** · Specification Audit · **Quarter 2** · **120 minutes** · **30 points**
 
-**Doctoral Year 1** · Specification Audit
-**When:** end of Quarter 2, after every session and after the quiz
-**Total:** 30 points
+Name: ______  Date: ______
 
-Name: ______________________   Date: ______________
+Answer all six items; read the Cawdell file and the Dornick matrix first, use the printed cards and the clean copies of both editions, and show every computation.
 
-## Before you start
+## The Cawdell rendering family
 
-- Prediction accuracy is never graded. Reasoning and completeness are.
-- Applying the framework outside what it covers is a scored error.
-- Show your working. An answer with no reasoning scores partial credit at best.
+*Invented for this course: a modelling group's file on a beekeeper's swarm call, X = 'the hive swarms at the next check'.* Readings Input(t) are given in tenths, from 0.1 to 0.9, one per numbered cycle. Every number below is a rendering convention.
 
----
+**FAM-1, the base member.** Integration weights are 0.5 on Input(t), 0.3 on Minfo(t) and 0.2 on Sim(t). The belief prior sits at 0.6, leaning toward a swarm; on any cycle whose ambiguity a(t) reaches 0.6 it engages and retrieval returns 0.6, and on clearer cycles retrieval returns the hive record, 0.5. A simulation is newly formed only on a cycle that no simulation was carried into: on an engaged cycle it is halfway between F(t−1) and 0.6, on a clearer cycle it copies F(t−1), and either way it is given to one decimal with halves rounded up. E(t) is whatever stake the schedule puts on the simulated outcome, and nothing fades beyond that. The active simulation goes on into t + 1, unchanged, whenever E(t) is 4 or more. A mismatch m(t) of 0.5 or more rewrites its content as Input(t) (one decimal) once the cycle ends, and carry-over then applies as before. Its age, 'cycles persisted' in the file, is the count of times the simulation with its present content has been carried into a next cycle, and a rewrite sets the count back to 0. Nothing is kept once a simulation is let go. The call is X when F(t) is above 0.5, not-X when below, and no call at exactly 0.5.
 
-**1.** **Seminar 5 — The Audit Document.** Participants produce a document another researcher could use. *(4 points)*
+**The other members**
 
+- **FAM-2:** as FAM-1, but the content is revised only if m(t) ≥ 0.5 + 0.05 × (cycles persisted).
+- **FAM-3:** as FAM-1, but on cycles with E(t) ≥ 6 the weights become 0.3/0.3/0.4 (the simulation's weight doubles and the input's falls). The file's justification: 'Strong stakes should give the simulation more say in the current state, because Core 2.1 says "The current state reflects the best available integration of input, memory, simulation, and affect."'
 
+**The file's note on FAM-2:** 'In every admissible rendering, a simulation that has persisted longer is harder to revise. FAM-2 shows this; FAM-1 is only a simpler version.'
 
-**2.** **Seminar 6 — Auditing The Audit.** Participants check another audit for unsupported findings. *(4 points)*
+**The file's appendix: two proposals for the group's pilot**
 
+- **Proposal A (FAM-0):** 'To save computation, FAM-0 is FAM-1 except that every new simulation is formed from 0.5 instead of from F(t−1): (0.5 + 0.6) ÷ 2 if a(t) ≥ 0.6, otherwise 0.5. Persisting simulations still carry over by E(t). Nothing else uses F(t−1).'
+- **Proposal B:** 'In the pilot task every check gives confirming or neutral readings: no check ever disconfirms the active swarm simulation.'
 
+## The Dornick matrix
 
-**3.** **Seminar 7 — Your Field's Rivals.** Participants identify the real competing accounts in their literature. *(4 points)*
+*Invented for this course: a reviewer's dependency matrix for a dovecote call, X = 'the pigeons are home before the next bell'.* Readings come in tenths from 0.1 to 0.9; on later cycles the task scores each stored simulation's cue overlap o(t) on a scale from 0 to 1.
 
+**Dornick background rendering:** integration weights are 0.5 on Input(t), 0.3 on Minfo(t) and 0.2 on Sim(t), and the belief prior stands at 0.7 in favour of X. E(t) is the stake attached to the simulated outcome; a simulation with E(t) of 4 or more goes on into the next cycle. When m(t) reaches 0.5, a simulation with E(t) of 4 or more has its content rewritten as Input(t), and one with less is let go. Each simulation that is let go is kept in a store with a tag equal to the largest E(t) it had while active. Calls follow F(t): X above 0.5, not-X below, none at 0.5. The two points under test, with their background settings:
 
+| Row | Point | Background setting | Alternative setting |
+|---|---|---|---|
+| G | how the prior engages | gated: at a(t) of 0.6 or more, retrieval returns 0.7 and a newly formed simulation lies halfway between F(t−1) and 0.7; below 0.6, retrieval returns 0.5 and a newly formed simulation copies F(t−1); one decimal, halves up | graded: retrieval returns 0.5 + a(t) × 0.2 on every cycle, and a newly formed simulation is F(t−1) moved toward 0.7 by a(t) × (0.7 − F(t−1)) ÷ 2, left unrounded |
+| R | how reentry combines intensity and overlap | additive: a stored simulation comes back once 0.5 × tag + 0.5 × 10 × o(t) reaches 5 | multiplicative: it comes back once tag × o(t) reaches 2.5 |
 
-**4.** **Seminar 8 — The Redundancy Charge.** Participants assess whether the framework adds anything. *(4 points)*
+**The reviewer's draft** (● marked, · unmarked; list: CL4, CL5, CL6, CL7)
 
+| Row | CL4 | CL5 | CL6 | CL7 | Draft count |
+|---|---|---|---|---|---|
+| G | ● | ● | ● | · | 3 |
+| R | · | · | · | · | 0 |
 
+The reviewer's conclusion: 'G carries three of the four consequences. R carries none, so R can be dropped from the audit.'
 
-**5.** What does **specification audit** mean? *(2 points)*
+## Items
 
+**1.** The Cawdell file's appendix. For each proposal, classify the condition at stake (Card 5), justify the classification from the passage that makes it so, and assess what follows for the pilot's results. *(4 points)*
 
+(a) Proposal A (FAM-0). (2 points)
+(b) Proposal B. Identify the Consequence List items the pilot could not test, and explain why. (2 points)
 
-**6.** What does **deliberate exclusion** mean? *(2 points)*
+**2.** The file's note claims: 'In every admissible rendering, a simulation that has persisted longer is harder to revise.' Judge whether the claim is rendering-invariant or rendering-dependent, and construct the demonstration with FAM-1 and FAM-2 on this sequence: a swarm simulation at 0.9 arises at the first check (t = 1); the readings on checks 1–6 are 0.8, 0.9, 0.9, 0.8, 0.3, 0.5; the stake is 6 at every check. Trace each rendering (a(t), Minfo(t), m(t), F(t), the call, and what happens to the simulation), identify the consequence on which they differ, and cite the passages you rely on. Then formulate the premise the claim would need. *(6 points)*
 
+**3.** Core 2.1's first table defines E(t) as "The affective intensity associated with the present cycle, functioning as the condition under which a simulation is maintained, weakened, or released." Core 2.3 says affective intensity "does not alter integration weighting". Evaluate whether the word "weakened" can be read consistently with Core 2.3: give at least two readings, a consistency witness or an inconsistency for each, and the reading cost, and assess what the precedence convention does and records. *(6 points)*
 
+**4.** Judge whether FAM-3 is an admissible rendering, using the Constraint Sheet and the precedence convention, and record the finding, with its cost, that FAM-3's justification brings to light. *(4 points)*
 
-**7.** What does **acknowledged open** mean? *(2 points)*
+**5.** Exploratory 2.2 says the integrative site "resolves conflicts between what is expected and what is sensed". Core 2.5 says "conditions of revision determine how strongly contradiction redirects the active simulation." Evaluate the two passages for cross-edition consistency: construct a reading under which both hold and state its cost; identify what the Exploratory Edition adds; and assess what the precedence convention decides and what it does not. *(4 points)*
 
+**6.** The Dornick matrix. (a) Audit the three cells G × CL4, G × CL5 and R × CL7: for each, construct a case, give the status under each setting, and judge mark or no mark. (b) Repair the counts and the ranking, with each point's status in the Core (open or underdetermined). (c) Specify what the ranking is relative to, and evaluate the reviewer's conclusion about R. *(6 points)*
 
+## Cards printed for this test
 
-**8.** **Applied.** Produce one differential prediction against a field-standard account. *(8 points)*
+- **Card 3 · Core Constraint Sheet and rendering format.** A rendering is admissible when it satisfies every statement on the Constraint Sheet under the reading register. The sheet is a classroom selection of the Core's mechanism statements. The predictions of Core 3.2, 4.1 and 4.2 are not on it: they are consequences. Default scales: Input(t), Minfo(t), Sim(t) and F(t) run from 0 to 1 as evidence or expectation for outcome X (1 = X certain, 0 = not-X certain, 0.5 = no lean); ambiguity a(t) = 1 − |2·Input(t) − 1|; mismatch m(t) = |Sim(t) − Input(t)|; E(t) is a non-negative number; readout: X if F(t) > 0.5, not-X if F(t) < 0.5, no call at 0.5. Every number in a rendering is a rendering convention, not a manuscript value. Classroom convention: the manuscripts give no such rule.
+- **K1** Core 2.1 (first table, Role column): Input(t), Minfo(t), Sim(t): "Integration input"; E(t): "Persistence control only — not an integration input"; F(t): "Output of integration"; belief prior: "Cross-cycle constraint, not a momentary variable".
+- **K2** Core 2.2: "At each cycle, sensory evidence is sampled, relevant memory is brought forward, affective intensity is registered, a predictive simulation is formed, and these elements are integrated into the current state. The resulting state is then propagated forward as a prior that conditions subsequent simulation and updating."
+- **K3** Core 2.3: "Affective intensity functions exclusively as a persistence condition. It does not contribute representational content to the integrated state and does not alter integration weighting."
+- **K4** Core 2.4: "Belief is treated as an affectively stabilized structural prior that constrains memory retrieval and simulation generation under ambiguity. It does not function as an independent stage within each cycle, but as a directional constraint on what retrieved content is reinstated and which simulations are preferentially sustained when input remains underdetermined."
+- **K5** Core 2.5: "F(t) = Integration[Input(t), Minfo(t), Sim(t)]" · "Affective state is deliberately absent from this relation." · "Persistence of Sim(t) into the next cycle depends on E(t)"
+- **K6** Core 2.5: "Relative integration weights determine how strongly sensory evidence, retrieved memory content, and predictive simulation contribute to the current state within each window. A persistence threshold determines whether a simulation remains active into the next cycle. Conditions of fading govern how quickly affective support and simulation strength diminish when the loop is not reinforced, while conditions of revision determine how strongly contradiction redirects the active simulation."
+- **K7** Core 3.4: "It does not extend beyond the declared variables of sensory input, retrieved memory content, predictive simulation, affective intensity, integrated current state, and belief-based prior constraint."
+- **K8** Core 3.4 (table and last paragraph): "Strong affective support tends to keep a simulation active across cycles." · "Mismatch can trigger revision or release of the active simulation." · "As contradiction intensifies, the active simulation becomes more likely to be revised or let go." · "The framework remains coherent only if its defining conditions are preserved: bounded cycles, distinguishable simulation content, affective persistence, belief-constrained interpretation under ambiguity, and the possibility of contradiction-driven revision or release."
+- **K9** Core 4.6: "Adaptations are not permitted if they eliminate fixed temporal windows, content-identifiable simulation, affective persistence, belief-constrained retrieval, contradiction-driven updating or suppression, or meaningful comparison against uncertainty-only, arousal-only, and habit-based alternatives." Its last item is a research-rendering condition (Card 5).
+- **Reading register.** Keys apply the register; an answer that argues the alternative reading earns full credit when it states the reading and follows it correctly. Classroom convention: the manuscripts give no such rule.
+- **RR1** Core 2.5's "depends on E(t)" says persistence varies with E(t) but not in which direction. The direction comes from the Core 3.4 table ("Strong affective support tends to keep a simulation active across cycles."): no admissible persistence rule makes a simulation less likely to persist when affective support rises.
+- **RR2** Core 3.4's "the possibility of contradiction-driven revision or release" and Core 4.6's "contradiction-driven updating or suppression" are kept when at least one of the named outcomes can occur. The both-possible reading is reported wherever it changes a verdict.
+- **RR3** Core 2.5's "how strongly ... contribute" allows any weight value, including zero. The positive-weight reading is reported wherever it changes a verdict.
+- **RR4** In the Core, "simulation strength" is a description defined through persistence and influence (Core 5.1), not a separate state variable. A rendering may compute it, but may not use it as an extra quantity that drives persistence.
+- **RR5** Where a consequence names ambiguous input, "ambiguous" means input the rendering's own rule treats as underdetermined (Core 2.4). Where a consequence names no input condition, it is checked for all inputs.
+- **Card 4 · Witness.** A witness for a point: two admissible renderings that differ only in their setting of that point; one input sequence; the trace of each, cycle by cycle; the consequence on which they differ; and the Constraint Sheet statements both satisfy. A witness shows that the specification leaves a point undecided. It does not show that the point matters, or that either setting is true. Classroom convention: the manuscripts give no such rule.
+- **Card 5 · Condition types.** Scope condition: a condition on the systems or situations TFL applies to (Core 3.4, first paragraph). If it fails, a failed prediction does not count against TFL, and TFL says nothing about the case. Identity condition: a condition a model must keep to count as TFL (Core 3.4 defining conditions; Core 4.6 non-permitted list). A model that breaks it is not a TFL rendering, and its results say nothing about TFL. Research-rendering condition: a condition on how a study of TFL is set up (Core 4.6 "meaningful comparison against uncertainty-only, arousal-only, and habit-based alternatives"). A study that breaks it cannot count as a test of TFL as the Core frames testing. Classroom convention: the manuscripts give no such rule.
+- **Card 6 · Consequence status and the directional check.** In a rendering, a consequence holds, fails, or is vacuous (its condition cannot occur in that rendering). A directional consequence holds when the stated quantity moves in the stated direction for some change of the stated condition and never in the opposite direction; otherwise it fails. A consequence is rendering-invariant when it fails in no admissible rendering (show this with a proof sketch). It is rendering-dependent when it holds in one admissible rendering and fails in another (show this with a witness). Report vacuity wherever it occurs; vacuity alone does not make a consequence dependent. In a dependency matrix, any change of status, including to or from vacuous, is a mark. Run the check case by case, as the check table says; a consequence holds in a rendering when it passes in every case the table lists for it. Classroom convention: the manuscripts give no such rule.
+- **CL3** Core 4.1: "When contradiction intensifies, the model is expected to reduce the continuity of the active simulation unless belief and affective support maintain reinterpretation, in which case the loop shifts toward simulation revision rather than simple disappearance."
+- **CL4** Core 4.2: "Stronger priors are expected to channel retrieval toward memory content that remains consistent with the established belief structure."
+- **CL5** Core 4.2: "Under the same ambiguous input, active simulations are expected to shift toward outcomes that preserve belief-consistent continuity."
+- **CL6** Core 4.2: "Stronger priors are expected to preserve interpretation against mild contradiction, while stronger contradiction redirects the loop toward revision or suppression depending on the remaining affective support behind the active simulation."
+- **CL7** Core 3.2: "reentry is expected to depend on the affective intensity attached to the earlier simulation together with the degree of cue overlap at reactivation."
+
+- **Check table, CL3.** Vary only: mismatch m(t), rising; support high or low. Look at: whether the original content stays active; revision or release. Cases covered: every contradiction case. Passes when: continuity never rises as m(t) rises and falls at some m(t); where support is high enough to keep the loop, contradiction revises rather than releases.
+- **Check table, CL4.** Vary only: the prior's lean (its distance from 0.5). Look at: Minfo(t)'s lean toward the belief. Cases covered: every input the task can present (RR5). Passes when: some stronger prior moves Minfo(t) toward the belief and none moves it away.
+- **Check table, CL5.** Vary only: the prior's lean. Look at: the simulation formed or sustained. Cases covered: every input the rendering treats as underdetermined (RR5). Passes when: some stronger prior shifts the simulation toward the belief's outcome and none shifts it away.
+- **Check table, CL6.** Vary only: (i) the prior's lean, under mild contradiction; (ii) support, under strong contradiction. Look at: (i) F(t)'s lean toward the belief-congruent outcome; (ii) revision or release. Cases covered: (i) every case in which the input leans against the simulation with m(t) below the contradiction threshold, at any input; (ii) every case with m(t) at or above it. Passes when: (i) some stronger prior moves F(t) toward the belief and none moves it away; (ii) the outcome changes with support in some case, and more support never turns a revision into a release.
+- **Check table, CL7.** Vary only: (a) the stored intensity of the earlier simulation; (b) cue overlap. Look at: whether the stored simulation re-enters. Cases covered: every case with a stored simulation. Passes when: changing (a) alone changes reentry in some case, and so does changing (b) alone.
+
+- **Card 7 · Consistency and precedence.** Two passages are consistent when some reading, or some admissible rendering, satisfies both. Record the consistency witness and its reading cost (the plain sense it strains). They are inconsistent when every reading that satisfies one violates the plain sense of the other. Precedence (classroom convention): when two passages of one edition conflict, prose that defines or restricts a variable's role governs a table offered as a restatement or an illustration; for any claim made as TFL's, the Core governs the Exploratory Edition. Precedence never decides what the Exploratory Edition itself claims, and the conflict is still recorded as a finding. Hints the card quotes: "The table below restates each element's operational definition and functional role for reference" (Core 2.1); the column heading "Illustrative description" (Core 2.1, second table); "This compact form is offered only as a notational summary of what the preceding subsections already state in full." (Core 2.5). Classroom convention: the manuscripts give no such rule.
+- **Card 8 · Dependency rule.** Fix a background rendering and a consequence list. Mark point P and consequence C when changing only P's setting (to another admissible setting) changes C's status (holds, fails, vacuous). P's dependency count is its number of marks. Rank points by count. Equal counts share a rank, and any further ordering is a labelled judgement. A count of zero makes the point idle for that list and background. State the background and the list with every ranking. Classroom convention: the manuscripts give no such rule.
+- **Arithmetic and rounding.** Carry unrounded values through a calculation. Report F(t) to two decimals, giving a terminating third decimal where it decides a comparison. Round a newly formed simulation to one decimal where a rendering says so. Classroom convention: the manuscripts give no such rule.

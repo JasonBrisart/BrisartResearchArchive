@@ -16,8 +16,8 @@ Teacher only.
 
 ## Marking rules
 
-- **Administration.** Items 1–4: private sheet behind a folder screen, every item read aloud twice, in the quiz's own 15-minute period (about 9 minutes of items per child). Item 5: conference, one-to-one at the conference table, about 1 minute per child, in work time on the two days after the quiz. Every illustrative response below is one child's answer.
-- One supported reattempt per item, at the conference table: the adult rereads the item once and may ask one question that points back to the lesson, without giving the answer. Record both scores; the higher stands.
+- **Administration.** Items 1–4: private sheet behind a folder screen, every item read aloud twice, in the quiz's own 15-minute period (about 2 to 3 minutes per item, reading included: 9 minutes of items). Read-aloud words for items 1–4, counted by script: 244, with item 1's answer choices (about 490 spoken, read twice); children read nothing themselves. Item 5: conference, one-to-one with one adult, about 4 minutes per child (the item about 2 minutes including any reattempt, about 1 minute for one paper-item reattempt, and 1 minute to change over); 25 × 4 = 100 adult minutes over the three work-time days after the quiz, about 33 minutes a day. Conference words read aloud: 30, read twice. Every illustrative response below is one child's answer.
+- One supported reattempt per item: the adult rereads the item once and may ask one question that points back to the lesson (as in the illustrative responses), without giving the answer. Record both scores; the higher stands. A conference item's reattempt is given in the same turn; one paper item the child missed may be reattempted during the child's conference turn (about 1 minute, inside the turn's time).
 - Answer modes are equal: a circle, line, drawing, written word or (at the conference table) spoken words scribed exactly earn the same marks. Mark the idea, never spelling or drawing quality.
 - Partial credit follows the element tables below; award each element independently.
 - Item 4: if the child fills the boxes correctly but in the wrong order of working (Notice first), all box marks still count; only the arrow marks depend on direction. An error in the Remember box is not carried into the Notice box.
@@ -27,14 +27,14 @@ Teacher only.
 
 ### Item 1 (4 points)
 
-Answer: 1a **B** (a box of apples is on the stall table). 1b **A** (she says "Next!" after each shopper pays, and the shopper in front has just paid).
+Answer: 1a **B** (a box of apples is on the stall table). 1b **A** (after each shopper pays, she says "Next!": with the picture of the shopper in front paying, this joins).
 
 | Element | Points |
 |---|---|
 | 1a: B circled | 2 |
 | 1b: A circled | 2 |
 
-Common errors: A in 1a ("the stall has a striped roof"), C in 1a ("zebras have stripes"): true things that do not say why Ziggy expects apples (Lesson 9 non-example pattern). B in 1b ("it is a sunny day"). Each earns 0 for that part.
+Common errors: A in 1a ("the stall has a striped roof"), C in 1a ("zebras have stripes"): true things that do not say why Ziggy expects apples (Lesson 9 non-example pattern). B in 1b ("it is a warm and sunny day today") or C ("Ziggy likes the green pears best"): true or likeable, but neither says why Ziggy expects "Next!". Each earns 0 for that part.
 
 ### Item 2 (3 points)
 

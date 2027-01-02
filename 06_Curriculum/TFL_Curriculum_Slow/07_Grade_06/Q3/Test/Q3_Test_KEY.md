@@ -45,19 +45,19 @@ Acceptable alternatives: for f, "Fail — this record never says what usually ha
 
 ### Item 2 (6 points)
 
-(a) **Fog will cut visibility at the harbour mouth to under 200 m from 19:00.** (Accept "There will be fog over the harbour mouth from 19:00.")
+(a) **Fog will cut visibility at the harbour mouth to under 200 m from 19:00.** Ezra's line gives one expected outcome in two ways: a fog bank, and the visibility under 200 m that the fog bank brings. Naming either the fog or the visibility under 200 m states that whole outcome, so neither counts as a dropped detail: accept "There will be fog over the harbour mouth from 19:00" and "Visibility at the harbour mouth will be under 200 m from 19:00" for full marks.
 (b) **Not given.** The draft's only subject is a stretch of time, tonight, and the page says nothing it expects of tonight in the draft's own terms (how long it will be, or what would make it long). The classmate's version replaces Ezra's draft with a different expectation: the trawler arrival is on the page and falls within tonight, but an event in the stretch is not what the draft is about, so it does not sharpen this entry. (Compare (a): "the weather" is a topic, and the fog line is Ezra's expectation about exactly that.)
 
 | Element | Points |
 |---|---|
-| (a) checkable outcome from the page (fog / visibility under 200 m) | 1 |
+| (a) checkable outcome from the page (the fog, or the visibility under 200 m: one outcome stated two ways) | 1 |
 | (a) place and time from the page (harbour mouth; from 19:00) | 1 |
 | (a) nothing invented | 1 |
 | (b) decision: not given | 1 |
 | (b) reason: the page gives nothing about the night being long / what would count | 1 |
 | (b) explains why the trawler line is not a fair sharpening (it is a different expectation, not this entry made sharper) | 1 |
 
-**Marking a sharpened entry** (Lesson 18; the same ruling in every key and rubric this year). A rewrite that still fails the identifiability rule earns nothing for (a): "the weather will be bad at the harbour mouth tonight" or "it will be very foggy" names nothing a second reader could decide, so all three (a) elements are 0. A checkable rewrite of Ezra's own fog line loses only the element for the detail it drops, changes or adds (for example, "There will be fog at the harbour mouth" with no time loses only the place-and-time element).
+**Marking a sharpened entry** (Lesson 18; the same ruling in every key and rubric this year). A rewrite that still fails the identifiability rule earns nothing for (a): "the weather will be bad at the harbour mouth tonight" or "it will be very foggy" names nothing a second reader could decide, so all three (a) elements are 0. A rewrite built on someone else's forecast earns nothing for the sharpening (none arises here: every line on the page is Ezra's own). A checkable rewrite of Ezra's own fog line loses only the element for the detail it drops, changes or adds (for example, "There will be fog at the harbour mouth" with no time loses only the place-and-time element). Fog and visibility under 200 m are one outcome stated two ways, so a rewrite that names only one of them drops nothing.
 
 The sharpening rule and its "same topic" definition (Lesson 18) decide (b): the trawler line is Ezra's own expectation, but the draft is about a stretch of time and the page says nothing it expects of that stretch, so using the trawler line swaps in a different expectation. The same rule is applied to the Q3 project (entry 6, the yachts line) and the practice sets.
 Acceptable alternatives: (b) may say "the trawlers coming in is true on the page, but it doesn't tell us what 'a long one' means" — full credit for the last element. Also give full credit to a student who writes "not fair as it stands: it would only be fair if the page said the trawlers would make the night long, and it does not": that is the stretch-of-time clause in the student's own words. A student who decides "fair" earns 0 for the decision; give the reason element (1) only if the answer also states that the page says nothing directly about how long the night will be. Common errors: (a) "thick fog at 18:30" (invented time: lose the place-and-time and nothing-invented points); (b) accepting the classmate's version.
@@ -118,7 +118,7 @@ Acceptable alternatives: for a, "Pass — on Tuesday morning there either is fog
 
 ### Item 7 (6 points)
 
-(a) Chaotic input. Condition 3 (main reading: when dozens of messages arrive at once in no order, no particular news can clash with a particular expectation, so contradiction cannot "meaningfully alter the course of the loop", Core 3.4) or condition 1 (no expectation stays distinguishable).
+(a) Chaotic input. Condition 3 (main reading: when hundreds of balls change direction at once with no pattern, no particular piece of news can clash with a particular expectation, so contradiction cannot "meaningfully alter the course of the loop", Core 3.4) or condition 1 (no expectation about any one ball stays distinguishable).
 (b) Absent simulation content. Condition 1: the story says Joss had no thought of what might come next, so there is no predictive content to distinguish.
 (c) Extreme physiological disruption. Condition 2 (main reading: an unconscious pilot has no felt intensity that could "plausibly govern persistence", Core 3.4), or any condition with a reason (for example condition 1: an unconscious pilot forms no expectation to distinguish).
 

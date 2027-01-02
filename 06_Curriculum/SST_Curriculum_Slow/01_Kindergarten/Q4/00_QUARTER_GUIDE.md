@@ -19,20 +19,20 @@ Pre-Kindergarten children met new places, chose a careful ending from three card
 | [29 — Trimming an Ending](Lesson_29_Trimming_An_Ending.md) | Which parts of an ending go further than the story? | Trim strip: keep every shown part, cut feelings, extra events and "forever" |
 | [30 — Telling a Whole Story](Lesson_30_Telling_A_Whole_Story.md) | Can we tell a whole guess-and-see story with every card? | A six-box strip with both guesses kept, eyes, same and different, and an open end, told in words |
 | [31 — Practice Final](Lesson_31_Practice_Final.md) | How does the Final work — and can we check our own cards and fix Gus's mistakes? | Four practice items of the Final's kinds at the Final's pace, behind screens with the Final's card envelope; self-check; Gus's three mistakes; the stations set up |
-| [32 — Final Assessment](Lesson_32_Final_Assessment.md) | — | The plan for the Final's window: two stations, two sittings, the rota, the identical script |
+| [32 — Final Assessment](Lesson_32_Final_Assessment.md) | — | The plan for the Final's window: one assessing table, two sittings on different days over eight school days, the rota, the identical script |
 
 ## Assessments
 
-Every quiz, test and Final item is given by one adult to one child at a small table, with the item's objects behind a low screen until the item starts; the other children are at play stations with a second adult. Nothing is scored from answers given in a group or in turn. The lesson periods are not shortened, except that Lesson 32's period belongs to the Final.
+Every quiz, test and project sitting is given by one assessing adult to one child at a small table, with the item's objects behind a low screen until the item starts; the other children are at play stations with a second adult, who never assesses. Nothing is scored from answers given in a group or in turn. Each paper names its window, in play-time blocks; the lesson periods are not shortened. Budgets assume a class of 16 and one assessing adult with about 30–40 assessing minutes a day, each item at its real length plus about 1 minute per child to change over. Lesson 31 follows the project sittings; the Final's window starts with Lesson 32.
 
-| Assessment | When (window) | Length | Points | Link |
-|---|---|---|---|---|
-| Quarter 4 Quiz (Zuri and Mack) | play-time blocks of the four days after Lesson 28 | 4 items, about 5 minutes per child, one-to-one | 20 | [Quiz](Quiz/Q4_Quiz.md) · [Key](Quiz/Q4_Quiz_KEY.md) |
-| Quarter 4 Test (Peony and Coop) | play-time blocks of the four days after Lesson 30 | two one-to-one sittings on different days (items 1–4, 5–8), about 5 minutes each | 46 | [Test](Test/Q4_Test.md) · [Key](Test/Q4_Test_KEY.md) |
-| Quarter 4 Project (My Careful-Ending Picture Book, Gigi and Pablo) | set Lesson 25; small-group book-making sessions after Lessons 27 and 29 (not scored); one-to-one reading after Lesson 30 (scored) | about 6 minutes per child scored | 25 | [Project](Project/Q4_Project.md) · [Rubric](Project/Q4_Project_RUBRIC.md) |
-| Final (Pumpkin Patch Fair) | Lesson 32 and the play-time blocks of the four days after it | two one-to-one sittings on different days: Sitting A (items 1–4, about 5 minutes) at Station A, Sitting B (items 5–9, about 6 minutes) at Station B | 50 | [Final](../Final/Final_Exam.md) · [Key](../Final/Final_Exam_KEY.md) |
+| Assessment | When (window) | Per child | Adult minutes and days | Points | Paper |
+|---|---|---|---|---|---|
+| Quiz — Zuri and Mack in the Frosty Woods and at Summer Lake | play-time blocks of the four school days after Lesson 28, before Lesson 29 | 4 items of about 2 minutes + 1 minute changeover = about 9 minutes, one-to-one | about 144 · 4 days (4 children a day, about 36 minutes) | 20 | [Quiz](Quiz/Q4_Quiz.md) · [Key](Quiz/Q4_Quiz_KEY.md) |
+| Test — Peony and Coop at the Rainbow Market and Shell Cove | play-time blocks of the eight school days after Lesson 30 | two one-to-one sittings on different days: Sitting A items 1–4 (Days 1–4), Sitting B items 5–8 (Days 5–8); each 4 items of about 2 minutes + 1 minute changeover = about 9 minutes | about 288 · 8 days (4 sittings a day, about 36 minutes) | 46 | [Test](Test/Q4_Test.md) · [Key](Test/Q4_Test_KEY.md) |
+| Project — My Careful-Ending Picture Book (Ginger and Pablo) | set in Lesson 25; small-group play sessions after Lessons 27 and 29 (not scored); scored one-to-one sitting on Days 9–12 after Lesson 30, before Lesson 31 | about 8 minutes + 1 minute changeover | about 144 · 4 days (4 children a day, about 36 minutes) | 25 | [Project](Project/Q4_Project.md) · [Rubric](Project/Q4_Project_RUBRIC.md) |
+| Final — Cleo, Marlo and Rollo at the Pumpkin Patch Fair | eight school days starting on the Lesson 32 day (child 1's Sitting A runs in the Lesson 32 period; the rest in play-time blocks), plus a catch-up day if needed | two one-to-one sittings on different days: Sitting A items 1–4 (Days 1–4), Sitting B items 5–9 (Days 5–8); each about 8 minutes + 1 minute changeover = about 9 minutes | about 288 · 8 days (4 sittings a day, about 36 minutes); plan and rota in [Lesson 32](Lesson_32_Final_Assessment.md) | 50 | [Final](../Final/Final_Exam.md) · [Key](../Final/Final_Exam_KEY.md) |
 
-Time budget: about 1 minute per item per child; one adult sees about five children in a 25-minute play-time block. For the Final, a class of 20 needs about 220 minutes of one-to-one time — Lesson 32's period and about eight play-time blocks with one assessing adult (the rota is in [Lesson 32](Lesson_32_Final_Assessment.md)). Home play is optional and never scored.
+Home play after every lesson is optional, about 5 minutes, never scored, with nothing to return.
 
 ## Reading
 
@@ -49,14 +49,14 @@ Lessons 28–32 rest on story-listening practice only; no SST claim is taught in
 
 | Lesson | Prepare |
 |---|---|
-| 25 | Place cards: Playground, Pond, Sandbox, Garden; object cards (swing, slide, watering can, rake, red boat, strawberry, sand castle, pea pods); character cards (Momo, Rosa, Tavi); "stays / changes" mat per child; blue, green, yellow clouds; same and different cards; the Gigi and Pablo book cover and first page to show |
+| 25 | Place cards: Playground, Pond, Sandbox, Garden; object cards (swing, slide, watering can, rake, red boat, strawberry, sand castle, pea pods); character cards (Momo, Rosa, Tavi); "stays / changes" mat per child; blue, green, yellow clouds; same and different cards; the Ginger and Pablo book cover and first page to show |
 | 26 | Lesson 25 place cards plus Snack Stand; guess cards in cloud outlines (spade, seed packet, cup of water, strawberry, red boat, wheelbarrow, rake); reveal pictures; play cloth; pink, green, yellow clouds; eye, same, different cards |
 | 27 | Strings and large green and white beads (at least 3 of each per child); Monday–Friday day strip per child; Tavi's four day pictures; Rosa's two rake pictures |
 | 28 | Four stopped Garden stories (pictures); three Gather ending cards with sun, moon and star symbols; a two-halves mat per child; eye and question cards; blank last-page card |
 | 29 | Three story pictures; three trim strips written in parts with dotted lines; safety scissors (adult only); a tray and a basket |
 | 30 | 6-box and 4-box strips per child; the five Garden peas pictures, three bean-story pictures, blank cards; two blue clouds, one green; three eye cards; same, different and question cards |
-| 31 | Per child: a standing folder and the Final card envelope (fifteen cards, as listed in the Final); 4-box strip, two-row day strip, two-round chart, two-halves mat; practice sets P1–P4 (Willow Park); answer cards for P1–P2; Gus's practice sheet; a basket with 5 apples; timer; the nine Final trays and the rota sheet for the setup |
-| 32 | Station A (trays 1–4) and Station B (trays 5–9) exactly as listed in the Final; screens; one envelope and one Final paper per child; Pip and Gus; play-station materials for the other children; stickers |
+| 31 | Per child: a standing folder and the Final card envelope (sixteen cards, as listed in the Final); 4-box strip, two-row day strip, two-round chart, two-halves mat; practice sets P1–P4 (Willow Park); answer cards for P1–P2; Gus's practice sheet; a basket with 5 apples; timer; the nine Final trays and the rota sheet for the setup |
+| 32 | The assessing table: Sitting A trays 1–4 (Days 1–4) and Sitting B trays 5–9 (Days 5–8), exactly as listed in the Final; screens; one envelope and one Final paper per child; Pip and Gus; play-station materials for the other children; stickers |
 
 ## Printing
 
@@ -69,6 +69,6 @@ Lessons 28–32 rest on story-listening practice only; no SST claim is taught in
 | 29 | Printout (pictures, strip texts) — one per small group, plus one set of strips per child to cut; home play |
 | 30 | Printout (strips and pictures) — one per child; home play |
 | 31 | Printout (envelope list, practice items, answer cards, Gus's sheet) — one per child; home play |
-| 32 | Printout (station checklist and rota) — one per adult; the Final paper — one per child; home play |
-| Quiz, Test | One paper per child (it is the child's record grid); one set of pictures per station; one key per adult |
+| 32 | Printout (table checklist and rota) — one per adult; the Final paper — one per child; home play |
+| Quiz, Test | One paper per child (it is the child's record grid); one set of pictures at the assessing table; one key per adult |
 | Project | One project sheet per adult and one book per child; one rubric per adult |

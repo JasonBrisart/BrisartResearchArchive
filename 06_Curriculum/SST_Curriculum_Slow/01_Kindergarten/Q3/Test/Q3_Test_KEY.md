@@ -4,7 +4,7 @@
 
 Teacher only.
 
-**Administration:** one-to-one — one assessing adult, one child, objects behind a low screen until each item starts; window: the play-time blocks of eight school days after Lesson 24; two sittings on different days — Sitting A (items 1–4) on Days 1–4 and Sitting B (items 5–8) on Days 5–8 — each about 8 minutes (four items of about 2 minutes) plus 1 minute changeover; a class of 16 takes 32 sittings, about 288 adult minutes — four children a day, about 36 assessing minutes a day, for eight days. Nothing is scored from group or in-turn answers.
+**Administration:** one-to-one — one assessing adult, one child, objects behind a low screen until each item starts; window: the play-time blocks of eight school days after Lesson 24; two sittings on different days — Sitting A (items 1–4) on Days 1–4 and Sitting B (items 5–8) on Days 5–8 — each about 8 minutes (four items of about 2 minutes) plus 1 minute changeover; a class of 16 takes 32 sittings, about 288 adult minutes — four children a day, about 36 assessing minutes a day, for eight days; the Quarter 3 Project's one-to-one sittings follow on Days 9–12 (about 144 adult minutes), outside this window. Nothing is scored from group or in-turn answers. Words (counted by script): the adult reads about 620 words aloud in all — 58 to 113 per item, about a minute of slow reading or less in every item — and the child reads and writes nothing: every answer is placed, pointed or said, and the adult scribes it.
 
 ## Alignment and source
 
@@ -44,7 +44,7 @@ Teacher only.
 | Day 2: eye on filling with water and a different card | 1 |
 | Gus is not right: the guess used Day 1 / a different guess is not a silly guess | 1 |
 
-**Acceptable alternatives:** "He used what Fitz said"; "it was a good guess, it just didn't happen". **Common errors:** painting again on Day 2 (the old guess — 0 for the new-guess element and its reason); the flag "because castles have flags" (a reason the story never gave — 0 for both); "Gus is right, it didn't happen" (judges the guess by the outcome — 0 for the last element).
+**Acceptable alternatives:** "He used what Fitz said"; "it was a good guess, it just didn't happen". A child who lays the asking card for Day 2 earns the new-guess element and, with "we can ask him", the reason element; for Day 2 the eye card on filling the moat earns the fifth element with no shape card ("she asked — there was no guess to check"), and "asking isn't silly" earns the last element. **Common errors:** painting again on Day 2 (the old guess — 0 for the new-guess element and its reason); the flag "because castles have flags" (a reason the story never gave — 0 for both); "Gus is right, it didn't happen" (judges the guess by the outcome — 0 for the last element).
 
 ### Item 2 (6 points)
 
@@ -141,7 +141,7 @@ Teacher only.
 | Lotus the cook: round 1 | 1 |
 | Careful sentence: in round 1 (in the castle-kitchen game), Fitz was the guard | 1 |
 
-**Acceptable alternatives:** three of four badges right earns 1 of the 2 badge points; answers read from the child's own chart score even if one badge is misplaced, as long as the answer matches the told story. **Common errors:** rows and rounds swapped (badges in a column per character); "Fitz is the guard" repeated (0 for the last element).
+**Scoring the badges:** 2 for all four badges in the right boxes; 1 for two right (with two cook and two guard badges, a misplaced badge always swaps with another, so two right is the only partial case); 0 for none right. **Acceptable alternatives:** answers read from the child's own chart score whenever they match the told story, even if a badge is misplaced. **Common errors:** rows and rounds swapped (badges in a column per character); "Fitz is the guard" repeated (0 for the last element).
 
 ## Illustrative responses
 
@@ -155,8 +155,8 @@ Teacher only.
 
 **Item 8 (6 points)**
 - **Strong.** Builds the chart correctly. "Lotus." "No — round 2 he was the cook." "Round 1." "In round 1 Fitz was the guard." Score: 2 + 1 + 1 + 1 + 1 = **6**.
-- **Partial.** Lotus row right; in Fitz's row both badges are guard. "Lotus." "Yes, both." "Round 1." "Fitz was a guard." Score: 1 + 1 + 0 + 1 + 0 = **3** (three badges right; reads "both" from his own chart; no round named).
-- **Misconception.** Puts both cook badges in round 1 and both guard badges in round 2. "Both of them." "Yes." Shrugs. "Fitz is the guard." Score: 0 + 0 + 0 + 0 + 0 = **0**. The child has not used the chart's rows (M7: the job stuck to a round, not a character).
+- **Partial.** Lotus's row right; Fitz's row swapped (cook in round 1, guard in round 2). Reading round 2 from the chart: "Lotus and Fitz." "No." "Round 1." "Fitz was a guard." Score: 1 + 0 + 1 + 1 + 0 = **3** (two badges right; "Lotus and Fitz" does not match the told story; no round named).
+- **Misconception.** Puts both cook badges in Lotus's row and both guard badges in Fitz's row ("Lotus is the cook and Fitz is the guard"). "Fitz." "Yes, both." Shrugs. "Fitz is the guard." Score: 1 + 0 + 0 + 0 + 0 = **1** (two badges sit right by chance; every answer reads a job stuck to a character). The child treats each job as who the character is (M7).
 - **Revised after feedback.** After the misconception answer, the adult says "Show me again" and reads the item's words again exactly. The child rebuilds: "Round 1: Lotus cook, Fitz guard. Round 2: Fitz cook, Lotus guard." "Lotus." "No." "Round 1." "In round 1, Fitz was the guard." Score on the better answer: 2 + 1 + 1 + 1 + 1 = **6**.
 
 ## Use of results

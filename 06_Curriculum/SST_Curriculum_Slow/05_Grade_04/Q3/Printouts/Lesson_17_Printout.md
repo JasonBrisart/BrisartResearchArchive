@@ -6,9 +6,9 @@ Name: ______  Date: ______
 
 ## Opening problem
 
-> On Friday afternoon, the day before the Winter Fair, Rosa wrote on a card: "We'll give out 30 copies at the fair." On Saturday at 1:30 pm, after the Fair, Rosa said: "I knew we'd only give out about 24."
+> On Friday afternoon, the day before the Winter Fair, Yasmin wrote on a card: "We'll give out 30 copies at the fair." On Saturday at 1:30 pm, after the Fair, Yasmin said: "I knew we'd only give out about 24."
 
-Which line tells us what Rosa expected **before** the Fair? How do you know?
+Which line tells us what Yasmin expected **before** the Fair? How do you know?
 
 ______________________________________________
 
@@ -31,11 +31,11 @@ On Friday at 3:00 pm the Post team wrote cards for the Winter Fair on Saturday.
 
 | Line | Who? | When? | What kind of words? | Label |
 |---|---|---|---|---|
-| Rosa's card: "We'll give out 30 copies at the fair." | Rosa | Friday, before | will happen | **stated expectation** |
+| Yasmin's card: "We'll give out 30 copies at the fair." | Yasmin | Friday, before | will happen | **stated expectation** |
 | Theo: "I hope Ms Varga takes a copy." | Theo | Friday, before | "I hope" | **hope or wish** |
-| Narrator: "Rosa probably expected a quiet stall." | the narrator | — | a guess about Rosa | **reader's guess** |
+| Narrator: "Yasmin probably expected a quiet stall." | the narrator | — | a guess about Yasmin | **reader's guess** |
 
-**Not right:** Saturday 1:30 pm, Rosa: "I knew we'd only give out about 24." It is Rosa's own words. But she said it **after** the Fair. Label: **said afterwards**.
+**Not right:** Saturday 1:30 pm, Yasmin: "I knew we'd only give out about 24." It is Yasmin's own words. But she said it **after** the Fair. Label: **said afterwards**.
 
 ## Practice
 
@@ -43,13 +43,13 @@ Write the label and the clue.
 
 | # | Line | Label | Clue |
 |---|---|---|---|
-| 1 | Felix's card: "Four people will stop at the photo wall every half hour." | | |
-| 2 | Juniper: "I wish we had a bigger table." | | |
+| 1 | Luca's card: "Four people will stop at the photo wall every half hour." | | |
+| 2 | Gita: "I wish we had a bigger table." | | |
 | 3 | Theo's card: "Ms Varga will read my interview and say it's funny." | | |
-| 4 | Narrator: "Felix looked at the grey sky. He must have expected rain." | | |
-| 5 | Juniper's card: "The puzzle will go well." | | |
-| 6 | Mr Lindqvist's card: "The hall will be busy by eleven and Rosa will run out of copies." | | |
-| 7 | Juniper's card: "We'll get 12 answers in the fair puzzle box." | | |
+| 4 | Narrator: "Luca looked at the grey sky. He must have expected rain." | | |
+| 5 | Gita's card: "The puzzle will go well." | | |
+| 6 | Mr Lindqvist's card: "The hall will be busy by eleven and Yasmin will run out of copies." | | |
+| 7 | Gita's card: "We'll get 12 answers in the fair puzzle box." | | |
 | 8 | Theo's card: "Eight people will ask me about the lunchbox story." | | |
 
 ## On your own
@@ -58,13 +58,13 @@ These lines come from the Thursday before Issue 4.
 
 > Thursday 3:15 pm, in the newsroom:
 > - (a) Amara: "Mr Pike will take a copy before the bell."
-> - (b) Felix: "I hope the photo comes out sharp when it's printed."
+> - (b) Luca: "I hope the photo comes out sharp when it's printed."
 > - (c) Narrator: "Theo seemed sure his interview would be popular."
-> - (d) Rosa: "We'll run out of staples before we finish folding."
-> - (e) Juniper: "I wish the crossword had a picture clue."
+> - (d) Yasmin: "We'll run out of staples before we finish folding."
+> - (e) Gita: "I wish the crossword had a picture clue."
 >
 > Friday 9:30 am, after the hand-out:
-> - (f) Rosa: "I just knew Mr Pike would be first in the queue."
+> - (f) Yasmin: "I just knew Mr Pike would be first in the queue."
 
 | Line | Label | Clue |
 |---|---|---|
@@ -81,6 +81,6 @@ Which lines could we check later against what happened? ______________________
 
 Label each line.
 
-1. Felix, Friday: "I want the photo wall to look neat." ______________________
+1. Luca, Friday: "I want the photo wall to look neat." ______________________
 2. Narrator: "Amara probably thought nobody would ask for a copy." ______________________
 3. Saturday 1:00 pm, Theo: "I could tell exactly eight people would ask me." ______________________

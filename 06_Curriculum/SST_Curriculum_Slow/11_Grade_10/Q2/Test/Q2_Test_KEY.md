@@ -3,6 +3,8 @@
 
 Teacher only.
 
+**Administration.** A 50-minute period of its own after Lesson 16; individual; calculators, no notes. Reading load 915 words (19.9 a point; limit 40); model answers about 451 words and numbers in all (9.8 a point; limit 10), with items 8 and 9 carrying the most prose and items 3, 4 and 6 mainly calculation. Marks follow the elements, not the length of an answer.
+
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) or convention | What it assesses |
@@ -29,7 +31,7 @@ Teacher only.
 
 ### Item 1 (4 points)
 
-(a) Word for word in SST 3.2. (b) Word for word in SST Appendix A (Emotional Salience Modulation). (c) Added: *as experiments with SST have confirmed* adds an evidence claim. The manuscript reports no experimental results: Appendix C sets out proposed paradigms, and SST 5.1 says the model "has not yet been validated through direct neural tracing studies". (d) Added: the source of feedback (people in charge versus peers) is not named in 3.2, Appendix A or B.2.
+**Model answer.** (a) Word for word, SST 3.2. (b) Word for word, SST Appendix A. (c) Added: a claim that experiments confirmed it; the manuscript reports no results. (d) Added: the source of the feedback, which 3.2 does not name.
 
 | Element | Points |
 |---|---|
@@ -38,11 +40,13 @@ Teacher only.
 | (c) added, the claim of experimental confirmation named (with no reported results, or Appendix C as proposals) | 1 |
 | (d) added, source of feedback named | 1 |
 
+Why: (b) is Appendix A's Emotional Salience Modulation entry. For (c), Appendix C sets out proposed paradigms, and SST 5.1 says the model "has not yet been validated through direct neural tracing studies". For (d), source is not named in 3.2, Appendix A or B.2.
+
 Common errors: placing (b) in 3.2 (no mark: the item asks which section); calling (d) word for word because Lesson 14 discussed source.
 
 ### Item 2 (4 points)
 
-What is wrong: |F − 5| measures how far the feedback sits from the neutral point, which is about how favorable or unfavorable it is (valence and its strength). Surprise is the size of the error, |F − F̂|: it depends on what was predicted, and the student's number ignores the prediction entirely. Example counter-cases: *a club leader says quietly 'excellent work', exactly as expected* (F̂ 9, F 9: favorable, L, surprise 0, but |F − 5| = 4); or *the coach mutters 'fine', when a scolding was expected* (F̂ 1, F 5: neutral, L, surprise 4, but |F − 5| = 0).
+**Model answer.** |F − 5| measures how far the feedback is from neutral (its valence), not surprise, which is |F − F̂| and depends on the prediction. Counter-case: a club leader says quietly 'excellent work', exactly as expected: F̂ 9, F 9; favorable, L, surprise 0, though |F − 5| = 4.
 
 | Element | Points |
 |---|---|
@@ -51,13 +55,13 @@ What is wrong: |F − 5| measures how far the feedback sits from the neutral poi
 | Counter-case with F̂ and F given, where the distance from 5 and the surprise differ, both computed correctly | 1 |
 | Counter-case's valence (from F) and intensity (from the delivery) coded correctly | 1 |
 
+Why: another counter-case: *the coach mutters 'fine', when a scolding was expected* (F̂ 1, F 5: neutral, L, surprise 4, but |F − 5| = 0).
+
 Common errors: a counter-case with F̂ = 5 (then the two numbers agree, so it is not a counter-case); coding intensity from how far F is from 5 rather than from the delivery.
 
 ### Item 3 (6 points)
 
-(a) Fixed: ε_1 = 6, S_2 = 6; ε_2 = 1 − 6 = −5, S_3 = 3.5.
-(b) Intensity-weighted: ε_1 = 6, α 0.25, ΔS 1.5, S_2 = 4.5; ε_2 = 1 − 4.5 = −3.5, α 0.75, ΔS −2.625, S_3 = 1.875.
-(c) The intensity-weighted rule ends lower (1.875 against 3.5): the favorable round was L and got a small weight, the unfavorable round was H and got a large weight.
+**Model answer.** (a) S_2 = 6, S_3 = 3.5. (b) ε_1 = 6, S_2 = 4.5; ε_2 = −3.5, S_3 = 1.875. (c) The intensity rule ends lower: the favorable round was L and got a small weight, the unfavorable round H and a large one.
 
 | Element | Points |
 |---|---|
@@ -68,13 +72,13 @@ Common errors: a counter-case with F̂ = 5 (then the two numbers agree, so it is
 | (c) names the intensity rule as lower | 1 |
 | (c) reason links the weights to the codes of the two rounds | 1 |
 
+Why: fixed: ε_1 = 6, ε_2 = 1 − 6 = −5. Intensity: α 0.25 on round 1 (ΔS 1.5), α 0.75 on round 2 (ΔS −2.625).
+
 Common errors: ε_2 = −5 (fixed-rule state reused), giving S_3 = 0.75; using α 0.75 on round 1 because it was favorable.
 
 ### Item 4 (5 points)
 
-(a) P: 0.2, 0.4, 0.6. Q: 0.4, 0.4, 0.4.
-(b) Record P: the ratio rises with surprise. Record Q fits a single α = 0.4.
-(c) Round 3 changed most because its error was largest; its ratio is 0.4 like every other round, so it got a bigger change, not a bigger weight.
+**Model answer.** (a) P: 0.2, 0.4, 0.6. Q: 0.4, 0.4, 0.4. (b) P; α = 0.4 fits Q. (c) Round 3 changed most only because its error was largest; its ratio is 0.4, like every other round.
 
 | Element | Points |
 |---|---|
@@ -86,9 +90,7 @@ Common errors: ε_2 = −5 (fixed-rule state reused), giving S_3 = 0.75; using �
 
 ### Item 5 (6 points)
 
-Model answer: α_t = b + 0.05·|ε_t|, with b = 0.2 on L rounds and 0.4 on H rounds (all classroom conventions). Largest error on the 0–10 scale is 10: H gives 0.4 + 0.5 = 0.9 ≤ 1, L gives 0.7, and the smallest value is 0.2 > 0, so no cap is needed (a rule that needs a cap must state it). It adopts the *emotional weighting factor* reading (α varies by round). The manuscript gives no crosswalk between the Abstract's A(t) and α; any identification is an added assumption. Round X: 0.4 + 0.45 = 0.85; round Y: 0.2 + 0.45 = 0.65; round Z: 0.2 + 0.05 = 0.25. X > Y > Z.
-
-Why X and Y are chosen at |ε| = 9: a rule that reaches its cap on large errors gives H and L the same weight there. Lesson 13's Design D (b = 0.1 or 0.4, slope 0.1, cap 1) gives X 1.3, capped to 1, and Y 1.0, a tie, so it fails the X > Y check; so does any rule whose L value already reaches 1 at |ε| = 9. A rule passes only if its H and L values both stay below the cap at large errors, which needs a smaller slope or smaller base values than Design D.
+**Model answer.** α_t = b + 0.05·|ε_t|, with b = 0.2 (L) or 0.4 (H), classroom conventions. At |ε| = 10 it is 0.9 or 0.7, and never below 0.2, so it stays between 0 and 1. It takes the "emotional weighting factor" reading. The manuscript never links A(t) to α. X 0.85 > Y 0.65 > Z 0.25.
 
 | Element | Points |
 |---|---|
@@ -99,13 +101,13 @@ Why X and Y are chosen at |ε| = 9: a rule that reaches its cap on large errors 
 | States the manuscript gives no link between A(t) and α | 1 |
 | X, Y, Z computed under the student's own rule, after any cap, with X > Y > Z | 1 |
 
+Why: X and Y are chosen at |ε| = 9 because a rule that reaches its cap on large errors gives H and L the same weight there. Lesson 13's Design D (b = 0.1 or 0.4, slope 0.1, cap 1) gives X 1.3, capped to 1, and Y 1.0: a tie, so it fails the X > Y check; so does any rule whose L value already reaches 1 at |ε| = 9. The manuscript gives no crosswalk between the Abstract's A(t) and α; any identification is an added assumption.
+
 Acceptable alternatives: any combining rule (sum, product, larger of two) that meets the checklist; a product rule must still give H > L at the same error. A rule that fails the X/Y/Z check loses that element only. A student who tries Design D, finds the X–Y tie at the cap and repairs the rule (for example Design D's base values with slope 0.05, or b = 0.1 on L and 0.2 on H with slope 0.07) earns the element for the repaired rule. Common error: reporting X = 1.3 and Y = 1.0 from a capped rule as "X > Y" (the cap was ignored; 0 for that element, and the range element is lost if the cap is not stated).
 
 ### Item 6 (6 points)
 
-(a) 0.2, 0.6, 0.6, 0.2.
-(b) Fixed α 0.4 predicts round 1: 0.4 (recorded 0.2) and round 3: 2.8 (recorded 4.2). Intensity rule predicts round 1: 0.2 and round 3: 4.2, both exact. The intensity rule fits; the fixed rule does not.
-(c) The two H rounds are also the two most surprising (|ε| 6 and 7, against 1 and 2 for the L rounds). A surprise rule (for example α = 0.6 when |ε| ≥ 4, 0.2 otherwise) fits equally well, so the record cannot say which of 3.2's two conditions goes with the larger weight. Other unrecorded features (source, time of day) could also travel with intensity.
+**Model answer.** (a) 0.2, 0.6, 0.6, 0.2. (b) Fixed 0.4: 0.4 and 2.8, against 0.2 and 4.2 recorded; intensity: 0.2 and 4.2 exactly, so it fits. (c) The H rounds are also the largest errors, so a surprise rule fits equally well; H rounds with small errors and L rounds with large ones would separate them.
 
 | Element | Points |
 |---|---|
@@ -116,13 +118,13 @@ Acceptable alternatives: any combining rule (sum, product, larger of two) that m
 | Names surprise as the rival that fits equally well | 1 |
 | Describes the separating rounds asked for in (c): H rounds with small errors and L rounds with large errors | 1 |
 
+Why: a surprise rule such as α = 0.6 when |ε| ≥ 4 and 0.2 otherwise fits every round, so the record cannot say which of 3.2's two conditions goes with the larger weight. Other unrecorded features (source, time of day) could also travel with intensity.
+
 Common errors: naming "source" only (a fair general worry, but the table shows the surprise pattern; award the last element if a separating observation for source is given, but not the surprise elements).
 
 ### Item 7 (5 points)
 
-(a) Venue (large hall versus small room) travels with intensity; any difference in ratio could come from either, so the record cannot attribute it to intensity.
-(b) Cells: H-hall, H-room, L-hall, L-room, with equal rounds in each (for example two rounds per cell, eight in all; any equal number of at least one per cell is acceptable, and two or more is better because one round per cell is thin).
-(c) In the mixed cells: H-room (intensity rule 0.6, venue rule 0.2) and L-hall (intensity rule 0.2, venue rule 0.6).
+**Model answer.** (a) Venue travels with intensity, so a ratio difference could come from either. (b) H-hall, H-room, L-hall, L-room, two rounds each. (c) The mixed cells: H-room (intensity rule 0.6, venue rule 0.2) and L-hall (intensity rule 0.2, venue rule 0.6).
 
 | Element | Points |
 |---|---|
@@ -132,11 +134,11 @@ Common errors: naming "source" only (a fair general worry, but the table shows t
 | Number of rounds per cell given, equal across the four cells (for example two each) | 1 |
 | Mixed cells with both rules' predictions | 1 |
 
+Why: any equal number of at least one round per cell is acceptable in (b); two or more is better, because one round per cell is thin.
+
 ### Item 8 (4 points)
 
-(a) 1.6 ÷ 8 = 0.2; −7.2 ÷ −12 = 0.6; 0.8 ÷ 4 = 0.2; −4.8 ÷ −8 = 0.6.
-(b) The controller uses two rates keyed to a recorded event: 0.6 after the door is opened, 0.2 otherwise. The weight is not following the size of the error: readings 1 and 4 have the same surprise (|ε| = 8) but ratios 0.2 and 0.6, so the door code, not surprise, tracks the weight.
-(c) A heating controller has no affect, and *door just opened* is not emotional intensity; the log contains no feedback, intensity or identity at all. A two-rate rule keyed to *any* recorded feature produces this ratio pattern, so the pattern cannot show that the feature is emotional, or that SST's mechanism is at work. For a record of a person's rounds, the same ratios would establish only that the update weight tracks the H/L code in that record (under the declared f and conventions). That the code measures emotional intensity, that no rival travels with it (surprise, source, time of day), and that the rate is an "affective" weight in SST's sense would each have to be argued separately: from how the codes were assigned, from the design, and from SST's own interpretation, not from the ratios.
+**Model answer.** (a) 0.2, 0.6, 0.2, 0.6. (b) The door code sets the weight: readings 1 and 4 share |ε| = 8 but have ratios 0.2 and 0.6. (c) A controller has no affect; any two-rate rule keyed to any feature gives this pattern. For a person, the ratios would show only that weight tracks the code; that the code is emotional intensity must be argued separately.
 
 | Element | Points |
 |---|---|
@@ -145,11 +147,13 @@ Common errors: naming "source" only (a fair general worry, but the table shows t
 | (c) The log does not support 3.2: a heating controller has no affect, and the same ratio pattern follows from any two-rate rule keyed to any recorded feature | 1 |
 | (c) For a person's record, the ratios alone show only that weight tracks the code; what the code means (emotional intensity), the absence of rivals, or the affective reading must be argued separately (any two of these) | 1 |
 
+Why: the controller uses 0.6 after the door is opened and 0.2 otherwise. The log contains no feedback, intensity or identity at all. For a person's record, what the code measures would have to be argued from how the codes were assigned, the absence of rivals (surprise, source, time of day) from the design, and the affective reading from SST's own interpretation, not from the ratios.
+
 Acceptable alternatives: (b) "the door, not the error size, sets the weight" with any correct pair of same-|ε| readings. Common errors: "the door is like intense feedback, so the controller is evidence for SST" (0 for both (c) elements); answering (b) with "door-open readings change more" without ratios (a bigger change is not a bigger weight; 0 for (b) unless the ratios are used); dividing ε by ΔS (5 and 1.67: no mark for (a), but award later elements if the reasoning is right).
 
 ### Item 9 (6 points)
 
-Model answer: *SST 3.2 says "emotionally intense or unexpected feedback carries greater weight and leads to stronger recalibration of the simulation engine". SST Appendix B.1 describes α as "Learning rate (affective sensitivity or emotional weighting factor)", and B.2 uses one α on every round, so intensity cannot change the weight a round receives. The manuscript does not say how the two fit together. A record that could decide would code intensity from the delivery before looking at changes, cross intensity with surprise and with source, and compare update ratios: equal ratios across cells favour a fixed α; higher ratios in H cells favour intensity weighting. Even that record would show only which arithmetic fits; it would not show that the rate is affective, that SST's mechanism produced it, or anything about a real person.*
+**Model answer.** *SST 3.2 says "emotionally intense or unexpected feedback carries greater weight and leads to stronger recalibration of the simulation engine"; SST Appendix B.1 calls α "Learning rate (affective sensitivity or emotional weighting factor)", and B.2 uses one α every round, so intensity cannot change a round's weight. A deciding record codes intensity in advance, crosses it with surprise and source, and compares update ratios. Even that shows only which arithmetic fits, not that the rate is affective.*
 
 | Element | Points |
 |---|---|
@@ -159,6 +163,8 @@ Model answer: *SST 3.2 says "emotionally intense or unexpected feedback carries 
 | Deciding record uses update ratios | 1 |
 | Deciding record crosses intensity with at least one rival and fixes codes in advance | 1 |
 | States what the record still would not show | 1 |
+
+Why: equal ratios across the cells favour a fixed α; higher ratios in the H cells favour intensity weighting. The manuscript does not say how 3.2 and B.2 fit together (tension 8).
 
 ## Illustrative responses
 

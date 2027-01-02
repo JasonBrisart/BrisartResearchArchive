@@ -4,7 +4,7 @@
 
 Teacher only.
 
-**Administration:** one-to-one — one assessing adult, one child, pictures behind a low screen until each item starts; window: the play-time blocks of eight school days after Lesson 16; two sittings on different days — Sitting A (items 1–4) on Days 1–4 and Sitting B (items 5–8) on Days 5–8 — each about 8 minutes (four items of about 2 minutes) plus 1 minute changeover; a class of 16 takes 32 sittings, about 288 adult minutes — four children a day, about 36 assessing minutes a day, for eight days. Nothing is scored from group or in-turn answers.
+**Administration:** one-to-one — one assessing adult, one child, pictures behind a low screen until each item starts; window: the play-time blocks of eight school days after Lesson 16; two sittings on different days — Sitting A (items 1–4) on Days 1–4 and Sitting B (items 5–8) on Days 5–8 — each about 8 minutes (four items of about 2 minutes) plus 1 minute changeover; a class of 16 takes 32 sittings, about 288 adult minutes — four children a day, about 36 assessing minutes a day, for eight days; the Quarter 2 Project's one-to-one sittings follow on Days 9–12 (about 128 adult minutes), outside this window. Nothing is scored from group or in-turn answers. Words (counted by script): the adult reads about 480 words aloud in all — 32 to 82 per item, about a minute of slow reading or less in every item — and the child reads and writes nothing: every answer is placed, pointed or said, and the adult scribes it.
 
 ## Alignment and source
 

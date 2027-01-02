@@ -82,7 +82,7 @@ Goodbye until next time (½ minute): "Taro and Bea will come back another day to
 
 Hello (½ minute): "Taro and Bea are back at the seaside."
 
-**4.** Lay the turn cards one at a time, acting each with the bucket, spade and crab. Turn 1: "Taro guesses the crab is under the bucket. It is!" Turn 2: the same. Turn 3: "Taro guesses the bucket. Lift it: no crab. Lift the spade: the crab!" Put the two guess cards down. Ask: "The crab hides again. Point to Taro's next guess. Why is it different from before?" *(7 points)*
+**4.** Lay the turn cards one at a time, acting each with the bucket, spade and crab. Turn 1: "Taro guesses the crab is under the bucket. It is!" Turn 2: the same. Turn 3: "Taro guesses the bucket. Lift it: no crab. Lift the spade: the crab!" Put the two guess cards down. Ask: "The crab hides again. Point to Taro's next guess. Why that one? Is it the same as his guess before, or different?" *(7 points)*
 
 | What the child did or said | Points |
 |---|---|

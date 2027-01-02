@@ -11,9 +11,9 @@ Two supports are given at the end of this sheet: a pre-headed table for the B.2 
 
 ## The claims (choose one)
 
-1. **SST 2.2:** "The system is especially sensitive to disconfirmatory feedback, which may suggest that the internal model of self-presentation or social role is inaccurate"
-2. **SST 3.3:** "When prediction error is high, the simulation engine may create multiple parallel role simulations to explore how different expressions, tones, or behaviors might produce better alignment."
-3. **SST 3.5:** "Once repeated simulations yield consistent, low-error outcomes across multiple contexts, the system compresses this pattern into a stabilized identity unit. This unit becomes resistant to further change"
+1. **SST 2.3:** "When the observed emotional feedback deviates from the predicted simulation, an affective prediction error is generated. This error signal is not purely cognitive—it is encoded in physiological and emotional responses (e.g., anxiety, shame, pride), directing attention to the mismatch and prompting model revision"
+2. **SST 3.1:** "Each time the individual anticipates a social interaction, a new iteration of the identity simulation is generated. This is not a copy of the prior model but a recursive update, incorporating both past experiences and new contextual inputs."
+3. **SST 3.3:** "When prediction error is high, the simulation engine may create multiple parallel role simulations to explore how different expressions, tones, or behaviors might produce better alignment."
 4. **SST 4.1 Prediction:** "Individuals exposed to environments with stable, affirming feedback will show reduced variability in self-concept over time and increased affective coherence during social tasks"
 
 ## The record (invented)

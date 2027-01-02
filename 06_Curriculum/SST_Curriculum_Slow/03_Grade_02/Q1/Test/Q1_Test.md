@@ -8,7 +8,7 @@ The adult reads every item aloud twice; the child answers only on this sheet (Pa
 
 **How this test runs (for the adult).**
 - **Part A — the child's own sheet (items 1–9, 36 points), whole class, in the test's own 30-minute period after Lesson 8.** Each child sits behind a standing folder screen with this sheet and a pencil. Read each story when its items begin, then read each item aloud twice and wait; children write a number or a word, tick or circle on their own sheet. Nobody answers aloud: if a child calls out, say "On your sheet, please" — nothing spoken is scored. Do not confirm, hint or rephrase. Timing: screens and names 2 minutes · items 1–9 about 2½ minutes each (about 22 minutes) · collect 2 minutes, with a few minutes spare.
-- **Part B — conference table, one child at a time (items 10–11, 10 points, about 2 minutes per child).** Taken during work time on the two school days after the test, at a table out of earshot of the others. Read each item twice; you may say "Tell me again" once per item and nothing else; write the child's words exactly in the box.
+- **Part B — conference table, one child at a time (items 10–11, 10 points).** One assessing adult takes each child alone, out of earshot of the others, in work time on the four school days after the test. Budget about 2 minutes for each item and 1 minute to change over: 5 minutes a child, about 125 adult minutes for a class of 25 — four days of about 31 minutes. Read each item twice; you may say "Tell me again" once per item and nothing else; write the child's words exactly in the box.
 
 **Class rules for this test (the adult reads each one when its item comes):**
 - **Card colours:** Guess cards are yellow. Clue cards are blue. Reveal cards are green.
@@ -55,7 +55,7 @@ The adult reads every item aloud twice; the child answers only on this sheet (Pa
 
 ---
 
-**3.** Two clues, five cards. *(5 points)*
+**3.** Two clues, four cards. *(5 points)*
 
 **Adult reads (twice):** "Kit's first two clues were: *You can play with it.* and *It has wheels.* After both clues, tick ruled out or still possible for each card. Then circle how many cards are still possible."
 

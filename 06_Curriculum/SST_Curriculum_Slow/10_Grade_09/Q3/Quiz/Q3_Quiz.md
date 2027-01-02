@@ -15,10 +15,12 @@ Answer every item. All people and places are invented. Codes use the feedback sc
 
 Mark each component as **observed**, **inferred** or **unmeasured**, and give the line number(s) (or "no line") and a short reason: (a) 2.1 engine, (b) 2.2 sampling, (c) 2.3 error detection, (d) 2.4 recalibration.
 
-**2.** A fictional study of Radio Kestrel proposes two indicators. For each, say (i) what it actually records, (ii) one thing the construct includes that it misses, and (iii) one thing other than the construct that could move it. *(6 points)*
+**2.** A fictional study of Radio Kestrel proposes two indicators. Fill in both cells for each, in a short phrase each. *(6 points)*
 
-- (a) Number of times the host smiles on the studio video during a show → F_t.
-- (b) A weekly self-rating from 1 to 10 that the host fills in, answering "How sure am I of my role?" → S_t.
+| Indicator | What it actually records, and what of the construct it misses | One thing other than the construct that could move it |
+|---|---|---|
+| (a) Number of times the host smiles on the studio video during a show → F_t | | |
+| (b) A weekly self-rating from 1 to 10 that the host fills in, answering "How sure am I of my role?" → S_t | | |
 
 **3.** Penhallow Bowls Club. Ottilie is the new match-day announcer. On match day 1 she gave the scores in a quiet voice; a bowler on the far rink called out, "Can't hear you!", and Ottilie waved back. On the morning of match day 2 the club installed a new loudspeaker system whose volume is fixed at a loud setting. From match day 2 on, Ottilie's announcements are loud. *(6 points)*
 
@@ -30,7 +32,7 @@ Mark each component as **observed**, **inferred** or **unmeasured**, and give th
 - C. How long the score announcements take on match day 3.
 - D. Whether the new loudspeaker system is still working on match day 4.
 
-(c) Explain your choice: say what each explanation expects that observation to show. (2)
+(c) In one sentence each, say what each explanation expects that observation to show. (2)
 
 **4.** Three records from Larch Hill Choir. ε is the librarian's code minus Dov's stated expectation. *(4 points)*
 

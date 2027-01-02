@@ -113,7 +113,7 @@ Expected answer: "because he is holding his paws under the dryer" or "because wa
 
 Closing sentence: "Because joins an expectation to where it came from." Next lesson a puppet gives a because with nothing behind it ("I just knew"), and the children find the real source.
 
-Set the Q2 project today: give each child "Ollie the Owl's Night Garden" and read the first page together. The child works on it with an adult in a supported slot or at home, about 10 minutes a week; it is due at the Q2 test.
+Set the Q2 project today: give each child "Ollie the Owl's Night Garden" and read the first page together. The child works on it with an adult in a supported class slot, about 10 minutes a week (an adult at home may read the story aloud for enjoyment, but nothing done at home is scored); it is due at the Q2 test.
 
 ## Support and extension
 

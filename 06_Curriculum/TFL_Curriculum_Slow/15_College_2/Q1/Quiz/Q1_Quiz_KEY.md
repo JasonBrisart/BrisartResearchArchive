@@ -3,6 +3,8 @@
 
 Teacher only.
 
+**Administration.** 20 minutes for 16 points (1.25 minutes a point, the College quiz period), in its own short period after Session 4. Counted by script: the student reads 467 words beyond the printed rules and manuscript passages (181 words of rules and passages met in the sessions), 29.2 words a point, or 40.5 counting everything (ceiling 60). The model answers below total 179 words, 11.2 words a point (ceiling 20); a full-mark answer needs no more.
+
 ## Alignment and source
 
 | Item | Session(s) | Manuscript section(s) or classroom convention | What it assesses |
@@ -25,9 +27,7 @@ Teacher only.
 
 ### Item 1 (4 points)
 
-(a) **K1 (recurrence of content), only partly.** The lunch-break mentions record that a topic recurs, but no expectation content was identified beforehand (what did the sorters expect about the jam?), so there is nothing a later mention can be compared against; the mentions are counted by a supervisor at irregular times, not at scheduled observations. No other item is visible.
-
-(b) Any two of: **T1** — something that varies affective support so its effect could be seen; **T2** — an ambiguous situation with a prior that could bias its reading; **T3** — a contradiction of an identified expectation, with a record of what follows; **K2** — responses to ambiguous input; **K3** — an intensity record, separate from the mentions, taken more than once.
+**Model answer.** (a) K1 only, and partly: mentions show a topic recurring, but no expectation was identified beforehand to compare them against, and lunch breaks are not scheduled observations. (b) Any two, for example: K2, which needs recorded responses to ambiguous parcels; K3, which needs an intensity record separate from the mentions, taken more than once.
 
 | Element | Points |
 |---|---|
@@ -36,13 +36,13 @@ Teacher only.
 | (b) First empty item with the operation it would need | 1 |
 | (b) Second empty item with the operation it would need | 1 |
 
-Acceptable alternatives: (a) "none fully; K1 at most" earns both (a) marks with the reason. Not accepted: (a) "T3, because the jam contradicted their expectations" — no expectation was recorded, so nothing was contradicted in the record (0 for the first element; the second can still be earned if the K1 limitation is described elsewhere). (b) "K1" is not accepted as an empty item.
+Acceptable alternatives: (a) "none fully; K1 at most" earns both (a) marks with the reason. (b) The other empty items and the operations they need: T1, something that varies affective support so its effect could be seen; T2, an ambiguous situation with a prior that could bias its reading; T3, a contradiction of an identified expectation with a record of what follows. Not accepted: (a) "T3, because the jam contradicted their expectations" — no expectation was recorded, so nothing was contradicted in the record (0 for the first element; the second can still be earned if the K1 limitation is described elsewhere). (b) "K1" is not accepted as an empty item.
 
 Common errors: faulting the proposal for "not using the instrument the Core requires" (there is none); treating lunch mentions as content-identifiable.
 
 ### Item 2 (4 points)
 
-(a) **Strand 1 only** — persistence of identifiable content across windows. (b) **Neither strand.** (c) **"rather than directly observed"**. (d) Definition B treats a single end-of-session rating as a direct reading of how strong the simulation was, whereas the Exploratory Edition says simulation strength is inferred from recurrence and ambiguity-sensitive influence and not directly observed; the rating is neither of those sources.
+**Model answer.** (a) Strand 1 only: persistence of identifiable content across windows. (b) Neither strand. (c) "rather than directly observed". (d) B treats one end-of-session rating as a direct reading of strength, which the edition says is inferred from recurrence and ambiguity-sensitive influence; the rating is neither.
 
 | Element | Points |
 |---|---|
@@ -55,7 +55,7 @@ Acceptable alternatives: (c) "directly observed" with "rather than" earns the ma
 
 ### Item 3 (4 points)
 
-(a) **Permitted — task materials.** (b) **Permitted — parameter values** (the new window must be declared as a study convention). (c) **Not permitted — eliminates belief-constrained retrieval** (no ambiguous input left). (d) **Not permitted — eliminates meaningful comparison against arousal-only alternatives.**
+**Model answer.** (a) Permitted, task materials. (b) Permitted, parameter values (the new window declared as a study convention). (c) Not permitted: eliminates belief-constrained retrieval (no ambiguous input left). (d) Not permitted: eliminates meaningful comparison against arousal-only alternatives.
 
 | Element | Points |
 |---|---|
@@ -68,7 +68,7 @@ Acceptable alternatives: (a) "feature mappings" if the student says envelopes ke
 
 ### Item 4 (4 points)
 
-(a) Example: *"In one sentence, say which chute you expect this parcel to drop into, and anything else you expect to happen to it. Start speaking when the belt freezes; you have 3 seconds."* with the declaration "The 3-second window is a study convention, not a manuscript value: Core 4.6 requires fixed temporal windows but neither edition gives a length." (b) Response 1: **scoreable** — names a specific parcel and chute a coder can check. Response 2: **unscoreable** — names no specific chute or outcome.
+**Model answer.** (a) *"In one sentence, say which chute you expect this parcel to drop into. Start speaking when the belt freezes; you have 3 seconds."* (b) Response 1 scoreable: names a parcel and chute a coder can check. Response 2 unscoreable: names no chute or outcome.
 
 | Element | Points |
 |---|---|
@@ -77,7 +77,7 @@ Acceptable alternatives: (a) "feature mappings" if the student says envelopes ke
 | (b) Response 1 scoreable, with reason | 1 |
 | (b) Response 2 unscoreable, with reason | 1 |
 
-Acceptable alternatives: a prompt asking "which chute" is acceptable here (the chute is the outcome dimension of the task, not a supplied answer), provided no chute number is named. Not accepted: "Which chute — 3 or another?" (leading). A prompt with no timing at all earns 0 for the second element even if the words are good.
+Acceptable alternatives: the declaration "The 3-second window is a study convention, not a manuscript value: Core 4.6 requires fixed temporal windows but neither edition gives a length." is welcome but not required, since the paper already gives the window. A prompt asking "which chute" is acceptable here (the chute is the outcome dimension of the task, not a supplied answer), provided no chute number is named. Not accepted: "Which chute — 3 or another?" (leading). A prompt with no timing at all earns 0 for the second element even if the words are good.
 
 ## Illustrative responses
 
@@ -85,7 +85,7 @@ Acceptable alternatives: a prompt asking "which chute" is acceptable here (the c
 
 **Item 1 (4 points)**
 
-- **Strong (4/4).** "(a) Only K1, and only partly: mentions at lunch show the topic comes back, but nobody recorded what the sorters expected, so a mention can't be matched to an earlier simulation, and lunch is not a scheduled observation. (b) K2 — no ambiguous input or responses to it; it would need parcels whose destination could go two ways with recorded choices. T3 — no expectation is contradicted and followed up; it would need a stated expectation, a contradicting event, and a later record of whether the content was kept or changed." Elements: K1 only (1), why partial (1), first empty item with operation (1), second (1).
+- **Strong (4/4).** "(a) Only K1, partly: the topic comes back, but nobody recorded what the sorters expected, so a mention can't be matched to an earlier simulation, and lunch is not a scheduled observation. (b) K2: needs parcels that could go two ways, with recorded choices. T3: needs a stated expectation, a contradicting event and a later record of what happened to it." Elements: K1 only (1), why partial (1), first empty item with operation (1), second (1).
 - **Partial (2/4).** "(a) K1 — they keep talking about the belt so it recurs, but nobody wrote down what the sorters expected, so it isn't clear what is recurring. (b) K3 is missing and T2 is missing." Elements: K1 named (1); why partial — no identified content (1); K3 and T2 named but no operation given for either (0, 0).
 - **Misconception (0/4).** "(a) All six are fine because Core 4.4 only says 'some way of', and counting mentions is some way. (b) None." Treats "some way of" as making any operation satisfy every row (misconception 5 in reverse). K1 not singled out (0), no limitation (0), no empty items (0, 0).
 - **Revised after feedback (4/4).** After being asked "which row does counting mentions actually serve?", the student rewrites: "(a) K1 partly — mentions recur, but no content was identified in advance to compare with. (b) T1 — needs something that varies affective support; K3 — needs an intensity record taken separately and more than once." Elements: 1 + 1 + 1 + 1.

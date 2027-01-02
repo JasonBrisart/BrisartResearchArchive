@@ -26,7 +26,7 @@ The pretend bus: Hazel is the bus driver and expects passengers to sit down befo
 
 Two marks, one response. There is no mark "for the game": a game does not expect anything — each job does. This is harder than Grade 1's "does the guess fit the job?" because children must hold two expectations at once and keep each check on its own row.
 
-Teacher background. SST describes people forming "predictions about how others will perceive, react to, or emotionally respond to their actions" (SST 2.0, opening paragraph). The classroom version is plain: in a pretend game, each job expects a response, and two jobs can expect different responses from the same character at the same moment. No claim is made about anyone's inner state. Children are not told about SST.
+Teacher background. SST describes people forming "predictions about how others will perceive, react to, or emotionally respond to their actions" (SST 2.0, opening paragraph). The classroom version is plain: in a pretend game, each job expects a response, and two jobs can expect different responses from the same character at the same moment. No claim is made about anyone's inner state.
 
 **Classroom convention, not from the manuscript:** one row per job, one mark per row (the check words applied to each job's expectation).
 

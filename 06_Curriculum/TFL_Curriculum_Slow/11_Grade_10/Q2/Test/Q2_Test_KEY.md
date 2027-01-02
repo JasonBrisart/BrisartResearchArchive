@@ -3,6 +3,8 @@
 
 Teacher only.
 
+**Administration.** 50 minutes in its own period after Lesson 16, for 46 points: about a minute a point, reading included. Counted by script (words and numbers): about 1100 words to read, 23.9 a point; the model answers total 360 words, 7.8 a point. The model answer is the italic *Model answer* line under each item, worded as a full-credit student would write it; the paragraph after it explains the answer for the teacher. Grade 9–12 limits: 40 words to read and 10 to write per point.
+
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) or classroom convention | What it assesses |
@@ -28,6 +30,8 @@ Teacher only.
 
 ### Item 1 (4 points)
 
+*Model answer (30 words):* C1–C: visibility, not E, decides carry-over. C2–B: belief makes no difference to recall. C3–D: contradiction never reaches the loop. C4–A: an undeclared stage changes the expectation.
+
 **Answer.** C1–C, C2–B, C3–D, C4–A.
 - C breaks C1: visibility, not affective intensity, decides carry-over (a carry-over rule driven by how uncertain the evidence is).
 - B breaks C2: under unclear input, recall follows the index order; Ysolde's belief prior makes no difference, so it constrains nothing.
@@ -46,6 +50,8 @@ Teacher only.
 
 ### Item 2 (5 points)
 
+*Model answer (70 words):* (a) Shared: simulation draws on retrieved memory (Core 2.1). Exploratory-only: simulation is the same process as memory, which is why they feel alike (Exploratory 2.4). (b) Core 5.4: by itself TFL does not explain the full richness of emotional experience; by itself leaves room for broader accounts. (c) The Exploratory Edition claims simulation is memory pointed forward (Exploratory 2.4); the Core says only that simulation draws on memory (Core 2.1).
+
 **Answer.** (a) **Shared:** simulation draws on memory. The Core's Sim(t) arises "from current input, retrieved memory, and the system's prior condition" (Core 2.1). **Exploratory-only:** that simulation *is* "the same reconstructive process as memory, pointed forward", and that this is why imagining feels like remembering ("phenomenal texture") — Exploratory 2.4. The Core says memory is one source of a simulation; it never says the two are one process, and it says nothing about how either feels. (b) Core 5.4 says TFL does not "on its own explain … the full richness of emotional experience", and that "It does not explain what consciousness is, why awareness exists, or how subjectivity arises" (both sentences studied in Lesson 10); it also models affect "only in the minimal form required for persistence and reentry, not as a full theory of emotion or phenomenology". The qualification: "By itself" / "on its own" — the Core leaves room for TFL to sit inside broader accounts. (c) *The Exploratory Edition of TFL claims that simulation is memory pointed forward, which is why imagined futures and remembered pasts feel alike (Exploratory 2.4). The Core says only that a simulation draws on current input, retrieved memory and the system's prior condition (Core 2.1); by itself it does not explain how experience feels (Core 5.4).*
 
 | Element | Points |
@@ -60,6 +66,8 @@ Teacher only.
 **Common errors.** Reading Core 2.1's "arising from … retrieved memory" as "is memory". Treating "not on its own" as "never" in (b). A rewrite that says *TFL explains…* without naming the edition earns no rewrite point.
 
 ### Item 3 (6 points)
+
+*Model answer (36 words):* (a) Still TFL: only parameter values change (Core 4.6). E: 85, 70, 55, 40, 25; carried out of cycles 1–4. (b) Yes: belief-constrained interpretation under ambiguity; it has no structural-requirement row; not TFL (Core 3.4).
 
 **Answer.** (a) **Still TFL.** Only parameter values change: the scale, threshold, fading rate and weights are among the dimensions Core 2.5 names ("Relative integration weights", "A persistence threshold", "Conditions of fading") without values, and Core 4.6 permits adaptations of "parameter values". Run: 85, 70, 55, 40, 25. Carried out of cycles 1, 2, 3 and 4 (40 ≥ 40); not out of cycle 5. (b) **Yes:** belief-constrained interpretation under ambiguity is lost. A prior rebuilt each cycle from that cycle's input is no longer a cross-cycle constraint (Core 2.1: "Cross-cycle constraint, not a momentary variable"; Core 2.4), so it cannot constrain interpretation when the input is unclear. **No structural-requirement row goes with it:** the four rows of Core 3.4 are Temporal cycle, Simulation coding, Affective persistence and Contradiction handling. **Not TFL** as described (Core 3.4: if the defining conditions are removed, the account "no longer preserves TFL").
 
@@ -77,6 +85,8 @@ Teacher only.
 
 ### Item 4 (6 points)
 
+*Model answer (15 words):* (a) Permitted, task materials. (b) Not permitted: removes belief-constrained retrieval. (c) Permitted, equivalent measurement channels.
+
 **Answer.** (a) **Permitted**, task materials. (b) **Not permitted**, eliminates belief-constrained retrieval: with every prior set to "no view", no belief can constrain retrieval or simulation under ambiguity. (c) **Permitted**, equivalent measurement channels: E(t) is still the intensity the threshold reads; only how it is measured changes.
 
 | Element | Points |
@@ -93,6 +103,8 @@ Teacher only.
 
 ### Item 5 (6 points)
 
+*Model answer (12 words):* (a) Prediction. (b) Commitment. (c) Convention. (d) Exploratory-only. (e) Prediction. (f) Convention.
+
 **Answer.** (a) **prediction** (Core 4.2, simulation constraint). (b) **commitment** (Core 1.0, C2). (c) **classroom convention** (Core 2.5 names "conditions of revision" but gives no rule or number). (d) **Exploratory-only claim** (Exploratory 4.5: "each unresolved cycle reinforces rather than weakens affective support for it", read in Lesson 15). (e) **prediction** (Core 4.1, resolution through contradiction). (f) **classroom convention** (neither edition gives a window length).
 
 | Element | Points |
@@ -108,6 +120,8 @@ Teacher only.
 **Common errors.** (b) as prediction because it mentions unclear input: it states what the loop is, not what is expected to be observed. (d) as commitment because it sounds like escalation in Core 3.1: the Core never says unclear input adds affective support.
 
 ### Item 6 (7 points)
+
+*Model answer (57 words):* (a) Compare stronger and weaker priors, with the same ambiguous cue and the same study list; if the stronger prior recalls no more belief-consistent items, that counts against Core 4.2's retrieval bias. (b) 14 points, but the lists differed (70% against 50%), so the gap may come from the lists; it does not bear on the prediction.
 
 **Answer.** (a) *Compare* retrieval in cases with a stronger prior against cases with a weaker prior. *Hold the same* the ambiguity of the input and the memory material available to be retrieved (the same studied list, the same cue). *Counts against* if the stronger-prior cases retrieve no more belief-consistent content than the weaker-prior cases (or less). (b) 62 − 48 = **14 percentage points**. The two groups studied different lists: 70% versus 50% belief-consistent items. The material available to recall was not held the same, so the higher figure could come from the list rather than the prior; the comparison does not bear on the prediction, for or against.
 
@@ -126,6 +140,8 @@ Teacher only.
 
 ### Item 7 (6 points)
 
+*Model answer (66 words):* (a) Core 4.2 predicts, not guarantees, and only against mild contradiction: A stronger prior is expected to hold against mild contradiction; stronger contradiction brings revision or suppression. (b) Core 2.3: affect only decides persistence: Feeling strength decides whether an expectation is carried; the belief prior steers recall. (c) Core 4.6 fixes no comparison procedure: TFL needs a meaningful comparison with simpler accounts but fixes no procedure.
+
 **Answer.** (a) **Overclaim:** Core 4.2 makes a prediction, not a guarantee, and a bounded one: "Stronger priors are expected to preserve interpretation against mild contradiction, while stronger contradiction redirects the loop toward revision or suppression depending on the remaining affective support behind the active simulation." The leaflet turns *expected to* into *guarantees* and drops the limit to mild contradiction. Rewrite: *TFL predicts that a stronger belief prior keeps an interpretation in place against mild contradiction, while stronger contradiction pushes the loop toward revision or suppression (Core 4.2).* (b) **Wrong:** affective intensity "functions exclusively as a persistence condition" (Core 2.3); what constrains retrieval under ambiguity is the belief prior (Core 2.4, 4.2). Rewrite: *In TFL, how strong a feeling is decides whether an expectation is carried forward; what is recalled under unclear input is steered by the belief prior.* (c) **Overclaim:** "The present account does not fix a single observational scheme, exclusion logic, or comparison procedure" (Core 4.6). What the Core does require is narrower: an adaptation is not permitted if it eliminates "meaningful comparison against uncertainty-only, arousal-only, and habit-based alternatives" (Core 4.6). Rewrite: *TFL does not allow an adaptation to drop a meaningful comparison with simpler accounts, but it fixes no single procedure for making that comparison (Core 4.6).*
 
 | Element | Points |
@@ -141,6 +157,8 @@ Teacher only.
 **Common errors.** (a) overcorrected to "belief makes no difference"; (c) overcorrected to "TFL needs no comparison with simpler accounts"; (c) marked accurate because Core 4.6 does mention comparison.
 
 ### Item 8 (6 points)
+
+*Model answer (74 words):* The critic says persistence is just memory. But Core 2.1 lists Minfo as an integration input and E as persistence control only; Core 2.3 says affect adds no content; Core 2.5's persistence relation carries an already-formed Sim. Granted, the two are hard to separate, and Core 4.6 fixes no way to measure them apart. So they differ in the Core's structure, but the manuscripts do not show they can be told apart in data.
 
 **Answer (model).**
 1. *Restate:* the critic says E(t) adds nothing beyond memory: a simulation that persists is simply one that is remembered.

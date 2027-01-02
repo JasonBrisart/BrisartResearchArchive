@@ -1,79 +1,17 @@
-# Lesson 18 Homework — Drawing It Before
+# Lesson 18 Home Play — The Washing Basket
 
-**Kindergarten** · Noticing and Remembering · **Quarter 3**
-**Follows:** Lesson 18 — Drawing It Before · **Points:** 5 · **Optional:** yes
+**Kindergarten** · Noticing and Remembering · **Quarter 3** · **5 minutes**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Optional. Not scored. Nothing to return.
 
-Name: ______________________   Date set: ________   Due: ________
+**What we learned in class.** After a guess is checked, we ask: is what happened the same as the guess? Same is a **match**; different is a **no match**. We only check what the guess said. Our rule is: "Same as the guess: match. Different from the guess: no match."
 
----
+**A game to play if you like (about 5 minutes).**
 
-## 1. Recall *(1 point)*
+1. Sit by a basket of clean washing with a soft toy.
+2. Make the toy guess out loud what will come out first: "A sock!"
+3. Pull something out. If it is a red sock, ask: "The toy said *a sock*. Is it a sock?" (Yes — a match. The toy did not say a colour.)
+4. Put the red sock back. Now make the toy guess "a blue sock", and pull out the same red sock again. Ask: "Match or no match?" (No match — this time the toy said blue.)
+5. Try one that is close: the toy guesses "a T-shirt" and out comes a vest. Close is not the same, so it is a no match.
 
-Write the sentence Lesson 18 ended on, from memory:
-
-> "Drawing it first means nobody can change it after."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Four hidden-object rounds, each guess drawn before the reveal.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every child draws before each reveal
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 19 is **The Guess Jar**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+There is nothing to write down or send back.

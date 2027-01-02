@@ -10,20 +10,20 @@
 | **Before** | [Lesson 24 — A Fair Conclusion from a Table](../Q3/Lesson_24_A_Fair_Conclusion_From_A_Table.md) |
 | **After** | [Lesson 26 — Did the Response Cause the Change?](Lesson_26_Did_The_Response_Cause_The_Change.md) |
 | **Student material** | [Printout](Printouts/Lesson_25_Printout.md) · [Homework](Homework/Lesson_25_Homework.md) · [Q4 Project sheet](Project/Q4_Project.md) |
-| **Materials** | Printout; Rosa's two door signs drawn on card ("FREE PAPER" in black, "FREE PAPER — TAKE ONE" in red); a large four-column before/after table on the board; Juniper's Issue 3 and Issue 4 crossword facts on two strips; copies of the Q4 Project sheet |
+| **Materials** | Printout; Yasmin's two door signs drawn on card ("FREE PAPER" in black, "FREE PAPER — TAKE ONE" in red); a large four-column before/after table on the board; Gita's Issue 3 and Issue 4 crossword facts on two strips; copies of the Q4 Project sheet |
 | **Timing** | Opening Problem 5 · Mini-Lesson 9 · Workshop 17 · Discussion 6 · Exit and Close 3 = 40 minutes |
 
 ## The idea
 
 Quarter 3 ended with fair conclusions about expectations and responses. Quarter 4 asks what comes *after* a response. The first step is plain recording: what is different on the character's next try?
 
-A **next try** is *the character's next attempt at the same task after a response*. Juniper's Issue 4 crossword is the next try of her Issue 3 crossword. Her Issue 6 word search is not — it is a different task.
+A **next try** is *the character's next attempt at the same task after a response*. Gita's Issue 4 crossword is the next try of her Issue 3 crossword. Her Issue 6 word search is not — it is a different task.
 
 **Before/after table (classroom convention):** `Feature | Try 1 | Try 2 | Changed or stayed`.
 
 Three rules make the table checkable:
 1. **Same task.** Both columns are attempts at the same task.
-2. **Features of the try only.** A feature is something about the thing the character made or did — the number of clues, the size of the grid. What happened *after* the try (how many answer cards came back, how many people stopped, how far a plane flew) is a response or a result. It goes in a response record, not in this table. This is the trap in Juniper's case: the answer cards fell from 14 to 9, and that is the readers' response, not a feature of the crossword.
+2. **Features of the try only.** A feature is something about the thing the character made or did — the number of clues, the size of the grid. What happened *after* the try (how many answer cards came back, how many people stopped, how far a plane flew) is a response or a result. It goes in a response record, not in this table. This is the trap in Gita's case: the answer cards fell from 14 to 9, and that is the readers' response, not a feature of the crossword.
 3. **Not recorded means can't tell.** If the story does not give a feature for one of the tries, write "not recorded" in that cell and "can't tell" in the last column. This is the Lesson 5 rule applied to a new table.
 
 The last column holds only *changed*, *stayed* or *can't tell*. Words such as "better", "harder" or "improved" are judgements; "harder" in particular claims something about readers that the table does not hold.
@@ -34,7 +34,7 @@ Teacher background. SST 2.4 says: "The simulation engine adapts by updating the 
 
 ## Opening Problem (5 minutes)
 
-Hold up Rosa's two door signs.
+Hold up Yasmin's two door signs.
 
 > Issue 1: the sign said **FREE PAPER** in black pen. It was taped on the left of the Room 4B door.
 > Issue 2: the sign said **FREE PAPER — TAKE ONE** in red pen. It was taped on the left of the Room 4B door.
@@ -59,7 +59,7 @@ Show the two strips:
 
 ### Worked example
 
-Build Juniper's table aloud:
+Build Gita's table aloud:
 
 | Feature | Try 1 (Issue 3) | Try 2 (Issue 4) | Changed or stayed |
 |---|---|---|---|
@@ -67,7 +67,7 @@ Build Juniper's table aloud:
 | Grid size | 8×8 | 8×8 | stayed |
 | Bonus clue | none | one hard bonus clue | changed |
 
-Think aloud: "Clues: 10, then 12 — changed. Grid: the same both times — stayed. Bonus clue: none, then one — changed. What about the answer cards? 14, then 9. That changed too … but is it part of the crossword Juniper made? No. Readers did that. It belongs in a response record."
+Think aloud: "Clues: 10, then 12 — changed. Grid: the same both times — stayed. Bonus clue: none, then one — changed. What about the answer cards? 14, then 9. That changed too … but is it part of the crossword Gita made? No. Readers did that. It belongs in a response record."
 
 ### Non-example
 
@@ -100,7 +100,7 @@ At the pond row, stop: "Can we write *stayed*? We don't know what Issue 3 looked
 
 ### Independent application (9 minutes)
 
-Felix's photo wall, Friday 1 and Friday 2 (on the printout):
+Luca's photo wall, Friday 1 and Friday 2 (on the printout):
 
 > **Friday 1:** 12 photos. No captions. The bottom of the board was 1 metre from the floor. The wall was outside Room 4B. All the photos were in colour. 2 people stopped to look.
 > **Friday 2:** 8 photos. A handwritten caption under each photo. The bottom of the board was 1 metre from the floor. The wall was outside Room 4B. Nobody wrote down whether the photos were in colour. 3 people stopped to look.
@@ -121,15 +121,15 @@ The people who stopped (2, then 3) do not belong: that is how people responded, 
 
 ## Discussion (6 minutes)
 
-1. "Juniper's Issue 6 word search is not in her crossword table. Why not? It is her next puzzle."
+1. "Gita's Issue 6 word search is not in her crossword table. Why not? It is her next puzzle."
    *Expected reasoning:* A next try is the next attempt at the *same* task. A word search is a different task, so comparing it with a crossword feature by feature would not work (a word search has no clues to count).
    *Common wrong answer:* "It's her next puzzle, so it's her next try."
    *Response:* "Try the table. Number of clues: 10 … and in the word search? There is no row to fill. That tells us it is a different task."
 
-2. "On Felix's wall, 2 people stopped on Friday 1 and 3 on Friday 2. Someone wants a row 'People who stopped: 2 → 3, changed'. Yes or no?"
-   *Expected reasoning:* No. Felix did not make that number; people did. It is a response, and it belongs in a response record. The table is about the wall Felix put up.
+2. "On Luca's wall, 2 people stopped on Friday 1 and 3 on Friday 2. Someone wants a row 'People who stopped: 2 → 3, changed'. Yes or no?"
+   *Expected reasoning:* No. Luca did not make that number; people did. It is a response, and it belongs in a response record. The table is about the wall Luca put up.
    *Common wrong answer:* "Yes — it's different, so it changed."
-   *Response:* "It is different. But did Felix put it on the wall? Put your finger on what Felix made: photos, captions, height, place. Which of these is the 3?"
+   *Response:* "It is different. But did Luca put it on the wall? Put your finger on what Luca made: photos, captions, height, place. Which of these is the 3?"
 
 3. "Someone wrote: 'Duck's name — changed, because a note asked for a name.' What is wrong?"
    *Expected reasoning:* The table records *what* changed, not *why*. And the note asking for a name was in the top row Amara did not read (Lesson 6), so it cannot explain the change without another route.
@@ -140,7 +140,7 @@ The people who stopped (2, then 3) do not belong: that is how people responded, 
 
 **Exit ticket**
 
-> Rosa's planning board for Issue 4 had 6 sticky notes, all yellow, pinned by the window. Her board for Issue 5 had 6 sticky notes, yellow and green, pinned by the window.
+> Yasmin's planning board for Issue 4 had 6 sticky notes, all yellow, pinned by the window. Her board for Issue 5 had 6 sticky notes, yellow and green, pinned by the window.
 
 1. Fill a before/after table with three rows: number of notes, colours, place.
 2. A helper wrote "Colours: changed — better". Fix the last column.
@@ -158,7 +158,7 @@ Hand out the Q4 Project sheet. Part A follows this lesson.
 
 - Support: give students the feature names (as in the guided practice) for the independent task too, and a "can't tell" card to place on any row with a "not recorded" cell.
 - Support: before filling the table, students circle in one colour what the character made and in another colour what other people did.
-- Extension: "Write a third try for Juniper's crossword in which exactly one feature changes and one becomes 'not recorded'. Swap with a partner and check their table." This shows how the table detects changes without saying anything about causes.
+- Extension: "Write a third try for Gita's crossword in which exactly one feature changes and one becomes 'not recorded'. Swap with a partner and check their table." This shows how the table detects changes without saying anything about causes.
 
 ## Homework notes
 

@@ -25,7 +25,7 @@ Quarter 3 compared expectations with responses. Quarter 4 looks at what comes af
 |---|---|---|---|---|---|
 | Quiz — The Linden Park Scarecrow Contest | After Lesson 28, in its own short period | 15 minutes | 20 | [Q4_Quiz](Quiz/Q4_Quiz.md) | [Q4_Quiz_KEY](Quiz/Q4_Quiz_KEY.md) |
 | Test — The Brightwater Museum Junior Guides | After Lesson 30, in its own period | 40 minutes | 46 | [Q4_Test](Test/Q4_Test.md) | [Q4_Test_KEY](Test/Q4_Test_KEY.md) |
-| Project — Mapping the Clocktower Club Mural | Set in Lesson 25; due after Lesson 30 | Homework time across the quarter (Parts A–F follow Lessons 25–30) | 25 | [Q4_Project](Project/Q4_Project.md) | [Q4_Project_RUBRIC](Project/Q4_Project_RUBRIC.md) |
+| Project — Mapping the Lanternhill Club Mural | Set in Lesson 25; due after Lesson 30 | Homework time across the quarter (Parts A–F follow Lessons 25–30) | 25 | [Q4_Project](Project/Q4_Project.md) | [Q4_Project_RUBRIC](Project/Q4_Project_RUBRIC.md) |
 | Final — the Cobblestone Street cookbook | Lesson 32 (the whole period) | 40 minutes | 50 | [Final_Exam](../Final/Final_Exam.md) | [Final_Exam_KEY](../Final/Final_Exam_KEY.md) |
 
 The quiz covers Lessons 25–28; the test covers Lessons 25–30; the final covers Lessons 1–30. Homework follows every lesson: about 15 minutes, 5 points, a new invented case each time; answers are in each lesson's Homework notes. Lesson 31's homework is a review set; Lesson 32's is set for after the final. Every paper prints the rules it needs. Papers may be read aloud on request; reading is not what is assessed.
@@ -47,7 +47,7 @@ Every rule students use this quarter — the before/after table, the reason rule
 
 ## Materials to prepare
 
-- Lesson 25: Rosa's two door signs on card; Juniper's Issue 3 and Issue 4 crossword facts on strips; a large four-column before/after table; copies of the Q4 Project sheet.
+- Lesson 25: Yasmin's two door signs on card; Gita's Issue 3 and Issue 4 crossword facts on strips; a large four-column before/after table; copies of the Q4 Project sheet.
 - Lesson 26: Theo's timeline on five cards plus a sixth face-down card (Wednesday 10:00 am); string and pegs; a four-column reasons table.
 - Lesson 27: three draft sheets drawn large, each with "Needs a title" in red; a five-column branch table.
 - Lesson 28: a box labelled "Issue 6"; the seven timeline cards; *Known* and *Unknown* sheets; three question-type cards.

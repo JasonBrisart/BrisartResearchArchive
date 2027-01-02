@@ -3,6 +3,8 @@
 
 Teacher only.
 
+**Administration.** 15 minutes for 20 points, about a minute a point, in its own period. Reading: 449 words for the student to read plus 57 words of printed rule and conventions boxes that students already know from the lessons (22.4 words a point). Writing: the model answers at the head of each item total 188 words (9.4 words a point); a full-mark answer needs no more, and longer answers earn nothing extra.
+
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) or classroom convention | What it assesses |
@@ -24,6 +26,8 @@ Teacher only.
 
 ### Item 1 (6 points)
 
+*Model answer (56 words).* (a) Traced now: prediction, stake, tint (held at 6) and reading picked are all recorded (Core 3.3). (b) In principle only: delayed reentry (Core 3.2) needs the drawn tile, which is not recorded; record it and look for returns after a re-draw. (c) No route given: "feel dreamlike" is phenomenology (Exploratory 4.7; Core 5.4 excludes subjectivity).
+
 (a) **Traced now.** Every part has a Larchmont record: the written prediction (active simulation), the reading picked under the tint (ambiguity-sensitive response), the stake (affective intensity, manipulated) and the tint level, held at 6. Deciding passage: Core 3.3 (the three kinds of record are all here); Core 4.4 ("ambiguity-sensitive response") is also accepted.
 (b) **Traceable in principle only.** The claim is about delayed reentry (Core 3.2 Time-Displaced Reentry; Core 4.3 Delayed Reentry). Larchmont records the predictions, so a tile coming back would show, but it does not record which tile was drawn, so nothing shows that the return followed the same tile being shown. A route can be described: record the drawn tile every round and look, in the predictions, for a dropped tile returning after it has been shown again. Deciding passage: Core 3.2 or 4.3, with Core 3.3.
 (c) **No route given.** The claim ends on what the game feels like — phenomenology. No record of simulation, ambiguity-sensitive response or intensity reaches that. Deciding passage: Exploratory 4.7 (the source of the claim, Exploratory-only) with Core 5.4 (TFL "does not explain what consciousness is, why awareness exists, or how subjectivity arises").
@@ -41,6 +45,8 @@ Acceptable alternatives: (b) "traced now" earns the bin mark only if the student
 
 ### Item 2 (5 points)
 
+*Model answer (42 words).* 0.5/0.3/0.2: 1.0 + 0.3 + 0.4 = 1.7; 2.0 + 0.9 + 1.2 = 4.1; 0 + 0.6 + 0.8 = 1.4. 0.5/0.1/0.3: 1.7; 4.1; 1.4. Sim = 2 × Minfo in every row, so only wI = 0.5 and wM + 2wS = 0.7 are recoverable, not wM and wS apart.
+
 Checks. 0.5/0.3/0.2: 1.0 + 0.3 + 0.4 = 1.7; 2.0 + 0.9 + 1.2 = 4.1; 0 + 0.6 + 0.8 = 1.4. 0.5/0.1/0.3: 1.0 + 0.1 + 0.6 = 1.7; 2.0 + 0.3 + 1.8 = 4.1; 0 + 0.2 + 1.2 = 1.4. Both fit every row.
 Recoverable: wI = 0.5 and the combination wM + 2·wS = 0.7. Working: in every row Sim is twice Minfo, so wM·Minfo + wS·Sim = (wM + 2·wS)·Minfo; row 3 gives 2·(wM + 2·wS) = 1.4, so wM + 2·wS = 0.7; row 1 then gives 2·wI + 0.7 = 1.7, so wI = 0.5 (row 2 checks: 2.0 + 3 × 0.7 = 4.1). Not recoverable: wM and wS separately, because Sim moves in step with Minfo in every row; any pair with wM + 2·wS = 0.7 fits (0.3 and 0.2, 0.1 and 0.3, 0.7 and 0). A row in which Sim is not twice Minfo, for example (0, 0, 5, F), would separate them.
 
@@ -56,6 +62,8 @@ Acceptable alternatives: the combination described in words ("Minfo's weight plu
 
 ### Item 3 (4 points)
 
+*Model answer (40 words).* Rung 5 (minds in general). Not licensed: one invented tile game with 16 players, and no study licenses rung 5. Rung 1: ‘In these 16 Larchmont players at tint 6, runs averaged 1.8 after 3-point and 1.1 after 1-point rounds.’
+
 Rung 5 (minds in general: "strong feelings", "every thought"). Not licensed: no study in the course licenses rung 5 — one invented tile game, 16 players, a stake not "feelings", written predictions not "every thought"; Core 5.4 calls TFL "a local mechanistic framework". Rung-1 rewrite, e.g. ‘In this Larchmont sample of 16 players, with tint 6 in every round, persistence runs counted by the course rule averaged 1.8 after 3-point rounds and 1.1 after 1-point rounds.’
 
 | Element | Points |
@@ -68,6 +76,8 @@ Rung 5 (minds in general: "strong feelings", "every thought"). Not licensed: no 
 Acceptable alternatives: the rewrite may add the limitation from Item 4 (the five players set aside). A rewrite at rung 4 ("consistent with the Core 4.1 persistence prediction") earns 0 for the last element here: the item asks for rung 1, and Larchmont records no side item and set five players aside (Item 4), which would block rung 4 anyway. Common errors: hedging without rescoping (‘Larchmont suggests strong feelings may make thoughts stick’ — still rung 5; 0 for both rewrite elements).
 
 ### Item 4 (5 points)
+
+*Model answer (50 words).* (a) Five of 21 players stopped during 1-point rounds and were set aside, so results describe finishers only, and the 1-point mean and the gap may differ from all 21, in an unknown direction. (b) Arousal-only: no side item is recorded, the only record where its card differs from TFL's.
 
 (a) Feature: 5 of the 21 players stopped during a stretch of 1-point rounds and their records were set aside, so the results describe the 16 who finished. Consequence: the players who left may differ from those who stayed (for example, players who found low-stake rounds dull), so the result describes finishers only; and because the leavers' runs are missing, the 1-point mean (and so the gap) could differ from what all 21 would show, in a direction the study cannot tell. The decision to set them aside was not a rule fixed in advance.
 (b) **Arousal-only**: Larchmont records no side item, so the one record on which the arousal-only card differs from TFL's is missing; both cards predict longer target runs after 3-point rounds at a fixed tint. Also accepted with its reason: **habit-based** — earlier predictions of each tile are not recorded, so the habit card cannot be run on any round, and nothing shows whether 3-point predictions were of more familiar tiles. Not accepted: uncertainty-only, because the tint was 6 in every round, so its card predicts the same runs at both stakes and cannot produce the gap.

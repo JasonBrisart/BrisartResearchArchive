@@ -5,7 +5,7 @@ Name: ______  Date: ______
 
 **Decompose:** take a right-now line apart to find the noticed, remembered and expected parts that built it. Take every part from the story.
 
-> Della knelt on the window seat on Saturday afternoon. Outside, the rain had become a thin drizzle, and a patch of blue sky showed over the church. She remembered that last Saturday the rain had stopped soon after a blue patch came. She was sure the rain would stop in a few minutes. She felt very excited. "Blue sky coming — wellies by the door, ready to go!"
+> On Saturday afternoon Della knelt on the window seat. Outside, the rain was now a thin drizzle. A patch of blue sky showed over the church. She remembered that last Saturday the rain stopped soon after a blue patch came. She was sure the rain would stop in a few minutes. She felt very excited. "Blue sky coming — wellies by the door, ready to go!"
 
 ## Task 1 (3 points)
 
@@ -21,7 +21,7 @@ Fill lines 2, 3 and 4.
 
 ## Task 2 (1 point)
 
-Someone wrote line 4 as "Della felt very excited". Where should "very excited" go instead, with what value, and why?
+Someone wrote line 4 as "Della felt very excited". Where should "very excited" go? What value does it get? Why?
 
 ______________________________________________________________
 

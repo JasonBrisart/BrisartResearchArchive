@@ -106,7 +106,7 @@ Expected: Part 1 "Fennick will read the notebook" ✓ ("Fennick read the noteboo
 ## Exit and Close (3 minutes)
 
 **Exit ticket**:
-1. **Saturday 3.** At 8:20 Juniper said: "Tobias will bring me a blue stone and help me carry the table." Record: "8:30 Tobias helped Juniper carry the table. The notebook does not say anything about a stone." Write Part 1 and Part 2 and mark each.
+1. **Saturday 3.** At 8:20 Juniper said: "Tobias will bring me a blue stone and help me carry the table." Record: "8:30 Tobias helped Juniper carry the table. The notebook says nothing about a stone." Write Part 1 and Part 2 and mark each.
 2. Why is one mark for this card not fair?
 
 **Answers**: 1 Part 1 "Tobias will bring me a blue stone" ?; Part 2 "Tobias will help me carry the table" ✓. 2 One mark would hide either that he helped carry the table or that the stone part is not told.

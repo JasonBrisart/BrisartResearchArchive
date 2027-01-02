@@ -3,7 +3,9 @@
 
 Name: ______________________  Date: ______________
 
-The invented lighthouse keeper **Corin** waits for the supply boat through a foggy evening (0 = the boat is certainly not arriving now, 10 = certainly arriving now). Destinations: integration relation · persistence rule · belief prior · Core 3.1 regimes · silent.
+The invented lighthouse keeper **Corin** waits for the supply boat on a foggy evening. Scale: 0 = the boat is certainly not arriving now, 10 = certainly arriving now.
+
+Send each question to one place: the integration relation, the persistence rule, the belief prior, the Core 3.1 regimes, or silent (no passage answers it).
 
 ## Task 1 — Route six questions (3 points)
 
@@ -18,7 +20,7 @@ The invented lighthouse keeper **Corin** waits for the supply boat through a fog
 
 ## Task 2 — Mentioning is not answering (2 points)
 
-For question 5, a classmate wrote: *‘Core 2.1 answers it: TFL operates across discrete temporal windows.’* Explain why that passage does not answer question 5, and give the correct routing.
+For question 5, a classmate wrote: *‘Core 2.1 answers it: TFL operates across discrete temporal windows.’* Why does that passage not answer question 5? Give the correct routing.
 
 ______________________________________________________________________
 

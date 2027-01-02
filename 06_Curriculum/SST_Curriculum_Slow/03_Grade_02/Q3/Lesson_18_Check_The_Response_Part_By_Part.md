@@ -23,7 +23,7 @@ Lesson 17 found the expect line. Today children check it against what came back.
 
 Sentences that add meaning — "Hazel wanted to trick Pip", "Moss loved the card" — go nowhere on the record: no camera or microphone could catch them.
 
-Teacher background. SST lists the cues that are sampled: "real-time emotional cues—tone, expression, timing, and behavior—are sampled from the environment" (SST 2.2). Grade 1's four ways to reply are a classroom adaptation of that list; checking each part of an expectation against the cue that shows it is the plain Grade 2 step. Children are not told about SST.
+Teacher background. SST lists the cues that are sampled: "real-time emotional cues—tone, expression, timing, and behavior—are sampled from the environment" (SST 2.2). Grade 1's four ways to reply are a classroom adaptation of that list; checking each part of an expectation against the cue that shows it is the plain Grade 2 step.
 
 **Classroom conventions, not from the manuscript:** the four ways to reply (Grade 1), the camera-and-microphone test (Grade 1), the check words with the every-part rule (C5).
 

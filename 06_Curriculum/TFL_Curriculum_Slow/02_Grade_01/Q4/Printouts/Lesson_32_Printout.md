@@ -4,14 +4,14 @@
 
 Name: ______  Date: ______
 
-For the adult: put the answer card on each child's desk, behind the folder screen, beside the [Final paper](../../Final/Final_Exam.md). Keep one conference record per child for items 8–10 during the final week.
+For the adult: put the answer card on each child's desk, behind the folder screen, beside the [Final paper](../../Final/Final_Exam.md). Keep one conference record per child for items 9–10 during the final week (five children a day for five days; about 7 minutes each).
 
 ## Answer card (for the child)
 
-| Tick | Circle | Draw a line | Draw | Write a word |
-|---|---|---|---|---|
-| ☑ | ◯ | ─── | ✏ | abc |
-| Put a tick in the box. | Draw a ring round it. | Join two things. | Make a little picture. | Write one or two words. |
+| Tick | Circle | Cross out | Draw a line | Draw | Write a letter or a word |
+|---|---|---|---|---|---|
+| ☑ | ◯ | ✕ | ─── | ✏ | A · cat |
+| Put a tick in the box. | Draw a ring round it. | Put a cross on it. | Join two things. | Draw it in the box. | Write it in the box. |
 
 Every way earns the same marks. You answer on your own paper. You can put up your hand and ask: "Please read it again."
 
@@ -27,12 +27,10 @@ Read each item aloud twice. Write the child's words exactly. One supported reatt
 
 | Item | Child's words (exactly) | Points | Reattempt: prompt asked and child's words | Points on reattempt |
 |---|---|---|---|---|
-| 8 (i) | | | | |
-| 8 (ii) | | | | |
-| 8 (iii) | | | | |
 | 9 (i) | | | | |
 | 9 (ii) | | | | |
 | 9 (iii) | | | | |
 | 10 (i) | | | | |
 | 10 (ii) | | | | |
-| Total for items 8–10 (higher score of each item) | | /13 | | |
+| One paper item the child missed (item number: ___) | (paper answer stands) | | | |
+| Total for items 9–10 (higher score of each item); a higher paper-item score replaces that item's paper score | | /12 | | |

@@ -3,6 +3,8 @@
 
 Teacher only.
 
+**Administration.** 75 minutes for 42 points (about 1.8 minutes a point), in its own period after Session 21. Counted by script: the student reads 1,206 words, the rules printed inside the items included, 28.7 words a point (ceiling 60). The model answers below total 680 words, 16.2 words a point (ceiling 20); a full-mark answer needs no more.
+
 ## Alignment and source
 
 | Item | Session(s) | Manuscript section(s) or convention | What it assesses |
@@ -28,10 +30,7 @@ Teacher only.
 
 ### Item 1 (6 points)
 
-**Answer.** (a) 3 windows × 3 exclusion rules × 2 criteria = 18 paths. 1 − 0.95¹⁸ = 0.6028, reported **0.60**. *If the team chooses among 18 analyses after seeing the data, the chance of at least one p < .05 with no effect is about 0.60 under the independence simplification, against 0.05 for a single prespecified analysis; the true figure is lower because the analyses share data, but still well above 0.05.* (b) Example plan:
-1. *Fixed before data collection (dated): primary score is C1, scored in a 4-second window (study convention).*
-2. *Primary comparison: mean C1 run, high- versus low-intensity clips, within participants, one paired test at α = .05.*
-3. *Exclude participants with more than 2 of 8 unscoreable probes, because their run cannot be computed; report the number excluded; all other window, criterion and exclusion combinations are reported as secondary.*
+**Model answer.** (a) 3 × 3 × 2 = 18 paths; 1 − 0.95¹⁸ = 0.6028 → 0.60, against 0.05 for one prespecified analysis (independence simplification). (b) *1. Fixed before data collection (dated): primary score C1 in a 4-second window (study convention). 2. Primary comparison: mean C1 run, high- against low-intensity clips, within participants, one paired test at α = .05. 3. Exclude participants with more than 2 of 8 unscoreable probes, because their run cannot be computed; report the number; all other combinations secondary.*
 
 | Element | Points |
 |---|---|
@@ -42,20 +41,12 @@ Teacher only.
 | (b) primary comparison or test named | 1 |
 | (b) exclusion rule with a reason tied to the measurement, fixed before data | 1 |
 
-**Acceptable alternatives.** Any single window, criterion and exclusion rule. An attention-check exclusion is acceptable if its reason concerns data quality and it is fixed in advance.
+**Acceptable alternatives.** Any single window, criterion and exclusion rule. An attention-check exclusion is acceptable if its reason concerns data quality and it is fixed in advance. In (a), adding that the true figure is lower because the analyses share data, but still well above 0.05, is welcome.
 **Common errors.** Adding (3 + 3 + 2 = 8 paths, 0.34): 0 for the count, probability mark by error carried forward. A plan that says "we will choose the most appropriate window": 0 for the first (b) element.
 
 ### Item 2 (7 points)
 
-**Answer.**
-
-| Sentence | Threat | Consequence for "intensity keeps signal expectations active" | Repair |
-|---|---|---|---|
-| 2 | Generic-arousal manipulation with no control content (no content-specificity check) | The bell may raise general arousal; under the arousal-only account (Core 4.5), any content would recur more after the bell, so longer runs need not be tied to the signal expectation (Core 4.1 asks that content-specific recurrence be kept distinct from "generic autonomic activation") | Probe a matched control content in the same series and compare target–control gaps with and without the bell; or manipulate intensity through the content (e.g. stakes on the expectation) |
-| 3 | Unblinded coding | Coders who know the bell label may code borderline answers as matches more often after bell clips, so the difference can come from coding | Give coders responses without condition labels; report κ |
-| 4 | Circular operationalisation | Intensity is defined by recurrence, so "high-intensity expectations persisted longer" is true by construction; the Core 4.1 persistence prediction cannot fail under this analysis | Use an intensity measure recorded independently and before the probes (e.g. a 1–7 rating at encoding by someone who does not code probes) |
-
-(b) *Clips preceded by a loud bell were followed by more coded signal content, under coders who knew which clips had the bell; the design cannot attribute this to content-specific intensity.* Acceptable: any rung-1 sentence that names the bell manipulation as the operation and states one limit.
+**Model answer.** (a) Sentence 2: a generic-arousal manipulation with no control content; any content might recur more after the bell (arousal-only, Core 4.5), so longer runs need not be tied to the signal expectation; repair: a matched control content in the same probe series, gaps compared with and without the bell. Sentence 3: unblinded coding; coders who know the bell label may code borderline answers as matches after bell clips; repair: coders see no condition labels, and κ is reported. Sentence 4: circular operationalisation; intensity defined by recurrence makes the persistence prediction true by construction; repair: an intensity rating at encoding, before the probes, by someone who does not code them. (b) *Clips preceded by a loud bell were followed by more coded signal content, under coders who knew which clips had the bell; this cannot be attributed to content-specific intensity.*
 
 | Element | Points |
 |---|---|
@@ -67,15 +58,12 @@ Teacher only.
 | Sentence 4: consequence and repair | 1 |
 | (b) surviving claim stated at rung 1 with one limit | 1 |
 
-**Acceptable alternatives.** For sentence 2, "the bell is a startle, not intensity attached to the expectation" is an acceptable naming. For sentence 4, "intensity inferred from the outcome" or "defined by the dependent variable". A consequence and repair element requires both parts.
+**Acceptable alternatives.** For sentence 2, "the bell is a startle, not intensity attached to the expectation" is an acceptable naming; Core 4.1 asks that content-specific recurrence be kept distinct from "generic autonomic activation"; manipulating intensity through the content (for example, stakes on the expectation) is an acceptable repair. In (b), any rung-1 sentence that names the bell manipulation as the operation and states one limit. For sentence 4, "intensity inferred from the outcome" or "defined by the dependent variable". A consequence and repair element requires both parts.
 **Common errors.** Naming sentence 1 as a threat (it describes a sealed record, a safeguard): no mark, no penalty. Giving a repair for sentence 4 that keeps recurrence in the intensity measure ("use 3 or more probes instead of 4"): 0 for that element.
 
 ### Item 3 (6 points)
 
-**Answer.**
-(i) *In 20 invented participants on one signal-box task, expectations rated 5–7 at encoding were followed by longer mean C1 runs (3.1 probes) than those rated 1–3 (1.7 probes).* Reason: *proves* and *all observers* go beyond one 20-person study on one task; the result is an association in this sample (rung 1, or "consistent with" Core 4.1's persistence prediction at rung 2 if the student notes that no arousal check was reported).
-(ii) *Two blind coders agreed well (κ = 0.82, above the course's 0.60 instructional convention); this shows the code can be applied consistently, not that it captures simulations.* Reason: agreement is not validity; capturing Sim(t) needs content-identifiable responses fixed before the outcome (sealed records) and a code that tracks that content.
-(iii) *Expectations rated more intense were followed by longer persistence runs; the design recorded no ambiguity-sensitive behaviour, so this bears on only one of the two strands through which Core 5.1 describes simulation strength.* Reason: Core 5.1 says simulation strength "is described only through the persistence of identifiable content across windows and its influence on ambiguity-sensitive behavior"; no ambiguous trials were run.
+**Model answer.** (i) *In 20 invented participants on one signal-box task, expectations rated 5–7 at encoding were followed by longer mean C1 runs (3.1 probes) than those rated 1–3 (1.7).* "Proves" and "all observers" go beyond one 20-person study on one task. (ii) *Two blind coders agreed well (κ = 0.82, above the course's 0.60 instructional convention): the code is applied consistently.* Agreement is not validity; capturing Sim(t) also needs sealed, content-identifiable records and a code that tracks them. (iii) *Expectations rated more intense were followed by longer runs; no ambiguity-sensitive behaviour was recorded.* Core 5.1 describes strength "only through" persistence and ambiguity-sensitive influence, so one strand cannot carry a claim about strength.
 
 | Element | Points |
 |---|---|
@@ -86,12 +74,12 @@ Teacher only.
 | (iii) licensed claim: longer runs, no construct-level strength claim | 1 |
 | (iii) reason: Core 5.1's two strands; no ambiguity-sensitive behaviour recorded | 1 |
 
-**Acceptable alternatives.** In (i), a student who adds that no control content is reported, so arousal is not excluded, earns the same marks. In (iii), the Core 5.1 wording may be paraphrased if the two strands are named.
+**Acceptable alternatives.** In (i), "consistent with" Core 4.1's persistence prediction (rung 2) is acceptable if the student notes that no arousal check was reported; a student who adds that no control content is reported, so arousal is not excluded, earns the same marks. In (iii), the Core 5.1 wording may be paraphrased if the two strands are named.
 **Common errors.** Softening only the verb ("suggests that high intensity may make expectations last longer in observers"): 0 for the reason element of (i). In (ii), "κ = 0.82 shows reliability, so the code is valid": 0 for both (ii) elements.
 
 ### Item 4 (6 points)
 
-**Answer.** (a) 40 < 100: 40/100 = **0.40**; 200 ≥ 100: **1**. (b) Example: *This design probes every 100 seconds (a study convention) for 20 minutes after each clip. It can address whether the signal expectation recurs during those 20 minutes and how often it is present at probe times, because such recurrences last at least as long as the probe interval or are sampled by it. It cannot address how long each recurrence lasts, or claims about seconds-scale events or the order inside one cycle, because the observation scale is 100 seconds and neither edition gives a cycle length. Recurrences shorter than 100 seconds are caught only with probability d/k, so counts undercount them, and a clip whose expectation never appears in the 20 minutes is not shown to have resolved.*
+**Model answer.** (a) 40 < 100: 40/100 = 0.40; 200 ≥ 100: 1. (b) *Probes every 100 seconds (study convention) for 20 minutes after each clip can address whether the signal expectation recurs within those 20 minutes, since the probes sample that scale. They cannot address how long each recurrence lasts, seconds-scale events or order inside one cycle, all finer than 100 seconds. Recurrences shorter than 100 seconds are caught only with probability d/k, so counts undercount them.*
 
 | Element | Points |
 |---|---|
@@ -102,15 +90,12 @@ Teacher only.
 | (b) one claim it cannot address, with the observation scale against the claim scale | 1 |
 | (b) a limit: short episodes undercounted (d/k), or no recurrence does not show resolution (Core 3.2 reentry; Exploratory 5.0's open problem of dormant versus resolved loops) | 1 |
 
-**Acceptable alternatives.** Any can-claim at a scale of about 100 seconds or more within the 20 minutes; any cannot-claim below 100 seconds, inside one cycle, or beyond the 20 minutes (next-day reentry).
+**Acceptable alternatives.** As the limit, "a clip whose expectation never appears in the 20 minutes is not shown to have resolved" (Exploratory 5.0's dormant-versus-resolved problem) is equally good. Any can-claim at a scale of about 100 seconds or more within the 20 minutes; any cannot-claim below 100 seconds, inside one cycle, or beyond the 20 minutes (next-day reentry).
 **Common errors.** 200/100 = 2 as a probability: 0 for the second (a) mark. "It can address within-cycle order with more probes": 0 for the cannot-claim element.
 
 ### Item 5 (6 points)
 
-**Answer.**
-P. Assumption: the skin-conductance response at the stop reflects intensity attached to this expectation, not generic arousal, surprise at the stop, movement or room temperature. Check: compare with a matched control content under the same conditions, or show discriminant evidence (P correlates more with an independent intensity indicator, such as an encoding rating by a separate recorder, than with a generic arousal index such as heart-rate change).
-Q. Assumption: the invented signal reflects the integration that produces F(t), *and* TFL's integration is located where Exploratory 2.2 places it. Check: the first part could be partly checked (does the signal vary with what the participant goes on to report or choose?); the anatomical part cannot be checked from within TFL, because neither edition commits TFL to anatomy.
-Tension: Exploratory 2.2 locates synthesis where "distributed cortical and subcortical signals converge", but Exploratory 5.0 says the framework "does not specify exact neural circuits, anatomical substrates"; Core 5.4 says the same. So a Q result bears on an outside anatomical assumption plus the Exploratory Edition's Section 2 description; it cannot count for or against the Core framework, and a null Q result would not count against TFL either.
+**Model answer.** (a) P assumes the skin-conductance response at the stop reflects intensity attached to this expectation, not generic arousal, surprise, movement or temperature; check: discriminant evidence against heart-rate change, or a matched control content. Q assumes the signal reflects the integration that produces F(t), located where Exploratory 2.2 places it; check: whether the signal varies with what the participant later reports or chooses; the anatomical part cannot be checked within TFL. (b) Exploratory 2.2 locates synthesis where "distributed cortical and subcortical signals converge", but Exploratory 5.0 says the framework "does not specify exact neural circuits, anatomical substrates" (as does Core 5.4), so a Q result cannot count for or against the Core framework.
 
 | Element | Points |
 |---|---|
@@ -121,12 +106,12 @@ Tension: Exploratory 2.2 locates synthesis where "distributed cortical and subco
 | (b) Exploratory 5.0 quoted (its words, in quotation marks, with the section) against Exploratory 2.2 | 1 |
 | (b) consequence: a Q result cannot test the Core framework (Core 5.4 also disclaims anatomy) | 1 |
 
-**Acceptable alternatives.** For (b), the Exploratory 5.0 quotation may be the longer form "By itself, it does not specify exact neural circuits, anatomical substrates, neurotransmitter systems, or oscillatory signatures". A student who argues that Q should be dropped earns the consequence mark only if the reason concerns what a Q result could show.
+**Acceptable alternatives.** For P, discriminant evidence means P correlates more with an independent intensity indicator (such as an encoding rating by a separate recorder) than with a generic arousal index. For (b), a null Q result would not count against TFL either. The Exploratory 5.0 quotation may be the longer form "By itself, it does not specify exact neural circuits, anatomical substrates, neurotransmitter systems, or oscillatory signatures". A student who argues that Q should be dropped earns the consequence mark only if the reason concerns what a Q result could show.
 **Common errors.** Treating Exploratory 2.2 as established evidence (*the convergence zone is known to be where F(t) forms*): 0 for the Q assumption element. A "check" that is the measure itself ("see whether the signal rises"): 0.
 
 ### Item 6 (6 points)
 
-**Answer.** Ranks A: L1 2, L2 5, L3 3, L4 1, L5 4. Ranks B: L1 2, L2 5, L3 4, L4 1, L5 3. d = 0, 0, −1, 0, 1; Σd² = 2. n(n² − 1) = 5 × 24 = 120. ρ = 1 − 12/120 = **0.90**. Meets the ρ ≥ 0.70 instructional convention. (b) *The five participants kept nearly the same order on C1 runs across a week, which meets one condition Core 5.3 sets for reading differences in persistence as between-person differences. It does not show the runs follow "the same underlying content" (that depends on the coding), and five invented participants on one task support no general claim about stable traits.*
+**Model answer.** (a) Ranks A: 2, 5, 3, 1, 4; B: 2, 5, 4, 1, 3; d = 0, 0, −1, 0, 1; Σd² = 2; ρ = 1 − 12/120 = 0.90, meeting the ρ ≥ 0.70 instructional convention. (b) *The five kept nearly the same order across a week, meeting one condition Core 5.3 sets for reading differences as between-person; it does not show the runs follow "the same underlying content", and five invented participants support no claim about stable traits.*
 
 | Element | Points |
 |---|---|
@@ -142,10 +127,7 @@ Tension: Exploratory 2.2 locates synthesis where "distributed cortical and subco
 
 ### Item 7 (5 points)
 
-**Answer.**
-Major concern 1 (scope; tension 3, first half): the report claims TFL "explains collective cognition". Core 5.4 says TFL does not "on its own explain ... collective cognition"; coupled loops across people are the Exploratory Edition's claim (Exploratory 4.6, Social Synchronization). Unless removed, or presented as the Exploratory Edition's claim that this study did not test, the main claim cannot be licensed. Fix: remove the claim or relabel it.
-Major concern 2 (procedure produces the result): participants sat together and spoke probe answers aloud, so convergence of content can come from hearing and repeating each other's words, not from coupled loops. Fix: private typed probe answers (or separate booths), and a comparison with participants who watch alone.
-Recommendation: **major revision**: both concerns prevent the main claim from being licensed; the first can be fixed by revision; the second needs new data or a restriction of the claim to *probe answers spoken aloud in groups became more similar*. Reject is acceptable if the student argues that, once the audible-answers problem is accepted, no claim about loops remains. Accept and minor revision are not supportable.
+**Model answer.** (a) Concern 1 (scope; tension 3, first half): the claim that TFL "explains collective cognition" meets Core 5.4, under which TFL does not "on its own explain ... collective cognition"; coupled loops are the Exploratory Edition's claim (Exploratory 4.6). Remove or relabel it. Concern 2: participants spoke probe answers aloud together, so content can converge by hearing each other; use private answers and a watch-alone comparison. (b) Major revision: both concerns block the main claim; the first is fixed by revision, the second needs new data or a narrower claim.
 
 | Element | Points |
 |---|---|
@@ -155,7 +137,7 @@ Recommendation: **major revision**: both concerns prevent the main claim from be
 | Concern 2: why it blocks the main claim, and the fix | 1 |
 | Recommendation with reasons that follow from the two concerns | 1 |
 
-**Acceptable alternatives.** Concern 2 may instead be any threat that offers another explanation of the convergence (for example, shared clips make all groups' answers more alike over a session regardless of grouping, so a comparison with participants who watch alone is needed). The abstract's coding, sealing and control content are sound; concerns about them earn nothing.
+**Acceptable alternatives.** Reject is acceptable if the student argues that, once the audible-answers problem is accepted, no claim about loops remains; accept and minor revision are not supportable. A narrower claim would be *probe answers spoken aloud in groups became more similar*. Concern 2 may instead be any threat that offers another explanation of the convergence (for example, shared clips make all groups' answers more alike over a session regardless of grouping, so a comparison with participants who watch alone is needed). The abstract's coding, sealing and control content are sound; concerns about them earn nothing.
 **Common errors.** Recommending reject "because TFL is unvalidated": 0 for the recommendation. Treating Exploratory 4.6 as part of the Core: 0 for the first concern element.
 
 ## Illustrative responses

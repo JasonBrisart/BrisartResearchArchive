@@ -114,8 +114,10 @@ Extension: "Mr Fennel bakes tray 4, but he forgets and turns the oven back up to
 
 Freya's three sledge runs down Bramble Hill (5 points).
 
-Task 1 (2 points): Run 2 Remember — last run she went slowly / stopped halfway (2). Accept a drawing of the sledge stopped halfway in a thought cloud. No credit for copying run 1's Remember card ("fresh snow is slow"): it is not a find-out.
+Tasks 1 and 2 are marked by the Remember-card rule (Lesson 26): 1 point for a card that comes from the find-out of the run just before, 1 point for showing it as something from before (a before-word, the past tense, a thought cloud or an arrow back).
 
-Task 2 (2 points): Run 3 Remember — last run, pushing off hard took her to the bottom (2). Accept "she got to the bottom last time". 1 point for a find-out from a different run ("she stopped halfway"); no credit for "she pushed hard", which is a Notice card, not a find-out.
+Task 1 (2 points): Run 2 Remember — "last run she went slowly" / "she stopped halfway last time" (2); a drawing of the sledge stopped halfway in a thought cloud (2); "stops halfway", said as now (1). Run 1's Remember card copied ("last winter, fresh snow made the sledge slow") earns only the second point: it is not a find-out; "fresh snow is slow" earns 0.
+
+Task 2 (2 points): Run 3 Remember — "last run, pushing off hard took her to the bottom" or "she got to the bottom last time" (2); "she reaches the bottom", said as now (1); a find-out from a different run shown as from before ("last time she stopped halfway") (1); "she pushes off hard" (0: run 3's Notice card, said as now).
 
 Task 3 (1 point): points to either join (run 1's Find out to run 2's Remember, or run 2's Find out to run 3's Remember).

@@ -116,4 +116,4 @@ Close: "Two friends, two guesses, one thing that happened. Next time each friend
 
 ## Homework notes
 
-Home play (optional, about 5 minutes, not scored, nothing to return): Sock Puppet Sam and Spoon each guess which of two upturned cups hides a button, and say it before the lift. The family says each guess back ("Sam guessed the blue cup; Spoon guessed the red cup"), then lifts the cup and checks each guess on its own. Nothing is written down; any guess the child makes for fun is never checked.
+Home play (optional, about 5 minutes, not scored, nothing to return): Sock Puppet Sam and Spoon each guess which of two upturned cups hides a button, and say it before the lift. The family says each guess back ("Sam guessed the blue cup; Spoon guessed the red cup"), then lifts the cup and checks each guess on its own. In a second round both puppets guess the blue cup and the button is under the red one: the guesses are the same as each other but both different from what happened. Nothing is written down; any guess the child makes for fun is never checked.

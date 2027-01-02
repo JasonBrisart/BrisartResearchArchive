@@ -36,7 +36,7 @@ Overall: C1 4 of 8 (CB1, CB4, CB5, CB7); C2 6 of 8 (adds CB2, CB6). Strong-prior
 
 **Correlations (supplied, not recomputed).** Intensity rating – heart-rate change r = .21; intensity rating – C1 run r = .58 (n = 8). The second is the relation the study wants to test, not validity evidence for the rating; with eight participants it is very imprecise.
 
-**Scoring notes.** Any primary criterion is acceptable in the prespecification if stated before data and labelled; the pilot computations must use the rules printed on the project sheet. Any exclusion rule is acceptable if explicit. A student who argues that the pilot is better explained by habit (the strong group practised "rising" in training) earns full interpretation marks if the reasoning is sound. Agreement with TFL earns nothing.
+**Scoring notes.** Any primary criterion is acceptable in the prespecification if stated before data and labelled; the pilot computations must use the rules printed on the project sheet. Any exclusion rule is acceptable if it is explicit, fixed before data and does not use the outcome (an exclusion defined by what a participant's probes or choices turned out to be is not acceptable; Session 15). A student who argues that the pilot is better explained by habit (the strong group practised "rising" in training) earns full interpretation marks if the reasoning is sound. Agreement with TFL earns nothing.
 
 ## Use of results
 

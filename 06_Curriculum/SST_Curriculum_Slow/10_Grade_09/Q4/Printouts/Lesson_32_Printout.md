@@ -9,7 +9,7 @@ There is no opening problem today. These are the instructions you were given at 
 
 ## Key idea
 
-1. You have 50 minutes and the paper has 50 points in nine items. Aim for about a minute a point; the last item is worth 10 points and needs about ten minutes.
+1. You have 50 minutes and the paper has 50 points in nine items. Aim for about a minute a point. Start the last item (10 points) with about twelve minutes left: about two minutes to read it, two to work out what its record shows and six to write.
 2. Every case is invented. Answer about the manuscript and the case; nothing on the paper asks about you.
 3. On any calculation item, write the conventions box first.
 4. Write "—" for a missing value. Never write 0 for something that was not recorded.

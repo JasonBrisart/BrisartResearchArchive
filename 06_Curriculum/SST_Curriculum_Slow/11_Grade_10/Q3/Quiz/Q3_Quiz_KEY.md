@@ -3,6 +3,8 @@
 
 Teacher only.
 
+**Administration.** The 15-minute period after Lesson 20; individual; calculators, no notes. 468 words to read (23.4 a point; limit 40). The full-mark answers below come to about 155 words and numbers (7.8 a point; limit 10): one-line reasons in item 1 and short calculations in items 2–4. A longer answer earns nothing more.
+
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) or convention | What it assesses |
@@ -24,7 +26,7 @@ Teacher only.
 
 ### Item 1 (4 points)
 
-(a) Weighting: ratios 2.7 ÷ 3 = 0.9 and 0.9 ÷ 3 = 0.3, measured at the reviews. (b) Persistence: a later measurement after a declared gap with nothing sampled, comparing an H-caused and an L-caused change. (c) Weighting: ratios 4.8 ÷ 6 = 0.8 and 1.2 ÷ 6 = 0.2, measured at the reviews; reporting the numbers on Friday does not make them a later measurement, because nothing was measured after a gap. (d) Both: ratios 4 ÷ 5 = 0.8 and 1.5 ÷ 5 = 0.3 at the reviews; shares 3 ÷ 4 = 0.75 and 0.6 ÷ 1.5 = 0.4 after a declared three-week gap with nothing sampled.
+**Model answer.** (a) Weighting: both updates were measured at the reviews. (b) Persistence: measured again after a gap with nothing sampled. (c) Weighting: reported on Friday, but measured at the reviews. (d) Both: ratios at the reviews, and shares kept after the three weeks.
 
 | Element | Points |
 |---|---|
@@ -33,11 +35,13 @@ Teacher only.
 | (c) weighting, with a reason that the updates were measured at the reviews (the Friday report is not a later measurement) | 1 |
 | (d) both, with a reason naming both measures (ratios at the reviews; shares after the gap) | 1 |
 
+Why: (a) ratios 2.7 ÷ 3 = 0.9 and 0.9 ÷ 3 = 0.3; (b) a later measurement after a declared gap, comparing an H-caused and an L-caused change; (c) ratios 0.8 and 0.2; reporting on Friday does not make a later measurement; (d) ratios 0.8 and 0.3, then shares 3 ÷ 4 = 0.75 and 0.6 ÷ 1.5 = 0.4.
+
 Acceptable alternatives: for (b), "persistence (and it compares H with L)" is fully correct. Common errors: (b) marked "weighting" because H and L appear; (c) marked "persistence" because the numbers were reported days later; (d) marked "persistence" only, missing that the updates at the reviews also give ratios. The computed ratios and shares are not required for the points; a correct category with a correct reason earns each point.
 
 ### Item 2 (5 points)
 
-(a) 6 and 6. (b) 6 − 5.5 = 0.5; 6 − 5.2 = 0.8. (c) Immediate measure: the state of 6 straight after the update. Retention interval: the two cancelled meetings, with nothing sampled. (d) B.2 has no term that changes S without feedback, so it cannot produce the fall; under B.2 with C5 every change lasts until new feedback arrives, so the rule cannot express a persistence claim.
+**Model answer.** (a) 6 and 6. (b) 0.5 and 0.8. (c) Immediate measure: 6, just after the update; retention interval: the two cancelled meetings, with nothing sampled. (d) B.2 has no term that acts without feedback, so it cannot produce this fall or any fading.
 
 | Element | Points |
 |---|---|
@@ -47,11 +51,13 @@ Acceptable alternatives: for (b), "persistence (and it compares H with L)" is fu
 | (d) B.2 has no term acting without feedback | 1 |
 | (d) consequence: it cannot produce or express fading or persistence that varies | 1 |
 
+Why: under B.2 with C5 every change lasts until new feedback arrives, so the rule cannot express a persistence claim.
+
 Acceptable alternatives: in (b), mismatches written as −0.5 and −0.8 (record minus prediction). In (d), "the model is missing a decay term" earns the first (d) point. Common errors: predicting a fall by reading the blanks as F = 0 (for example 6 → 3 → 1.5 if the student assumes α = 0.5; the item gives no α, and any such fall is the same misreading) loses (a) and (b) unless (b) is correct from carried values; "the record must be wrong" earns 0 for (d).
 
 ### Item 3 (6 points)
 
-(a) S_2 = 2 + 0.4·(6 − 2) = 3.6; S_3 = 3.6 + 0.4·(10 − 3.6) = 6.16; S_4 = 6.16 + 0.4·(4 − 6.16) = 5.296 (5.30). (b) Weights: S_1 0.6³ = 0.216; F_1 0.4·0.6² = 0.144; F_2 0.4·0.6 = 0.24; F_3 0.4. S_4 = 0.216·2 + 0.144·6 + 0.24·10 + 0.4·4 = 0.432 + 0.864 + 2.4 + 1.6 = 5.296; weights add to 1. (c) F_3 (weight 0.4), because it is the most recent; each older value's weight has been multiplied by (1 − α) = 0.6 once more for every round since it arrived, so under fixed α the weight depends only on age.
+**Model answer.** (a) S_2 = 3.6, S_3 = 6.16, S_4 = 5.296. (b) 0.216·2 + 0.144·6 + 0.24·10 + 0.4·4 = 5.296. (c) F_3 (0.4): it is the most recent, and weight depends only on age.
 
 | Element | Points |
 |---|---|
@@ -61,11 +67,13 @@ Acceptable alternatives: in (b), mismatches written as −0.5 and −0.8 (record
 | (b) total 5.296 matches the stepwise answer | 1 |
 | (c) F_3, with "most recent" or "depends only on age" | 1 |
 
+Why: weights are 0.6³, 0.4·0.6², 0.4·0.6 and 0.4 and add to 1; each older value's weight has been multiplied by (1 − α) = 0.6 once more for every round since it arrived.
+
 Acceptable alternatives: weights as powers, (1 − α)³, α(1 − α)², α(1 − α), α, or as fractions (27/125, 18/125, 6/25, 2/5); S_4 rounded to 5.30. In (b), one weight wrong earns 1 of the 2 weight points. Common errors: weights 0.125, 0.125, 0.25, 0.5 (the α = 0.5 pattern used with α = 0.4; 0 for the weights, and the check will not match); giving S_1 the weight 0.4³ = 0.064 (α and 1 − α swapped); answering (c) with F_2 because it "contributes most" (2.4): that is contribution, not weight; 0 for (c) unless the student distinguishes the two and names F_3 for weight.
 
 ### Item 4 (5 points)
 
-(a) Gap 4, lose 0.25·4 = 1 → 8; gap 3, lose 0.75 → 7.25. (b) 9 and 9. (c) Any specific cost with its reason: d and B are not in the manuscript, so their values are our choice; adding parameters lets the model fit more records, so a fit counts for less; the baseline must be chosen and different choices give different predictions.
+**Model answer.** (a) 8, then 7.25. (b) 9 and 9. (c) d and B are not in the manuscript, so their values are our choice; and extra parameters let the model fit more records, so a good fit counts for less.
 
 | Element | Points |
 |---|---|
@@ -74,6 +82,8 @@ Acceptable alternatives: weights as powers, (1 − α)³, α(1 − α)², α(1 �
 | (b) 9 and 9 | 1 |
 | (c) a specific cost | 1 |
 | (c) why it is a cost | 1 |
+
+Why: gap 4 loses 0.25 × 4 = 1; gap 3 loses 0.75. Other acceptable costs: the baseline must be chosen, and different choices give different predictions.
 
 Acceptable alternatives: (c) "we have to decide what B is, and the manuscript gives no baseline" earns both (c) points. Common errors: subtracting 0.25 each round (8.75, 8.5): 0 for (a); "it makes the maths harder" earns 0 for (c).
 

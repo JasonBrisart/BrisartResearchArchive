@@ -55,7 +55,7 @@ Script: "A fully supported card passes five checks." Read the checklist from the
 
 ### Worked example
 
-> Saturday, 9:50. Mr Dunn unlocks the boat-hire hut by the Brookfield Park pond. Two walkers are already waiting by the rowing boats. His notebook says the first boat was hired before 10:00 on 5 of the last 6 Saturdays. The hut's paint is peeling, and he remembers he meant to paint it in the spring. He pulls the first boat to the jetty. "Open early — boats out!" he thinks.
+> Saturday, 9:50. Mr Dunn unlocks the boat-hire hut by the Brookfield Park pond. Two walkers are already waiting by the rowing boats. His notebook says the first boat was hired before 10:00 on 5 of the last 6 Saturdays. The hut's paint is peeling. He remembers he meant to paint it in the spring. He pulls the first boat to the jetty. "Open early — boats out!" he thinks.
 
 | Moment card | Line | Support | Grade |
 |---|---|---|---|
@@ -86,9 +86,9 @@ Every line is supported, and line 3 is even strong. Forward check: walkers waiti
 
 Read "Kenji's Second Week" aloud (printout).
 
-> On Monday morning Mr Okafor showed Kenji the oven at Crumb & Co. "In this shop," he said, "the oven bell means the rolls are done. The counter has no bell." At the end of every day that week, Mr Okafor wrote down how many trays of rolls Kenji had taken out late.
+> On Monday morning Mr Okafor showed Kenji the oven at Crumb & Co. "In this shop, the oven bell means the rolls are done," he said. "The counter has no bell," he added. That week Mr Okafor kept a record. At the end of each day, he wrote down how many trays Kenji took out late.
 >
-> On Friday at 7:12 the oven bell rang. Kenji was wiping the counter. He remembered what Mr Okafor had said on Monday about the oven bell. He remembered too that on Wednesday and Thursday he had not taken a single tray out late. He put down his cloth and walked straight to the oven, not to the counter, and pulled on the oven gloves. In his first week, a bell had sent him hurrying to the counter. Not today. "Rolls out — on time again," Kenji said to himself.
+> On Friday at 7:12 the oven bell rang. Kenji was wiping the counter. He remembered what Mr Okafor had said on Monday about the oven bell. He remembered too that on Wednesday and Thursday he had not taken a single tray out late. He put down his cloth. He walked straight to the oven, not to the counter, and pulled on the oven gloves. In his first week, a bell had sent him hurrying to the counter. Not today. "Rolls out — on time again," Kenji said to himself.
 
 | Day | Mon | Tue | Wed | Thu | Fri |
 |---|---|---|---|---|---|
@@ -111,7 +111,7 @@ Expected:
 
 | Moment card | Line | Support | Grade |
 |---|---|---|---|
-| 3 Remembered | the oven bell means the rolls are done; no trays out late on Wednesday or Thursday | "He remembered what Mr Okafor had said on Monday about the oven bell." "In this shop… the oven bell means the rolls are done." "on Wednesday and Thursday he had not taken a single tray out late"; record: Wed 0, Thu 0 | strong |
+| 3 Remembered | the oven bell means the rolls are done; no trays out late on Wednesday or Thursday | "He remembered what Mr Okafor had said on Monday about the oven bell." "In this shop, the oven bell means the rolls are done," "on Wednesday and Thursday he had not taken a single tray out late"; record: Wed 0, Thu 0 | strong |
 | 4 Expected | the rolls are ready to come out of the oven | "walked straight to the oven, not to the counter, and pulled on the oven gloves" | weak |
 | 5 Right now | "Rolls out — on time again." | "Rolls out — on time again," Kenji said to himself. | strong |
 

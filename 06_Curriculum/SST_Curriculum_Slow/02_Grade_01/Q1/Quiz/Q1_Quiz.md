@@ -10,7 +10,8 @@ Listen to each item two times, then answer on your own sheet behind your folder;
 
 - **When.** After Lesson 4, in its own 15-minute period. **Window:** the quiz period (items 1–4 for everyone; item 5 for children who finish early) and work time on the two school days after the quiz (item 5 for everyone else).
 - **Paper part, items 1–4 (about 10 minutes).** The whole group answers at once. Each child sits with their own answer sheet inside a standing folder screen (a card folder opened and stood round the sheet). Read the rules box once, then each item aloud two times and wait about a minute. Children circle a picture on their own sheet; nobody answers aloud. If a child calls out, say "Show me on your sheet" and go on; a called-out answer is never scored. Plan: rules 1 minute, items 1–4 about 2 minutes each, collecting 1 minute.
-- **Conference part, item 5 (about 1 minute per child).** One child at a time at the conference table, away from the others. Read the item two times, show the item 5 picture card, and write the child's words exactly. The other children are at the paper or at quiet work.
+- **Conference part, item 5 (about 1½ minutes per child).** One child at a time at the conference table, away from the others. Read the item two times, show the item 5 picture card, and write the child's words exactly. The other children are at the paper or at quiet work.
+- **Adult time (one assessing adult, class of 25).** 1½ minutes + 1 minute changeover = 2½ minutes a child; 25 × 2½ = about 63 adult minutes: one or two children in the last minutes of the quiz period, the rest over the two school days after it (about 30 minutes a day). No project session runs on those days.
 - **Have ready:** one answer sheet per child (the pictures below), pencils, folder screens, the item 5 picture card, one recording grid per child.
 - **Reattempt (the same on every paper this year).** Any item that did not earn full marks may be taken once more, one-to-one, within the window. Re-read the item exactly, point to each picture in turn while naming it, and say only "Listen again and show me your answer." Never add words that point to an answer. The better score counts.
 
@@ -21,7 +22,7 @@ Listen to each item two times, then answer on your own sheet behind your folder;
 
 **1.** The flowerpots *(4 points)*
 
-Adult reads (two times): "Cobble the Hedgehog says his guess before Tinsel the Magpie lifts each flowerpot. Pot 1: he guessed a snail; under it was a snail. Pot 2: he guessed a worm; under it was a beetle. Pot 3: he guessed a stone, but rain came and nobody lifted pot 3. Circle the mark for each pot. Then look at Tinsel. She said, 'I knew it was a beetle!' after pot 2 was lifted. Circle when she said it."
+Adult reads (two times): "Cobble the Hedgehog guesses before Tinsel the Magpie lifts each flowerpot. Pot 1: he guessed a snail; a snail was under it. Pot 2: he guessed a worm; a beetle was under it. Pot 3: he guessed a stone, but rain came and nobody lifted it. Circle the mark for each pot. Then, after pot 2 was lifted, Tinsel said, 'I knew it was a beetle!' Does her line go in the guess column? Circle yes or no."
 
 Child's sheet:
 
@@ -31,9 +32,9 @@ Child's sheet:
 | 2 | [Picture: a worm] | [Picture: pot lifted, a beetle underneath] | [two socks the same] [two different socks] [closed box] |
 | 3 | [Picture: a stone] | [Picture: pot still upside down, raindrops falling, Cobble and Tinsel running to the shed] | [two socks the same] [two different socks] [closed box] |
 
-[Picture: Tinsel beside pot 2, which is lifted, the beetle showing; her words written under her: "I knew it was a beetle!"] Circle when she said it: [Picture: pot upside down — before] [Picture: pot lifted — after]
+[Picture: Tinsel beside pot 2, which is lifted, the beetle showing; her words written under her: "I knew it was a beetle!"] Does it go in the guess column? [Picture: her words inside the guess column — yes] [Picture: her words outside the guess column — no]
 
-Child does: circles one mark in each row, then circles before or after.
+Child does: circles one mark in each row, then circles yes or no.
 
 **2.** Two jars *(5 points)*
 
@@ -73,9 +74,9 @@ Child does: circles one picture in each row.
 
 **5.** Conference: is close a match? *(3 points)*
 
-At the conference table, one child at a time. Item 5 picture card: [Picture 1: Cobble's guess card showing a blue bucket. Picture 2: three buckets in a row, blue, purple, green; Tinsel lifts the purple one, which is next to the blue one; a ball is under it.]
+At the conference table, one child at a time. Item 5 picture card: [Picture 1: Cobble's guess card showing a cup of tea. Picture 2: Tinsel carrying a cup of cocoa out of the shed to Cobble.]
 
-Adult reads (two times): "Cobble guessed the ball was under the blue bucket. It was under the purple bucket, right next to it. Cobble says, 'Nearly! So it's a match.' Is Cobble right? Tell me why."
+Adult reads (two times): "Cobble guessed Tinsel would bring him a cup of tea. She brought a cup of cocoa. Cobble says, 'Cocoa is nearly tea! So it's a match.' Is Cobble right? Tell me why."
 
 Child does: says the answer; the adult writes the child's words exactly.
 
@@ -83,7 +84,7 @@ Child does: says the answer; the adult writes the child's words exactly.
 
 | Item | What the child circled or said | Points |
 |---|---|---|
-| 1 | pot 1 ___ pot 2 ___ pot 3 ___ · Tinsel: before / after | /4 |
+| 1 | pot 1 ___ pot 2 ___ pot 3 ___ · Tinsel's line in the guess column: yes / no | /4 |
 | 2 | jar 1 same/different ___ · Cobble ___ Tinsel ___ · jar 2 same/different ___ · Cobble ___ Tinsel ___ | /5 |
 | 3 | a ___ b ___ c ___ d ___ | /4 |
 | 4 | a ___ b ___ c ___ d ___ | /4 |

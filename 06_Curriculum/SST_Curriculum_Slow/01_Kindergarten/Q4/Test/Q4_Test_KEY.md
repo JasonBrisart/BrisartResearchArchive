@@ -4,7 +4,7 @@
 
 Teacher only.
 
-**Administration:** one-to-one — one assessing adult, one child, objects behind a low screen until each item starts; window: the play-time blocks of eight school days after Lesson 30; two sittings on different days — Sitting A (items 1–4) on Days 1–4 and Sitting B (items 5–8) on Days 5–8 — each about 8 minutes (four items of about 2 minutes) plus 1 minute changeover; a class of 16 takes 32 sittings, about 288 adult minutes — four children a day, about 36 assessing minutes a day, for eight days. Nothing is scored from group or in-turn answers.
+**Administration:** one-to-one — one assessing adult, one child, objects behind a low screen until each item starts; window: the play-time blocks of eight school days after Lesson 30; two sittings on different days — Sitting A (items 1–4) on Days 1–4 and Sitting B (items 5–8) on Days 5–8 — each about 8 minutes (four items of about 2 minutes) plus 1 minute changeover; a class of 16 takes 32 sittings, about 288 adult minutes — four children a day, about 36 assessing minutes a day, for eight days; the Quarter 4 Project's one-to-one sittings follow on Days 9–12 (about 144 adult minutes), outside this window. Nothing is scored from group or in-turn answers. Words (counted by script): the adult reads about 430 words aloud in all — 19 to 83 per item, about a minute of slow reading or less in every item — and the child reads and writes nothing: every answer is placed, pointed or said, and the adult scribes it.
 
 ## Alignment and source
 
@@ -12,7 +12,7 @@ Teacher only.
 |---|---|---|---|
 | 1 | 25 | Stays/changes mat (classroom convention); teacher background SST 2.1 | The guessing pattern that travels to a new place, and carrying it to a third place |
 | 2 | 26 | Story cards; shape cards (classroom conventions); teacher background SST 2.1 | A reason from the place; a fitting guess can be same or different; the place helped the guess, it did not make anything happen |
-| 3 | 27 | Day beads (classroom convention); teacher background SST 3.4 | Not always (one white bead); what "always" would need; one bead is one time, not never |
+| 3 | 27 | Day beads (classroom convention); teacher background SST 3.4 | Not always (one white bead); what "always" would need; not never (one green bead after two white) |
 | 4 | 28 | Careful-ending frame (classroom convention) | A careful ending for a three-picture story, told with no choices |
 | 5 | 29 | Trim strip; careful-ending frame (classroom conventions) | Cutting the parts a picture did not show (a feeling, an added event, a forever) and finishing with "we don't know yet" |
 | 6 | 17, 18, 30 | Story strip; story cards; guess keeper rule; next-guess rule (classroom conventions) | Building and telling a whole story in which the new guess is also different, with its reason and an open ending |
@@ -64,7 +64,7 @@ Teacher only.
 
 ### Item 3 (6 points)
 
-**Answer:** 4 green, 1 white; not always — Tuesday is white; "always" would need all 5 green; Peony is not right — one white bead is one time, not never.
+**Answer:** 4 green, 1 white; not always — Tuesday is white; "always" would need all 5 green; Peony is not right — not never: Wednesday's bead on string B is green ("never" needs every bead white).
 
 | Element | Points |
 |---|---|
@@ -73,9 +73,9 @@ Teacher only.
 | Points to Tuesday's white bead | 1 |
 | "Always" would need all 5 beads green | 1 |
 | Peony is not right about "never" | 1 |
-| Why: one bead is one time / we saw only Monday | 1 |
+| Points to Wednesday's green bead on string B | 1 |
 
-**Acceptable alternatives:** "five greens" for what always would need. **Common errors:** "Peony is right — he didn't lend it" (0 for the last two elements — one time taken as never, M8).
+**Acceptable alternatives:** "five greens" for what always would need. **Common errors:** "Peony is right — he didn't lend it" after looking only at Monday and Tuesday (0 for the last two elements — two white beads taken as never, M8).
 
 ### Item 4 (5 points)
 
@@ -157,16 +157,16 @@ Teacher only.
 - **Revised after feedback.** After the misconception answer, the adult says "Show me again" and reads the item's words again exactly. The child puts a cloud back on card 1 ("first guess stays"), adds the different card after 1–2, swaps the eye card on 6 for the question card ("we don't know if he can"), and retells with "because she got pebbles". Score on the better answer: 1 + 1 + 1 + 1 + 1 + 1 = **6**.
 
 **Item 3 (6 points)**
-- **Strong.** "Four green, one white. Not always — Tuesday." "All five green." "No — that's one day. We only saw Monday." Score: 1 + 1 + 1 + 1 + 1 + 1 = **6**.
-- **Partial.** "Four green, one white. Not always." Points to Friday. "Five." "Yes, he didn't lend it." Score: 1 + 1 + 0 + 1 + 0 + 0 = **3**.
-- **Misconception.** "Five beads — always!" "Five." "Yes, never." Score: 0 + 0 + 0 + 1 + 0 + 0 = **1**. The child counts all beads without colours and takes one day for "never" (M8).
-- **Revised after feedback.** After the misconception answer, the adult says "Show me again" and reads the item's words again exactly. The child sorts by colour: "Four green… one white. Not always — here." "Five green." "Only one day — not never." Score on the better answer: 1 + 1 + 1 + 1 + 1 + 1 = **6**.
+- **Strong.** "Four green, one white. Not always — Tuesday." "All five green." "No — he lent it here," touching Wednesday's green bead. Score: 1 + 1 + 1 + 1 + 1 + 1 = **6**.
+- **Partial.** "Four green, one white. Not always." Points to Friday. "Five." On string B, touching Monday: "Yes, he didn't lend it." Score: 1 + 1 + 0 + 1 + 0 + 0 = **3**.
+- **Misconception.** "Five beads — always!" "Five." "Yes, never." Score: 0 + 0 + 0 + 1 + 0 + 0 = **1**. The child counts all beads without colours and takes the first white beads for "never" (M8).
+- **Revised after feedback.** After the misconception answer, the adult says "Show me again" and reads the item's words again exactly. The child sorts by colour: "Four green… one white. Not always — here." "Five green." On string B: "White, white… green! Not never." Score on the better answer: 1 + 1 + 1 + 1 + 1 + 1 = **6**.
 
 ## Use of results
 
 | Pattern in a child's grid | Back to | Student_Activities routine |
 |---|---|---|
 | Items 1–2: details carried instead of the pattern; place taken as a cause | Lessons 25–26 | [Practice set Q4](../../Student_Activities/Practice_Sets.md) |
-| Items 3, 8: beads counted without colours or across places; one time as never | Lesson 27 | [Reteaching M8](../../Student_Activities/Reteaching.md) (Gemma the Goat) |
+| Items 3, 8: beads counted without colours or across places; some white beads taken as never | Lesson 27 | [Reteaching M8](../../Student_Activities/Reteaching.md) (Gemma the Goat) |
 | Items 4, 5, 7: endings finished, feelings kept, missing pages filled | Lessons 28–29 and 4 | [Reteaching M2](../../Student_Activities/Reteaching.md) and [M3](../../Student_Activities/Reteaching.md) |
 | Item 6: first guess replaced | Lessons 18 and 30 | [Reteaching M6](../../Student_Activities/Reteaching.md) (Sol the Sloth) |

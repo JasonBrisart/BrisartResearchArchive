@@ -8,7 +8,7 @@ The adult reads every item aloud twice; the child answers only on this sheet (Pa
 
 **How this quiz runs (for the adult).**
 - **Part A — the child's own sheet (items 1–4, 16 points), whole class, in the 15-minute quiz period after Lesson 20.** Each child sits behind a standing folder screen with this sheet and a pencil. Read each item aloud twice and wait; children circle or tick on their own sheet. Nobody answers aloud: if a child calls out, say "On your sheet, please" — nothing spoken is scored. Do not confirm, hint or rephrase. Timing: screens and names 1 minute · items 1–4 about 2½ minutes each · collect 2 minutes (about 13 minutes).
-- **Part B — conference table, one child at a time (item 5, 4 points, about 1 minute per child).** Taken during work time on the day of the quiz and the next school day, out of earshot of the others. Read the item twice; you may say "Tell me again" once and nothing else; write the child's words exactly in the box.
+- **Part B — conference table, one child at a time (item 5, 4 points).** One assessing adult takes each child alone, out of earshot of the others, in work time on the day of the quiz and the next school day. Budget about 2 minutes for the item and 1 minute to change over: 3 minutes a child, about 75 adult minutes for a class of 25 — two days of about 38 minutes. Read the item twice; you may say "Tell me again" once and nothing else; write the child's words exactly in the box.
 
 **Class rules for this quiz (the adult reads each one when its item comes):**
 - **Check words:** Match — every part of the guess or expectation is what the story showed. Not a match — one part or more is different from what the story showed. Can't tell yet — the story has not shown it yet. Check the shown parts first.
@@ -44,7 +44,7 @@ The adult reads every item aloud twice; the child answers only on this sheet (Pa
 
 **3.** Which page checks it? *(4 points)*
 
-**Adult reads (twice):** "Pepper thought two things. Card A: *Sol will say yes to building a castle.* Card B: *Sol will build a castle with me.* Page 1: Pepper asked, *Shall we build a castle?* Sol said, *Good idea!* Page 2: Sol dug a moat by himself until the whistle blew. For each card, circle the page that checks it and the mark."
+**Adult reads (twice):** "Pepper thought two things. Card A: *Sol will say yes to building a castle.* Card B: *Sol will build a castle with me.* Page 1: Pepper asked, *Shall we build a castle?* Sol said, *No — I'm busy with my moat.* Page 2: When his moat was full, Sol came over with his spade and built a castle with Pepper. For each card, circle the page that checks it and the mark."
 
 | Card | Page | Mark |
 |---|---|---|
@@ -55,7 +55,7 @@ The adult reads every item aloud twice; the child answers only on this sheet (Pa
 
 **4.** Three tries. *(6 points)*
 
-**Adult reads (twice):** "Pepper expected: *Sol will lend me his red bucket.* Try 1: Pepper asked, *Can I have your bucket?* Sol said, *I'm filling my moat with it.* Try 2: Pepper said, *You can use my spade if I use your bucket.* Sol said, *My spade is fine.* Try 3: Pepper said, *I'll fill your moat for you with it!* Sol said, *OK — fill it to the top!* and gave her the bucket." Then: "(a) Circle a mark for each try. (b) From try 1 to try 2, what changed? (c) Circle the words in try 1's response that try 3 answered. (d) Tick how many times the expectation is written on a try record."
+**Adult reads (twice):** "Pepper expected: *Sol will lend me his red bucket.* Try 1: Pepper asked, *Can I have your bucket?* Sol said, *I'm filling my moat with it.* Try 2: Pepper said, *You can use my spade if I use your bucket.* Sol said, *My spade is fine.* Try 3: Pepper said, *I'll fill your moat for you with it!* Sol said, *OK — fill it to the top!* and gave her the bucket." Then: "(a) Circle a mark for each try. (b) From try 1 to try 2, what changed? (c) Which words gave Pepper the clue for try 3? Circle them. (d) Tick how many times the expectation is written on a try record."
 
 | Try | Response | (a) Mark |
 |---|---|---|
@@ -65,7 +65,7 @@ The adult reads every item aloud twice; the child answers only on this sheet (Pa
 
 (b) the expectation · the try
 
-(c) Try 1's response: "I'm filling my moat with it."
+(c) "I'm filling my moat with it." · "Can I have your bucket?" · "My spade is fine."
 
 (d) ☐ once, at the top  ☐ again in every row
 

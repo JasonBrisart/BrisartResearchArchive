@@ -1,5 +1,40 @@
 # 06_Curriculum Changelog
 
+---
+
+## [1.1.2] - 2027-01-01 - First passing level and wider slow-track rebuild
+
+This is the second interim snapshot of the Brisart Research Archive TFL + SST curriculum. It is the first build with a level that passes independent editorial review: SST Grade 10. To pass, every one of its files scored at least 8.5/10, no major defect remained, and its difficulty and age-fit checks held. Many other levels on both slow tracks have been rebuilt from new plans or gone through another fix round. They are not yet marked as passing.
+
+The Brisart Difficulty Standard now ships at the top level of the package as a standalone document. Every rebuilt level is written and reviewed against it: a 0–100 score on five dimensions, following one straight line from Pre-K (about 2) to Field Stewardship (about 98), with quarters that climb inside each level and a final that is the most demanding paper of the year.
+
+The three source manuscripts are unchanged. The fast tracks, and the slow-track levels from College 1 upward that have not yet been rebuilt, still carry their earlier text. Some levels were still being fixed when this build was taken: TFL Grade 6, TFL College 2, SST Grade 4 and SST Grade 9. Their latest edits are included but have not yet been reviewed.
+
+### Added
+- `BRISART_DIFFICULTY_STANDARD.md` at the package root: the five dimensions and their anchors, the target line, level and quarter targets, fast-track spans, the pass rule, age fit and paper budgets.
+- TFL Slow, Kindergarten: Quarters 2 and 3, rebuilt (31 files each), plus the earlier Quarters 1 and 4.
+- TFL Slow, Doctoral Year 1 ("Specification Audit"): Quarters 1–4 written from the new plan (19 files each).
+- Year-end files (grade overview, final exam and key, six Student_Activities files) for TFL Grade 8, TFL Grade 12, TFL Master's Year 1 and SST Grade 5.
+- SST Slow, Grade 5: Quarters 1–4 rebuilt (31 files each).
+
+### Changed
+- Fix rounds finished and synced:
+  - TFL Grades 1, 2, 3, 4, 7, 10 and 11;
+  - SST Grades 1, 2 and 10.
+- SST Grade 1: characters renamed where they shared a name with a different SST Kindergarten character (Coco, Gus).
+- SST Grade 5: Marisol and Hattie renamed to Catalina and Elodie in the year-end files; the quarters are being brought into line.
+- Early-years assessment (Pre-K to Grade 2): every paper now states its one-to-one sittings, adult minutes and the days it takes for a full class.
+
+### Fixed
+- Assessment items that reused a case taught in a lesson, printout or homework, across the levels fixed this round.
+- Quizzes, tests and finals that could not be finished in their time, or that needed more reading or writing per point than the age band allows.
+- Finals that were easier than the Q4 test; quarters whose difficulty fell rather than climbed.
+- Keys that broke their own marking rules, gave too few points for a correct verdict with a correct reason, or disagreed with the lesson that taught the rule.
+- Invented characters who had the same name as a different person in another grade.
+- Pupil-read text above the reading level of the grade (SST Grade 3 printouts rewritten).
+
+---
+
 ## [1.1.1] - 2026-12-31 - Partial TFL and SST curriculum rebuild
 
 This release updates selected levels in the TFL and SST Slow tracks and standardizes teaching-guide navigation across all four tracks. Rebuilt content remains in review. The 18 bands across both Fast tracks retain their existing lessons and assessments.
@@ -32,6 +67,8 @@ The following Slow levels still contain original material and may retain unsuppo
 - **TFL:** Kindergarten (in progress), Grade 5, College 1, 3, and 4, Master’s 2, Doctoral 1–4, Postdoctoral, Faculty, and Field Stewardship.
 - **SST:** Grade 5 (in progress), Grades 7, 8, 11, and 12, College 1–4, Master’s 1–2, Doctoral 1–4, Postdoctoral, Faculty, and Field Stewardship.
 
+---
+
 ## [1.1.0] - 2026-12-30 - Initial SST curriculum release
 
 First release of the Simulation Synchronization Theory (SST) curriculum. This version applies to SST, not TFL.
@@ -39,6 +76,8 @@ First release of the Simulation Synchronization Theory (SST) curriculum. This ve
 ### Added
 
 - `SST_Curriculum_Fast` and `SST_Curriculum_Slow`: Published the initial SST teaching materials.
+
+---
 
 ## [1.0.0] - 2026-09-23 - Initial TFL curriculum release
 

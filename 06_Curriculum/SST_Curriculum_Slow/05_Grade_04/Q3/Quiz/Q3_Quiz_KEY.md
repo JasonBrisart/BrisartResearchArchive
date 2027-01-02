@@ -4,62 +4,59 @@
 
 Teacher only.
 
-The quiz is sat after Lesson 20, in its own short period. It covers Lessons 17–20. The Pinecrest Spring Picnic, Marnie, Omar and Mr Fitch appear nowhere else in Grade 4. Every rule an item needs is printed on the paper. Items may be read aloud on request; reading is not what is assessed.
+**Administration:** one paper per student, sat alone in its own 15-minute period after Lesson 20; it covers Lessons 17–20. Items may be read aloud on request; reading is not what is assessed. Reading load (counted by script, not counting the printed rules box): 305 words, 15.2 per point (limit 16). Expected writing (the model answers below, counted by script): 54 words, 2.70 per point (limit 3). The Pinecrest Spring Picnic, Marnie, Omar and Mr Fitch appear nowhere else in Grade 4. From this quarter the rules are printed once, in a box at the top, rather than beside each item; every item also asks for a reason or a judgement.
 
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) or classroom convention | What it assesses |
 |---|---|---|---|
-| 1 | 17 | Expectation labels (classroom convention); teacher background SST 2.1 | Telling a stated expectation from a hope, a reader's guess and a line said afterwards |
-| 2 | 18 | Same-question check (classroom practice); teacher background SST 2.2 | Deciding whether a card and a record answer the same question, with a reason |
-| 3 | 19 | Comparison rule (classroom convention); teacher background SST 2.3 | Classifying rows as match, mismatch or not enough information, including part-time records and vague cards |
-| 4 | 20 | Gap wording (classroom convention); teacher background SST Appendix B.1 (in words) | Stating a gap with the right direction and size |
+| 1 | 17 | Expectation labels (classroom convention); teacher background SST 2.1 | Four-label sort; why a line said afterwards cannot be compared |
+| 2 | 18 | Same-question check (classroom convention); teacher background SST 2.2 | Deciding whether a card and a record answer the same question; naming the record a different-question pair would need |
+| 3 | 19 | Comparison rule (classroom convention); teacher background SST 2.3 | Match / mismatch / not enough information, including a record that covers only part of the time and a card too vague to check |
+| 4 | 20 | Gap wording (classroom convention); teacher background SST Appendix B.1 (in words only) | Gaps in words with the direction measured from the expected number; judging a reversed gap |
 
 ## Marking rules
 
-- Score each element separately. A wrong label can sit beside a sound reason, and the reverse.
+- Score each element in the tables separately. A wrong label can sit beside a correct reason, and the reverse.
 - Answers in the student's own words earn the point when they state what the element names. Spelling and handwriting are not scored.
-- Item 4 has no error carried forward from item 3: both gaps can be worked from the numbers printed in item 4.
-- One supported reattempt per item is allowed: the teacher may say "Read the rule printed above the item again", with no hint at the answer. Score the better attempt.
-- No point depends on whether a card came true, on any view of Marnie, Omar or Mr Fitch, or on agreeing with anything. A well-argued answer that differs from this key and fits the printed rule and the story's words earns full marks for that element.
+- Item 3 uses the comparison rule exactly as printed; a row whose record covers only part of the time is *not enough information* in every key and rubric of the year.
+- Item 4: a gap earns its direction point only for the words "more than expected" or "fewer than expected" used the right way round (start at the expected number: is the recorded number more or fewer?); it earns its number point for the right difference. A gap written with a plus or minus sign earns the number point only.
+- One supported reattempt per item is allowed: the teacher may say "Read the rule in the box again", with no hint at the answer. Score the better attempt.
+- No point depends on whether an expectation came true, on any view of Marnie or Omar, or on what the student would have expected. A well-argued answer that differs from this key and fits the printed rule and the story earns full marks for that element.
 
 ## Item-by-item key
 
 ### Item 1 (5 points)
 
-**Answer:** (a) hope or wish · (b) stated expectation · (c) reader's guess · (d) stated expectation · (e) said afterwards.
+**Model answer:** hope or wish, stated expectation, reader's guess, said afterwards; (e) said after she knew
 
 | Element | Points |
 |---|---|
 | (a) hope or wish | 1 |
 | (b) stated expectation | 1 |
 | (c) reader's guess | 1 |
-| (d) stated expectation | 1 |
-| (e) said afterwards | 1 |
+| (d) said afterwards | 1 |
+| (e) it was said after the stall closed, when the number was already known, so it cannot be checked against what happened | 1 |
 
-**Acceptable alternatives:** "hope" or "wish" alone for (a); "expectation" or "stated" for (b) and (d); "guess" for (c); "afterwards" or "after" for (e). **Common errors:** (c) labelled stated expectation ("Omar expected a queue") — the narrator says it, not Omar (Lesson 17, Discussion 1); (e) labelled stated expectation because it begins "I knew" — it was said at 4:30, after the stall closed (Lesson 17 Non-example).
+**Acceptable alternatives:** (e) "It's not an expectation — she said it at 4:30 after they had painted 14." **Common errors:** (d) marked stated expectation because "they are Marnie's own words" (Lesson 17: who and *when*); (c) marked stated expectation (the narrator's guess, not Omar's words).
 
-### Item 2 (6 points)
+### Item 2 (5 points)
 
-**Answer:**
-- (a) **different** — the card is about the *red paint*; the record is about the *water pot*.
-- (b) **same** — both are about how many faces were painted.
-- (c) **different** — the card is about Mr Fitch *asking for a tiger face*; the record is about him *waving*.
+**Model answer:** different — paint, not pot; same — tiger face; (c) when the red paint ran out
 
 | Element | Points |
 |---|---|
 | (a) different | 1 |
-| (a) reason: red paint vs water (or "a different thing ran out") | 1 |
+| (a) reason: the card asks when the red paint runs out; the record answers when the water pot ran dry | 1 |
 | (b) same | 1 |
-| (b) reason: both about the number of faces painted | 1 |
-| (c) different | 1 |
-| (c) reason: asking for a face vs waving (a different action) | 1 |
+| (b) reason: the card and the record both answer "Did Mr Fitch ask for a tiger face?" | 1 |
+| (c) a record of when the red paint ran out (or how much red paint was left at 3:00) | 1 |
 
-**Acceptable alternatives:** reasons written as the two questions ("The card asks when the red paint runs out; the record says when the water ran out"). For (c), "the record doesn't say whether he asked for a face" earns the reason point. **Common errors:** (a) marked same because "both ran out before 3:00" — the same *time* is not the same *question* (Lesson 18, Pair 3); (b) marked different because 20 and 14 are different — different answers to the same question (Lesson 18, Discussion 1): 0 for the label, and the reason point only if it says what both are about.
+**Acceptable alternatives:** (a) "the water pot is not the red paint". (c) "a note of the time the red paint was used up". **Common errors:** (a) "same, because both are about running out" (the same kind of event, but a different thing: Lesson 18, same place but different count); (c) "a better card" (the question is what *record* would answer the card).
 
 ### Item 3 (5 points)
 
-**Answer:** (a) mismatch · (b) not enough information · (c) match · (d) not enough information · (e) match.
+**Model answer:** mismatch, not enough information, match, not enough information; (e) no count after 3:00
 
 | Element | Points |
 |---|---|
@@ -67,47 +64,46 @@ The quiz is sat after Lesson 20, in its own short period. It covers Lessons 17�
 | (b) not enough information | 1 |
 | (c) match | 1 |
 | (d) not enough information | 1 |
-| (e) match | 1 |
+| (e) the tally covers only 2:00–3:00; after 3:00 nothing was recorded, so the whole time the card is about was not recorded | 1 |
 
-**Acceptable alternatives:** none for the labels. A student who adds reasons ((b) "the sheet was lost after 3:00 and more children could have asked"; (d) "too vague") has reasoned well; no extra points. **Common errors:** (b) labelled mismatch because 6 is not 10 — the tally stops at 3:00 and the stall ran until 4:00, so the missing hour could change the answer (Lesson 19 Key idea, the checking question); (d) labelled match because 14 faces "is great" — the card does not say what "great" would be (Lesson 19, Discussion 1).
+**Acceptable alternatives:** (e) "The sheet tore at 3:00, so we don't know how many asked after that." **Common errors:** (b) marked mismatch because "6 is not 10" (the missing hour could hold 4 more — Lesson 19, a record that covers part of the time); (d) marked match because "14 faces is going great" (the card is too vague to check).
 
-### Item 4 (4 points)
+### Item 4 (5 points)
 
-**Answer:** (a) **fewer than expected by 6** (20 expected, 14 recorded) · (b) **more than expected by 3** (8 expected, 11 recorded).
+**Model answer:** fewer than expected by 6; more than expected by 3; (c) wrong direction
 
 | Element | Points |
 |---|---|
-| (a) direction: fewer than expected | 1 |
-| (a) size: 6 | 1 |
-| (b) direction: more than expected | 1 |
-| (b) size: 3 | 1 |
+| (a) fewer than expected | 1 |
+| (a) by 6 | 1 |
+| (b) more than expected | 1 |
+| (b) by 3 | 1 |
+| (c) judges "6 more" wrong: the number is right but the direction is reversed — the record (14) is fewer than expected (20) | 1 |
 
-**Acceptable alternatives:** "6 fewer than expected"; "3 more than expected". **Common errors:** (a) "more than expected by 6" — direction taken from the bigger number on the page (Lesson 20 Non-example): 0 for direction, 1 for size; "−6" or "+3" — signs are not used (the rule is printed): award the size point only, and the direction point if the words "fewer"/"more" also appear.
+**Acceptable alternatives:** (c) "He has the 6 right but it's 6 fewer, not more." **Common errors:** (a) "6 more" (the gap pointed from the bigger number on the page — Lesson 20 Non-example); (c) "right, because 20 and 14 are 6 apart" (ignores the direction: 0).
 
 ## Illustrative responses
 
 *Illustrative, not real student work.*
 
-**Item 2 (6 points)**
-
-- **Strong** — (a) different: "the card is about red paint, the record is about water"; (b) same: "both say how many faces"; (c) different: "waving isn't asking for a tiger face". Elements: 1 + 1 + 1 + 1 + 1 + 1. **6/6.**
-- **Partial** — (a) different: "it's water"; (b) same: "both are faces"; (c) different: (no reason). Elements: 1 + 1 + 1 + 1 + 1 + 0. **5/6.** ("It's water" names what is different about the record, so the (a) reason point is earned.)
-- **Misconception** — (a) same: "both ran out before 3"; (b) different: "20 is not 14"; (c) different: "he only waved". Elements: (a) 0 + 0 (the reason is about time, not what ran out) + (b) 0 + 0 (gives different answers, not a different question) + (c) 1 + 1. **2/6.**
-- **Revised after feedback** — first answer as the misconception response. On the reattempt the student turns each card into a question and changes (a) to different, "red paint, not water", and (b) to same, "both are how many faces". Elements: 1 + 1 + 1 + 1 + 1 + 1. **6/6.**
-
 **Item 3 (5 points)**
 
-- **Strong** — (a) mismatch · (b) not enough information · (c) match · (d) not enough information · (e) match. Elements: 1 + 1 + 1 + 1 + 1. **5/5.**
-- **Partial** — (a) mismatch · (b) mismatch · (c) match · (d) not enough information · (e) match. Elements: 1 + 0 + 1 + 1 + 1. **4/5.**
-- **Misconception** — (a) mismatch · (b) mismatch · (c) match · (d) match · (e) match. Elements: 1 + 0 + 1 + 0 + 1. **3/5.** (Reads every row with a number as checked: the part-time tally and the vague card.)
-- **Revised after feedback** — first answer as the misconception response. On the reattempt the student rereads the rule and changes (d) to not enough information ("doesn't say what great is") but keeps (b) as mismatch. Elements: 1 + 0 + 1 + 1 + 1. **4/5.**
+- **Strong** — mismatch · not enough information · match · not enough information · (e) "The tally stopped at 3:00, so the rest of the afternoon wasn't recorded." Elements: 1 + 1 + 1 + 1 + 1. **5/5.**
+- **Partial** — mismatch · mismatch · match · not enough information · (e) "Only 6 asked, not 10." Elements: 1 + 0 + 1 + 1 + 0 (the reason ignores the missing time). **3/5.**
+- **Misconception** — mismatch · mismatch · match · match · (e) "6 is fewer than 10 so it's a mismatch." Elements: 1 + 0 + 1 + 0 ("go great" is too vague to check) + 0. **2/5.**
+- **Revised after feedback** — first answer as the misconception response. On the reattempt ("Read the third line of the comparison rule again") the student changes (b) and (d) to not enough information and writes (e) "Nobody counted after 3:00." Elements: 1 + 1 + 1 + 1 + 1. **5/5.**
+
+**Item 2 (5 points)**
+
+- **Strong** — (a) different, "the card is about red paint, the record is about the water pot"; (b) same, "both about Mr Fitch asking for a tiger face"; (c) "what time the red paint ran out". Elements: 1 + 1 + 1 + 1 + 1. **5/5.**
+- **Partial** — (a) different, "not the same"; (b) same, "he asked for it"; (c) "when the paint ran out". Elements: 1 + 0 (no reason) + 1 + 1 + 1. **4/5.**
+- **Misconception** — (a) same, "both things ran out"; (b) different, "he said please"; (c) (blank). Elements: 0 + 0 + 0 + 0 + 0. **0/5.**
+- **Revised after feedback** — on the reattempt ("Turn each card into a question first") the student writes (a) different, "When will the red paint run out? — the record is about water"; (b) same, "Did he ask for a tiger face? — yes, the record answers it"; (c) "when the red paint was used up". Elements: 1 + 1 + 1 + 1 + 1. **5/5.**
 
 ## Use of results
 
-- Item 1 (c) or (e) wrong → Lesson 17 Non-example and Discussion 1–2; the three-question strip (Who? When? What kind of words?).
-- Item 2 a same-time or same-number pair marked same → Lesson 18 Opening Problem (the cake stall) and Student_Activities Reteaching routine M7 ("Same question? Which way?", weather-station helper Pia).
-- Item 2 (b) marked different → Lesson 18 Discussion 1 (different answers, same question).
-- Item 3 (b) wrong → the checking question in Lesson 19's Key idea ("could what happened in the missing time change the answer?"); it is practised in full in Lesson 21, so give these students the Lesson 21 timeline support.
-- Item 3 (d) wrong → Lesson 19 Discussion 1 and the Lesson 19 extension (rewriting a vague card with an exact number).
-- Item 4 direction wrong → Lesson 20 two-colour number line support; Reteaching routine M7 (Pia: 3 rainy days expected, 5 recorded).
-- Students secure on all four items → the Quarter 3 task in Student_Activities Extension (the allotment-stall table).
+- Item 1 (d) marked stated expectation, or (e) blank → Lesson 17 Worked example (said afterwards) and the who/when/what-kind questions; Reteaching routine M9 ("Whose words, and when?").
+- Item 2 (a) marked same → Lesson 18 Discussion and the two-step method; Reteaching routine M7 ("Same question? Which way?", Pia's weather records).
+- Item 3 (b) or (d) marked mismatch or match → Lesson 19 four-step ladder and the third line of the rule.
+- Item 4 direction reversed, or (c) accepted → Lesson 20 Non-example and the two-colour number line (start at the expected counter); Reteaching routine M7.
+- Students secure on all four items → the Q3 Extension task (the allotment stall: two fair conclusions). Before the test, all students use the Q3 practice set (Elmwood Fun Run).

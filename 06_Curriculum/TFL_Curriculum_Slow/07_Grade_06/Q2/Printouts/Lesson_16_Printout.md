@@ -44,7 +44,7 @@ Five questions for any system: **cycle length · stated by · update rate · one
 | Stated by | |
 | Update rate | ______ frames per second |
 | One event | a jump lasting 5 s |
-| Cycles in that event | 4 × ______ = ______ frames |
+| Cycles in that event | 5 × ______ = ______ frames |
 
 A player says the jump lasted one frame because each frame is 1/30 s. Which Lesson 12 error is that? ______________________
 

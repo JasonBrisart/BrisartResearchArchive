@@ -23,7 +23,7 @@ Three things make today harder than Grade 1:
 2. **No "nearly".** A guess with one matching part is not "nearly a match" and is not marked as a match. We mark it not a match and name the part.
 3. **A record of days.** Over five days, each day gets its own mark; then we count: "Pip's guess matched on 2 of 5 days." The count describes the record; it does not make Pip a good or bad guesser.
 
-Teacher background. SST describes the moment expected and observed come apart: "When the observed emotional feedback deviates from the predicted simulation, an affective prediction error is generated." (SST 2.3). Our not-a-match mark is not that signal: it is a record about a puppet story, made part by part on paper. Children are not told about SST.
+Teacher background. SST describes the moment expected and observed come apart: "When the observed emotional feedback deviates from the predicted simulation, an affective prediction error is generated." (SST 2.3). Our not-a-match mark is not that signal: it is a record about a puppet story, made part by part on paper.
 
 **Classroom convention, not from the manuscript (C5 check words):** *Match. Not a match. Can't tell yet.* Today uses the first two with the every-part rule; Lesson 14 adds can't tell yet for parts not yet shown.
 

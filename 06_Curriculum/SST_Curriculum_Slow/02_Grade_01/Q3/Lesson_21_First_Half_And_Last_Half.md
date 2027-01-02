@@ -134,7 +134,7 @@ Closing sentence: "We cut the tries into two equal halves, count the matches in 
 
 ## Homework notes
 
-"Coco the Koala's Six Days". Coco guesses each day, "The keeper will bring eucalyptus leaves at noon." Marks for days 1–6: not a match, match, not a match, match, match, match.
+"Gumnut the Koala's Six Days". Gumnut guesses each day, "The keeper will bring eucalyptus leaves at noon." Marks for days 1–6: not a match, match, not a match, match, match, match.
 - Task 1 (2 points): first half (days 1–3) 1 match (1); last half (days 4–6) 3 matches (1).
 - Task 2 (1 point): circles the last half.
-- Task 3 (2 points): chooses "In the last three days, more of Coco's guesses matched. The story does not tell us about next week." (2). "Coco will always be right now" scores 0. Error carried forward: a child who miscounts in Task 1 but circles the half that has more matches by their own counts gets Task 2.
+- Task 3 (2 points): chooses "In the last three days, more of Gumnut's guesses matched. The story does not tell us about next week." (2). "Gumnut will always be right now" scores 0. Error carried forward: a child who miscounts in Task 1 but circles the half that has more matches by their own counts gets Task 2.

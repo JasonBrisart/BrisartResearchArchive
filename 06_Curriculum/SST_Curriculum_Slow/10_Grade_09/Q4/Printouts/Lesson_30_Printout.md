@@ -21,7 +21,7 @@ A **bounded verdict** is a short judgement on an SST claim that states what it p
 | 1. Proposes | What exactly does the claim say? | The section itself, quoted |
 | 2. Formal model adds | Is there a formal counterpart in Appendix B? | B.1–B.5 |
 | 3. Evidence reported | What does the manuscript say about testing? | 5.0, 5.1, 5.5, Appendix C |
-| 4. Would count against | What record or observation would tell against it? | Contrary records, discriminating observations |
+| 4. Would count against | What record or observation would tell against it? If a record is supplied: is the claim's condition met, what do the numbers show, and is the record contrary, compatible or indeterminate? | Contrary records, discriminating observations; the supplied record |
 | 5. Where it stops | What can no record show; which numbers are ours; whom it is about | 5.2–5.6, B.3, our conventions |
 
 A verdict is marked on these five parts, never on whether it favours SST.
@@ -73,5 +73,5 @@ ____________________________________________________________
 ## Exit ticket
 
 1. The five parts of a bounded verdict: ______________________________
-2. Which part is missing? *‘SST 4.1 proposes that steady affirming feedback reduces variability in self-concept; B.2 has no symbol for self-concept variability; the manuscript reports no result for it (Appendix C.5 proposes a design only); and this concerns the text only.’* ______________
+2. Which part is missing? *‘SST 4.6 proposes that group-based identities become entrenched when in-group feedback loops reinforce shared simulations and suppress divergence; Appendix B has no symbol for a group or for entrenchment; the manuscript reports no result for it (Appendix C proposes designs only); and this concerns the text only.’* ______________
 3. True or false: a verdict that SST's claim is weak cannot earn full marks. ______

@@ -1,6 +1,6 @@
 # Lesson 32 Homework — The Bookmark and the Mole Books
 
-**Grade 2** · Trying Again · **Quarter 4** · **10 minutes** · **5 points**
+**Grade 2** · Trying Again · **Quarter 4** · **about 10 minutes** · **5 points**
 
 Name: ______  Date: ______
 

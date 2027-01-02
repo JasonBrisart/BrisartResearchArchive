@@ -3,6 +3,8 @@
 
 Teacher only.
 
+**Administration.** Its own period after Lesson 8: 46 points in 45 minutes (about a minute a point). Counted by script: the paper has 862 words to read outside the printed rules box (18.7 per point; the limit for Grades 6–8 is 30), and the model answers below total 302 words (6.6 per point; the limit is 7).
+
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) or classroom convention | What it assesses |
@@ -30,7 +32,7 @@ Teacher only.
 
 ### Item 1 (4 points)
 
-Answer: (a) B. D is Core 2.5's sentence about the threshold: it says a threshold decides carrying forward, but the course's persistence rule is the sentence that names what persistence depends on, E(t). (b) Any two: it gives no value for the threshold (how much E(t) is enough); it does not say how many windows a simulation lasts; it does not say what Sim(t) predicts; it does not say whether Sim(t) is right; it says nothing about how F(t) is formed.
+**Model answer.** (a) B. D is about the threshold, not about what persistence depends on. (b) It gives no threshold value; it does not say whether Sim(t) is right.
 
 | Element | Points |
 |---|---|
@@ -44,7 +46,7 @@ Common errors: choosing A (Core 2.3's sentence about E(t)'s role, not the rule);
 
 ### Item 2 (3 points)
 
-Answer: (a) Whether affect is part of what is integrated into the current state: the table row lists affect among what is integrated; Core 2.5 says affective state is not in the integration relation. (b) Core 2.5: `F(t) = Integration[Input(t), Minfo(t), Sim(t)]`, with E(t) only in the persistence rule. (c) Core 2.3 ("does not contribute representational content to the integrated state") and the first Core 2.1 table ("Persistence control only — not an integration input") agree with Core 2.5; the row is one illustrative description against three explicit statements.
+**Model answer.** (a) Whether affect is part of what is integrated. (b) Core 2.5's `F(t) = Integration[Input(t), Minfo(t), Sim(t)]`. (c) Core 2.3: E(t) "does not contribute representational content to the integrated state".
 
 | Element | Points |
 |---|---|
@@ -52,12 +54,14 @@ Answer: (a) Whether affect is part of what is integrated into the current state:
 | (b) follows Core 2.5's relation (affect not an input) | 1 |
 | (c) a reason from the Core: Core 2.3, or the first Core 2.1 table, or Core 2.5 calling it "deliberately absent" | 1 |
 
+Teacher note: Core 2.3 and the first Core 2.1 table ("Persistence control only — not an integration input") both agree with Core 2.5; the second table's row is one illustrative description against three explicit statements. Any of these earns (c).
+
 Acceptable alternatives: (c) "the course follows the declared relation and reports the tension" with a section earns the point. A student who argues for the table row earns (c) only if the argument quotes it accurately and still states (b) correctly.
 Common errors: (a) "they disagree about E(t) and persistence" (they agree on that); (b) "both", without choosing.
 
 ### Item 3 (5 points)
 
-Answer: coded 9, 8, 6, 5. At θ = 6: carried out of windows 1, 2 and 3 (9, 8, 6 at or above 6); window 4 (5) active, not carried. **Run = 4 windows; 4 × 0.2 = 0.8 s.** Conventions: the coding card / 0–10 scale, θ = 6, 200 ms per window — each a classroom convention, not a manuscript value.
+**Model answer.** 9, 8, 6, 5: carried from windows 1–3; run 4 windows = 0.8 s. The coding card, θ = 6 and 200 ms are classroom conventions.
 
 | Element | Points |
 |---|---|
@@ -72,15 +76,7 @@ Common errors: using θ = 5 instead of the stated 6 (then all four windows carry
 
 ### Item 4 (6 points)
 
-Answer:
-
-| θ | E(t) while active | Run |
-|---|---|---|
-| 3 | 10, 8, 6, 4, 2 | 5 |
-| 5 | 10, 8, 6, 4 | 4 |
-| 7 | 10, 8, 6 | 3 |
-
-Pattern: as θ rises, the run gets shorter (5 → 4 → 3). Reason: a simulation is carried only from a window whose E(t) is at or above θ; a higher θ makes that test harder in every window, so the first failing window comes sooner (or at the same window). Raising θ never lengthens a run.
+**Model answer.** θ = 3: 10, 8, 6, 4, 2, run 5. θ = 5: 10, 8, 6, 4, run 4. θ = 7: 10, 8, 6, run 3. Higher θ, shorter run: each window's test gets harder, so raising θ never lengthens a run.
 
 | Element | Points |
 |---|---|
@@ -96,7 +92,7 @@ Common errors: θ = 3 run 4 (stopping at E = 4 because "4 is close to 3"); M2 ("
 
 ### Item 5 (6 points)
 
-Answer: (a) 8, 6, 9, 7, 5, 3 → carried out of windows 1–5; window 6 (E = 3) active, not carried → **run 6**. (b) 8, 6, 4 → **run 3**. (c) In window 3 the record states 9, so the stated value is used and the fading rate is not applied in that window; fading starts again from window 4.
+**Model answer.** (a) 8, 6, 9, 7, 5, 3: run 6. (b) 8, 6, 4: run 3. (c) Window 3 uses the stated 9, with no fading step; fading restarts in window 4.
 
 | Element | Points |
 |---|---|
@@ -112,7 +108,7 @@ Common errors: fading through window 3 (8, 6, 4 in part (a)) — Lesson 4 / Less
 
 ### Item 6 (6 points)
 
-Answer: (a) 7, 4 → run 2, **decayed**: E(2) = 4 is below θ, reached by a fading step of 3. (b) 9, 6, then stated 2 → run 3, **released**: recorded fall 6 → 2 = 4, larger than the fading rate 3, below θ. (c) 8, 5 → run 2, **replaced**: E(2) = 5 is at or above θ, and a different `Sim(t)` is active in window 3.
+**Model answer.** (a) 7, 4: run 2, decayed (a fading step). (b) 9, 6, then 2: run 3, released (a fall of 4, more than 3). (c) 8, 5: run 2, replaced (E(2) = 5 is at θ; a new Sim(t) in window 3).
 
 | Element | Points |
 |---|---|
@@ -128,7 +124,7 @@ Common errors: (c) as decayed because "5 is low" ("at or above"); (b) as decayed
 
 ### Item 7 (5 points)
 
-Answer: (a) Day A: 10, 5, 0 → **run 3**. Day B: 7, 2 → **run 2**. (b) Not fair: ambiguity also differs — the current lines were hard to read on Day A and clearly visible on Day B. Core 4.1's Persistence bullet states its prediction "while ambiguity is held constant". (c) Two records of the same simulation with the same water conditions (both choppy or both calm), the same θ and fading rate, no recorded windows (or the same ones), and only E(1) different.
+**Model answer.** (a) Day A 10, 5, 0: run 3. Day B 7, 2: run 2. (b) Not fair: ambiguity differs (choppy against clear), breaking "while ambiguity is held constant". (c) Same simulation and water, same θ and rate; only E(1) differs.
 
 | Element | Points |
 |---|---|
@@ -143,7 +139,7 @@ Common errors: "fair, because the only number that changes is E(1)" (Lesson 6 no
 
 ### Item 8 (4 points)
 
-Answer: (a) e.g. *Ama keeps encouraging a nervous paddler until they are ready.* (b) e.g. *The drizzle went on all week and kept the campsite muddy.* (c) is technical: the thing that lasts is a `Sim(t)`, and it is counted in windows (3, at a stated θ). The course never uses its technical term about a person: it describes a simulation across windows in a "short-timescale" framework (Core 5.4), not anyone's character.
+**Model answer.** (a) Ama keeps encouraging a nervous paddler until they are ready. (b) The drizzle went on all week. (c) Technical: a Sim(t) counted in windows. The course never uses its term for a person's character.
 
 | Element | Points |
 |---|---|
@@ -157,7 +153,7 @@ Common errors: rewriting (c) too; treating (a) as technical because a person "ke
 
 ### Item 9 (7 points)
 
-Answer: (a) 9, 10 (stated), 8, 6, 4 → carried out of windows 1–4 (E(4) = 6 is at θ); window 5 (E = 4) active, not carried → **run 5**; 5 × 0.2 = **1.0 s** (200 ms per window, a classroom convention, not a manuscript value). (b) Line 1: window 2 faded (9 − 2 = 7) although the record states 10 — breaks the reinforced-window rule (C4); fix: 9, 10, 8, 6, 4. Line 3: run counted as carries — even on the ranger's own column, window 3 is active, so the run would have been 3 — breaks the run-counting rule (C3); fix: count active windows. With both fixed, lines 2 and 3 change: carried out of windows 1–4; run 5; 1.0 s.
+**Model answer.** (a) 9, 10, 8, 6, 4: run 5 = 1.0 s (200 ms convention). (b) Line 1 faded the reinforced window: use the stated 10. Line 3 counted carries: count active windows. Lines 2–3 then change: run 5, 1.0 s.
 
 | Element | Points |
 |---|---|

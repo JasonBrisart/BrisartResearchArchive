@@ -3,7 +3,7 @@
 
 Name: ______  Date: ______
 
-Perry looks after the thermometer in his classroom at Fernhill Primary. Lou, a fictional pupil, wrote this trace of Perry's first twenty minutes of the morning.
+Perry looks after the class thermometer at Fernhill Primary. Lou, a fictional pupil, wrote this trace of Perry's first twenty minutes.
 
 | Moment | Handed on | Notices | Remembers | Expects next | Right now |
 |---|---|---|---|---|---|
@@ -11,7 +11,7 @@ Perry looks after the thermometer in his classroom at Fernhill Primary. Lou, a f
 | 2 | the window is open | at 9:10 the thermometer reads 9 °C | ? (the story does not say) | it will keep dropping, down to 5 °C | Down to 9 °C with the window open — it'll get to 5 °C. |
 | 3 | the radiator | the window is shut, the radiator clicks on, and at 9:20 the thermometer reads 14 °C | the radiator warms the room fast | it will be warmer still by playtime | Window shut, radiator on, 14 °C — warmer still by playtime. |
 
-Our class rule: a wrong expectation is about the story (the next row shows it did not happen); a broken row is about the trace (its Handed on fails the link test).
+Our class rule: a wrong expectation is about the story. The next row shows it did not happen. A broken row is about the trace. Its Handed on fails the link test.
 
 ## Task 1 (2 points)
 

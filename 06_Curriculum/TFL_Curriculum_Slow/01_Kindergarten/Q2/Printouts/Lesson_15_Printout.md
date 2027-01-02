@@ -1,210 +1,72 @@
-# Lesson 15 Student Printout — Same Room, Different Guesses
+# Lesson 15 Printout — Same Clue, Different Guesses
 
-**Kindergarten** · Noticing and Remembering · **Quarter 2**
+**Kindergarten** · Noticing and Remembering · **Quarter 2** · **20 minutes**
 
-Name: ______________________________    Date: ______________________
+Child: ______  Adult: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## For the adult
 
----
+1. Print two frame strips: **"___ remembers ___, so ___ guesses ___."** (classroom convention). Lay the noticed card in the middle, where both puppets can "touch" it, and one strip beside each puppet.
+2. Cut out the rustle set (Show), the thud set (Practice), one squeak set per pair (On your own) and the crunch set (Exit ticket).
+3. **The swap** (classroom device): move one puppet's remember card to the other puppet's strip and ask what that puppet would guess now. Only the remembering moves.
+4. You say every sentence; children place cards, point and finish frames.
 
-## Today's question
+## Opening problem (Gather)
 
-**Same Room, Different Guesses: children explain why the same input gives different guesses?**
+Rustle the paper bag behind the curtain. "Pip and Molly both heard that. Listen to what they say."
 
-## What I think before the lesson
+## Key idea (say it)
 
-Answer this **before** your teacher explains anything.
+Same noticing, different remembering, different guesses. Swap the remembering and the guess changes too. Neither puppet is silly.
 
-My first answer to today's question:
+## Worked example (Show): the rustle
 
-____________________________________________________________
+| Card | Pip | Molly |
+|---|---|---|
+| Noticed (shared) | the curtain with wavy rustle lines | the same card |
+| Remember | last time: the window open, the wind blowing the curtain | a story picture: Tibbles the cat hiding behind a curtain |
+| Guess | the wind blowing the curtain | Tibbles jumping out |
+| After the swap | Pip with Molly's card → Tibbles | — |
 
-____________________________________________________________
+Reveal: the adult's hand shaking a paper bag. Not the wind, not Tibbles; neither puppet silly.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+Non-example: Pip peeks and says "It's a paper bag!" — not the same clue (he saw more), and not a guess.
 
-Why:
+## Practice (Play, whole group): the thud
 
-____________________________________________________________
+| Card | Pip | Molly |
+|---|---|---|
+| Noticed (shared) | the puppet-house roof with a "thud" star | the same card |
+| Remember | acorns falling on the roof in autumn | a ball bouncing on the roof at playtime |
+| Guess | an acorn rolling off the roof | a ball bouncing down |
+| After the swap | — | Molly with Pip's card → an acorn |
 
-## Words I need today
+Frame: "Pip remembers acorns fall on the roof, so Pip guesses an acorn will roll off."
 
-**notice** — what I see, hear, or feel right now.
+## On your own (Play, pairs): the squeak
 
-My own example: ____________________________________________________________
+Cards (mixed, one set per pair): noticed — the toy cupboard with "squeak" lines · remember — Pip's squeaky rubber mouse inside the toy cupboard · remember — the toy cupboard door swinging open and squeaking · guess — the rubber mouse · guess — the cupboard door swinging open.
 
-**remember** — what comes back from before.
+Say once: "Pip remembers his squeaky rubber mouse lives in the toy cupboard. Molly remembers the toy cupboard door squeaks when it swings open."
 
-My own example: ____________________________________________________________
+| Puppet | Remember card | Guess card |
+|---|---|---|
+| Pip | rubber mouse in the cupboard | the rubber mouse will be there |
+| Molly | cupboard door squeaks | the door will swing open |
+| Swap: Pip with Molly's remembering | — | the door will swing open |
 
+## Exit ticket (adult asks; every child points at the same moment)
 
-## Follow-along notes
+Scrunch a paper bag under the table. Crunch card in view. Pip: "I remember a cracker fell under the table at snack time, so I guess we'll find a cracker." Molly: "I remember dry leaves blew in through the door, so I guess we'll find leaves."
 
-Last lesson ended on this sentence: "Guesses come out of remembering."
+1. "Point to what makes their guesses different." (Crunch card on the left; the two remember cards together on the right.) Answer: the remember cards.
+2. "If Pip remembered the leaves, what would Pip guess?" (Leaves card on the left, cracker card on the right.) Answer: leaves.
 
-Today's idea, in my teacher's words:
+## Adult notes
 
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Two children see the same shape and guess differently.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: The difference traces to different remembered objects.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Two children guessing differently for no traceable reason.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Pairs compare their frames and find one differing pair.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
-
-## Exit ticket
-
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Noticing means anything I can think of" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Your noticing was the same. Your remembering was different."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name something noticed right now and something remembered
-- [ ] Complete 'I remember ___ so I guess ___' with a connected pair
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Kindergarten | Lesson 15 | Student Printout
+| Child or pair | Task | Cards placed / pointed to / said |
+|---|---|---|
+| | | |
+| | | |
+| | | |
+| | | |

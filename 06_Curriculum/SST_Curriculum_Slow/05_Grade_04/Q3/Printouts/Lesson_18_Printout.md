@@ -6,10 +6,10 @@ Name: ______  Date: ______
 
 ## Opening problem
 
-> Felix's card: "Four people will stop at the photo wall every half hour."
+> Luca's card: "Four people will stop at the photo wall every half hour."
 > Record: "From 10:30 to 11:00, 9 people stopped at the cake stall next to the photo wall."
 
-Did more people come than Felix expected? ______________________
+Did more people come than Luca expected? ______________________
 
 ## Key idea
 
@@ -21,13 +21,13 @@ Two steps:
 
 ## Worked example
 
-**Pair 1.** Rosa's card: "We'll give out 30 copies at the fair." Record: "24 copies given out."
+**Pair 1.** Yasmin's card: "We'll give out 30 copies at the fair." Record: "24 copies given out."
 
 | The card asks | The record answers | Same or different? |
 |---|---|---|
 | How many copies will be given out at the Fair? | How many copies were given out at the Fair? | **Same** |
 
-**Pair 2.** Rosa's card: "We'll give out 30 copies at the fair." Record: "The 'Read the Post' badges sold out by noon."
+**Pair 2.** Yasmin's card: "We'll give out 30 copies at the fair." Record: "The 'Read the Post' badges sold out by noon."
 
 | The card asks | The record answers | Same or different? |
 |---|---|---|
@@ -35,11 +35,11 @@ Two steps:
 
 Record we would need: the number of copies given out.
 
-**Not right:** "Rosa expected 30 copies, and the badges sold out by noon, so the Fair went better than she expected." Badges are not copies. And no record says "better".
+**Not right:** "Yasmin expected 30 copies, and the badges sold out by noon, so the Fair went better than she expected." Badges are not copies. And no record says "better".
 
 ## Practice
 
-**Pair 3.** Felix's card: "Four people will stop at the photo wall every half hour." Record: "From 10:30 to 11:00, 9 people stopped at the cake stall next to the photo wall."
+**Pair 3.** Luca's card: "Four people will stop at the photo wall every half hour." Record: "From 10:30 to 11:00, 9 people stopped at the cake stall next to the photo wall."
 
 **Pair 4.** The second half of Theo's card: Ms Varga will "say it's funny". Record: "At 10:20 Ms Varga said, 'Very clear writing, Theo.'"
 
@@ -54,7 +54,7 @@ For a different pair, the record we would need: ______________________
 
 ## On your own
 
-**Pair 5.** Felix's card: "Four people will stop at the photo wall every half hour." Record: "The photo wall got 2 compliments."
+**Pair 5.** Luca's card: "Four people will stop at the photo wall every half hour." Record: "The photo wall got 2 compliments."
 
 **Pair 6.** Theo's card: "Eight people will ask me about the lunchbox story." Record: "Theo's tally: 8 people asked about the lunchbox story."
 
@@ -67,8 +67,8 @@ For a different pair, the record we would need: ______________________
 
 ## Exit ticket
 
-Juniper's card: "We'll get 12 answers in the fair puzzle box."
+Gita's card: "We'll get 12 answers in the fair puzzle box."
 
 1. Record A: "15 answers in the Fair puzzle box." Same or different question? ______________
 
-2. Record B: "Juniper gave out 20 pencils at the puzzle table." Same or different question? ______________ If different, what record would we need? ______________________
+2. Record B: "Gita gave out 20 pencils at the puzzle table." Same or different question? ______________ If different, what record would we need? ______________________

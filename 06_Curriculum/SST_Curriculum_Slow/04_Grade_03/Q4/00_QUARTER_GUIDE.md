@@ -16,7 +16,7 @@ Quarters 1–3 taught students to record what happened, compare it with an expec
 | [28 — What Changed?](Lesson_28_What_Changed.md) | After a response, what exactly changed — the expectation, the action, or what the character says about themself? | Three-column change chart with two lines per cell and "not told" |
 | [29 — A Careful Ending](Lesson_29_A_Careful_Ending.md) | How do we say only what the record shows? | The careful ending frame from a tally; rewriting four kinds of overclaim |
 | [30 — Checking a Report](Lesson_30_Checking_A_Report.md) | Which sentences in this report say more, or something different, from what the record shows? | Checking a whole report with the six-question checklist; keeping a correct sentence |
-| [31 — Practice Final: The Bike Booth](Lesson_31_Practice_Final_The_Bike_Booth.md) | Can I use the year's ideas on a new case at final pace, and which idea did a wrong answer miss? | Retrieval from Quarters 1–3; a 10-point paper in 10 minutes; self-marking; error analysis of invented answers; Final setup |
+| [31 — Practice Final: The Bike Booth](Lesson_31_Practice_Final_The_Bike_Booth.md) | Can I use the year's ideas on a new case at final pace, and which idea did a wrong answer miss? | Retrieval from Quarters 1–3; a 15-point paper in 10 minutes, at the Final's pace and with the Final's one rules box; self-marking; error analysis of invented answers; Final setup |
 | [32 — Final Assessment](Lesson_32_Final_Assessment.md) | — (administration lesson) | The Final (13 items, 50 points) in the whole period, with a cover sheet for students and a minute-by-minute plan for the adults |
 
 ## Assessments

@@ -34,6 +34,14 @@ Tell the guess, then what was found out, then the next guess.
 | Extra A | cloud | Bumble thinking of wrapped presents |
 | Extra B | cloud | Bumble thinking of another slice of carrot cake |
 
+Exit cards (a new one-lap story, used only at Goodbye):
+
+| Card | Border | Draw or paste |
+|---|---|---|
+| X | cloud | Pip thinking of Bumble bringing a bowl of cherries |
+| Y | square | Bumble holding a pineapple |
+| Z | cloud | Pip thinking of a pineapple next time |
+
 ## Worked example — lap 1
 
 | Star | Door | Arrow | Told to Dot |
@@ -57,8 +65,10 @@ Tell the guess, then what was found out, then the next guess.
 
 ## Exit ticket
 
-1. Which card shows Bumble's surprise? (card 2)
-2. Tell Dot the surprise with the frame. (Bumble thought honey cake, but it was carrot cake.)
+Lay card X on the star, card Y on the door and card Z on the arrow, and tell it once to Dot.
+
+1. Which card shows Pip's surprise? (card Y)
+2. Tell Dot the surprise with the frame. (Pip thought cherries, but it was a pineapple.)
 
 ## Adult notes
 

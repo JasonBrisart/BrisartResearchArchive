@@ -24,15 +24,15 @@ The right-now lines are underlined.
 
 > **The Class Trip to Hilltop Farm**
 >
-> On Tuesday Josie's class went on a trip to Hilltop Farm. At the farm gate the farmer told everyone the rules. "Keep your worksheets on your clipboards," she said, "because the goats will eat paper if they get the chance." Josie wrote her name at the top of her worksheet.
+> On Tuesday Josie's class went on a trip to Hilltop Farm. At the farm gate the farmer told everyone the rules. "Keep your worksheets on your clipboards," she said. "The goats will eat paper if they get the chance," she added. Josie wrote her name at the top of her worksheet.
 >
-> **Moment 1.** At the goat pen, a brown goat stretched its neck through the fence towards the worksheet on Josie's clipboard. Josie remembered what the farmer had said at the gate. She was sure the goat was about to bite the paper. <u>"The goat wants my worksheet — hold it up high!"</u>
+> **Moment 1.** At the goat pen, a brown goat stretched its neck through the fence. It reached towards the worksheet on Josie's clipboard. Josie remembered what the farmer had said at the gate. She was sure the goat was about to bite the paper. <u>"The goat wants my worksheet — hold it up high!"</u>
 >
-> **Moment 2.** Next the class came to the gate of the sheep field. The ground in front of the gate was deep brown mud. On the coach that morning, Miss Ferris, their teacher, had said that anyone going into a field must put their wellies on first. Josie looked down at her white trainers. She was sure they would sink into the mud and be ruined. <u>"Muddy gate — wellies on first."</u>
+> **Moment 2.** Next the class came to the gate of the sheep field. The ground in front of the gate was deep brown mud. Their teacher, Miss Ferris, had given a rule on the coach that morning. She had said that anyone going into a field must put their wellies on first. Josie looked down at her white trainers. She was sure they would sink into the mud and be ruined. <u>"Muddy gate — wellies on first."</u>
 >
-> **Moment 3.** At twelve o'clock Miss Ferris held up a red flag and began walking towards the big barn. That morning she had told the class, "When I raise the red flag, it is lunchtime: follow the flag." Josie was sure lunch would be waiting in the barn. <u>"Lunch is in the barn — follow the flag."</u>
+> **Moment 3.** At twelve o'clock Miss Ferris held up a red flag and began walking towards the big barn. "When I raise the red flag, it is lunchtime: follow the flag," she had told the class that morning. Josie was sure lunch would be waiting in the barn. <u>"Lunch is in the barn — follow the flag."</u>
 >
-> **Moment 4.** After lunch, just as the class stepped out of the barn, the tractor horn blared, the lambs in the pen all started bleating, and a sudden hailstorm rattled on the barn roof — all at the same moment. There was so much noise at once that Josie could not tell what she was hearing first.
+> **Moment 4.** After lunch, the class stepped out of the barn. Just then the tractor horn blared. The lambs in the pen all started bleating. A sudden hailstorm rattled on the barn roof. It all happened at the same moment. There was so much noise at once that Josie could not tell what she was hearing first.
 >
 > **Moment 5.** Last of all, the class visited the hen house. Josie watched a speckled hen stand up and step off her nest. Josie was sure the eggs underneath would be warm. <u>"The eggs will be warm — gentle hands."</u>
 >
@@ -51,10 +51,10 @@ Nell is a pretend Grade 3 student.
 
 ## Steps
 
-1. **Moments 1, 2, 3 and 5.** For each one, copy the right-now line into line 5 of a card and fill lines 1–4 from the story. Take every part from the story. If the story does not tell a part, write "?".
-2. **Forward checks.** Under each of those four cards, write the forward check: pass, fail or not complete.
-3. **Moment 4.** Write the label this moment gets and the reason, using the does-not-fit rule.
-4. **Nell's decomposition.** Name the wrong part, give the reason, and write the fixed line from the story.
+1. **Moments 1, 2, 3 and 5.** Decompose each one. Copy the right-now line into line 5 of a card, then work out lines 1–4 from the story. Take every part from the story. If the story does not tell a part, write "?".
+2. **Forward checks.** Under each of those four cards, decide whether lines 2, 3 and 4 would build line 5. Write the forward check: pass, fail or not complete.
+3. **Moment 4.** Classify this moment with the does-not-fit rule. Explain your reason with the story's words.
+4. **Nell's decomposition.** Find the wrong part and explain why it is wrong. Then repair it with a line from the story.
 
 ## What to hand in
 

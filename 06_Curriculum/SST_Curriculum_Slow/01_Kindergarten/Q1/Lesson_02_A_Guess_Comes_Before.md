@@ -109,4 +109,4 @@ Close: "A guess comes before the reveal. Next time we look very carefully at a p
 
 ## Homework notes
 
-Home play (optional, about 5 minutes, not scored, nothing to return): Sock Puppet Sam guesses what is under an upturned cup — a button or a spoon — and then the cup is lifted. The play stresses that Sam says his guess before the lift. A child may make fun guesses too; nothing is written down or checked.
+Home play (optional, about 5 minutes, not scored, nothing to return): with a paper bag folded shut, Sock Puppet Sam says "There's a car in the bag!" — no "I think", but still a guess, because the bag is shut; the bag is opened and the child says both parts ("Sam guessed a car. The reveal showed an apple."). Then, with the apple in view, Sam says "I think it's an apple!" — not a guess, because he can already see it: the time decides, not the words. A child may make fun guesses too; nothing is written down or checked.

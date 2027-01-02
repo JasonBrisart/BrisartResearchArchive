@@ -12,19 +12,19 @@ Answer every item on this paper; everything you need is printed here, and all th
 - An argument outline has five parts: claim · reason from the source · evidence from the records · counter-result · bounded conclusion.
 - A landing challenge is a challenge that, if correct, makes one named part of an argument wrong or weaker.
 
-The Rope Walk is a rope-making workshop on Heron Quay. Ezra Quill makes rope there; Hester Fenwick is the workshop foreman.
+The Rope Walk is a rope-making workshop on Heron Quay, where Ezra Quill makes rope and Hester Fenwick is foreman.
 
 **1.** *Ezra's argument outline.* *(5 points)*
 
-Five sentences from an argument outline about Ezra's 12 invented cards are printed below, shuffled. One of the five parts is missing.
+Five sentences from an argument outline about Ezra's 12 invented cards, shuffled; one of the five parts is missing.
 
 - (A) In Ezra's 12 cards, long-running cards were accurate 3 of 5 times (60%) and short-lived cards 4 of 7 times (57%), and all four boxes of the table are used.
 - (B) A long persistence run does not, on its own, show that a simulation was right.
 - (C) Core 2.3 says "Affective intensity functions exclusively as a persistence condition."
 - (D) The same section says E(t) "does not contribute representational content to the integrated state" (Core 2.3); what decides the run has no say in what Ezra's simulations predicted.
-- (E) Across Ezra's 12 made-up cards the rows came out nearly level, so knowing a card's run would not have told you if it came true; nothing here is about real rope-makers.
+- (E) Across Ezra's 12 made-up cards the rows came out nearly level, so a card's run would not have told you if it came true; nothing here is about real rope-makers.
 
-(a) Write the letters in the order they belong. (b) Name the missing part. (c) Write the missing part for Ezra's deck. Before the deck was opened, the counter-result chosen was: all long-running cards accurate and all short-lived cards inaccurate.
+(a) Write the letters in the order they belong. (b) Name the missing part. (c) Write the missing part. The counter-result chosen before the deck was opened was: all long-running cards accurate and all short-lived cards inaccurate.
 
 **2.** *Two challenges.* *(5 points)*
 
@@ -45,17 +45,13 @@ For each challenge, say whether it lands or misses and why. For the one that lan
 
 **3.** *Two cut-offs.* *(6 points)*
 
-Six of Ezra's cards from one week at the Rope Walk, with runs found at θ = 5:
+Six of Ezra's invented cards from one week at the Rope Walk, with runs found at θ = 5:
 
-| Card | Sim(t) | Run (windows) | Accuracy |
-|---|---|---|---|
-| W1 | the hemp bale will be damp on the outside | 3 | accurate |
-| W2 | the new apprentice will tie the whipping knot correctly | 3 | accurate |
-| W3 | the 40-metre rope will be finished before lunch | 4 | inaccurate |
-| W4 | the tar pot will be hot enough by 8:00 | 5 | inaccurate |
-| W5 | the customer from the boatyard will collect the halyard today | 2 | inaccurate |
-| W6 | the twisting wheel will squeak on the first turn | 1 | accurate |
+| Card | RW1 | RW2 | RW3 | RW4 | RW5 | RW6 |
+|---|---|---|---|---|---|---|
+| Run (windows) | 3 | 3 | 4 | 5 | 2 | 1 |
+| Accuracy | accurate | accurate | inaccurate | inaccurate | inaccurate | accurate |
 
-(a) Sort the cards at the usual cut-off of 4 windows and give both row rates. (b) Sort them at a cut-off of 3 windows (long-running = a run of 3 or more) and give both row rates. (c) Which result is convention-dependent? What does that mean for any claim about these six cards?
+(a) Sort the cards at the usual cut-off of 4 windows and give both row rates. (b) Sort them at a cut-off of 3 windows (long-running = a run of 3 or more) and give both row rates. (c) Which result is convention-dependent, and what does that mean for a claim about these cards?
 
-**4.** The rope shop at the front of the Rope Walk put a sign in its window: *Sale ends Friday.* The sale did end that Friday, but the sign stayed in the window for three more weeks until a customer pointed it out. (a) What decided how long the sign stayed up? (b) What decided whether the sign was true, and when was it true or false? (c) Give one reason the sign is not a TFL simulation. *(4 points)*
+**4.** The rope shop put a sign in its window: *Sale ends Friday.* The sale did end that Friday, but the sign stayed up for three more weeks until a customer pointed it out. (a) What decided how long the sign stayed up? (b) What decided whether the sign was true, and when was it true or false? (c) Give one reason the sign is not a TFL simulation. *(4 points)*

@@ -40,12 +40,12 @@ Not this: "Otto read the east lamp four times, so the record supports his simula
 
 ## On your own
 
-> **C1.** Nell Ashby at Fernmouth Lock, morning haze over the canal bend. `Sim(t)`: 'the barge Kittiwake will reach the lock before 10:00'. E(t) while active: 9, 7, 5, 3. In windows 1–4 a dark hull shape at the bend could be Kittiwake or one of the moored barges; the record notes Nell's reading each time as 'Kittiwake'. Outcome record: Kittiwake entered the lock at 10:25.
+> **C1.** Nell Ashby at Fernmouth Lock, morning haze over the canal bend. `Sim(t)`: 'the barge Dunlin will reach the lock before 10:00'. E(t) while active: 9, 7, 5, 3. In windows 1–4 a dark hull shape at the bend could be Dunlin or one of the moored barges; the record notes Nell's reading each time as 'Dunlin'. Outcome record: Dunlin entered the lock at 10:25.
 
 - *Lasted:* ____________________________________________
 - *Shaped the reading:* ____________________________________________
 - *Right?:* ____________________________________________
-- Why are Nell's 'Kittiwake' readings not evidence that she was right? ____________________________________________
+- Why are Nell's 'Dunlin' readings not evidence that she was right? ____________________________________________
 
 ## Exit ticket
 

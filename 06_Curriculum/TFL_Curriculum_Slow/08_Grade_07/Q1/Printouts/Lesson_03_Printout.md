@@ -28,7 +28,7 @@ Every θ on this page is a classroom convention, not a manuscript value. Core 2.
 
 ## Worked example — Nell
 
-Nell Ashby, lock-keeper at Fernmouth Lock. `Sim(t)`: "the barge Kittiwake will be first through the lock". E(1) = 9; E(t) falls by 1 each window.
+Nell Ashby, lock-keeper at Fernmouth Lock. `Sim(t)`: "the barge Dunlin will be first through the lock". E(1) = 9; E(t) falls by 1 each window.
 
 | Window | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|

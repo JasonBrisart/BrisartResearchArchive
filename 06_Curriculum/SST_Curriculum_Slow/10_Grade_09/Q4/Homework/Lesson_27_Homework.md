@@ -1,27 +1,27 @@
-# Lesson 27 Homework — Status Before Story
+# Lesson 27 Homework — Reach and Status
 **Grade 9** · The SST Proposal · **Quarter 4** · **25 minutes** · **5 points**
 
 Name: ______________________  Date: ______________
 
-Use the quotations on your Lesson 27 printout and the manuscript. Every answer is about the manuscript. Do not name or describe any real person.
+Use the manuscript and your Lesson 27 printout. Every answer is about the manuscript. Do not name or describe any real person.
 
 ## Task 1 — Two status rows (2 points)
 
-In class you tabulated four sections about clinical conditions. Complete the same four columns for two applications that are not about clinical conditions.
+In class you tabulated three applications and one Appendix C design. Complete the same four columns for two sentences the class did not tabulate.
 
 | Section | What it proposes (exact words) | Kind of sentence | What the manuscript reports about testing (with a section) |
 |---|---|---|---|
-| SST 4.3 | | | |
-| SST 4.6 | | | |
+| SST Abstract: "offers testable predictions across social behavior and identity dynamics" | | | |
+| SST 6.0: "identity coherence can be measured by tracking emotional prediction accuracy, feedback congruence, and simulation stability across contexts" | | | |
 
 ## Task 2 — Two rewrites (2 points)
 
 Rewrite each invented comment as a claim about the text (section, what the manuscript says, status with a section, no person).
 
-> *Comment E:* ‘SST has worked out how identity falls apart in people with schizophrenia.’ (Hint: SST 5.5.)
+> *Comment E:* ‘SST has proved that a child who is praised for kindness grows up kind.’ (Hint: SST 4.1 has three parts.)
 
-> *Comment F:* ‘Scientists have confirmed SST's explanation of dissociation using the DES-II.’
+> *Comment F:* ‘Thanks to SST, scientists know that the loudest cheer changes a performer the most.’
 
-## Task 3 — Two sentences, one manuscript (1 point)
+## Task 3 — Reach and status (1 point)
 
-SST 1.0 says SST "has immediate implications for understanding identity disorders, social anxiety, conformity, and the formation of group-based identities." In one or two sentences, explain why this does not change the status you gave in Task 1. Use another section of SST.
+The Abstract calls SST "a falsifiable, affectively modulated account". In one or two sentences, report this as a claim about the text, together with the status the manuscript gives in another section.

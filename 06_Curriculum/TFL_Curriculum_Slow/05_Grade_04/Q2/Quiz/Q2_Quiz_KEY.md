@@ -1,179 +1,121 @@
 # Quarter 2 Quiz — Key
 **Grade 4** · Carry Forward · **Quarter 2** · **15 minutes** · **20 points**
 
-Teacher only.
+Teacher only. [Q2 Quiz](Q2_Quiz.md), sat in its own short period after Lesson 12.
+
+**Administration.** One paper per pupil, 15 minutes, sat alone. Any word on the paper may be read aloud to a pupil who asks; reading is not what is assessed. Paper length, counted by script: 314 words to read outside the class-rule box (15.7 a point); the model answers below total 56 words (2.8 a point).
 
 ## Alignment and source
 
-| Item | Lesson(s) | Manuscript section(s) or classroom convention | What it assesses |
+| Item | Lesson(s) | Manuscript section(s) or convention | What it assesses |
 |---|---|---|---|
-| 1 | 9 (with 6) | Classroom convention (question mark, link test); teacher background Core 2.1 | Extending a trace by two rows from a story, with specific linked Handed on entries and "?" where the story is silent |
-| 2 | 10 | Classroom convention (before the trace); teacher background Core 2.2 | Filling row 1's Handed on from an earlier paragraph; explaining that row 1 is where writing began, not where the chain began |
-| 3 | 11 | Classroom convention (touch point); teacher background Core 2.1 (Sensory evidence) | Locating a touch point between two characters and placing it in Notices, not Handed on |
-| 4 | 12 | Classroom convention (gap); teacher background Core 2.1 (Retrieved memory content) | Applying the gap rule: "?" in Handed on after a gap, what is brought back in Remembers |
+| 1 | 9 | classroom convention (question mark); teacher background Core 2.1 Core Variables, Core 2.2 Loop Structure | extending a trace from a story: entries where the story speaks, "?" where it is silent |
+| 2 | 10 | classroom convention (before the trace); teacher background Core 2.2 ("reloop") | writing row 1's Handed on from an earlier paragraph; row 1 is where writing starts, not where the chain starts |
+| 3 | 11 | classroom convention (touch point); teacher background Core 2.1 (sensory evidence: "the information available from the environment") | placing another character's action in Notices, never in Handed on |
+| 4 | 12 | classroom convention (gap); teacher background Core 2.1 (retrieved memory content), Core 2.2 | the first row after a gap: Handed on "? (gap — not traced)", the memory in Remembers |
 
 ## Marking rules
 
-- Mark each item against its element table. Each element is all-or-nothing unless the table says otherwise.
-- **Error carried forward.** In item 1, row 6's Handed on is marked against the pupil's own row 5 Right now, not against the key's.
+- Mark element by element with the tables below. Wording need not match the key; the idea must. Spelling is not marked.
+- "?" earns full credit wherever the story is silent. An invented entry earns 0 for its element.
+- Error carried forward: in item 1, (d) is marked against the printed row 5 Right now; (f) must combine the pupil's row 6 cells.
+- No item gives points for agreeing with TFL's idea or for any expectation coming true.
 - **One supported reattempt** (the level's rule, stated in the overview and used in every key and rubric): when papers are returned, a pupil may redo one item after a prompt from the teacher. Record the reattempt score beside the first score; the better of the two counts.
-- **Question marks.** "? (the story does not say)" in Notices, Remembers or Expects next earns full credit wherever the story is silent. A bare "?" is accepted. A blank cell is not a question mark and earns nothing.
-- **Invented entries** (anything the story does not say) lose the element they appear in, even if they sound likely.
-- **Any specific thing** that is in the Right now of the row above is an accepted Handed on entry; the key lists them all.
-- Nothing is awarded for agreeing with TFL's idea or for a character's expectation coming true. A pupil who argues, with story evidence, that a rule fits this case badly is marked on the evidence and can earn full marks on the explanation elements.
-- Spelling and handwriting are not marked. Pupils may answer in phrases.
 
 ## Item-by-item key
 
 ### Item 1 (6 points)
 
-**Answer.**
+**Answer:** (a) lift it out (b) hollow means baked (c) ? (d) it's baked (e) ? (f) Baked, but a long crack on top.
 
-| Moment | Handed on | Notices | Remembers | Expects next | Right now |
-|---|---|---|---|---|---|
-| 5 | the loaf has risen above the tin | she taps the bottom of the loaf; it sounds hollow | the recipe card: a hollow sound means the bread is baked | ? (the story does not say) | It sounds hollow — the recipe card says that means it's baked. |
-| 6 | it's baked | a long crack along the top crust | ? (the story does not say) | ? (the story does not say) | It's baked, but there's a long crack along the top crust. |
+Why: (a) and (d) come from the Right now above; the story gives a memory at row 5 only; it gives no expectation at row 5 and no memory at row 6, so (c) and (e) are "?".
 
 | Element | Points |
 |---|---|
-| Row 5 Handed on is specific and in row 4's Right now | 1 |
-| Row 5 Notices: the hollow sound when she taps the loaf (on the wire rack) | 1 |
-| Row 5 Remembers: the recipe card / a hollow sound means baked | 1 |
-| Row 6 Handed on is specific and in the pupil's own row 5 Right now | 1 |
-| Row 6 Notices: the long crack along the top crust | 1 |
-| "?" in every silent cell (row 5 Expects next, row 6 Remembers, row 6 Expects next), nothing invented in rows 5–6, and each Right now is one sentence | 1 |
+| (a) a specific thing in row 4's Right now | 1 |
+| (b) the recipe card: hollow means baked | 1 |
+| (c) "?" | 1 |
+| (d) a specific thing in row 5's Right now | 1 |
+| (e) "?" | 1 |
+| (f) one sentence that combines the crack with what was handed on | 1 |
 
-**Acceptable alternatives.** Row 5 Handed on: "the lid's up", "the loaf has risen above the tin", "the loaf is golden brown". Row 6 Handed on: any specific thing in the pupil's own row 5 Right now ("it sounds hollow", "it's baked"). Row 5 Notices may include "she tips the loaf onto the wire rack". Row 5 Expects next "it is baked" is accepted only if the pupil has also put the recipe card in Remembers (the story gives the baking as what the hollow sound means, not as an expectation; either placement shows the story's words).
+Acceptable alternatives: (a) "it's risen". (b) "the recipe card". (d) "hollow". (f) "It's baked, but the top has cracked." A (c) or (e) of "?" without "(the story does not say)" earns the point.
 
-**Common errors.** Row 6 Handed on "the crack" (it is in row 6's own Notices, not row 5's Right now). Row 5 Remembers "she has baked bread before" (invented). Leaving cells blank instead of "?".
+Common errors: (c) "it will taste good" or (e) "cracks mean it's overdone" (invented: 0); (f) "crack" alone (no sentence, nothing combined: 0); (d) "a long crack" (row 6's own noticing, not in row 5: 0).
 
 ### Item 2 (4 points)
 
-**Answer.** (a) "Two feet, arms in — no wobbling." (b) Row 1 is only where the trace started; the earlier paragraph shows a moment before it in which Amos watched the wobblers, and that moment handed on "two feet, arms in" to row 1. Nothing starts from zero.
+**Answer:** (a) two feet, arms in (b) His chain began earlier: "two feet, arms in".
+
+Why: by our class rule, row 1's Handed on comes from what happened just before. Row 1 is where the trace starts, not where Amos's moments start.
 
 | Element | Points |
 |---|---|
-| (a) The entry is specific | 1 |
-| (a) The entry comes from the earlier paragraph (what happened just before row 1) | 1 |
-| (b) Row 1 is where the trace / our writing started, not where Amos's mind started | 1 |
-| (b) Uses the earlier paragraph as the moment before (it handed something on to row 1) | 1 |
+| (a) a specific thing from the earlier paragraph | 1 |
+| (a) it is what happened just before the opening (his plan, or the wobblers sent out) | 1 |
+| (b) row 1 is where the writing (the trace) starts | 1 |
+| (b) something came before it and was handed on into row 1 | 1 |
 
-**Acceptable alternatives.** (a) "freeze on two feet with arms in", "the children who froze on one leg wobbled and were sent out". (b) "There was a row 0: Amos watching the judge"; "nothing starts from zero — he had already decided to use two feet". A pupil who says "we could add a row 0 from the earlier paragraph" earns the second (b) mark.
+Acceptable alternatives: (a) "two children wobbled and were sent out" (2). (b) "There was a moment before the music stopped, and it handed on 'two feet'" (2); "the trace starts at row 1, but Amos was already playing" (2).
 
-**Common errors.** (a) "? (the story does not say)" — correct for the opening alone, but the item supplies the earlier paragraph: 0 for (a). (a) "he remembers games from last year" (invented, and not from just before): 0. (b) "Because row 1 has a question mark" earns 0: it describes the trace, not why the chain began earlier.
+Common errors: (a) "?" — the earlier paragraph does say (0 + 0); (a) "he froze on both feet" (row 1's own noticing: 0 + 0); (b) "because it's the first row" (restates the question: 0).
 
 ### Item 3 (5 points)
 
-**Answer.** (a) Cora's high, slow lob — the ball floating up high. (b) Notices: "the ball floating up high and slow". (c) Only Sid's own moment before hands on to him; the lob is Cora's action, which reaches him as something he sees.
+**Answer:** (a) Cora lobs the ball slow (b) Notices: the ball floats up slow (c) only his own moment hands on
+
+Why: Cora's action reaches Sid as something he notices. Handed on comes only from Sid's own row 1 Right now ("Here comes a fast one").
 
 | Element | Points |
 |---|---|
-| (a) Names Cora's action | 1 |
-| (a) It is the slow, high lob (the row 2 touch point), not the arm swing | 1 |
-| (b) Names the Notices column | 1 |
-| (b) Writes the lob / the ball floating up high in Sid's row 2 Notices cell | 1 |
-| (c) Only Sid's own moment before hands on to him (the lob is Cora's action, which he sees) | 1 |
+| (a) names Cora's slow lob (the ball floating up) | 2 |
+| (b) written in the Notices cell of row 2 | 1 |
+| (b) the entry names the slow ball | 1 |
+| (c) Handed on comes only from Sid's own moment before | 1 |
 
-**Acceptable alternatives.** (a) "Cora lobs it high and slow", "the ball floats up high". (c) "Handed on has to be in Sid's row 1 Right now, and the slow ball isn't." Sid's row 2 Handed on is not scored; if a pupil fills it, "here comes a fast one" is correct.
+Acceptable alternatives: (a) "the slow ball", "Cora's lob" (2); "Cora swings back hard" is in row 1 already, not the new touch point in row 2 (1 of 2). (c) "Handed on is from his row 1 Right now, and Cora's lob isn't there" (1).
 
-**Common errors.** (a) "Cora swinging her arm back hard" — a touch point, but it is in Sid's row 1: earns the first (a) mark only. (b) Writing the lob in Sid's Handed on. (c) "Because Cora handed it on to him."
+Common errors: (b) the lob written in Handed on (0 + 0 for (b); (c) may still earn its point if it states the rule); (c) "because Cora is a different team" (0).
 
 ### Item 4 (5 points)
 
-**Answer.** Handed on: "? (gap — not traced)". Remembers: "it was 62 cm on Friday".
+**Answer:** (a) ? (gap — not traced) (b) 62 cm on Friday (c) a gap: Handed on is ?
+
+Why: the weekend is a gap, so row 2 gets no Handed on; what Lyra remembers from before the gap goes in Remembers.
 
 | Element | Points |
 |---|---|
-| Handed on is "?", with nothing from Friday | 1 |
-| Handed on is marked as the gap ("gap — not traced") | 1 |
-| Remembers names Friday's measurement | 1 |
-| Remembers gives the number, 62 cm | 1 |
-| Remembers adds nothing the story does not say | 1 |
+| (a) "?" in Handed on | 1 |
+| (a) marked as the gap ("gap — not traced", or the gap named) | 1 |
+| (b) Friday's measurement in Remembers | 1 |
+| (b) the number: 62 cm | 1 |
+| (c) it comes from before the gap, so it cannot be handed on | 1 |
 
-**Acceptable alternatives.** Handed on "? (the story does not say)" earns the first mark only. Remembers "Friday: 62 cm", "on Friday it was 62 cm tall".
+Acceptable alternatives: (a) "? (gap)" (2); "?" alone (1). (b) "it was 62 on Friday" (2). (c) "The weekend wasn't traced" (1).
 
-**Common errors.** Handed on "taller than the fence post" or "62 cm" (copies Friday's row across the gap): 0 for both Handed on marks. Remembers "it has grown 8 cm" — that is Lyra's Monday conclusion (in Right now), not what she remembers: 0 for the first two Remembers marks. Remembers "she watered it on Saturday" (invented): loses the last mark.
+Common errors: (a) "62 cm" or "taller than the fence post" carried across the gap (0 + 0); (b) "?" (the story says she remembers: 0 + 0).
 
 ## Illustrative responses
 
 *Illustrative, not real student work.*
 
-### Item 1
+**Item 1 (6 points)**
 
-**Strong (6/6).** Row 5: Handed on "the loaf has risen above the tin"; Notices "taps the bottom — it sounds hollow"; Remembers "recipe card: hollow means baked"; Expects next "?"; Right now "It sounds hollow, so the recipe card says it's baked." Row 6: Handed on "it's baked"; Notices "a long crack on the top crust"; Remembers "?"; Expects next "?"; Right now "It's baked but there's a long crack on top."
+- **Strong:** "(a) it's risen (b) hollow means baked (c) ? (d) hollow (e) ? (f) It's baked, but there's a crack on top." — 1 + 1 + 1 + 1 + 1 + 1. **6/6.**
+- **Partial:** "(a) lift it out (b) the recipe card (c) it will taste nice (d) it's baked (e) ? (f) crack" — (a) 1; (b) 1; (c) invented 0; (d) 1; (e) 1; (f) not a sentence, nothing combined 0. **4/6.**
+- **Misconception:** "(a) what happened before (b) bread always sounds hollow (c) it will be lovely (d) a long crack (e) cracks mean burnt (f) Burnt!" — (a) generic 0; (b) not the story's memory 0; (c) invented 0; (d) row 6's own noticing 0; (e) invented 0; (f) invented, nothing handed on combined 0. **0/6.** Shows M6: filling every cell, even without the story.
+- **Revised after feedback:** after "Underline every entry in the story. What is left?", the pupil writes "(a) lift it out (b) hollow means baked (c) ? (d) it's baked (e) ? (f) Baked — but a crack on top." **6/6** as the reattempt score (the better score counts).
 
-| Element | Score |
-|---|---|
-| Row 5 Handed on in row 4's Right now | 1 |
-| Row 5 Notices | 1 |
-| Row 5 Remembers | 1 |
-| Row 6 Handed on in own row 5 Right now | 1 |
-| Row 6 Notices | 1 |
-| "?" in silent cells, nothing invented, one-sentence Right nows | 1 |
+**Item 3 (5 points)**
 
-**Partial (4/6).** Row 5: Handed on "what happened before"; Notices "it sounds hollow"; Remembers "the recipe card says hollow means baked"; Expects next "?"; Right now "Hollow means it's baked." Row 6: Handed on "hollow means it's baked"; Notices "a long crack"; Remembers "she remembers making bread before"; Expects next "?"; Right now "It's baked but cracked."
-
-| Element | Score |
-|---|---|
-| Row 5 Handed on — generic | 0 |
-| Row 5 Notices | 1 |
-| Row 5 Remembers | 1 |
-| Row 6 Handed on — in own row 5 Right now | 1 |
-| Row 6 Notices | 1 |
-| "?" element — row 6 Remembers is invented | 0 |
-
-**Misconception (3/6)** — fills every cell, treating "?" as unfinished. Row 5: Handed on "golden brown"; Notices "it sounds hollow"; Remembers "her first loaf burned"; Expects next "it will taste good"; Right now "It sounds hollow and golden brown." Row 6: Handed on "the crack"; Notices "a long crack along the top"; Remembers "cracks mean the oven was too hot"; Expects next "she'll have to make another one"; Right now "There's a crack — it's ruined."
-
-| Element | Score |
-|---|---|
-| Row 5 Handed on ("golden brown" is in row 4's Right now) | 1 |
-| Row 5 Notices | 1 |
-| Row 5 Remembers — invented; recipe card missing | 0 |
-| Row 6 Handed on — "the crack" is in row 6's own Notices, not row 5's Right now | 0 |
-| Row 6 Notices | 1 |
-| "?" element — every silent cell filled with an invention | 0 |
-
-**Revised after feedback (6/6).** After the teacher asked "Where are the words?" for each Remembers and Expects next cell, the pupil replaced row 5 Remembers with "the recipe card: hollow means baked", wrote "?" in row 5 Expects next and in row 6 Remembers and Expects next, changed row 6 Handed on to "it sounds hollow", and rewrote row 6 Right now as "It's baked, but there's a long crack along the top." Every element now meets the table: 1 + 1 + 1 + 1 + 1 + 1 = 6.
-
-### Item 3
-
-**Strong (5/5).** "(a) Cora lobs the ball high and slow. (b) Notices — 'the ball floating up high and slow'. (c) Handed on can only come from Sid's own row 1. The slow ball is Cora's throw, which Sid sees."
-
-| Element | Score |
-|---|---|
-| (a) Cora's action | 1 |
-| (a) The lob, not the arm swing | 1 |
-| (b) Notices column named | 1 |
-| (b) Written in the row 2 Notices cell | 1 |
-| (c) Only Sid's own moment hands on | 1 |
-
-**Partial (3/5).** "(a) Cora swinging her arm back. (b) Notices — wrote 'Cora's arm swing' in row 2 Notices. (c) It's not from Sid's own moment."
-
-| Element | Score |
-|---|---|
-| (a) Cora's action | 1 |
-| (a) The arm swing is row 1's touch point, not row 2's | 0 |
-| (b) Notices column named | 1 |
-| (b) The lob / the ball floating up high written in the row 2 Notices cell — the pupil wrote the arm swing, which is row 1's touch point, so the element is not met (no carry-forward rule applies to this item) | 0 |
-| (c) Only Sid's own moment hands on | 1 |
-
-**Misconception (2/5).** "(a) The slow ball Cora threw. (b) Handed on — wrote 'it's a slow one' in row 2 Handed on. (c) Because Cora handed it on to Sid when she threw it."
-
-| Element | Score |
-|---|---|
-| (a) Cora's action | 1 |
-| (a) The lob | 1 |
-| (b) Column — Handed on | 0 |
-| (b) Cell — wrong cell | 0 |
-| (c) Says Cora handed it on | 0 |
-
-**Revised after feedback (5/5).** After the teacher asked "Is 'it's a slow one' in Sid's row 1 Right now?", the pupil moved the entry to Notices ("the ball floats up high and slow"), wrote "here comes a fast one" in Handed on, and rewrote (c): "Sid's row 1 said a fast one was coming. The slow ball came from Cora, so he noticed it." 1 + 1 + 1 + 1 + 1 = 5.
+- **Strong:** "(a) Cora's slow lob (b) Notices: the ball floats up slowly (c) Handed on only comes from Sid's own row 1." — 2 + 1 + 1 + 1. **5/5.**
+- **Partial:** "(a) Cora swings back hard (b) Notices: a slow ball (c) it's not his." — (a) row 1's noticing, not the row 2 touch point 1; (b) 1 + 1; (c) does not say where Handed on comes from 0. **3/5.**
+- **Misconception:** "(a) the slow ball (b) Handed on: the slow ball (c) it can." — (a) 2; (b) wrong column 0 + 0; (c) 0. **2/5.** Shows the misconception Lesson 11 addresses: another character's action written as handed on.
+- **Revised after feedback:** after "Who hands on to Sid?", the pupil moves the entry: "(b) Notices: the slow ball (c) Only Sid's own moment before hands on to him." With (a) 2: **5/5** as the reattempt score.
 
 ## Use of results
 
-- **Item 1, invented Remembers or Expects next; blanks instead of "?":** reteach with Lesson 9's highlighter support, then Reteaching routine M6 ("Find it in the story", Ted at the Fernhill boat-hire pond) in Student_Activities.
-- **Item 1, row 6 Handed on taken from row 6's own Notices:** back to the Lesson 6 link test; Lesson 14's non-example (repairing from the wrong row) shows the same fault.
-- **Item 2, "?" kept after the earlier paragraph, or "row 1 is the start":** Reteaching routine M7 ("Before and after strips", Viola at the Fernhill bus shelter); redo Lesson 10's independent application with the cut-strip support.
-- **Item 3, touch point written in Handed on:** Lesson 11's two-colour support ("blue into red Notices") with the relay traces; then the Q2 practice set in Student_Activities.
-- **Item 4, Friday's entry copied into Handed on:** Lesson 12's clock-strip support and non-example; Reteaching routine M3 ("Just before or long before?", Gwen at the Fernhill skate park) for pupils who also put Monday's conclusion in Remembers.
-- Pupils scoring 17–20 (a grouping used in this class, not a fixed standard) go on to the Q2 Extension task in Student_Activities.
+- Item 1, invented entries: Reteaching M6 "Find it in the story" (Ted at the Fernhill boat-hire pond).
+- Item 2, or item 4(a) carried across the gap: Reteaching M7 "Before and after strips" (Viola at the Fernhill bus shelter).
+- Item 3, the touch point in Handed on: Lesson 11's two-colour routine; Quarter 2 practice set, "The Fernhill Post Office" (the touch-point task).
+- Item 4(b) "?": Reteaching M3 "Just before or long before?" (Gwen at the Fernhill skate park).

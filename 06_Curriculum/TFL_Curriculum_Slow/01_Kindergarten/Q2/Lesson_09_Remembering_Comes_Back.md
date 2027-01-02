@@ -2,588 +2,116 @@
 
 **Kindergarten** · Noticing and Remembering · **Quarter 2** · **20 minutes**
 
-## Lesson at a glance
-
 | | |
 |---|---|
-| **Central question** | Remembering Comes Back: children identify things that come back without effort? |
-| **Core concept** | Remembering here means content that arrives on its own. |
-| **Student outcome** | Children identify things that come back without effort. |
-| **Previous lesson** | Lesson 8 — The Noticing Review |
-| **Next lesson** | Lesson 10 — Two Different Jobs |
-| **Materials** | Chart paper and markers; picture cards for sorting |
-| **Preparation** | about five minutes |
-| **Student printout** | `Printouts/Lesson_09_Printout.md` |
-| **Homework** | `Homework/Lesson_09_Homework.md` |
+| **Question** | What happens when something from before comes back into Pip's head? |
+| **By the end** | Each child shows the Thumb Back sign when Pip tells about something that is not here and came back from before (a word he finishes, a thing that has gone), shows the Looking Hand when Pip tells about something here now, and says that Pip remembered even though he did not try. |
+| **Source** | Teacher background: Core 2.1 Core Variables (the Retrieved memory content bullet). "Comes back without trying" is a classroom observation, not a Core claim. |
+| **Before** | [Lesson 8 — Noticing Keeps Going](../Q1/Lesson_08_Noticing_Keeps_Going.md) |
+| **After** | [Lesson 10 — Now Or Before](Lesson_10_Now_Or_Before.md) |
+| **Student material** | [Printout](Printouts/Lesson_09_Printout.md) · [Home play](Homework/Lesson_09_Homework.md) |
+| **Materials** | Pip (hedgehog puppet); the Noticing Tray from Lesson 1, empty (its objects put away out of sight); one lemon, kept out of sight until the non-example; a yellow kitchen sponge; a blue cup; the four "What came back?" picture cards (printout), one set per pair; Tansy the tortoise and her closed Remembering Game box (the quarter project, set today) |
+| **Timing** | Gather 3 · Show 4 · Play 8 · Talk 3 · Goodbye 2 = 20 minutes |
 
-## Why this lesson exists
+## The idea
 
-**The conceptual step.** Remembering here means content that arrives on its own. Effortful recall is a different thing and is not what is being named.
+Today's word is **remember**: something from before comes back into your head. When Pip says "go!" after "Ready, steady…", the word "go" is not on the mat to see or touch. It came back into Pip's head from all the times he played the game. When Pip sees the empty Noticing Tray and says "A lemon!", the lemon is not there. It came back from before, because the tray was in front of him. In both cases Pip did not try. Nobody asked him, and it came back by itself.
 
-**Why students need it now.** This grade owns one idea: separating what is happening now from what is coming back from before.
-This lesson supplies one component of it. Without this component the student can
-repeat the grade's vocabulary but cannot perform the grade's outcome.
+That is the difference from Quarter 1. What Pip **notices** is here now, and he finds it with his eyes, ears, nose or hands. What Pip **remembers** is not here now; it comes back from before. The hand signs keep the two apart. The Looking Hand (Lesson 1) means "I notice". Today's Thumb Back, a thumb pointing back over the shoulder, means "I remember". Both signs are classroom conventions.
 
-**What remains misunderstood if it is skipped.** Students will continue to believe
-that noticing means anything I can think of. That belief is corrected here and nowhere else in the
-quarter.
+Teacher background. Core 2.1 keeps five kinds of information apart, and one of them is retrieved memory content: "previously stored context that becomes relevant again in the present cycle" (Core 2.1). The lesson's everyday words, comes back into your head, stand in for the Core's "becomes relevant again". The children never hear the Core's words. The Core says nothing about trying. That remembering often comes back by itself is a classroom observation, used here because it is easy to see in play.
 
-**Where it sits in the curve.** Oral and drawn. Single-word labels on drawings are allowed. Two ideas may be held together in one session and no more.
+The one misunderstanding this lesson exists to prevent: "remembering means trying hard" (misconception M2). Children hear "try to remember" at home and at school, so they think remembering is effort. Every worked case today has Pip remembering with no effort at all, and Talk prompt 1 asks about it directly.
 
-**What depends on it.** Lesson 10 — Two Different Jobs — opens by assuming this lesson's closing sentence is already held.
+## Gather (3 minutes)
 
-## Teacher concept guide
+Hello Song with Pip (the usual words, all the way to the end). Then a link to Lesson 8, about Pip: "On Cobble Lane, Pip noticed a new thing at every picture. When the picture of the cat asleep on the wall went away, could Pip still notice the cat?"
 
-### Plain-language explanation
+- Likely answer: "No — it was gone." Agree: noticing needs the thing here now.
+- If a child says "Yes, he saw it before": "He saw it before — but can he see it now? No. So he can't notice it now."
 
-Remembering here means content that arrives on its own. Effortful recall is a different thing and is not what is being named.
+Then the question for today: "Pip can still *talk* about the cat. How can Pip talk about something that is not here?" Take two ideas; do not settle it yet.
 
-### How this is stated at this grade
+## Show (4 minutes)
 
-Oral and drawn. Single-word labels on drawings are allowed. Two ideas may be held together in one session and no more.
+### Worked example
 
-Use only the vocabulary released at or before this grade. Terms not yet available:
-Expect, prediction, right now, carry forward, any variable name.
+1. The adult says, "Ready, steady…" and stops. Pip shouts "GO!" before anyone asks him.
+2. Adult: "Did anybody tell Pip to say 'go'? No. Is 'go' on the mat for Pip to see or touch? No. It came back into Pip's head from before — from all the times we played. That is **remembering**: something from before comes back into your head." Show the sign: thumb over the shoulder. "Thumb back: I remember." The children copy it.
+3. The adult carries in the empty Noticing Tray from Lesson 1 and sets it in front of Pip. Pip looks at it and says, all by himself, "A lemon!"
+4. Adult: "A lemon? Where? There is no lemon on the tray now." Pip: "There was a lemon on here before!" Adult: "Pip saw the tray, and the lemon came back into his head. I didn't ask him. He didn't try. Thumb back."
 
-### Why the concept matters
+Answer: both times Pip remembered. Something that was not here came back into his head from before, and he did not have to try.
 
-The whole grade rests on separating what is happening now from what is coming back from before. If a student leaves this
-lesson without the component taught here, the remaining lessons in the quarter
-will feel arbitrary, because each one assumes it.
+### Non-example
 
-### Two concrete examples
+The adult puts a real lemon on the tray in front of Pip. Pip says, "A lemon!"
 
-1. GO arrives without any effort.
-2. A familiar tune completes itself.
+Adult: "Is this remembering? Look — the lemon is here now. Pip can see it, smell it and touch it. Pip **noticed** it. Looking hand." The children show the Looking Hand.
 
-### One non-example
+Why it is not remembering: what Pip tells about is here now. Pip, the tray and his words "A lemon!" are the same as in step 3; only one thing changed — the lemon is on the tray.
 
-Straining to recall a name — that is effortful and not the target.
+## Play (8 minutes)
 
-Use the non-example deliberately. Students who can only recognise positive cases
-have learned a label rather than a distinction.
+### Guided practice
 
-### What this activity is intended to show
+Whole group with Pip (about 4 minutes). Support: before each turn the adult asks the same two questions, "Is it here now?" and "Did it come back from before?", and after each turn says the frame "Pip remembers ___." (classroom convention) or "Pip notices ___."
 
-That content returns without deliberate effort.
+1. **The Hello Song.** The adult sings the Acorn Room Hello Song (words fixed, classroom convention) and stops before the last word: "Hello, hello, the Acorn Room, hello to you and you; hello, hello, the Acorn Room, it's good to see you …". Pip sings "too!" by himself. Children show Thumb Back. Adult: "Pip remembers the word 'too'. Is 'too' here to see? No. Did Pip try? No — it came back by itself."
+2. **Hickory, dickory…** Pip: "…dock!" Thumb Back. "Pip remembers 'dock'."
+3. **The sponge.** The adult holds up the yellow sponge. Pip: "A yellow sponge!" Looking Hand. "Pip notices a yellow sponge. It is here now."
 
-### What this activity does not establish
+Expected: Thumb Back, Thumb Back, Looking Hand. If the children show Thumb Back for the sponge, hold the sponge closer: "Can Pip see it right now? Then he is noticing."
 
-Any memory-system distinction.
+### Independent application
 
-This distinction is not a formality. The activity is an **illustration** of an
-idea, not a **test** of whether the idea is true. Say so aloud at least once.
+Pairs (about 4 minutes), each with the four "What came back?" cards from the printout. Each card shows Pip with one thing in front of him and a thought cloud above his head. The adult reads each card's words once to the whole room; each pair then puts one finger on what Pip notices now (and shows the Looking Hand) and one finger on what came back into his head (and shows Thumb Back). The adult walks round and notes what each pair points to.
 
-### Scope boundary for this lesson
+| Card | The adult reads | Pip notices now | Came back from before |
+|---|---|---|---|
+| A | "Pip sees his red wellies by the door." | the red wellies | splashing in a puddle |
+| B | "Pip hears the ice-cream van's tune." | the tune | eating an ice cream in the park |
+| C | "Pip smells a bar of soap." | the soap | bubbles in his bath |
+| D | "Pip touches a furry blanket." | the blanket | Molly's cosy tunnel |
 
-TFL describes short-timescale prediction, persistence, and updating. It does not
-model identity, long-term memory consolidation, group behaviour, neural
-implementation, or any clinical condition. If a student proposes one of those
-applications, acknowledge the interest and redirect without analysing it.
+Then ask each pair about one card: "Did Pip try to remember the puddle?" Expected: no — he saw his wellies and it came back.
 
-### Epistemic status reminder
+## Talk (3 minutes)
 
-TFL is an original, formally specified framework. It is falsifiable in principle
-and has not been independently validated. Do not present it as established. Do
-not present it as unserious either — both are errors, and the second is the one
-most teachers make.
+**Prompt 1.** "When I said 'Ready, steady…', Pip said 'GO!' straight away. He did not try hard. Did Pip remember?"
 
-### Framework doctrine versus teaching inference
+- *Expected reasoning:* Yes. "Go" was not here to see or touch; it came back into Pip's head from before, all by itself. Remembering does not need trying.
+- *Common wrong answer:* "No — he didn't try to remember, he just said it."
+- *Response:* "He didn't try, did he? And still 'go' came back from before. Was 'go' on the mat for Pip to see? No. So where did it come from? From before. That is remembering, even with no trying. Show me Thumb Back."
 
-| Statement | Status |
-|---|---|
-| Remembering here means content that arrives on its own. | Framework-derived, appropriate at this grade |
-| That content returns without deliberate effort. | What this specific activity can show |
-| Any memory-system distinction. | Explicitly outside what this activity establishes |
+**Prompt 2.** "When the lemon was on the tray and Pip said 'A lemon!', was that remembering?"
 
-## What students should already know
+- *Expected reasoning:* No. The lemon was here now; Pip could see and touch it, so he noticed it (Looking Hand).
+- *Common wrong answer:* "Yes — he remembered it's called a lemon."
+- *Response:* "Good thinking — Pip does know the word 'lemon' from before. But the thing Pip told us about was right here on the tray. When what Pip tells us about is here now, we call it noticing. When it is not here and comes back from before, we call it remembering. Next time we will sort Pip's words that way."
 
-**Prerequisite.** The content of Lesson 8 — The Noticing Review — specifically: children consolidate the quarter's noticing work.
+## Goodbye (2 minutes)
 
-**How it was taught.** Through the activity: whole-group review with the term's drawings sorted by sense
+**Exit ticket** (a new mini-case; each child shows a sign at the same moment, and the adult notes who shows which)
 
-**Quick check.** Ask for the closing sentence of Lesson 8. An adequate response carries the idea in any wording.
+1. The adult says, "Old MacDonald had a…" Pip says, "farm!" Thumb Back or Looking Hand?
+2. The adult holds a blue cup in front of Pip. Pip says, "A blue cup!" Thumb Back or Looking Hand?
 
-**If the prerequisite is missing.** **Five-minute recovery.** Re-run the closing move from Lesson 8: whole-group review with the term's drawings sorted by sense, in miniature, using one example only. Then ask for the sentence again.
+**Answers**
 
-## Vocabulary and notation
+1. Thumb Back: "farm" is not here; it came back into Pip's head from before, by itself.
+2. Looking Hand: the cup is here now; Pip noticed it.
 
-### notice
+Closing sentence: "When something from before comes back into Pip's head, Pip remembers — even when he does not try." Next lesson, Pip's words at snack time go onto two cards: here now, or from before.
 
-| | |
-|---|---|
-| **Teacher definition** | what I see, hear, or feel right now. |
-| **Student wording** | What i see, hear, or feel right now. |
-| **Correct example** | GO arrives without any effort. |
-| **Non-example** | Straining to recall a name — that is effortful and not the target. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for what I see, hear, or feel right now." |
+Project set (30 seconds): show Tansy the tortoise and her closed Remembering Game box. "Tansy is learning about remembering too. This term each of you will play Tansy's game with me, just you and me, three times." The task is in the [Q2 Project](Project/Q2_Project.md).
 
-### remember
+## Support and extension
 
-| | |
-|---|---|
-| **Teacher definition** | what comes back from before. |
-| **Student wording** | What comes back from before. |
-| **Correct example** | GO arrives without any effort. |
-| **Non-example** | Straining to recall a name — that is effortful and not the target. |
-| **Common misuse** | Using it for something outside this grade's release list. |
-| **Correction** | "That is close. At this grade we use it only for what comes back from before." |
+- **Support.** For a child who mixes the signs, make noticing turns visible: put the object on the child's own hand. For remembering turns, show an empty hand: "Is it here? No. So it came back from before." Let the child copy a partner's sign first, then show it alone on the next card.
+- **Support.** A child who says "he tried" for every turn hears the rhyme start again, then: "Did Pip stop and think, or did it just pop out?" Accept "popped out" as "came back by itself".
+- **Extension.** Cover the thought cloud on card A with a hand. "Could Molly tell what came back into Pip's head just by looking at his wellies?" (No — it is in Pip's head; only Pip can tell us, and Molly might have something different come back when she sees wellies.) This prepares Lessons 13 and 15.
 
+## Homework notes
 
-Do not introduce terminology from later grades. Expect, prediction, right now, carry forward, any variable name.
-
-## Materials and preparation
-
-**Teacher materials.** Chart paper and markers; Picture cards for sorting; A familiar picture book; An audio source; Drawing paper.
-
-**Student materials.** One copy of `Printouts/Lesson_09_Printout.md` per student.
-
-**Prior student data required.** Work produced in Lesson 8, kept in the student's folder.
-
-**If that prior work is missing.** Pair the student with somebody who has theirs
-and have them use that as the reference. Do not let a missing folder stop the
-lesson.
-
-**Before students enter.** Write the central question on the board. Do not write
-the closing sentence — it is produced at the end, not given at the start.
-
-**Room setup.** Whole group for the hook, then pairs for the work step.
-
-**Timing.** Hook 8 minutes · Explain 12 minutes ·
-Work 20 minutes · Check and discussion 8 minutes ·
-Close 2 minutes.
-
-## Student printout
-
-**File.** `Printouts/Lesson_09_Printout.md`
-
-**Distribute.** Before the hook. Students complete the *What I think before the
-lesson* section before any explanation is given.
-
-**Completed before instruction.** Today's question, and the initial-thinking section.
-
-**Completed with the teacher.** The vocabulary section, the worked example, and
-both guided examples.
-
-**Completed independently.** The main activity, the conclusion frames, and the
-exit ticket.
-
-**Collected.** Yes, at the end of the session.
-
-**Portfolio.** Keep it if this is the quarter's strongest piece of the student's work.
-
-**If a student loses it.** Reprint. Nothing in it depends on earlier pages.
-
-**Accessibility alternative.** Every written field may be completed orally with
-the teacher scribing. The reasoning is what is assessed, not the handwriting.
-
-## Complete teaching sequence
-
-### 1. Opening retrieval
-
-Ask: "What did we say at the end last time?" The answer was:
-
-> "Next time: what comes back from before."
-
-**Expected response.** Any wording carrying that idea.
-
-**Likely incomplete response.** A partial version missing the second half. Accept it, then ask: "And what came after that?"
-
-**Correction.** Supply the missing half yourself, then ask one student to say the whole sentence back.
-
-**Decision rule.** If fewer than half the group can produce any version of it, spend five minutes on the recovery activity below before starting this lesson.
-
-### 2. Hook
-
-**Exact wording.** "Say "ready, set" and stop, then ask how they knew."
-
-**What you physically do.** Run the hook as written. Do not explain it first and
-do not tell students what they are about to notice.
-
-**What students do.** Respond in the moment. Take several answers without
-evaluating any of them.
-
-**Likely responses.** Most students will produce the surface observation. A few
-will produce the underlying one. Do not reward the second group yet.
-
-**Time.** Five to eight minutes.
-
-**Target observation.** That content returns without deliberate effort.
-
-**If it does not work.** If students produce nothing, run it a second time more
-slowly. If it still produces nothing, move to the explanation and use the hook as
-an illustration rather than a discovery. A failed hook is recoverable; a rushed
-explanation is not.
-
-**Do not reveal yet.** The closing sentence, and the conclusion the activity is
-building toward.
-
-### 3. Explain the concept
-
-Say something close to this, in your own voice:
-
-> "Remembering here means content that arrives on its own. You just saw that when say "ready, set" and stop, then ask how they knew.
-> Last time we said: Next time: what comes back from before. This is the next part of that.
-> It matters because what I notice and what I remember together make my guess"
-
-Then state the limit explicitly:
-
-> "This shows you what the idea means. It does not prove the idea is true. That
-> would take a different kind of work than anything we do in this room."
-
-**Terminology to introduce here.** notice, remember.
-
-**What students must not infer.** Any memory-system distinction.
-
-### 4. Worked example
-
-**The example.** GO arrives without any effort.
-
-**Available information.** What the student can observe directly in that case.
-
-**Reasoning step 1.** Identify what was present before the outcome.
-
-**Reasoning step 2.** Identify what actually happened.
-
-**Reasoning step 3.** State the relationship between the two in the grade's
-vocabulary.
-
-**Completed answer.** GO arrives without any effort. — which demonstrates that content returns without deliberate effort.
-
-**Why it is valid.** Each step rests on something observable rather than on
-something assumed.
-
-**What would make it invalid.** Filling any step from what the student now knows
-about the outcome, rather than from what was available at the time.
-
-**Which part demonstrates the concept.** The relationship stated in step 3.
-
-**Conclusions not licensed.** Any memory-system distinction.
-
-### 5. Guided practice
-
-#### Guided example one
-
-**Teacher prompt.** "Here is a second case. A familiar tune completes itself. Work it through with me."
-
-**Student-facing information.** The case as stated, nothing more.
-
-**Likely response.** A correct identification with the reasoning left implicit.
-
-**Follow-up question.** "How do you know that? Point at the part that tells you."
-
-**Correct reasoning.** The same three steps used in the worked example.
-
-**Common wrong answer.** Reasoning backwards from the outcome.
-
-**Exact correction.** "You know how it ended. Cover that up and tell me what was
-there before."
-
-**Success check.** The student names the relationship without referring to the
-outcome.
-
-#### Guided example two — harder
-
-**Teacher prompt.** "Now one that does not work. Straining to recall a name — that is effortful and not the target. Why is this not an
-example?"
-
-**Student-facing information.** The non-example as stated.
-
-**Likely response.** Uncertainty, or an attempt to force it into the category.
-
-**Follow-up question.** "What would have to be different for it to count?"
-
-**Correct reasoning.** Identify the missing element and name it.
-
-**Common wrong answer.** Accepting it because it is superficially similar.
-
-**Exact correction.** "It looks the same from outside. Check the one thing that
-actually decides it."
-
-**Success check.** The student names the missing element unprompted.
-
-### 6. Independent practice
-
-**Exact student instructions.** Four unfinished phrases, then one remembered thing from this morning each.
-
-**Required amount.** Three completed items, unless the instruction above specifies a different number.
-
-**Where the material comes from.** The student's own experience from today or
-yesterday. Not the worked example, and not the examples used in guided practice.
-
-**What students may use.** Their printout, their own earlier work, and a partner
-for discussion.
-
-**What students may not use.** The teacher's examples, or a classmate's completed
-answer copied directly.
-
-**What a complete response contains.** The observation, the reasoning, and the
-statement of the relationship in the grade's vocabulary.
-
-**Time.** Twenty minutes.
-
-**Early finishers.** Ask them to find one case where the idea does **not** apply
-cleanly, and to write why. Do not give them more of the same task.
-
-**What you look for while circulating.** Students reasoning backwards from
-outcomes; students reusing the worked example; students who have written a
-conclusion without any supporting observation.
-
-**What contradictory data looks like.** A case that does not fit the expected
-pattern. This is a legitimate result. Record it as it stands.
-
-**If a student cannot classify their example.** "Cannot determine" is a complete
-and correct answer. Have them write it and say why.
-
-**Do not** ask any student to change a classification so that the class result
-looks tidier.
-
-### 7. Discussion and interpretation
-
-**Question 1.** "What did you find?"
-
-- *Expected response.* A description of their own case.
-- *Acceptable variation.* A case that did not fit.
-- *Likely misconception.* Reporting the conclusion rather than the observation.
-- *Correction.* "That is what you decided. What did you actually see?"
-- *Licensed conclusion.* That content returns without deliberate effort.
-- *Not licensed.* Any memory-system distinction.
-- *Follow-up.* "Did anybody find one that went the other way?"
-
-**Question 2.** "Did anybody's result not fit?"
-
-- *Expected response.* At least one student reports a case that did not fit.
-- *Acceptable variation.* Nobody did, in which case say so honestly.
-- *Likely misconception.* That a non-fitting result is a mistake.
-- *Correction.* "That is a result, not an error. Write it down exactly as it is."
-- *Licensed conclusion.* The pattern is not universal in this sample.
-- *Not licensed.* That the framework is wrong, or that the student did it wrong.
-- *Follow-up.* "What would we need to find out which it is?"
-
-**Question 3.** "What does this tell us, and what does it not tell us?"
-
-- *Expected response.* That content returns without deliberate effort.
-- *Acceptable variation.* Any correct restriction of the claim.
-- *Likely misconception.* Overstating what one classroom activity establishes.
-- *Correction.* Name the limit directly.
-- *Licensed conclusion.* That content returns without deliberate effort.
-- *Not licensed.* Any memory-system distinction.
-- *Follow-up.* "Who would have to do what, for us to actually know?"
-
-**How to treat a contradictory class result.** Preserve it. Do not re-run the
-activity to obtain a tidier outcome. Ask whether the method could have detected
-the pattern at all, and record the answer.
-
-### 8. Check for understanding
-
-**Oral check 1.** "Say today's idea in one sentence."
-*Criterion:* one sentence, not a list.
-
-**Oral check 2.** "Give me an example that is not one of mine."
-*Criterion:* the example is the student's own and fits.
-
-**Oral check 3.** "Give me something this does **not** cover."
-*Criterion:* any genuine exclusion.
-
-**Written or demonstrated check.** The exit ticket below.
-
-**Decision rule.** Continue to the next lesson only if most students pass oral
-checks one and two. If they do not, spend five minutes re-running the worked
-example with a new case before moving on.
-
-### 9. Exit ticket
-
-1. **Recall.** What was today's idea, in one sentence?
-2. **Application.** Give one example of your own.
-3. **Misconception check.** Somebody says: "Noticing means anything I can think of" What would you tell them?
-
-## Teacher-only exit-ticket key
-
-> **Teacher only.** This does not appear on the student printout.
-
-1. Any wording carrying the idea in `Remembering here means content that arrives on its own`.
-2. Any case that fits and is not one of the teacher's examples. A reused teacher
-   example scores partial credit only.
-3. Any correction carrying the sense of: That is remembering. What do you notice right now, with your ears?
-
-**Not scored:** whether any prediction the student describes turned out correct.
-
-### 10. Carry forward
-
-Say: "Remembering is what comes back from before, by itself."
-
-**Why this sentence matters.** It is the opening question of Lesson 10, which assumes students arrive holding it.
-
-**Open the next lesson with.** "What did we say at the end last time?"
-
-## Expected student work
-
-**Strong response.** Gives the observation, the reasoning, and the relationship,
-using the grade's vocabulary, with an example the student generated themselves.
-
-**Developing response.** Gives the observation and the conclusion but omits the
-reasoning connecting them.
-
-**Why it is incomplete.** Without the middle step there is no way to tell whether
-the student reasoned or guessed.
-
-**Corrected version.** The same response with one added sentence beginning "I
-know this because" followed by the observation it rests on.
-
-
-
-## Misconceptions and corrections
-
-### 1. "Noticing means anything I can think of"
-
-**What the student says or does.** Noticing means anything I can think of — usually while otherwise engaging well.
-
-**Why it is understandable.** Notice is not yet distinct from think about.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Redirect to the senses and the present moment.
-
-**Say this.** "That is remembering. What do you notice right now, with your ears?"
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 2. "Remembering means trying hard to remember"
-
-**What the student says or does.** Remembering means trying hard to remember — usually while otherwise engaging well.
-
-**Why it is understandable.** Elsewhere memory is taught as deliberate recall.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Say 'ready, set' and let them shout GO. Nobody tried.
-
-**Say this.** "It came back on its own. That is remembering here."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 3. "If nothing surprised me, I did not guess"
-
-**What the student says or does.** If nothing surprised me, I did not guess — usually while otherwise engaging well.
-
-**Why it is understandable.** Surprise is the only visible evidence.
-
-**How you detect it.** Listen for it during the work step and the discussion. It
-surfaces most often when a student explains their reasoning aloud.
-
-**Exact correction.** Ask what would happen if their chair broke. They react.
-
-**Say this.** "When your guess is right you do not notice it at all."
-
-**Follow-up that confirms the correction worked.** Ask the student to give a
-second example of their own, unprompted. If the second example repeats the
-misconception, reteach rather than moving on.
-
-### 4. "This lesson proves the framework is right"
-
-**What the student says or does.** Treats the classroom result as evidence that
-TFL is correct.
-
-**Why it is understandable.** The activity was designed to make the idea visible,
-so it looks like a demonstration of truth.
-
-**How you detect it.** Listen for "so this proves" or "this shows TFL is right."
-
-**Exact correction.** Separate illustration from validation explicitly.
-
-**Say this.** "This showed you what the idea means. It did not test whether the
-idea is true. Nobody in this room has tested that."
-
-**Follow-up.** Ask what would have to happen for somebody to actually test it.
-Any honest answer is acceptable; the point is that the student sees the gap.
-
-
-## Support without lowering the concept
-
-**Oral support.** Let the student answer aloud while you scribe. The concept is
-unchanged; only the output channel moves.
-
-**Visual or physical support.** Do everything orally in pairs before asking for a drawing.
-
-**Reduced output.** One complete example rather than three. A student who can do
-one properly has met the outcome.
-
-**Sentence frame.** "I saw ______. That means ______, because ______."
-
-**Recovery task.** Re-run the worked example with a new case, one step at a time,
-with the student supplying each step.
-
-**Accessibility alternative.** Every written field may be spoken. Every drawn
-field may be described.
-
-## Extension
-
-Ask the child to notice one thing they usually never notice.
-
-Do not use extension to release next grade's vocabulary. A student working ahead
-should go **deeper into this grade's idea**, not sideways into the next one.
-Specifically, do not introduce: Expect, prediction, right now, carry forward, any variable name.
-
-## Scope and safety notes
-
-- Prediction accuracy is never graded. You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it.
-- Do not use this framework to interpret, describe, or diagnose any student.
-- Do not solicit personal distress. Use games, weather, schedules, and routine
-  events as the source of examples.
-- Do not attribute agency, intention, or wanting to the system being described.
-- Do not claim this activity proves the framework. It illustrates an idea.
-- Do not describe class data as independent validation. It is not.
-- Do not infer neural mechanisms. The framework specifies none.
-
-
-## Homework connection
-
-**File.** `Homework/Lesson_09_Homework.md`
-
-**What it reinforces.** The same outcome, performed once outside the room on
-material nobody selected for the student.
-
-**Prerequisite it assumes.** Today's closing sentence and one worked example.
-
-**How to set it.** Optional. Set it if this is the pivot lesson of the quarter,
-if today released new vocabulary, or if an assessment is coming.
-
-**What to look for when marking.** Reasoning shown, and the closing sentence
-reproduced from memory. Not accuracy of any prediction described.
-
-**Which errors trigger reteaching.** A homework that reuses a teacher example, or
-that reasons backwards from the outcome, indicates the concept has not landed.
-
-**Printout needed.** No. The homework stands alone.
-
-**Portfolio.** Only if the student nominates it as their strongest work this
-quarter.
-
-## Teacher reflection after the lesson
-
-1. Which part of the concept did students understand?
-2. Which misconception was still present at the end?
-3. Did the hook produce the intended observation?
-4. What evidence supports that judgement — what did you actually see or hear?
-5. Did any contradictory result appear?
-6. Was it preserved honestly, or quietly dropped?
-7. What must be retaught before the next lesson?
-8. Is the next lesson still appropriate, or does it need a bridging activity?
-
-## Sequence
-
-| | |
-|---|---|
-| **Follows** | Lesson 8 — The Noticing Review |
-| **Leads to** | Lesson 10 — Two Different Jobs |
-
-**Transition in.** Lesson 8 established children consolidate the quarter's noticing work. This lesson uses that as the starting point.
-
-**Transition out.** This lesson establishes children identify things that come back without effort. Lesson 10 assumes it and builds children sort examples into noticing and remembering.
+Home play "The Closed Book" (optional, about 5 minutes, nothing returned): a grown-up and the child look at one page of any picture book with a soft toy "watching", then close the book. The toy says one thing from the page ("There was a red boat!") and one thing it can see now ("This book is blue!"). The child shows Thumb Back for the first (it is not here; it came back from before) and the Looking Hand for the second (it is here now). There is nothing to write and nothing to bring back; the family is never asked what the child remembered.

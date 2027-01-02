@@ -84,13 +84,13 @@ Ask: "In all three versions the card changed in exactly the same way. What's dif
 Each student, alone. Marisol's 9:00 card.
 
 > Marisol's card, **Saturday 4**: "When I ring the 9:00 bell, eleven animals will clap."
-> Friday before Saturday 5: Old Fennick told Marisol, "From now on, stall-holders wave when the bell rings, to show they are open." So Marisol wrote a new card.
+> On the Friday before Saturday 5, Old Fennick spoke to Marisol. He said, "From now on, stall-holders wave when the bell rings. It shows they are open." So Marisol wrote a new card.
 > Marisol's card, **Saturday 5**: "When I ring the 9:00 bell, the stall-holders will wave."
 > Marisol's card, **Saturday 6**: "When I ring the 9:00 bell, the stall-holders will wave and the crowd will clap."
 
 For Saturday 4 → 5 and Saturday 5 → 6: changed or stayed the same? Reason told or not told? Copy the why-line or write "no line".
 
-Expected: 4 → 5 changed; reason told; "Old Fennick told Marisol, 'From now on, stall-holders wave…' So Marisol wrote a new card." (something else: the market's new rule). 5 → 6 changed (a part added); reason not told; no line. Watch for students who carry Fennick's line forward to explain the Saturday 6 change — it was about Saturday 5's card.
+Expected: 4 → 5 changed; reason told; "He said, 'From now on, stall-holders wave when the bell rings…' So Marisol wrote a new card." (something else: the market's new rule). 5 → 6 changed (a part added); reason not told; no line. Watch for students who carry Fennick's line forward to explain the Saturday 6 change — it was about Saturday 5's card.
 
 ## Discussion (5 minutes)
 
@@ -106,12 +106,12 @@ Expected: 4 → 5 changed; reason told; "Old Fennick told Marisol, 'From now on,
 
 ## Exit and Close (3 minutes)
 
-**Exit ticket**: Tobias's card, **Saturday 4**: "Mrs Plum will buy a green stone." On Friday, Dot told Tobias, "Mrs Plum likes to stop and look before she buys." So Tobias added "stop at my table" to his card. Tobias's card, **Saturday 5**: "Mrs Plum will stop at my table and buy a green stone."
+**Exit ticket**: Tobias's card, **Saturday 4**: "Mrs Plum will buy a green stone." On Friday, Dot told Tobias, "Mrs Plum likes to stop and look before she buys." So Tobias added a new part to his card: "stop at my table". Tobias's card, **Saturday 5**: "Mrs Plum will stop at my table and buy a green stone."
 1. Changed or stayed the same? ___
 2. Reason told or not told? ___ Copy the why-line: ___
 3. Does the reason come from Mrs Plum's response, or something else? ___
 
-**Answers**: 1 Changed (a part added). 2 Reason told; "On Friday, Dot told Tobias, 'Mrs Plum likes to stop and look before she buys.' So Tobias added 'stop at my table' to his card." 3 Something else — what Dot told him.
+**Answers**: 1 Changed (a part added). 2 Reason told; "On Friday, Dot told Tobias, 'Mrs Plum likes to stop and look before she buys.' So Tobias added a new part to his card: 'stop at my table'." 3 Something else — what Dot told him.
 
 Close: "Changes go on the record; reasons only when the story tells them. Next lesson: what if one card is about lots of characters at once?"
 

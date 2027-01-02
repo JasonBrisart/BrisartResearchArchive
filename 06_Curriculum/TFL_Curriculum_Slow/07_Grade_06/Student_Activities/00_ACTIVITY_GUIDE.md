@@ -25,4 +25,4 @@ These six files support the 32 lessons of the year (see the [level overview](../
 
 - Use one routine at a time and finish with its check item; if the check is still wrong, try the paired routine in the table above before reteaching the whole lesson.
 - Keep the convention label in everything you say aloud: "200 ms, our classroom convention, not a manuscript value".
-- When a routine or set uses a recurring character (Hal, Pia, Tam, Dale), the facts match the lessons: Hal cooks on the ferry Marigold; Pia sells fish at the Harbour Square dawn market; Tam works the lights for the school play; Dale writes the weather column for the Harbourtown Gazette. Every other person in the routines and sets is new to them.
+- When a set, routine or extension uses a recurring character (Hal in the Quarter 4 practice set, Dale in "What would count?" and the Quarter 3 extension), the facts match the lessons: Hal cooks on the ferry Marigold; Dale writes the weather column for the Harbourtown Gazette. Every other person in the routines and sets is new to students.

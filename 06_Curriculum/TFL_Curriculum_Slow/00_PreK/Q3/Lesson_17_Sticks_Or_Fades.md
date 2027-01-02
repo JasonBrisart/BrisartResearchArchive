@@ -88,13 +88,13 @@ Mini-show B is the edge case: two turns counts as sticking under our boundary ru
 
 ## Goodbye (2 minutes)
 
-**Exit ticket** (each child, quickly, with the puppets held up):
-1. "Show me the sign for Pip's drum guess."
-2. "Show me the sign for Dot's bell guess."
+**Exit ticket** (each child, quickly; a new mini-show acted in about fifteen seconds): Bumble holds up a closed box. Turn 1: Dot: "Toast!" Pip: "A muffin!" Turn 2 (a clap): Dot: "Is it toast?" Pip claps and says nothing about a muffin. Turn 3 (a stretch): Dot: "Toast, I bet!"
+1. "Show me the sign for Dot's toast guess."
+2. "Show me the sign for Pip's muffin guess."
 
 **Answers**
-1. Closed fist (sticks): Pip said "drum" on every turn.
-2. Wiggling fingers (fades): Dot said "bell" once only.
+1. Closed fist (sticks): Dot said "toast" on three turns, more than one.
+2. Wiggling fingers (fades): Pip said "muffin" on one turn only.
 
 Closing sentence: "Some guesses stick and keep going; some guesses fade and stop." Next lesson, Bumble brings cubes so we can build a tower that shows how long a guess stuck.
 

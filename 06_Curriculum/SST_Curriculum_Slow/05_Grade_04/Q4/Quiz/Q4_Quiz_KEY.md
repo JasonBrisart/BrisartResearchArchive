@@ -4,112 +4,106 @@
 
 Teacher only.
 
-The quiz is sat after Lesson 28, in its own short period. It covers Lessons 25–28. The Linden Park Scarecrow Contest, Mr Quayle, Elsie and Jonah appear nowhere else in Grade 4. Every rule an item needs is printed on the paper. Items may be read aloud on request; reading is not what is assessed.
+**Administration:** one paper per student, sat alone in its own 15-minute period after Lesson 28; it covers Lessons 25–28. Items may be read aloud on request; reading is not what is assessed. Reading load (counted by script, not counting the printed rules box): 320 words, 16.0 per point (limit 16). Expected writing (the model answers below, counted by script): 54 words, 2.70 per point (limit 3). Linden Park, Mr Ogden, Elsie and Jonah appear nowhere else in Grade 4. The rules are printed once, in a box at the top. Items link lessons: item 2 joins other reasons (Lesson 26) to the question that would find a character's own reason (Lesson 28).
 
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) or classroom convention | What it assesses |
 |---|---|---|---|
-| 1 | 25 | Before/after table (classroom convention); teacher background SST 2.4 | Recording a next try feature by feature, including a "can't tell" row |
-| 2 | 26 | Reason rule (classroom convention); teacher background SST 2.5 (second paragraph) | Finding other reasons that came before a change; saying whether the story gives a reason |
-| 3 | 27 | Classroom reading practice; teacher background SST 5.3 | Same response, different next steps: recording each step without judging which is right |
-| 4 | 28 | Kinds of question (classroom convention); teacher background SST 5.0 headings | Known vs unknown, including numbers that only fit; writing an answerable question and naming its kind |
+| 1 | 25 | Before/after table (classroom convention); teacher background SST 2.4 | Changed / stayed / can't tell, including a try that is not recorded; why "better" is not a change |
+| 2 | 26, 28 | Reason rule; kinds of question (classroom conventions); teacher background SST 2.5 (second paragraph) | Other reasons from a timeline; deciding that the story gives no reason; the question that would find the character's own reason |
+| 3 | 27 | Before/after and reason rules as applied in Lesson 27; teacher background SST 5.3 | Recording two next steps after the same words; judging a "right/wrong" claim |
+| 4 | 28 | Known and unknown; kinds of question (classroom conventions); teacher background SST 5.0–5.6 headings | Known vs unknown, including numbers that fit; deciding that a what-if question has no record |
 
 ## Marking rules
 
 - Score each element separately. A right label beside a wrong reason earns the label's point only.
 - Short answers in the student's own words earn the point when they state what the element names. Spelling is not scored.
-- One supported reattempt per item is allowed: the teacher may say "Read the rule printed above the item again", with no hint at the answer. Score the better attempt.
-- No point depends on which scarecrow the student prefers, on agreeing with Mr Quayle, or on guessing what any character felt. A well-argued answer that differs from this key, fits the printed rule and uses only the story's lines earns full marks for that element.
+- Item 2 (a): any two things in the timeline that came before the change and could explain a thicker pole earn the points; Mr Ogden's words are excluded by the item.
+- One supported reattempt per item is allowed: the teacher may say "Read that rule in the box again", with no hint at the answer. Score the better attempt.
+- No point depends on which scarecrow the student prefers, on agreeing with Mr Ogden, or on guessing what any character felt. A well-argued answer that differs from this key, fits the printed rules and uses only the story's lines earns full marks for that element.
 
 ## Item-by-item key
 
-### Item 1 (5 points)
+### Item 1 (4 points)
 
-**Answer:**
-
-| Feature | Saturday 1 | Saturday 2 | Changed, stayed or can't tell |
-|---|---|---|---|
-| Hat | straw hat | straw hat | stayed |
-| Buttons | 3 | 5 | changed |
-| Height | 1 metre | 1 metre | stayed |
-| Scarf | none | red scarf | changed |
-| Face | drawn with a black pen | not recorded | can't tell |
+**Model answer:** 3, 5, changed; none, red, changed; pen, not recorded, can't tell; (b) a judgement
 
 | Element | Points |
 |---|---|
-| Hat row: both cells and "stayed" | 1 |
 | Buttons row: 3, 5 and "changed" | 1 |
-| Height row: both cells and "stayed" | 1 |
 | Scarf row: none, red scarf and "changed" | 1 |
 | Face row: black pen, not recorded and "can't tell" | 1 |
+| (b) "better" judges the scarf; the last column holds only changed, stayed or can't tell | 1 |
 
-**Acceptable alternatives:** short cell wording ("straw", "3 buttons", "1 m", "no", "red"); a blank Saturday 2 face cell if the last column says "can't tell". **Common errors:** Face "stayed" (assumes the pen face was kept: 0 for that row); "changed — better" in any row (a judgement: 0 for that row).
+**Acceptable alternatives:** short cell wording ("3", "no", "red"); a blank Saturday 2 face cell if the last column says "can't tell". **Common errors:** Face "stayed" (assumes the pen face was kept: 0 for that row); (b) "it should say worse" (still a judgement: 0).
 
-### Item 2 (5 points)
+### Item 2 (6 points)
 
-**Answer:** (a) Any two of: the wind blew hard and her thin pole snapped (Saturday 1, 3:00 pm); Jonah's scarecrow next to hers stood on a thick pole (Saturday 1). (b) No — no line says why Elsie changed her pole.
+**Model answer:** wind snapped the pole; Jonah's thick pole; (b) no — Elsie's own words; (c) "Why, Elsie?" — ask-the-character
 
 | Element | Points |
 |---|---|
-| Other reason 1 named | 1 |
-| Other reason 1 tied to its story line | 1 |
-| Other reason 2 named | 1 |
-| Other reason 2 tied to its story line | 1 |
-| (b) No — no line gives Elsie's reason | 1 |
+| (a) first other reason (the strong wind, or the thin pole snapping at 3:00) | 1 |
+| (a) second other reason (Jonah's thick pole next to hers, or the scarecrow leaning at 2:00) | 1 |
+| (b) no — no line says why she changed it | 1 |
+| (b) it would take a line in Elsie's own words (her account) | 1 |
+| (c) a question asking Elsie for her reason | 1 |
+| (c) its kind: ask-the-character question | 1 |
 
-**Acceptable alternatives:** "the wind" and "the pole snapped" given as two separate reasons, each with the 3:00 pm line (both are real, separate things in the story: full marks); "the scarecrow leaned" given as a reason with the 2:00 pm line (it came before and could explain a thicker pole: accepted as one reason). Story line given as a time, a quotation or a paraphrase of the line. **Common errors:** Mr Quayle's words given as one of the two (the item excludes them: 0 for that reason); (b) "yes, because Mr Quayle told her" (turns order into cause: 0).
+**Acceptable alternatives:** (a) "the wind" and "the pole snapped" as two separate reasons (both are real, separate things in the story); (c) "Why did Elsie pick a thicker pole?" with "ask-the-character". **Common errors:** Mr Ogden's words as one of the two (excluded: 0); (b) "yes, because Mr Ogden told her" (order turned into cause: 0 for both (b) points); (c) kind "record question" (no count, list, time or note holds Elsie's reason: 0 for the kind).
 
 ### Item 3 (4 points)
 
-**Answer:** (a) false · (b) true · (c) the story doesn't say · (d) the story doesn't say.
+**Model answer:** flowers; asked "Which colour?"; (b) unfair — different steps, not right or wrong
 
 | Element | Points |
 |---|---|
-| (a) false — Jonah asked "Which colour?" | 1 |
-| (b) true | 1 |
-| (c) the story doesn't say | 1 |
-| (d) the story doesn't say | 1 |
+| (a) Elsie: tied 12 paper flowers on | 1 |
+| (a) Jonah: asked "Which colour?" (a question is a next step) | 1 |
+| (b) judges the claim unfair or not shown | 1 |
+| (b) because the record shows what each did after the same words, not which step was right; Jonah's question was a next step too | 1 |
 
-**Acceptable alternatives:** (d) "false" *with* a written reason that the record does not make one step right (for example "false — the story only shows what each did") earns the point; "false" alone does not, because the story makes no claim either way. **Common errors:** (a) true — missing that asking a question is a next step (Lesson 27, Discussion 2); (c) true — reading a question as dislike.
+**Common errors:** (a) "Jonah did nothing" (missing that asking is a next step — Lesson 27 Discussion 2: 0 for that element); (b) "fair, because Elsie finished" (finishing in time is not "right" — the record does not rank next steps: 0 for both (b) points).
 
 ### Item 4 (6 points)
 
-**Answer:** (a) known · (b) unknown (3 − 2 = 1 fits, but no record links the shed ribbon to the table) · (c) unknown (the story does not say who packed it away) · (d) known. (e) Any question about an unknown, with its kind, e.g. "Who packed away the judging table?" — record question (a helpers' list) or ask-the-character question; "Mr Quayle, where did you put the third ribbon?" — ask-the-character question; "Whose ribbon was found in the shed?" — record question.
+**Model answer:** known, unknown, unknown; (d) no record links them; (e) no — a what-if
 
 | Element | Points |
 |---|---|
 | (a) known | 1 |
 | (b) unknown | 1 |
-| (c) unknown | 1 |
-| (d) known | 1 |
-| (e) a question about something the story does not tell | 1 |
-| (e) its kind named correctly | 1 |
+| (c) unknown (the story does not say who packed the table away) | 1 |
+| (d) 3 − 2 = 1 fits, but no record links the shed ribbon to the table | 1 |
+| (e) no record could answer it | 1 |
+| (e) because it is a what-if question — about something that did not happen | 1 |
 
-**Acceptable alternatives:** for (e), "who packed the table" may be called either kind (both accepted, as in Lesson 28). **Common errors:** (b) known "because 3 take away 2 is 1" (numbers that fit are not a record — Lesson 28's central trap); (e) a what-if question ("If it had not been windy, would …?": 0 for both elements of (e), since it is not answerable); a question the story already answers ("How many ribbons did he give out?": 0 for the first element, the kind may still score).
+**Acceptable alternatives:** (d) "There could be other ribbons in the shed; nobody wrote down where the third one went." **Common errors:** (b) known because "3 take away 2 is 1" (numbers that fit are not a record — Lesson 28); (c) known because "he was the judge" (the line says only that the table was packed away).
 
 ## Illustrative responses
 
 *Illustrative, not real student work.*
 
+**Item 2 (6 points)**
+
+- **Strong** — (a) "The wind snapped her thin pole. Jonah's scarecrow next to hers had a thick pole." (b) "No. We'd need Elsie to say why." (c) "Elsie, why did you use a thicker pole? — ask-the-character." Elements: 1 + 1 + 1 + 1 + 1 + 1. **6/6.**
+- **Partial** — (a) "The wind. Mr Ogden told her to." (b) "No." (c) "Why did she change it? — record question." Elements: 1 + 0 (Mr Ogden's words are excluded) + 1 + 0 (no kind of line named) + 1 + 0. **3/6.**
+- **Misconception** — (a) "Mr Ogden said so. She wanted to win." (b) "Yes — Mr Ogden's comment." (c) (blank). Elements: 0 + 0 ("wanted to win" is not in the story) + 0 + 0 + 0 + 0. **0/6.**
+- **Revised after feedback** — first answer as the misconception response. On the reattempt ("Read the reason rule, then look for things that happened before Saturday 2") the student writes (a) "the pole snapped in the wind; Jonah's thick pole", (b) "No — only Elsie could tell us", (c) "Why did you change your pole, Elsie? — ask-the-character". Elements: 1 + 1 + 1 + 1 + 1 + 1. **6/6.**
+
 **Item 4 (6 points)**
 
-- **Strong** — (a) known · (b) unknown · (c) unknown · (d) known · (e) "Who packed away the table at 4:00?" — "record question, a helpers' list could say". Elements: 1 + 1 + 1 + 1 + 1 + 1. **6/6.**
-- **Partial** — (a) known · (b) unknown · (c) known · (d) known · (e) "Who found the ribbon?" — "ask-the-character". Elements: 1 + 1 + (c) 0 (assumes Mr Quayle packed up) + 1 + 1 (the finder is not in the story) + 1 (a finder's own words could answer). **5/6.**
-- **Misconception** — (a) known · (b) known · (c) known · (d) known · (e) "If it had not been windy, would the ribbon blow away?" — "record". Elements: 1 + (b) 0 + (c) 0 + 1 + (e) 0 (a what-if question) + 0 (wrong kind). **2/6.**
-- **Revised after feedback** — first answer as the misconception response. On the reattempt ("Read the rule printed above the item again"), the student changes (b) to unknown, writing "the numbers fit but nobody saw it", and replaces (e) with "Mr Quayle, where did you put the third ribbon?" — "ask-the-character". (c) stays known. Score the reattempt: 1 + 1 + 0 + 1 + 1 + 1. **5/6.**
-
-**Item 2 (5 points)**
-
-- **Strong** — (a) "1. The wind snapped her thin pole — the 3:00 line. 2. Jonah's was on a thick pole next to hers — Saturday 1." (b) "No. No line says why." Elements: 1 + 1 + 1 + 1 + 1. **5/5.**
-- **Partial** — (a) "1. Her pole snapped. 2. Jonah had a thick pole." (b) "No." Elements: 1 + 0 (no line given) + 1 + 0 (no line given) + 1. **3/5.**
-- **Misconception** — (a) "1. Mr Quayle told her to — 2:00. 2. The wind — 3:00." (b) "Yes, Mr Quayle told her." Elements: reason 1 0 (excluded by the item) + 0 + 1 + 1 + (b) 0. **2/5.**
-- **Revised after feedback** — on the reattempt the student replaces reason 1 with "Jonah's thick pole, Saturday 1" and changes (b) to "No — it came before, but no line says it was why." Elements: 1 + 1 + 1 + 1 + 1. **5/5.**
+- **Strong** — known · unknown · unknown · (d) "The numbers fit, but nobody recorded where the third ribbon went." (e) "No — it's a what-if; it didn't happen." Elements: 1 + 1 + 1 + 1 + 1 + 1. **6/6.**
+- **Partial** — known · unknown · known · (d) "It might be a different ribbon." (e) "No." Elements: 1 + 1 + 0 + 1 + 1 + 0 (no reason). **4/6.**
+- **Misconception** — known · known · known · (d) "It is known: 3 − 2 = 1." (e) "Yes — count the ribbons." Elements: 1 + 0 + 0 + 0 + 0 + 0. **1/6.**
+- **Revised after feedback** — on the reattempt ("Read 'Numbers that fit are not a record'") the student changes (b) and (c) to unknown, writes (d) "the sum fits but no note says the shed ribbon was the table's", and (e) "No — the table didn't stay out, so it's a what-if." Elements: 1 + 1 + 1 + 1 + 1 + 1. **6/6.**
 
 ## Use of results
 
-- Item 1 Face row marked "stayed", or a judgement in the last column → Lesson 25 guided practice (the pond row) and Non-example; Practice set Q4 (Marigold Street model-boat race) before-and-after task before the test.
-- Item 2 reasons without lines, or (b) "yes" → Lesson 26 worked example and Discussion 3; Student_Activities, Reteaching routine M8 ("What else happened?", Sol the kite-maker).
-- Item 3 (a) true → Lesson 27 Discussion 2 (asking is a next step); (c) or (d) true → Lesson 27 Non-example and Discussion 1.
-- Item 4 (b) known → Lesson 28 worked example row 3 and Discussion 1; (e) a what-if question → Lesson 28 exit ticket and the three question cards.
-- Students secure on all four items → the Q4 Extension task in Student_Activities (story maps for "The Boy Who Cried Wolf").
+- Item 1 Face "stayed", or a judgement word → Lesson 25 Non-example and the before/after table rule.
+- Item 2 Mr Ogden's words treated as the reason, or (b) "yes" → Lesson 26 Discussion and the reason rule; Reteaching routine M8 ("What else happened?", Enzo's kite tail).
+- Item 2 (c) or item 4 (e) kind wrong → Lesson 28 three kinds of question.
+- Item 3 "Jonah did nothing", or (b) fair → Lesson 27 Discussion 2 (a question is a next step; no step is "the right" one).
+- Item 4 (b) known → Lesson 28 Worked example (numbers that fit are not a record).
+- Students secure on all four items → the Q4 Extension task (story maps for "The Boy Who Cried Wolf"). Before the test, all students use the Q4 practice set (Marigold Street model-boat race).

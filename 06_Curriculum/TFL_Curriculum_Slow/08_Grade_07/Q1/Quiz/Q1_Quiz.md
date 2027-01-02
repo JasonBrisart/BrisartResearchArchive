@@ -13,27 +13,29 @@ Answer every item on this paper; all the rules you need are printed in the box b
 > *Rosa Vance rings the bell at the chapel on Gull Island. At noon she stands with the bell rope in her hands, listening to the tower clock's gears whirr. She remembers that last Sunday the clock struck a moment before she pulled. She expects "the tower clock will strike before I pull the rope". Her E(t) is described as high.*
 
 The persistence rule (Core 2.5): "Persistence of Sim(t) into the next cycle depends on E(t)".
+Core 2.5: "A persistence threshold determines whether a simulation remains active into the next cycle."
+Core 2.3: "Affective intensity functions exclusively as a persistence condition. It does not contribute representational content to the integrated state and does not alter integration weighting."
 
 ---
 
-**1.** Put each statement about Rosa in one bin: **consistent** with the persistence rule and Core 2.3, **inconsistent** with them, or **the rule is silent**. *(4 points)*
+**1.** Put each statement about Rosa in one bin: **consistent** with the Core sentences above, **inconsistent** with them, or **silent** (they do not say). For (a) and (d), also give the sentence that decides it. *(4 points)*
 
-| Statement | Bin |
-|---|---|
-| (a) Because Rosa's E(t) was high, her simulation came out as "the clock will strike first" rather than "I will pull first". | |
-| (b) Rosa's high E(t) makes it more likely that "the tower clock will strike before I pull the rope" is still active in the next window. | |
-| (c) The persistence rule tells us how high Rosa's E(t) must be for her simulation to be carried forward. | |
-| (d) Rosa's E(t) is combined into her F(t) together with the whirring she hears and the Sunday she remembers. | |
+| Statement | Bin | Deciding sentence, for (a) and (d) |
+|---|---|---|
+| (a) Rosa's high E(t) made the whirring she heard count for more in her F(t) than the Sunday she remembered. | | |
+| (b) Rosa's E(t) was high because the gears were whirring so loudly. | | |
+| (c) Whether Rosa's simulation is carried into the next window depends on her E(t) in that window, compared with the threshold Core 2.5 names. | | |
+| (d) If Rosa's simulation is carried into the next window, the clock will strike before she pulls. | | |
 
 ---
 
-**2.** Later, Rosa expects "the bell will swing back faster than usual". Her E(t) in windows 1–4 is **7, 6, 5, 4**. θ = 5. *(4 points)*
+**2.** Later, Rosa expects "the bell will swing back faster than usual". Her E(t) in windows 1–4 is **9, 6, 5, 3**. θ = 5. *(4 points)*
 
 (a) For each window, is the simulation carried into the next window?
 
 | Window | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| E(t) | 7 | 6 | 5 | 4 |
+| E(t) | 9 | 6 | 5 | 3 |
 | Carried into the next? | | | | |
 
 (b) What is the persistence run? Explain why window 4 does or does not count.

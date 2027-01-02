@@ -10,7 +10,7 @@
 | **Before** | [Lesson 13 — Guess Again](Lesson_13_Guess_Again.md) |
 | **After** | [Lesson 15 — Surprise Or No Surprise](Lesson_15_Surprise_Or_No_Surprise.md) |
 | **Student material** | [Printout](Printouts/Lesson_14_Printout.md) · [Homework](Homework/Lesson_14_Homework.md) |
-| **Materials** | Dot; three identical surprised-Dot face cards; event cards (a) jug, (b) lunch tin, (c) umbrella, plus (d) bow box and (e) picture book for Play; the thought-bubble card and the guess pictures (water, lunch, umbrella opening, bow, pictures in a book); a small jug and a closed umbrella as props if available |
+| **Materials** | Dot; three identical surprised-Dot face cards; event cards (a) jug, (b) lunch tin, (c) umbrella, plus (d) bow box and (e) picture book for Play, and (f) trumpet for the exit ticket; the thought-bubble card and the guess pictures (water, lunch, umbrella opening, bow, pictures in a book); a small jug and a closed umbrella as props if available |
 | **Timing** | Gather 2 · Show 3 · Play 6 · Talk 2 · Goodbye 2 = 15 minutes |
 
 ## The idea
@@ -81,13 +81,13 @@ Accept any guess that fits the event and is not what happened (for (c): "nothing
 
 **Exit ticket** (each child in turn)
 
-1. Show a surprised-Dot card and event card (a). "What did Dot guess?"
-2. Show a surprised-Dot card alone. "Can you tell what Dot guessed?" Thumbs up for yes, thumbs down for no.
+1. Show a surprised-Dot card and the new event card (f): Dot blows her toy trumpet, and bubbles float out with no sound. "What did Dot guess?"
+2. Cover card (f) with your hand, so only Dot's surprised face shows. "If you could see only Dot's face, could you tell what she guessed?" Thumbs up for yes, thumbs down for no.
 
 **Answers**
 
-1. Water would come out (any guess about water pouring).
-2. Thumbs down: the face alone does not show the guess.
+1. A toot would come out (any guess about the trumpet making its sound).
+2. Thumbs down: the face alone does not show the guess; we need what happened.
 
 Closing sentence: "A surprised face tells us something did not match. To know the guess, we look at what happened. Next time we sort guesses that match from guesses that don't."
 

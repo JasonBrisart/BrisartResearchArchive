@@ -6,9 +6,9 @@ Name: ______  Date: ______
 
 ## Opening problem
 
-> **Version A.** Juniper asked Theo, "Can you test my crossword?" Theo answered at once: "Sure."
+> **Version A.** Gita asked Theo, "Can you test my crossword?" Theo answered at once: "Sure."
 >
-> **Version B.** Juniper asked Theo, "Can you test my crossword?" Theo kept looking out of the window. About 8 seconds later he said, "Sure."
+> **Version B.** Gita asked Theo, "Can you test my crossword?" Theo kept looking out of the window. About 8 seconds later he said, "Sure."
 
 The words are the same. What is different? ______________________________
 
@@ -25,7 +25,7 @@ Mixed channels stay mixed. Write them all.
 
 ## Worked example
 
-> Rosa looked at Amara's cartoon for about 6 seconds. Then she said, quietly and flatly, "Okay." Her eyebrows went up. She did not smile. She put the cartoon on the "maybe" pile.
+> Yasmin looked at Amara's cartoon for about 6 seconds. Then she said, quietly and flatly, "Okay." Her eyebrows went up. She did not smile. She put the cartoon on the "maybe" pile.
 
 | Channel | What was seen or heard |
 |---|---|
@@ -39,7 +39,7 @@ Mixed channels stay mixed. Write them all.
 
 ## Practice
 
-> Felix showed Mr Lindqvist his photo of Pebble Pond. Mr Lindqvist laughed as soon as he saw it and said, "Where's the duck?" He pointed at the bottom corner of the photo.
+> Luca showed Mr Lindqvist his photo of Pebble Pond. Mr Lindqvist laughed as soon as he saw it and said, "Where's the duck?" He pointed at the bottom corner of the photo.
 
 | Channel | What was seen or heard |
 |---|---|
@@ -51,7 +51,7 @@ Mixed channels stay mixed. Write them all.
 
 ## On your own
 
-> Rosa handed Theo Juniper's new crossword. Theo said nothing. He started filling it in at once, humming. He finished it in 3 minutes.
+> Yasmin handed Theo Gita's new crossword. Theo said nothing. He started filling it in at once, humming. He finished it in 3 minutes.
 
 | Channel | What was seen or heard |
 |---|---|

@@ -3,15 +3,17 @@
 
 Teacher only. The test is sat in its own period after Lesson 30, before Lesson 31. Its cases (the Rope Walk Deck's spring, summer and autumn cards; Maud Sefton, Gideon Tallis; Esme's outline and Tobias's challenges; the marlinspike notice; Wren's paragraph) appear in no lesson, printout, homework, quiz or project.
 
+**Administration.** Its own period after Lesson 30, before Lesson 31: 46 points in 45 minutes (about a minute a point). Counted by script: the paper has 983 words to read outside the printed rules box (21.4 per point; the limit for Grades 6–8 is 30), and the model answers below total 317 words (6.9 per point; the limit is 7).
+
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) or classroom convention | What it assesses |
 |---|---|---|---|
-| 1 | 25 | Core 2.3, 2.5; classroom conventions (cut-off, row rates) | constructing a five-part argument outline from a supplied table, with an honest bounded conclusion |
+| 1 | 25 | Core 2.3, 2.5; classroom conventions (cut-off, row rates) | completing a five-part argument outline (claim printed) from a supplied table, with an honest bounded conclusion |
 | 2 | 26 | Core 2.3; classroom conventions (threshold, cut-off) | judging three challenges as landing or missing, naming the part hit, and revising it |
 | 3 | 27 (with 2–4) | Core 2.5, 4.6; classroom conventions (threshold, run-counting rule, fading) | recomputing runs under two thresholds, re-sorting, and stating that the manuscripts leave open what sets the threshold (no numbers in the Core) |
 | 4 | 28 | Core 5.4 | separating what decides staying from what decides truth in a non-TFL case, without carrying the model |
-| 5 | 29 (with 1, 9, 11) | Core 2.5, 2.3; classroom convention (200 ms) | correcting three errors in a newcomer's paragraph, each with a section or rule |
+| 5 | 29 (with 1, 2, 5, 9) | Core 2.5, 2.3; classroom conventions (200 ms; accuracy rule) | correcting three errors in a newcomer's paragraph, each with a section or rule |
 | 6 | 30 (with 2–5, 12–13) | Core 2.3, 2.5; classroom conventions | the whole method on new cards: runs from raw values, four-box table, row rates, bounded conclusion |
 
 ## Marking rules
@@ -27,37 +29,28 @@ Teacher only. The test is sat in its own period after Lesson 30, before Lesson 3
 
 ### Item 1 (10 points)
 
-**Model answer.**
-1. *Claim.* How long a simulation persisted is not, by itself, evidence that it was accurate.
-2. *Reason.* Core 2.5: "Persistence of Sim(t) into the next cycle depends on E(t)". Core 2.3: "Affective intensity functions exclusively as a persistence condition." and E(t) "does not contribute representational content to the integrated state". So what keeps a simulation active has no say in what it predicts; whether it is right depends on its content and on what happened.
-3. *Evidence.* In the Rope Walk Deck's 15 spring cards, long-running cards were accurate 4 of 6 times (67%) and short-lived cards 5 of 9 times (56%). All four boxes are used (4, 2, 5, 4).
-4. *Counter-result.* Set down before the spring cards were sorted: all long-running cards accurate, all short-lived cards inaccurate. Not met: 2 long-running cards were inaccurate and 5 short-lived cards were accurate.
-5. *Bounded conclusion.* In these 15 invented cards, long-running cards were accurate a little more often, but a card's run did not tell us whether it was accurate. The deck left out four cards with next-day outcomes, so it may not represent the whole spring; it shows nothing about real people and does not show that a long run made any card accurate.
+**Model answer.** 2. "Affective intensity functions exclusively as a persistence condition." (Core 2.3) E(t) adds no content, so runs cannot make predictions right. 3. Spring cards (θ = 5, cut-off 4: conventions): 4/6 = 67%, 5/9 = 56%; all four boxes used. 4. Perfect split, set down first: not met (2 long inaccurate). 5. Long cards were a little more often accurate, but no run showed which cards were right; next-day cards were left out.
 
 | Element | Points |
 |---|---|
-| claim: a run is not, by itself, evidence of accuracy | 1 |
-| claim no wider than that (no "independent", "unrelated", "never", or claim about people) | 1 |
-| reason: an exact quotation from Core 2.3 or the Core 2.5 rule with its section | 1 |
-| reason: explains that E(t) governs persistence only and adds no content, so the run has no say in rightness | 1 |
-| evidence: both row rates as fraction and percent (4/6 = 67%, 5/9 = 56%) | 1 |
-| evidence: deck named and all four boxes used (or the four counts given) | 1 |
-| counter-result: stated as written before the deck was opened | 1 |
-| counter-result: not met, with a count that decides it | 1 |
-| bounded conclusion: reports the result honestly (long-running a little more often accurate in these cards) | 1 |
-| bounded conclusion: one limit drawn from the paper (selection note; invented cards; nothing about any single card; no causal reading) | 1 |
+| part 2: an exact quotation from Core 2.3 or the Core 2.5 rule, with its section | 1 |
+| part 2: E(t) governs persistence only and adds no content, so the run has no say in rightness | 1 |
+| part 3: both row rates as fraction and percent (4/6 = 67%, 5/9 = 56%) | 1 |
+| part 3: deck named and all four boxes used (or the four counts 4, 2, 5, 4) | 1 |
+| part 3: θ and the cut-off labelled as classroom conventions | 1 |
+| part 4: the counter-result as set down before the spring cards were sorted | 1 |
+| part 4: not met, with a count that decides it | 1 |
+| part 5: reports the result honestly (long-running a little more often accurate in these cards) | 1 |
+| part 5: one limit drawn from the paper (the selection note; invented cards; nothing about any single card) | 1 |
+| part 5: no overclaim ("proves", "independent", a causal reading, a claim about people) | 1 |
 
-Acceptable alternatives: the reason may quote either Core 2.3 sentence or the Core 2.5 rule; the claim may be worded 'the length of a run does not on its own show that a simulation was right'. A conclusion that says "the rows were close" with the numbers earns the honest-report point. A student who argues the opposite claim ("in this deck a long run was some evidence of accuracy") earns the claim and conclusion points only if the claim is limited to this deck and the conclusion reports the counter-result and a limit.
+Acceptable alternatives: the reason may quote either Core 2.3 sentence or the Core 2.5 rule; a conclusion that says "the rows were close" with the numbers earns the honest-report point. A student who argues the opposite claim ("in this deck a long run was some evidence of accuracy") earns the part 5 elements only if the claim is limited to this deck and the conclusion reports the counter-result and a limit.
 
-Common errors: leaving out the counter-result or writing a result in its place; a conclusion that hides the 67% against 56%; "proves" or "independent"; quoting Core 2.3 without a section.
+Common errors: writing a result in place of the counter-result; a conclusion that hides the 67% against 56%; "proves" or "independent"; quoting Core 2.3 without a section.
 
 ### Item 2 (8 points)
 
-**Answer.**
-- (i) **Lands** on part 5 (bounded conclusion): it claims something about rope-makers (real people) that invented cards cannot show, and "more reliable" reads a pattern in 13 cards as a general verdict.
-- (ii) **Lands** on part 3 (evidence): every run, and so every row and rate, depends on θ, a classroom convention the Core does not give; Esme must state and label it.
-- (iii) **Misses**: true, but part 2 does not claim the Core mentions rope; it uses Core 2.3 for what E(t) does in any TFL simulation, and the cards are invented TFL records.
-- (b) Rewritten part 5: "In these 13 invented cards, long-running cards were accurate more often (57% against 33%), but 3 long-running cards were inaccurate and 2 short-lived cards accurate, so a card's run did not tell us whether it was accurate. The deck shows nothing about real rope-makers."
+**Model answer.** (a) (i) Lands, part 5: invented cards say nothing about real rope-makers. (ii) Lands, part 3: runs depend on θ, which must be stated and labelled. (iii) Misses: no part says the Core mentions rope. (b) In these 13 invented cards long cards were accurate more often (57% against 33%), but 3 were wrong; nothing here concerns real rope-makers.
 
 | Element | Points |
 |---|---|
@@ -76,28 +69,26 @@ Common errors: (i) judged as missing "because part 5 is the conclusion and can s
 
 ### Item 3 (8 points)
 
-**Answer.**
-- (a) θ = 4: G1 8, 5, 2 → run 3; G2 7, 8, 6, 4, 2 → run 5; G3 10, 7, 4, 1 → run 4; G4 5, 4, 3 → run 3.
-- (b) θ = 6: G1 8, 5 → run 2; G2 7, 8, 6, 4 → run 4; G3 10, 7, 4 → run 3; G4 5 → run 1.
-- (c) θ = 4: long-running G2, G3; short-lived G1, G4. θ = 6: long-running G2; short-lived G1, G3, G4. G3 (accurate) changes row, from long-running to short-lived.
-- (d) Core 2.5 names "A persistence threshold" but gives no value, and no manuscript sentence says what sets it; Core 4.6 permits adaptations at the level of "parameter values". So any θ we use is a classroom convention, and a result that changes with θ is convention-dependent.
+**Model answer.** (a) θ = 4: AP1 run 3, AP2 5, AP3 4, AP4 3. (b) θ = 6: AP1 2, AP2 4, AP3 3, AP4 1. (c) AP3: from long-running (run 4) to short-lived (run 3). (d) Core 2.5 names a threshold but gives no value, nor what sets it; Core 4.6 allows other "parameter values".
 
 | Element | Points |
 |---|---|
 | (a) all four runs at θ = 4 correct (two or three correct: 1 of 2) | 2 |
 | (b) all four runs at θ = 6 correct (two or three correct: 1 of 2) | 2 |
-| (c) rows at both thresholds correct (error carried forward from (a) and (b)) | 1 |
-| (c) G3 named as the card that changes row | 1 |
+| (c) AP3 named as the card that changes row (error carried forward from the student's own runs) | 1 |
+| (c) the move is from long-running to short-lived (run 4 at θ = 4, run 3 at θ = 6) | 1 |
 | (d) the Core names a threshold and gives no value (Core 2.5) | 1 |
 | (d) the manuscripts do not say what sets it; any value is a convention (Core 4.6 "parameter values" may be cited) | 1 |
 
+Working for the teacher: θ = 4: AP1 8, 5, 2; AP2 7, 8, 6, 4, 2 (no fading in window 2); AP3 10, 7, 4, 1; AP4 5, 4, 3. θ = 6: AP1 8, 5; AP2 7, 8, 6, 4; AP3 10, 7, 4; AP4 5.
+
 Acceptable alternatives: in (d), "it is open" or "the Core leaves it open" earns the second point with a reason; "E(t) sets it" or "it is 5" earns neither point.
 
-Common errors: applying fading in G2's reinforced window (7, 5, 3 → wrong run); stopping a run one window early (G3 at θ = 4: E(3) = 4 is at θ, so it carries); treating G4 at θ = 6 as run 0 (it forms, so run 1).
+Common errors: applying fading in AP2's reinforced window (7, 5, 3 → wrong run); stopping a run one window early (AP3 at θ = 4: E(3) = 4 is at θ, so it carries); treating AP4 at θ = 6 as run 0 (it forms, so run 1).
 
 ### Item 4 (6 points)
 
-**Answer.** (a) How long the notice stayed: nobody took it down — the office does not check it — so it has stayed five months. (b) Whether it is true: whether the marlinspike is at the office. True for its first two weeks (until the owner collected it); false since. (c) No: it is a written notice, with no E(t), no windows and no threshold; TFL is "a local mechanistic framework describing short-timescale recursive integration" (Core 5.4).
+**Model answer.** (a) Nobody took it down: five months. (b) Whether it was there: true for two weeks, false since. (c) No: no E(t), windows or threshold; TFL is "short-timescale" (Core 5.4).
 
 | Element | Points |
 |---|---|
@@ -106,7 +97,7 @@ Common errors: applying fading in G2's reinforced window (7, 5, 3 → wrong run)
 | (b) truth decided by whether the marlinspike is still at the office | 1 |
 | (b) true until collected in the second week, false after | 1 |
 | (c) not a TFL simulation: no E(t), windows or threshold | 1 |
-| (c) Core 5.4 cited (short-timescale; or does not on its own explain collective cognition) | 1 |
+| (c) Core 5.4 cited: TFL describes "short-timescale recursive integration", and a notice on a wall for months is not that | 1 |
 
 Acceptable alternatives: in (a), "the office's habit of leaving notices up" earns the first point. In (c), "TFL describes a short-timescale loop; a notice on a wall for months is not one" earns both points with the section.
 
@@ -114,30 +105,24 @@ Common errors: saying it stayed up because it was "important" or "felt urgent" (
 
 ### Item 5 (6 points)
 
-**Answer.**
-- (1) E(t) is not combined into F(t): Core 2.5 gives `F(t) = Integration[Input(t), Minfo(t), Sim(t)]` and says "Affective state is deliberately absent from this relation." E(t) only affects whether Sim(t) is carried into the next window.
-- (2) Neither edition gives a window length. Under the 200 ms classroom convention (not a manuscript value), 6 windows is 6 × 0.2 = 1.2 seconds.
-- (3) A short run is not, by itself, evidence that a simulation was wrong: E(t) "functions exclusively as a persistence condition" (Core 2.3). Whether Maud's simulation was right is decided by its outcome record.
+**Model answer.** (1) Only three things: "Affective state is deliberately absent from this relation" (Core 2.5). (2) The 200 ms is our convention; the Core gives no window length. (3) Replacement shows which was active, not which was right; outcome records decide.
 
 | Element | Points |
 |---|---|
-| (1) corrected: E(t) is not an input to F(t); it governs persistence | 1 |
+| (1) corrected: F(t) puts together input, memory and the simulation; E(t) is not one of them (it governs persistence) | 1 |
 | (1) Core 2.5 (or Core 2.3 "does not contribute representational content") | 1 |
-| (2) corrected: 1.2 seconds under the 200 ms convention | 1 |
-| (2) labelled as a classroom convention; the Core gives no length | 1 |
-| (3) corrected: a short run is not, by itself, evidence of inaccuracy | 1 |
-| (3) Core 2.3, and accuracy decided by the outcome record | 1 |
+| (2) corrected: the Core gives no window length; 1.2 seconds holds only under the 200 ms rule | 1 |
+| (2) the 200 ms rule named as a classroom convention, not a manuscript value | 1 |
+| (3) corrected: being replaced makes neither simulation right or wrong; each is judged by its own outcome record | 1 |
+| (3) the accuracy rule, or Core 2.3 (persistence is E(t)'s job, and E(t) adds no content) | 1 |
 
-Acceptable alternatives: for (1), a student who also notes that one Core 2.1 table row mentions affect in the current state, and that the course follows Core 2.3 and 2.5, earns both points. For (3), 'it could have been right or wrong; we need the outcome record' earns the correction point.
+Acceptable alternatives: for (1), a student who also notes that one Core 2.1 table row mentions affect in the current state, and that the course follows Core 2.3 and 2.5, earns both points. For (2), "the arithmetic is fine but the 200 ms is ours, not the Core's" earns both points. For (3), "we cannot tell until we read both outcome records" earns the correction point.
 
-Common errors: (2) "6 windows is 6 × 200 = 1200 seconds"; (3) correcting it to "short simulations are usually right" (a new overclaim).
+Common errors: (2) changing only the arithmetic (6 × 200 = 1200 seconds) and keeping Wren's claim that the Core gives the 200 ms; (3) turning the error round: so the first simulation was the wrong one.
 
 ### Item 6 (8 points)
 
-**Answer.**
-- (a) N1 6, 5, 8, 7, 6, 5, 4 → run 7; N2 9, 5, 1 → run 3; N3 8, 6, 4 → run 3; N4 10, then recorded 3 → run 2; N5 9, 8, 7, 6, then replaced in window 5 → run 4; N6 1 → run 1; N7 10, 10, 8, 6, 4 → run 5; N8 6, 3 → run 2.
-- (b) Long-running: N1 (accurate), N5 (inaccurate), N7 (accurate) → 2/3 = 67%. Short-lived: N2 (inaccurate), N3 (accurate), N4 (inaccurate), N6 (inaccurate), N8 (inaccurate) → 1/5 = 20%.
-- (c) Example: "In these eight invented cards long-running cards were accurate more often (2 of 3 against 1 of 5), but one long-running card was inaccurate and one short-lived card accurate, so a run did not decide accuracy; eight cards are too few to show more, and nothing here is about real people or shows that a long run makes a simulation accurate."
+**Model answer.** (a) AU1 7, AU2 3, AU3 3, AU4 2, AU5 4, AU6 1, AU7 5, AU8 2. (b) Long 2/3 = 67%; short 1/5 = 20%. (c) Long cards were accurate more often, but AU5 was wrong and AU3 right; eight cards show no rule.
 
 | Element | Points |
 |---|---|
@@ -148,9 +133,11 @@ Common errors: (2) "6 windows is 6 × 200 = 1200 seconds"; (3) correcting it to 
 | (c) reports the result honestly | 1 |
 | (c) one limit (small deck; no causal reading; nothing about real people or any single card) | 1 |
 
-Acceptable alternatives: in (c), a fragility statement ("if N5 had been replaced one window earlier, the long-running row would be 2/2") earns the limit point if computed correctly.
+Working for the teacher: AU1 6, 5, 8, 7, 6, 5, 4 (window 3 reinforced); AU2 9, 5, 1; AU3 8, 6, 4; AU4 10, then the recorded 3; AU5 9, 8, 7, 6, then replaced in window 5; AU6 1; AU7 10, 10, 8, 6, 4 (window 2 reinforced); AU8 6, 3.
 
-Common errors: N5 run 6 (replacement ignored); N7 fading applied in window 2 (10, 8, 6, 4 → run 4); N4 run 7 (the recorded fall ignored); N6 run 0.
+Acceptable alternatives: in (c), a fragility statement ("if AU5 had been replaced one window earlier, the long-running row would be 2/2") earns the limit point if computed correctly.
+
+Common errors: AU5 run 6 (replacement ignored); AU7 fading applied in window 2 (10, 8, 6, 4 → run 4); AU4 run 7 (the recorded fall ignored); AU6 run 0.
 
 ## Illustrative responses
 
@@ -158,13 +145,13 @@ Common errors: N5 run 6 (replacement ignored); N7 fading applied in window 2 (10
 
 **Item 1 (10 points)**
 
-- **Strong (10/10).** The student writes the five parts essentially as the model: claim as the bounded sentence; Core 2.3 quoted exactly with its section and the explanation that E(t) adds no content; 4/6 = 67% and 5/9 = 56% with the four counts; the counter-result as written beforehand and not met (2 long-running inaccurate); a conclusion reporting that long-running cards were a little more often accurate and naming the selection note as a limit.
+- **Strong (10/10).** The student completes parts 2–5 essentially as the model: Core 2.3 quoted exactly with its section and the explanation that E(t) adds no content; 4/6 = 67% and 5/9 = 56% with the four counts and "θ = 5 and cut-off 4, classroom conventions"; the counter-result as set down beforehand and not met (2 long-running inaccurate); a conclusion reporting that long-running cards were a little more often accurate and naming the selection note as a limit.
   Elements: 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 → 10.
-- **Partial (5/10).** "Claim: how long a simulation lasted doesn't by itself show it was right. Reason: Core 2.3 says E(t) is only a persistence condition, so it has nothing to do with what the simulation says. Evidence: long-running 67%, short-lived 56%. Counter-result: every long card right and every short card wrong — not met. Conclusion: in these invented cards the run didn't tell us whether a card was accurate."
-  Elements: claim 1; claim width 1; exact quotation 0 (a paraphrase with the section); reason explained 1; rates 0 (percents only, no fractions in the working); deck and boxes 0; counter-result stated 1; not met with a count 0 (no count given); honest report 0 (does not say long-running cards were a little more often accurate); limit 1 (invented cards) → **5/10**.
-- **Misconception (2/10).** *Claim: in the Rope Walk Deck, long runs made simulations more accurate. Reason: Core 2.5, "Persistence of Sim(t) into the next cycle depends on E(t)". Evidence: 4/6 = 67%, 5/9 = 56%. Counter-result: not met. Conclusion: so persistence helps accuracy.*
-  Elements: claim 0 (causal); claim width 0; exact quotation with section 1; reason explained 0 (the reason given does not support the claim and says nothing about content); rates 1; deck and boxes 0; counter-result stated 0; not met with count 0; honest report 0 (causal); limit 0 → **2/10**.
-- **Revised after feedback (10/10).** The misconception response after the comments 'Does Core 2.5 say E(t) decides what a simulation predicts?' and 'What would make your counter-result met?': the student replaces the claim with the bounded one, adds Core 2.3's "does not contribute representational content" with the explanation, adds the four counts, states the counter-result as written beforehand and shows it is not met (2 long-running inaccurate, 5 short-lived accurate), and rewrites the conclusion to report the small difference with the selection note as a limit.
+- **Partial (5/10).** *2. Core 2.3 says E(t) is only a persistence condition, so it has nothing to do with what the simulation says. 3. Long-running 67%, short-lived 56%. 4. Every long card right and every short card wrong — not met. 5. In these invented cards the run didn't tell us whether a card was accurate.*
+  Elements: quotation 0 (a paraphrase with the section); explanation 1; rates 0 (percents only, no fractions in the working); deck and boxes 0; conventions labelled 0; set down first 1; not met with a count 0 (no count); honest report 0 (does not say long-running cards were a little more often accurate); limit 1 (invented cards); no overclaim 1 → **5/10**.
+- **Misconception (2/10).** *2. Core 2.5: "Persistence of Sim(t) into the next cycle depends on E(t)". 3. 4/6 = 67%, 5/9 = 56%. 4. Not met. 5. So persistence helps accuracy.*
+  Elements: quotation with section 1; explanation 0 (nothing about content); rates 1; deck and boxes 0; conventions 0; set down first 0; not met with a count 0; honest report 0 (turned into cause); limit 0; no overclaim 0 → **2/10**.
+- **Revised after feedback (10/10).** The misconception response after the comments 'Does Core 2.5 say E(t) decides what a simulation predicts?', 'Which of your numbers are conventions?' and 'What would make your counter-result met?': the student adds Core 2.3's "does not contribute representational content" with the explanation, names the spring cards with the four counts and labels θ and the cut-off, states the counter-result as set down beforehand and shows it is not met (2 long-running inaccurate, 5 short-lived accurate), and rewrites part 5 to report the small difference with the selection note as a limit and no causal word.
   Elements: 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 → 10.
 
 **Item 2 (8 points)**
@@ -184,5 +171,5 @@ Common errors: N5 run 6 (replacement ignored); N7 fading applied in window 2 (10
 - Item 2: θ or the cut-off treated as a TFL value → Lesson 27 and the "Find the sentence" routine; conclusions about real people → Lesson 23 and the "Which claim?" routine; "true so it lands" → Lesson 26 Discussion prompt 1.
 - Item 3: reinforced windows faded, or off-by-one runs → Lessons 4 and 8 and the "Pass mark" routine; 'E(t) sets the threshold' or 'the Core says 5' → Lesson 27 Discussion prompt 2 and "Find the sentence".
 - Item 4: TFL words or an invented feeling used for the notice → Lesson 28 non-example and the "Dictionary versus course" routine.
-- Item 5: E(t) as an integration input → Grade 6 recall in Lesson 1 and Core 2.5; seconds without the convention label → "Find the sentence"; "short means wrong" → Lesson 29 non-example and the "Before the outcome" routine.
+- Item 5: E(t) as an integration input → Grade 6 recall in Lesson 1 and Core 2.5; the 200 ms given to the Core → "Find the sentence"; "replaced means the new one was right" → Lessons 5 and 9 and the "Two dials" routine.
 - Item 6: replacement or a recorded fall ignored → Lessons 5 and 30 non-example; rates or conclusion errors → Lessons 13 and 30.

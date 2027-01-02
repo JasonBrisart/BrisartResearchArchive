@@ -45,16 +45,16 @@ The words are exact. But half is missing. Copy the whole comment.
 
 ## Practice
 
-Rosa is the editor. She wrote this note on Juniper's crossword for Issue 2:
+Yasmin is the editor. She wrote this note on Gita's crossword for Issue 2:
 
 > "Clue 7 has two answers. The grid is neat. Can you fix clue 7 by Thursday?"
 
 | Retelling | Added? | Left out? | Changed? | Fair or changed |
 |---|---|---|---|---|
-| (a) Rosa said clue 7 has two answers, the grid is neat, and she asked Juniper to fix clue 7 by Thursday. | | | | |
-| (b) Rosa said, "Clue 7 is wrong." | | | | |
-| (c) Rosa said the crossword is messy. | | | | |
-| (d) Rosa asked Juniper to fix clue 7. | | | | |
+| (a) Yasmin said clue 7 has two answers, the grid is neat, and she asked Gita to fix clue 7 by Thursday. | | | | |
+| (b) Yasmin said, "Clue 7 is wrong." | | | | |
+| (c) Yasmin said the crossword is messy. | | | | |
+| (d) Yasmin asked Gita to fix clue 7. | | | | |
 
 Sentence starter: It is changed because it ______ (adds / leaves out / changes) ______.
 
@@ -80,7 +80,7 @@ ______________________________
 
 ## Exit ticket
 
-Mr Lindqvist told Felix, the photographer: "Your photo is sharp. Put the date on the back."
+Mr Lindqvist told Luca, the photographer: "Your photo is sharp. Put the date on the back."
 
 1. Retelling: *He said to put the date on the back.* Fair or changed? If changed, what changed?
 

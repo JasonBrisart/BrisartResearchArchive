@@ -4,7 +4,7 @@
 
 Teacher only.
 
-The test is sat after Lesson 8, in its own period, and covers Lessons 1–8. Brookside Bakery, Mr Hallam, Wren, Ezra, Tomas and Ivy appear nowhere else in Grade 4. Every rule an item needs is printed on the paper. Items may be read aloud on request; reading is not what is assessed. Pace: about 4 points every 3–4 minutes; students who finish early check item 8 against the "What happened" list line by line.
+**Administration:** one paper per student, sat alone in its own 40-minute period after Lesson 8; it covers Lessons 1–8. Items may be read aloud on request; reading is not what is assessed. Reading load (counted by script, not counting the eight printed rule boxes): 732 words, 15.9 per point (limit 16). Expected writing (the model answers below, counted by script): 135 words, 2.93 per point (limit 3). Pace: a little under a minute a point; students who finish early check item 8 against the "What happened" list line by line. Brookside Bakery, Mr Hallam, Wren, Ezra, Tomas and Ivy appear nowhere else in Grade 4. Every rule an item needs is printed on the paper.
 
 ## Alignment and source
 
@@ -24,7 +24,7 @@ The test is sat after Lesson 8, in its own period, and covers Lessons 1–8. Bro
 - Score each element in the tables separately. A wrong label can sit beside a correct reason, and the reverse.
 - Answers in the student's own words earn the point when they state what the element names. Spelling and handwriting are not scored.
 - Exact words must have no word added, left out or changed; punctuation slips alone do not cost the point.
-- Error carried forward: in item 6, a student who miscounts in (a) or (b) but then reasons correctly from their own count in (c)–(e) keeps the (c)–(e) points.
+- Error carried forward: in item 6, a student who miscounts in (a) but then reasons correctly in (b) and (c) keeps the (b) and (c) points.
 - One supported reattempt per item is allowed: the teacher may say "Read the rule printed above the item again", with no hint at the answer. Score the better attempt.
 - No point depends on agreeing with any character, on what the student thinks of the bread or cakes, or on what the student thinks Mr Hallam meant. A well-argued answer that differs from this key, fits the printed rule and the story's words, earns full marks for that element.
 
@@ -32,7 +32,9 @@ The test is sat after Lesson 8, in its own period, and covers Lessons 1–8. Bro
 
 ### Item 1 (5 points)
 
-**Answer:** (a) changed — exact words, but "The bread is flat" is left out · (b) fair · (c) changed — adds "failure", leaves out both his points · (d) e.g. Mr Hallam said to knead it longer next time and use less water.
+**Model answer:** changed, fair, changed; (d) He said to knead it longer and use less water.
+
+Why: (a) is exact but leaves out "The bread is flat"; (c) adds "failure" and leaves out both his points.
 
 | Element | Points |
 |---|---|
@@ -46,7 +48,9 @@ The test is sat after Lesson 8, in its own period, and covers Lessons 1–8. Bro
 
 ### Item 2 (5 points)
 
-**Answer:** (a) Voice — bright / brightly · Face — nose wrinkled · Actions — took a bite, chewed, put the rest of the roll down on the plate · Timing — spoke after chewing for about 15 seconds. (b) Any two channels that point different ways: Words or Voice ("Mmm, interesting!", said brightly) against Face (nose wrinkled) or Actions (put the rest down).
+**Model answer:** brightly · nose wrinkled · put it down · after 15 seconds; (b) voice and face
+
+Why (b): the words and the bright voice point one way; the wrinkled nose and putting the roll down point the other.
 
 | Element | Points |
 |---|---|
@@ -60,7 +64,7 @@ The test is sat after Lesson 8, in its own period, and covers Lessons 1–8. Bro
 
 ### Item 3 (7 points)
 
-**Answer:** (a) 1 I · 2 O · 3 O · 4 I · 5 O. (b) Interpretation: sentence 4. Observation to keep: sentence 5.
+**Model answer:** I, O, O, I, O; (b) 4, keep 5
 
 | Element | Points |
 |---|---|
@@ -76,13 +80,9 @@ The test is sat after Lesson 8, in its own period, and covers Lessons 1–8. Bro
 
 ### Item 4 (6 points)
 
-**Answer:**
+**Model answer:** 10:41 · Tomas · tray · "Crunchy!" · took a piece, nodded twice / 10:42 · Ivy · tray · "No, thank you." · shook her head, stepped back / 10:44 · Ezra · tray · none · took two pieces, ate both at once
 
-| Time | Who | To what | Exact words | Voice, face, actions, timing |
-|---|---|---|---|---|
-| 10:41 | Tomas | Mr Hallam's tray / "Try the seed bread." | "Crunchy!" | actions: took a piece, nodded twice · voice, face, timing: not recorded |
-| 10:42 | Ivy | Mr Hallam's tray / "Try the seed bread." | "No, thank you." | actions: shook her head, stepped back · voice, face, timing: not recorded |
-| 10:44 | Ezra | Mr Hallam's tray / "Try the seed bread." | none — said nothing | actions: took two pieces, ate them · timing: straight away · voice, face: not recorded |
+In full, each row's channel cell may add "voice, face, timing: not recorded" (Ezra's row: "timing: at once").
 
 | Element | Points |
 |---|---|
@@ -93,17 +93,11 @@ The test is sat after Lesson 8, in its own period, and covers Lessons 1–8. Bro
 | Ezra row: time, who and to what | 1 |
 | Ezra row: "none — said nothing" and channels, no meaning | 1 |
 
-**Acceptable alternatives:** *To what* "the seed bread" or "the tray". "Not recorded" entries may be left out if nothing wrong is written in their place. "Shook her head" under Face. Ezra's "straight away" under Actions. **Common errors:** a feeling word ("liked it", "didn't want any", "hungry") in any channel cell (that row's second point is lost); Ezra's words cell blank or "not recorded" (the story says he said nothing: 0 for that element).
+**Acceptable alternatives:** *To what* "the seed bread" or "the tray". "Not recorded" entries may be left out if nothing wrong is written in their place. "Shook her head" under Face. Ezra's "at once" under Actions or Timing. **Common errors:** a feeling word ("liked it", "didn't want any", "hungry") in any channel cell (that row's second point is lost); Ezra's words cell blank or "not recorded" (the story says he said nothing: 0 for that element).
 
 ### Item 5 (6 points)
 
-**Answer:**
-
-| Time | Label | Reason |
-|---|---|---|
-| 10:00 to 10:15 | nobody could respond | the table was covered, so nobody could taste |
-| 10:15 to 10:25 | no response when people could respond | the table was open, people walked past, Wren was counting |
-| 10:25 to 10:40 | not recorded | the page was lost, so nobody knows the count |
+**Model answer:** nobody could respond — covered / no response when people could respond — open, Wren watching / not recorded — page lost
 
 | Element | Points |
 |---|---|
@@ -118,28 +112,25 @@ The test is sat after Lesson 8, in its own period, and covers Lessons 1–8. Bro
 
 ### Item 6 (5 points)
 
-**Answer:** (a) 6 · (b) 2 · (c) the lemon; card "Add lemon" · (d) no · (e) the sugar cards ("Too sweet", "Use less sugar") are not shown as noticed — Wren read only "Lovely icing" and "Add lemon" — and the story gives no other way they reached her.
+**Model answer:** 6, 2; lemon, "Add lemon"; no — she did not read the sugar cards
+
+Why (c): the sugar cards ("Too sweet", "Use less sugar") are not shown as noticed — Wren read only "Lovely icing" and "Add lemon" — and the story gives no other way they reached her.
 
 | Element | Points |
 |---|---|
-| (a) 6 | 1 |
-| (b) 2 | 1 |
-| (c) lemon change with "Add lemon" | 1 |
-| (d) no | 1 |
-| (e) the sugar cards were not noticed / she only read the other two, and no other way is shown | 1 |
+| (a) 6 available | 1 |
+| (a) 2 noticed | 1 |
+| (b) lemon change with "Add lemon" | 1 |
+| (c) no | 1 |
+| (c) why: the sugar cards were not noticed / she read only the other two, and no other way is shown | 1 |
 
-**Acceptable alternatives:** (e) "She didn't read those cards" — accept, though the full answer is "the story doesn't show she read them". **Common errors:** (d) yes, "because 'Use less sugar' was there" (M4: there is not noticed); (c) "less sugar, 'Too sweet'" (0: not noticed).
+**Acceptable alternatives:** (c) "She didn't read those cards" — accept, though the full answer is "the story doesn't show she read them". **Common errors:** (c) yes, "because 'Use less sugar' was there" (M4: there is not noticed); (b) "less sugar, 'Too sweet'" (0: not noticed).
 
 ### Item 7 (6 points)
 
-**Answer:**
+**Model answer:** oven opened at 11:00, loaves out · 6 loaves, amazed · paddle · his words; (b) At 11:00 he opened the oven and took out loaves.
 
-| Both records say | Only Ezra's says | Only Tomas's says | The records disagree |
-|---|---|---|---|
-| Mr Hallam opened the oven at 11:00 | 6 loaves | the long wooden paddle | Mr Hallam's exact words: "Stand back, it's hot." or "Stand back, please, it's very hot." |
-| He took out loaves | "Everyone was amazed" (an interpretation) | | |
-
-(b) e.g. "At 11:00 Mr Hallam opened the big oven and took out the loaves. The records disagree on his exact words."
+In full: *Both say* — Mr Hallam opened the oven at 11:00 and took out loaves. *Only Ezra's* — 6 loaves; "Everyone was amazed" (an interpretation). *Only Tomas's* — the long wooden paddle. *Disagree* — Mr Hallam's exact words ("Stand back, it's hot." or "Stand back, please, it's very hot.").
 
 | Element | Points |
 |---|---|
@@ -154,15 +145,9 @@ The test is sat after Lesson 8, in its own period, and covers Lessons 1–8. Bro
 
 ### Item 8 (6 points)
 
-**Answer:**
+**Model answer:** 12:02 retelling — "Free? Brilliant!" / 12:10–12:14 "no" — not recorded / 12:17 meaning — read the sign, walked on
 
-| Faulty row | The fault | The fix |
-|---|---|---|
-| 12:02 | a retelling in the exact words column (and it adds "great idea") | Exact words: "Free? Brilliant!" |
-| 12:10–12:14 | "no" and "nobody stopped" for a time when nobody was watching | not recorded (Ivy was washing her hands) |
-| 12:17 | a meaning ("didn't want any") in the channel column | read the sign slowly, walked on |
-
-Row 12:06 is correct and is left alone.
+In full: 12:02 has a retelling in the exact-words column (it adds "great idea"); 12:10–12:14 writes "no" and "nobody stopped" for a time when nobody was watching; 12:17 puts a meaning ("didn't want any") in the channel column. Row 12:06 is correct and is left alone.
 
 | Element | Points |
 |---|---|
@@ -188,7 +173,7 @@ Row 12:06 is correct and is left alone.
 
 **Item 8 (6 points)**
 
-- **Strong** — 12:02: "words are a retelling" → "Free? Brilliant!"; 12:10–12:14: "Ivy wasn't watching, so it can't say no" → "not recorded"; 12:17: "'didn't want any' is a meaning" → "read the sign slowly, walked on". Elements: 1 + 1 + 1 + 1 + 1 + 1. **6/6.**
+- **Strong** — 12:02: "words are a retelling" → "Free? Brilliant!"; 12:10–12:14: "Ivy wasn't watching, so it can't say no" → "not recorded"; 12:17: "'didn't want any' is a meaning" → "read the sign, walked on". Elements: 1 + 1 + 1 + 1 + 1 + 1. **6/6.**
 - **Partial** — 12:02: "not his exact words" → "Free? Brilliant!"; 12:17: "a feeling" → "walked on"; third row given as 12:06: "laughed is a feeling" → "rode on". Elements: 1 + 1 + 0 + 0 + 1 + 1. **4/6.**
 - **Misconception** — 12:02: "he said brilliant not great" → "He said it was brilliant"; 12:10–12:14: "should be 0" → "0"; 12:17: "meaning" → "not recorded". Elements: 12:02 fault 1 (the words were changed) + fix 0 (still a retelling) + 12:10 fault 0 (0 is the same mistake as "no") + fix 0 + 12:17 fault 1 + fix 1. **3/6.**
 - **Revised after feedback** — first answer as the misconception response. On the reattempt ("Read checklist questions 1 and 4 again") the student fixes 12:02 to "Free? Brilliant!" and writes for 12:10–12:14 "nobody was recording — not recorded". Elements: 1 + 1 + 1 + 1 + 1 + 1. **6/6.**
@@ -202,11 +187,11 @@ Row 12:06 is correct and is left alone.
 
 ## Use of results
 
-- Item 1 (a) marked fair, or (d) with quotation marks → Lesson 1 Non-example and Discussion 2; Student_Activities, Reteaching routine M1 ("Exact or changed?", Ms Rook).
+- Item 1 (a) marked fair, or (d) with quotation marks → Lesson 1 Non-example and Discussion 2; Student_Activities, Reteaching routine M1 ("Exact or changed?", Ms Whitlock).
 - Items 2 or 4 with feeling words in channel cells → Lesson 2 Non-example and word bank; Lesson 4 Non-example.
 - Item 3 sentence 4 marked O, or (b) pointing to sentence 1 → Reteaching routine M2 ("Camera and microphone", Mr Bell's school-trip notes).
 - Item 5 or item 8 row 12:10 with 0 or "no" → Reteaching routine M3 ("Two questions", the swimming-pool suggestion box).
-- Item 6 (d) yes → Reteaching routine M4 ("There or noticed", Gus and the class noticeboard).
-- Item 7 more detail filed as disagreement → Lesson 7 Opening Problem and exit ticket; the Q1 practice set (Seaview Aquarium) two-record items.
-- Item 8 a correct row "fixed" → Lesson 8 Non-example (Ollie's row) and Discussion 2.
+- Item 6 (c) yes → Reteaching routine M4 ("There or noticed", Hugh and the class noticeboard).
+- Item 7 more detail filed as disagreement → Lesson 7 Opening Problem and exit ticket; the Q1 practice set (Gullrock Aquarium) two-record items.
+- Item 8 a correct row "fixed" → Lesson 8 Non-example (Seb's row) and Discussion 2.
 - Students strong across the paper → the Q1 Extension task (three witnesses at a bus stop) and a head start on Quarter 2's two-meanings work.

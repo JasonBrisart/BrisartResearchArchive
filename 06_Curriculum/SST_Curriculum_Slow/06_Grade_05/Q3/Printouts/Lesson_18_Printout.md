@@ -1,83 +1,89 @@
-# Lesson 18 Student Printout: Possible Role Revision - Explain
+# Lesson 18 Printout — Toward, Away or Stayed?
 
-**06_Grade_05** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Grade 5** · Patterns Across Encounters · **Quarter 3** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What would count as a changed expectation?
+## Opening problem
 
-## What I think before the lesson
+Week 11: Cormac said 30 people would gather at noon. 12 gathered. Before Week 12, he said 20.
 
-Ari first expects no requests, receives two, then predicts one. This changes a stated expectation but does not establish lasting identity change.
-My first answer, before explanation: __________________________________
+Draw an arrow from 30 to 20 on the number line.
 
-## Words I need today
+0 ——— 5 ——— 10 ——— 15 ——— 20 ——— 25 ——— 30 ——— 35
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+Does the arrow point toward the 12 or away from it? ______
 
-## Follow-along notes
+## Key idea
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**Toward / away / stayed:**
+- **toward:** the next expectation moved in the direction of the last response (down if the response was lower than expected, up if higher);
+- **away:** it moved the other way;
+- **stayed:** it did not change.
 
-## Worked example : we do this together
+**Direction labels (classroom convention):** judged against the last response before the new expectation —
+- **toward**: moved in the direction of that response (down if it was lower than expected, up if higher);
+- **away**: moved the other way;
+- **stayed**: did not change.
+- After an as-expected encounter: "stayed" if unchanged, "moved after an as-expected result" if changed.
+- If the old expectation or the last response is unknown, or there is no next expectation: **can't tell**.
+- Directions are used only on number records; word records (colours, tunes, soups) use only "changed" / "stayed".
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Steps:
+1. Find the new number and the old number.
+2. Find the last response **before** the new number was said.
+3. Anything unknown? No new number? → can't tell.
+4. Was that response as expected? → stayed, or moved after an as-expected result.
+5. Lower than the old number? Toward is **down**. Higher? Toward is **up**.
+6. Did the new number go that way, the other way, or not move?
 
-## Guided practice
+## Worked example
 
+Cormac tells Mr Yarrow at 11:45 how many people will gather for the noon notices.
 
+| Week | Said (11:45) | Gathered (12:00) | Outcome | Label for this week's number |
+|---|---|---|---|---|
+| 11 | 30 | 12 | not as expected | — (first row) |
+| 12 | 20 | 14 | not as expected | toward |
+| 13 | 15 | 15 | as expected | toward |
 
-### Example one
+Week 12: the Week 11 crowd (12) was lower than 30. Toward is down. 30 to 20 is down. **Toward.**
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+**Not right:** "Week 16: he said 20 and 19 gathered, so his number moved away." The 20 was said before the Week 16 crowd came. Judge it against Week 15.
 
-### Example two : this one is different
+## Practice
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Finish the table. Use the frame for each week.
 
-## My own work
+| Week | Said | Gathered | Outcome | Label |
+|---|---|---|---|---|
+| 14 | 15 | 22 | not as expected | |
+| 15 | 15 | 21 | not as expected | |
+| 16 | 20 | 19 | not as expected | |
+| after 16 | — | — | — | |
 
-Create one revision case and one no-revision case. State how later behavior would be observed. Explain the distinction in two forms: a short statement and a labeled record or diagram.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+Frame: After Week ___ (said ___, gathered ___), the crowd was ______ (higher / lower / the same). The next number was ___, so the label is ______.
 
-### My work is complete when
+## On your own
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+At 7:55 each Saturday, Mrs Odum says how many jars of honey she will sell that day.
 
-## Compare with a partner
+| Week | Mrs Odum said (7:55) | Jars sold | Label |
+|---|---|---|---|
+| 11 | 10 | 6 | — |
+| 12 | 12 | 7 | |
+| 13 | 8 | 8 | |
+| 14 | 9 | 11 | |
+| after 14 | — | — | |
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+Explain your label for Week 12.
 
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Label each new number.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Said 6; then 9 happened. Next number: 8. ______
+2. Said 5; then 5 happened. Next number: 5. ______
+3. Said 7; the response was not recorded. Next number: 7. ______

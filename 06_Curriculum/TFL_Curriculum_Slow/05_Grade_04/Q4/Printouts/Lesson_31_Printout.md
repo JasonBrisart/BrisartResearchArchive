@@ -32,6 +32,7 @@ Answer: "Generic: a feeling word alone." — 1 point.
 
 Our class rules for this paper:
 
+- **Specific test:** a Handed on entry is specific if it names one particular thing you could point to in the row above; "what happened before", "everything", "stuff from before" or a feeling word alone are generic. In a printed trace, "?" means "? (the story does not say)".
 - **Link test:** "Ask two questions. (1) Is the Handed on entry specific? (2) Can you find that thing in the Right now of the row above? Two yeses: the row is linked. Any no: the row is broken."
 - **Wrong vs broken:** "A wrong expectation is about the story: the next row shows it did not happen. A broken row is about the trace: its Handed on fails the link test. A wrong expectation never makes a row broken."
 - **Repair rule:** "If the Handed on entry is empty or generic: repair by naming — write a specific thing from the Right now of the row above. If it names something that is not in the row above: look in the story. If the story describes a moment in between where that thing happened, repair by inserting — add that moment as a new row numbered with a b (for example, 2b) and keep the entry. If the story has no such moment, repair by naming (the entry is invented, or it belongs in this row's own Notices)."
@@ -39,63 +40,54 @@ Our class rules for this paper:
 
 **Item 1. Jem (3 points)**
 
-Jem's class is lined up at the classroom door, ready for PE.
-
 | | Version A | Version B |
 |---|---|---|
-| Moment 1 | The teacher says, "The fire drill is at 10:00 — when the bell rings, we walk out to the playground." | The teacher says, "The caretaker is testing the fire bell at 10:00 — when it rings, we stay right here." |
-| Moment 2 (the same in both) | At 10:00 the fire bell rings. | At 10:00 the fire bell rings. |
+| Moment 1 | Teacher: "Drill at 10 — walk out at the bell." | Teacher: "Bell test at 10 — stay put." |
+| Moment 2 | The bell rings at 10. | The bell rings at 10. |
 
-In version A, Jem expects: _______________________________________________
+Jem expects — A: ______________________  B: ______________________
 
-In version B, Jem expects: _______________________________________________
-
-What made the difference? _______________________________________________
+What made the difference? ______________________
 
 **Item 2. Sky (3 points)**
 
-Dev's trace of Sky on the Fernhill park swings:
+Dev's trace of Sky swinging:
 
-| Moment | Handed on | Notices | Remembers | Expects next | Right now |
-|---|---|---|---|---|---|
-| 1 | ? (the story does not say) | the left chain of her swing squeaks every time she swings back | ? (the story does not say) | ? (the story does not say) | "The left chain squeaks every swing." |
-| 2 | the left chain squeaks | a park worker walks over carrying an oil can | ? (the story does not say) | the worker will oil the left chain | "He's got an oil can — he'll oil my squeaky chain." |
-| 3 | what happened before | the worker walks past the swings and oils the gate hinge | ? (the story does not say) | the chain will keep squeaking | "He oiled the gate, not the swing — the squeak will go on." |
-| 4 | the squeak will go on | the left chain squeaks on the next swing back | ? (the story does not say) | ? (the story does not say) | "Still squeaking, like I thought." |
+| Moment | Handed on | Right now |
+|---|---|---|
+| 1 | ? | "The left chain squeaks." |
+| 2 | the left chain squeaks | "Oil can — he'll oil my chain." |
+| 3 | what happened before | "He oiled the gate — it'll keep squeaking." |
+| 4 | it'll keep squeaking | "Still squeaking." |
 
-Which row has a wrong expectation? ______ Which row is broken? ______ Why? ______________________
+Wrong row: ______ Broken row: ______ Why? ______________________
 
 **Item 3. Odette (6 points)**
 
-At 5:20 Odette looks at her watch. She is walking to the post box on the corner of the market square with a letter, and she remembers that the box's plate says "Last collection 5:30". She hurries. She reaches the box at 5:27. A red post van pulls up beside it. The driver unlocks the box and empties every letter into his sack. Odette holds out her letter to the driver. He takes it and drops it into his sack.
+*5:20: Odette hurries to the post box (last collection 5:30). 5:27: she is there. A van pulls up. The driver empties the box into his sack. She holds out her letter; he drops it in.*
 
 Dev's trace:
 
-| Moment | Handed on | Notices | Remembers | Expects next | Right now |
-|---|---|---|---|---|---|
-| 1 | ? (the story does not say) | her watch says 5:20 | the box's plate: "Last collection 5:30" | she must hurry to get there by 5:30 | "5:20, and the last collection is 5:30 — hurry." |
-| 2 | stuff from before | she reaches the box at 5:27 | ? (the story does not say) | she will post the letter before the van comes | "5:27 — I'm in time to post it." |
-| 3 | 5:27 | a red post van pulls up beside the box | ? (the story does not say) | the driver will empty the box | "The van's here at 5:27 — the driver will empty the box." |
-| 4 | the box has been emptied | Odette holds out her letter to the driver | ? (the story does not say) | the driver will take it | "The box is empty — I'll hand my letter to the driver." |
-| 5 | hand my letter to the driver | he takes it and drops it into his sack | ? (the story does not say) | ? (the story does not say) | "It's in his sack — posted." |
+| Moment | Handed on | Right now |
+|---|---|---|
+| 1 | ? | "5:20 — hurry, last collection 5:30." |
+| 2 | stuff from before | "5:27 — in time." |
+| 3 | 5:27 | "The van's here at 5:27." |
+| 4 | the box is emptied | "Empty — I'll hand him my letter." |
 
-(a) Mark each broken row with ✗ and its reason.
-
-_______________________________________________________________
-
-(b) Repair each broken row. Say whether you repair by naming or by inserting, and write the new entry or the new row.
+(a) Mark each broken row ✗ with its reason.
 
 _______________________________________________________________
+
+(b) Mend each broken row. Say "naming" or "inserting", and write the fix.
 
 _______________________________________________________________
 
 **Item 4. Bounded statement (3 points)**
 
-Write one bounded statement about Dev's trace of Odette, with a reason for the "does not show" half.
+Write a bounded statement about Dev's Odette trace, with a reason.
 
-The trace shows _______________________________________________
-
-It does not show _______________________________________________, because _______________________________________________
+_______________________________________________________________
 
 ---
 
@@ -140,8 +132,8 @@ Mark in your second colour. Tick each element you earned.
 
 | Element | Points |
 |---|---|
-| A: Jem expects to walk out to the playground (the drill is starting) | 1 |
-| B: Jem expects to stay where he is (it is only a test of the bell) | 1 |
+| A: Jem expects to walk out (the drill is starting) | 1 |
+| B: Jem expects to stay put (it is only a test of the bell) | 1 |
 | The difference is what the teacher said in moment 1 (not the bell, which is the same in both) | 1 |
 
 **Item 2 (3 points)**

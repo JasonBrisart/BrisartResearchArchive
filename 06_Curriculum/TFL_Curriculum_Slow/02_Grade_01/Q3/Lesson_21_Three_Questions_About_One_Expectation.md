@@ -91,7 +91,7 @@ Child does, on the printout:
 
 1. Fills Tess's row: came true? good because? sticks or fades?
 2. Places Tess on the four-box mat (drawn on the printout).
-3. Repairs two claims. For each, circles "right / not right" and says which puppet's row shows it:
+3. Repairs two claims. For each, circles "right / not right" and points to the puppet's row that shows it (the adult writes down the spoken reasons of three or four children only, a different few each lesson):
    - Nia: "Pip's expectation stuck, so it must have been right."
    - Mr Fennel: "Tess's expectation came true, so her because must have been good."
 

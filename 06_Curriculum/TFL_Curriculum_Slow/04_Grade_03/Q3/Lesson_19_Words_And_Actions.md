@@ -32,7 +32,7 @@ Teacher background. Core 5.2 Limits of Introspective Report: "Introspective repo
 
 Read Priya's Wednesday story from the printout.
 
-> On Wednesday at 8:10, Priya is putting on her shoes in the hall at home. She looks at the clock: 8:10. She knows the number 7 is timetabled for 8:15 at the Oak Street stop. She grabs her bag and runs out of the front door. "Go, go, go!" she thinks. She reaches the stop at 8:13, two minutes before the timetable time. The red number 7 comes at 8:15. Later, at school, she tells Kayla, "I thought the bus would be late today."
+> It is 8:10 on Wednesday. Priya is putting on her shoes in the hall at home. She looks at the clock: 8:10. She knows the number 7 is timetabled for 8:15 at the Oak Street stop. She grabs her bag and runs out of the front door. "Go, go, go!" she thinks. She reaches the stop at 8:13. That is two minutes before the timetable time. The red number 7 comes at 8:15. Later, at school, she tells Kayla, "I thought the bus would be late today."
 
 Ask: "At 8:10, when she looked at the clock, what did Priya expect the bus to do?"
 
@@ -69,7 +69,7 @@ Point out: the bus *did* come at 8:15. That does not tell us what she expected a
 
 ### Non-example
 
-> At 8:00 on Thursday Kayla says, "I think it will rain on the way to school," and puts on her raincoat.
+> At 8:00 on Thursday Kayla says, "I think it will rain on the way to school." She puts on her raincoat.
 
 A pupil writes: **4 Expected: ?** — "because there are words and actions".
 
@@ -81,7 +81,7 @@ Wrong. The words (rain) and the action (raincoat) point to the *same* expectatio
 
 Milo's story (printout). Fill the two-column table together, then the expected line and the sentence.
 
-> On Saturday morning Milo carries his red kite up the hill by the Brookfield Park pond. At the top he ties on the long string, the one he only uses on windy days. That afternoon he tells Mr Dunn, "I thought there wouldn't be enough wind for flying today."
+> On Saturday morning Milo carries his red kite up the hill by the Brookfield Park pond. At the top he ties on the long string. He only uses that string on windy days. That afternoon he tells Mr Dunn, "I thought there wouldn't be enough wind for flying today."
 
 | Words | Actions |
 |---|---|
@@ -96,7 +96,7 @@ Ask the pair who finishes first: "Which action is the stronger clue, carrying th
 
 Mr Okafor's Saturday (printout). Part (a) alone; part (b) adds one sentence.
 
-> On Saturday at 6:00 Mr Okafor puts twice the usual number of trays of rolls into the oven at Crumb & Co. He carries out a second table for cakes and sets out extra paper bags by the till. At closing time he tells Kenji, "I expected a quiet morning today."
+> It is 6:00 on Saturday at Crumb & Co. Mr Okafor puts twice the usual number of trays of rolls into the oven. He carries out a second table for cakes. He sets out extra paper bags by the till. At closing time he tells Kenji, "I expected a quiet morning today."
 
 (a) Expected: words say a quiet morning; actions (twice the trays, a second table, extra bags) say a busy morning. Expected line **?**, both in the support column. Sentence: "His words say he expected a quiet morning; his actions say he expected a busy one; so we write ? on the expected line."
 
@@ -125,7 +125,7 @@ A student who keeps "?" in (b): "Read the rule's last four words. What did the s
 
 > **A.** Nora tells a visitor, "I thought nobody would come to story time today." The story shows that at 10:50 she put out twenty cushions on the story-time rug.
 >
-> **B.** Hazel says, "I expect frost tonight," and covers the seedlings in bed 4 with fleece.
+> **B.** Hazel says, "I expect frost tonight." She covers the seedlings in bed 4 with fleece.
 
 1. In A, do Nora's words and actions point to the same expectation?
 2. What goes on Nora's expected line?
@@ -147,8 +147,8 @@ Close: "Today one character gave us two clues that disagreed. Tomorrow two *diff
 
 ## Homework notes
 
-Homework: [Lesson 19 Homework](Homework/Lesson_19_Homework.md) — Hector and the ramblers' walk. 5 points.
+Homework: [Lesson 19 Homework](Homework/Lesson_19_Homework.md) — Hector and the club walk. 5 points.
 
 - **Task 1 (2 points, 1 per column):** Words: "I thought it would snow on Saturday." Actions: packs sun cream and a sun hat (either or both; must be an action from the story).
 - **Task 2 (2 points):** expected line **?** (1); both pieces written in the support column (1). An expected line of "snow" or "sunshine" earns 0 for the first point.
-- **Task 3 (1 point):** sentence (c), "Hector had heard the forecast say 'hot and sunny' and was teasing his friend about snow." It gives more, so the expected line could become "a hot, sunny day". (a) is one more action that fits either; (b) says where the walk went, not what Hector expected.
+- **Task 3 (1 point):** sentence (b), "Hector was joking about snow. He had heard it would be sunny." It gives more, so the expected line could become "a sunny day". (a) is one more action that fits either; (c) says where the walk went, not what Hector expected.

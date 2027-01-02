@@ -46,25 +46,25 @@ One deeper task per quarter for children who have the quarter's rules secure (fo
 
 ## Quarter 3 — Tansy and the bread rolls
 
-**Adult reads:** "Tansy the goat buys her breakfast at the Hob Street bakery every morning. On mornings when the baker has bread rolls, he hangs a blue flag outside and the street smells of baking. The baker had rolls on days 1 and 2. From day 3 his roll oven was broken, and there were no rolls for the rest of the chart. On day 6 the greengrocer next door hung a blue flag outside her shop for a sale. On day 9 the café across the street baked a cake, and the street smelled of baking. Here is Tansy's chart for ten days."
+**Adult reads:** "Tansy the goat buys her breakfast at the Hob Street bakery every morning. On mornings when the baker has bread rolls, he hangs a blue flag outside and the street smells of baking. The baker had rolls on days 1 and 2. From day 3 his roll oven was broken, and there were no rolls for the rest of the chart. On day 6 the greengrocer next door hung a blue flag outside her shop for a sale. On day 11 the café across the street baked a cake, and the street smelled of baking. Here is Tansy's chart for twelve days."
 
-| Day | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| **Tansy expected** | rolls | rolls | rolls | none | none | rolls | none | none | rolls | none |
-| **Happened** | rolls | rolls | none | none | none | none | none | none | none | none |
+| Day | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **Tansy expected** | rolls | rolls | rolls | none | none | rolls | none | none | none | none | rolls | none |
+| **Happened** | rolls | rolls | none | none | none | none | none | none | none | none | none | none |
 
 **Child does:**
 1. Mark every surprise.
 2. Find every change day and the surprises before each one (from the start, or from the last change day).
 3. Find every come-back, use the check for each, and name each matching clue.
-4. On days 7 and 10 Tansy expects "none" again. Are those come-backs? Use the check.
+4. On days 7 and 12 Tansy expects "none" again. Are those come-backs? Use the check.
 5. Tansy noticed something new before her day-6 change. Was it an update? Was her day-6 expectation right? Are those the same question?
 
 **Answers for the adult.**
-1. Days 3, 6 and 9.
-2. Day 4 (surprise before it: day 3, so 1); day 6 (since day 4: none, so 0); day 7 (since day 6: day 6, so 1); day 9 (since day 7: none, so 0); day 10 (since day 9: day 9, so 1).
-3. Two come-backs. Day 6: "rolls" appears again after days 4–5 of "none"; the Happened box on day 5 says none, so things had not gone back to rolls — a come-back; the matching clue is the blue flag (the greengrocer's, like the baker's flag on roll days). Day 9: "rolls" appears again after days 7–8 of "none"; the Happened box on day 8 says none — a come-back; the matching clue is the smell of baking (from the café).
-4. Not come-backs. "None" appears again after a day of "rolls", but the Happened box just before (day 6, day 9) already says none: Tansy was following what happened. Each is a change.
+1. Days 3, 6 and 11.
+2. Day 4 (surprise before it: day 3, so 1); day 6 (since day 4: none, so 0); day 7 (since day 6: day 6, so 1); day 11 (since day 7: none, so 0); day 12 (since day 11: day 11, so 1).
+3. Two come-backs. Day 6: "rolls" appears again after days 4–5 of "none"; the Happened box on day 5 says none, so things had not gone back to rolls — a come-back; the matching clue is the blue flag (the greengrocer's, like the baker's flag on roll days). Day 11: "rolls" appears again after days 7–10 of "none"; the Happened box on day 10 says none — a come-back; the matching clue is the smell of baking (from the café).
+4. Not come-backs. "None" appears again after a day of "rolls", but the Happened box just before (day 6, day 11) already says none: Tansy was following what happened. Each is a change.
 5. Yes, by our class rule it was an update: she noticed something new (the blue flag) before changing. It was not right: there were no rolls on day 6. Updating and being right are different questions, just as sticking and being right are (Lesson 22): the update rule asks what was noticed, and only the Happened box says whether it matched.
 
 The deeper point: the same chart can hold two real come-backs and two returns that are only changes, and the check is what tells them apart; a come-back on a matching clue can also be an update that does not match.

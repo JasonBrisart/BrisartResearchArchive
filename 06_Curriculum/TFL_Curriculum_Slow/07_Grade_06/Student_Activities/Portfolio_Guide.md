@@ -24,7 +24,7 @@ Attach a short note (three or four sentences) to each piece. The note is about t
 2. Point to one entry or sentence that the rule changed, and give the version before and after.
 3. If your teacher marked an element as missing, write the corrected version of that element.
 
-Example note (Quarter 2, invented): "This report uses the convention label. My first draft said 'Wren's expectation lasted 10 windows, which is 2 seconds because windows are 200 ms.' I changed it to '10 windows = 2.0 s under the 200 ms classroom convention (not a manuscript value)'. My teacher marked the update-rate element as missing, so I added: 'the update rate is 5 windows per second; that is how often windows happen, not how long the expectation lasted.'"
+Example note (Quarter 2, invented): "This report uses the convention label. My first draft said 'Merryn's expectation lasted 15 windows, which is 3 seconds because windows are 200 ms.' I changed it to '15 windows = 3.0 s under the 200 ms classroom convention (not a manuscript value)'. My teacher marked the update-rate element as missing, so I added: 'the update rate is 5 windows per second; that is how often windows happen, not how long the expectation lasted.'"
 
 ## How the teacher reviews it
 

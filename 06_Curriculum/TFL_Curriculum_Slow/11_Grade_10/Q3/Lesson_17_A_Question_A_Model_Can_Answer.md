@@ -113,7 +113,7 @@ Each student, alone (8 minutes):
 1. Rewrite the question "Starting at 6, how long does the gate stay open?" as a Gate Box question with an outcome definition.
 2. Apply the definition to two recorded runs (start 6):
    - Run P: faces 6, 2, 4, 1 → E 7, 6, 4, 3.
-   - Run Q: faces 5, 3 → E 4, 3.
+   - Run Q: faces 4, 1 → E 4, 3.
 
 *Expected answer.* Any definition that says what is counted (rolls), when counting stops (E first below 4) and whether the crossing roll counts. Counting the crossing roll: **P = 4, Q = 2**. Not counting it: **P = 3, Q = 1**. A definition phrased as "the number of rolls that started with the card on the gate" gives 4 and 2 — the same as counting the crossing roll, by a different wording. Mark the count as right if it matches the student's own definition.
 

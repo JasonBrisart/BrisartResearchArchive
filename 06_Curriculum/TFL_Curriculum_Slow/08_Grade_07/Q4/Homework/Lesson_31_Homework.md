@@ -11,7 +11,7 @@ Start with the task for your most frequent error label from the practice paper. 
 
 ## Task 1 — C: the study room (2 points)
 
-Bertram's Sim(t): *the study room will be full by 10:00.* E(1) = 9, fading rate 2, window 2 reinforced to 10, θ = 5.
+Bertram's Sim(t): *the study room will be full by 10:00.* E(1) = 7, fading rate 3, window 2 reinforced to 10, θ = 5.
 Give E(t) in each active window and the run.
 
 ## Task 2 — S: the cut-off (1 point)
@@ -24,4 +24,4 @@ Correct this sentence: *"In my Reading Room Deck 2 of 4 long-running cards were 
 
 ## Task 4 — P: a persistent person? (1 point)
 
-Correct this sentence: *"Bertram's 5-window run shows he is a persistent person."*
+Correct this sentence: *"Bertram's 4-window run shows he is a persistent person."*

@@ -23,7 +23,7 @@ The sticks/fades rule and the day grid are classroom tools, not part of the manu
 
 ## Worked example — Tess's week
 
-**Monday.** Tess expects the new red tricycle will arrive on Friday (it matters a lot to her). She expects the windows will be washed on Tuesday. She expects the library van will bring a whale book on Thursday.
+**Monday.** Tess expects the new red tricycle will arrive on Friday (it matters a lot to her: she has asked for one all term). She expects the windows will be washed on Tuesday. She expects the library van will bring a whale book on Thursday.
 **Tuesday.** The windows are washed. Tess looks at the empty space where the tricycle will go.
 **Wednesday.** Tess looks out of the window to see if the rain has stopped. She asks Pip, "Is the tricycle nearly here?"
 **Thursday.** No whale book. Tess tells Lulu, "The tricycle comes tomorrow!" She never thinks about the window washing or the whale book again.
@@ -37,7 +37,7 @@ The sticks/fades rule and the day grid are classroom tools, not part of the manu
 
 ## Practice — Mr Fennel's week
 
-**Monday.** Mr Fennel expects his new big oven will arrive on Friday (it matters a lot to him). He expects the sugar sacks on Wednesday. He expects Nia will paint the bakery sign this week.
+**Monday.** Mr Fennel expects his new big oven will arrive on Friday. He expects the sugar sacks on Wednesday (he needs them for a big cake order; it matters a lot to him). He expects Nia will paint the bakery sign this week.
 **Wednesday.** The sugar arrives. He stacks it and does not think about it again. He looks out of the front window for the oven van.
 **Thursday.** He looks out for the oven van again. He tells Pip, "My new oven comes tomorrow!" Nobody paints the sign; he never thinks about it again.
 
@@ -47,25 +47,21 @@ The sticks/fades rule and the day grid are classroom tools, not part of the manu
 | Thursday | | | |
 | | sticks / fades | sticks / fades | sticks / fades |
 
+The sugar mattered a lot, and it came. Did it stick? Only the clues decide.
+
 ## On your own — Nia's week
 
-**Monday.** Nia expects her bus will be washed on Saturday (it matters a lot to her). She expects a new driver's cap on Wednesday. She expects the bus-stop sign will be painted this week.
-**Wednesday.** The cap arrives. Nia puts it on and does not think about the cap arriving again.
+**Monday.** Nia expects her bus will be washed on Saturday. She expects a new driver's cap on Wednesday.
+**Wednesday.** The cap arrives. Nia puts it on and never thinks about the cap arriving again.
 **Thursday.** Nia asks Mr Fennel, "Is it Saturday soon?"
-**Friday.** Nia stops at the bus-stop sign to read the timetable. She looks at the calendar and asks Pip, "Is the bus wash tomorrow?" Nobody paints the sign; she never thinks about the painting again.
-
-| Day | Bus wash | Cap | Sign painting |
-|---|---|---|---|
-| Wednesday | | | |
-| Thursday | | | |
-| Friday | | | |
-| | sticks / fades | sticks / fades | sticks / fades |
+**Friday.** Nia stops at the bus-stop sign to read the timetable.
 
 | Adult reads | Child does |
 |---|---|
-| Put each clue under the expectation it is about. | Places or draws clue symbols. |
-| Sticks or fades, for each one? | Circles. |
-| Which one does the story say mattered a lot to Nia? | Points. |
+| The bus wash: sticks or fades? The cap: sticks or fades? | Circles: bus wash **sticks / fades** · cap **sticks / fades** |
+| Which picture is a clue for the bus wash? | Circles one: [Nia asking Mr Fennel] · [Nia reading the timetable] · [Nia putting on her cap] |
+
+For three or four children only (a different few each lesson), the adult writes down why the child says reading the timetable is not a clue: ______________________________________
 
 ## Exit ticket
 

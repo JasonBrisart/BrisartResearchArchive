@@ -10,7 +10,7 @@ The adult reads every item aloud twice; the child answers on this sheet behind a
 
 - **Paper part (items 1, 2, 3(a), 4(a)–(b)).** Each child has their own sheet behind a standing folder screen. The adult reads each item aloud twice, shows its picture card, and waits. Children circle, tick or write a number, a word or a short frame answer on their own sheet. Nobody answers aloud.
 - **Conference part (items 3(b) and 4(c)).** One-to-one at the conference table: the adult reads the question twice and writes the child's words exactly.
-- **Window and time.** Paper part: the quiz's own 15-minute period after Lesson 12 (setting up 2 minutes, four read-aloud items about 2½ minutes each, 3 minutes spare). Conference part: one assessing adult, 25 children — items 3(b) and 4(c) about 2 minutes, about 1 minute changeover and about ½ minute for one reattempt, so about 3½ minutes per child and about 88 adult minutes, in work time on the 3 school days after the quiz (about 29 assessing minutes a day, five children a day), finished before the next lesson; no project showing is booked on these days.
+- **Window and time.** Paper part: the quiz's own 15-minute period after Lesson 12 (setting up 2 minutes; items about 10 minutes — item 1 about 1½, item 2 about 2½, item 3(a) about 2½, item 4(a)–(b) about 3½; about 3 minutes spare). Conference part: one assessing adult, 25 children — items 3(b) and 4(c) about 2 minutes, about 1 minute changeover and about ½ minute for one reattempt, so about 3½ minutes per child and about 88 adult minutes, in work time on the 3 school days after the quiz (about 29 assessing minutes a day, five children a day), finished before the next lesson; no project showing is booked on these days.
 
 ---
 
@@ -41,9 +41,9 @@ Adult reads each support. Child does: tick one column for each.
 |---|---|---|
 | a. Nadia is really sure. | | |
 | b. Swimmers are splashing in the water. | | |
-| c. "Everyone says so." | | |
+| c. Nadia's brother agrees with her. | | |
 | d. The sign on the gate says "OPEN TODAY 9:00 to 5:00". | | |
-| e. "I said it twice." | | |
+| e. Nadia says it in her loudest voice. | | |
 
 ---
 

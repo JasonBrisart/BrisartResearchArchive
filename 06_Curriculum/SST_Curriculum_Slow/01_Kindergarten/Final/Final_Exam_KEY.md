@@ -4,7 +4,7 @@
 
 Teacher only.
 
-**Administration:** one-to-one — one assessing adult, one child, each item's tray behind a low screen until the item starts; window: eight school days starting on the Lesson 32 day, in play-time blocks; two sittings on different days — Sitting A (items 1–4, about 8 minutes) on Days 1–4 and Sitting B (items 5–9, about 8 minutes) on Days 5–8 — each about 9 adult minutes with changeover, four children a day (about 36 assessing minutes a day): about 288 adult minutes for a class of 16, run to the plan in [Lesson 32](../Q4/Lesson_32_Final_Assessment.md). Nothing is scored from group or in-turn answers, or from the unscored warm-up.
+**Administration:** one-to-one — one assessing adult, one child, each item's tray behind a low screen until the item starts; window: eight school days starting on the Lesson 32 day, in play-time blocks; two sittings on different days — Sitting A (items 1–4, about 8 minutes) on Days 1–4 and Sitting B (items 5–9, about 8 minutes) on Days 5–8 — each about 9 adult minutes with changeover, four children a day (about 36 assessing minutes a day): about 288 adult minutes for a class of 16, run to the plan in [Lesson 32](../Q4/Lesson_32_Final_Assessment.md). Nothing is scored from group or in-turn answers, or from the unscored warm-up. Words (counted by script): the adult reads about 660 words aloud in all — 42 to 109 per item, about a minute of slow reading or less in every item — and the child reads and writes nothing: every answer is placed, pointed or said, and the adult scribes it.
 
 ## Alignment and source
 
@@ -13,10 +13,10 @@ Teacher only.
 | 1 | 1, 3, 4 | Story strip; story cards (classroom conventions); teacher background: story-listening practice | Happening order from a back-to-front telling; a card the story never showed gets the question card, and why |
 | 2 | 5, 9, 10, 11 | Guess board; guess colours; shape cards (classroom conventions); teacher background SST 2.2, 2.3, 5.3 | Two number guesses against a count, neither the same; close is not the same; a match would not make a better guesser |
 | 3 | 5, 17, 18 | Next-guess rule; reason frame; guess keeper rule; story cards (classroom conventions); teacher background SST 2.4, 3.1 | Two days: Day 1 built, a new guess with a reason from the story, the first guess kept |
-| 4 | 19, 20 | Try cup; way cards (classroom conventions); teacher background SST 3.3, 3.4 | Tries counted (a harder repeat is a try); what was different in the try that worked; the untried way unknown |
+| 4 | 19, 20 | Try cup; way cards (classroom conventions); teacher background SST 3.3, 3.4 | Tries counted (a harder repeat is a try) when two throws land; what changed for the throws that landed; the untried way unknown |
 | 5 | 13–16 | Answer and reply cards; story strip (classroom conventions); teacher background SST 2.2 | A conversation ordered; a not-yet reply and a yes given by doing; "no" refused |
 | 6 | 21–24 | Job chart; job badges; job frames (classroom conventions); teacher background SST 2.4, 3.5 | Building a three-character, two-round chart from a told story and reading it; a job not stuck to a character; a careful job sentence |
-| 7 | 25, 26 | Story cards; shape cards (classroom conventions); teacher background SST 2.1 | A told reason from the place; fitting the place does not make a guess the same; the guessing pattern that stays across places |
+| 7 | 5, 26, 27 | Shape cards; day beads' "always" rule (classroom conventions); teacher background SST 2.1, 3.4 | A told reason from the place; two guesses checked in two places (nearly is not the same); "always" tested against a record of guesses — one different is not always |
 | 8 | 27 | Day beads (classroom convention); teacher background SST 3.4 | Not always and not never from the same string |
 | 9 | 28, 29, 30 | Trim strip; careful-ending frame (classroom conventions) | Trimming a feeling and a forever from an ending, then telling a careful ending with no choices |
 
@@ -80,18 +80,18 @@ Teacher only.
 
 ### Item 4 (6 points)
 
-**Answer:** 3 pebbles, the third beside the cup; 3 tries; 2 missed; the try that landed: he stepped closer. Question card on "ask Marlo to show him" — the story didn't try it, so we don't know yet if it would work.
+**Answer:** 4 pebbles; the pebbles for tries 3 and 4 beside the cup, 2 left in it; 4 tries; 2 landed; what changed for the throws that landed: he stepped closer. Question card on "ask Marlo to show him" — the story didn't try it, so we don't know yet if it would work.
 
 | Element | Points |
 |---|---|
-| 3 tries (3 pebbles in all) | 1 |
-| The third pebble beside the cup (the try that landed) | 1 |
-| 2 missed (2 in the cup) | 1 |
+| 4 tries (4 pebbles in all) | 1 |
+| Two pebbles beside the cup (tries 3 and 4), two left in it | 1 |
+| 2 landed | 1 |
 | What Rollo changed: stepped closer | 1 |
 | Question card on "ask Marlo" | 1 |
 | Why: not tried / we don't know yet if it would work | 1 |
 
-**Acceptable alternatives:** "The harder throw was still a try." **Common errors:** "2 tries — far and close" (counts ways, not goes — 0 for the first element); "asking wouldn't work" (an untried way called wrong — 0 for the last element).
+**Acceptable alternatives:** "The harder throw was still a try"; "two in, two out" with the pebbles pointed to. **Common errors:** "2 tries — far and close" (counts ways, not goes — 0 for the first element); "3 tries" (stops counting at the first landing throw — 0 for the first element; the pebble element still scores if the pebbles sit right); "1 landed" (only the first landing throw — 0 for the third element); "asking wouldn't work" (an untried way called wrong — 0 for the last element).
 
 ### Item 5 (5 points)
 
@@ -122,17 +122,17 @@ Teacher only.
 
 ### Item 7 (5 points)
 
-**Answer:** hay-wagon ride on the fair, bike on the bike path; "because we're on the bike path"; different (bike guessed, scooter ridden); no — fitting the place did not make it the same; in both places Cleo was guessing about Marlo.
+**Answer:** pony ride on the fair, bike on the bike path; "because they were on the bike path"; fair — same (he rode a pony); bike path — different (bike guessed, scooter ridden); Gus is not right — not always: one of Cleo's two guesses was different (points to the bike-path different card).
 
 | Element | Points |
 |---|---|
 | Both guess cards on the right places | 1 |
 | The told reason: because they were on the bike path | 1 |
-| Different card for the bike path | 1 |
-| Fitting the place did not make it the same | 1 |
-| In both places: Cleo guessed about Marlo | 1 |
+| Fair: same card | 1 |
+| Bike path: different card (a scooter is not a bike) | 1 |
+| Gus is not right — not always: points to or names the bike-path guess that was different | 1 |
 
-**Common errors:** same card "because a scooter is nearly a bike" or "both have wheels" (nearly is not the same, Lesson 5 — 0 for the shape card and for the fitting element); "because Marlo likes bikes" (a reason the story did not tell — 0 for that element).
+**Acceptable alternatives:** "Only one came true — the scooter wasn't a bike"; "One same, one different — not always." A child who points to the scooter picture while saying "not this one" earns the last element. **Common errors:** same card on the bike path "because a scooter is nearly a bike" or "both have wheels" (nearly is not the same, Lesson 5 — 0 for the fourth element; a child who then agrees with Gus also earns 0 for the last element); "because Marlo likes bikes" (a reason the story did not tell — 0 for the second element); "Yes — Cleo is a good guesser" (judges the guesser, not the record: 0 for the last element; note M4).
 
 ### Item 8 (5 points)
 
@@ -185,10 +185,11 @@ Teacher only.
 | Item 1: order of hearing; an untold card kept | Lessons 1 and 3 | [Reteaching M1](../Student_Activities/Reteaching.md), [M3](../Student_Activities/Reteaching.md) |
 | Item 2: near numbers as same; a better guesser | Lessons 5 and 11 | [Reteaching M4](../Student_Activities/Reteaching.md) |
 | Item 3: old guess again, a made-up reason, first guess binned | Lessons 17 and 18 | [Reteaching M6](../Student_Activities/Reteaching.md) |
-| Item 4: ways counted as tries; untried way called wrong | Lessons 19–20 | [Practice set Q3](../Student_Activities/Practice_Sets.md) |
+| Item 4: ways counted as tries; counting stopped at the first throw that landed; untried way called wrong | Lessons 19–20 | [Practice set Q3](../Student_Activities/Practice_Sets.md) |
 | Item 5: a not-yet reply heard as no or yes | Lessons 14–16 | [Reteaching M5](../Student_Activities/Reteaching.md) |
 | Item 6: jobs tied to the character | Lessons 21–24 | [Reteaching M7](../Student_Activities/Reteaching.md) |
-| Items 7–8: fitting taken as same; always or never from part of a string | Lessons 26–27 | [Reteaching M8](../Student_Activities/Reteaching.md) |
+| Item 7: fitting or "nearly" taken as same; one match taken as "always" | Lessons 5, 26 and 27 | [Reteaching M8](../Student_Activities/Reteaching.md); M4 if the child praises the guesser |
+| Item 8: always or never from part of a string | Lesson 27 | [Reteaching M8](../Student_Activities/Reteaching.md) |
 | Item 9: a feeling or forever kept; an ending finished | Lessons 28–29 | [Reteaching M2](../Student_Activities/Reteaching.md), [M3](../Student_Activities/Reteaching.md) |
 
 The child's grid, with these notes, goes to the Grade 1 teacher with the portfolio for the Grade 1 entry check; it is reviewed for reasoning only.

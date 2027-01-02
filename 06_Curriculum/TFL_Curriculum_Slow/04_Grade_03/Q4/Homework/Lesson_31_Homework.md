@@ -3,7 +3,7 @@
 
 Name: ______  Date: ______
 
-On Saturday at 10:00 Gemma, who is 9, is at the Brookfield Library book sale. She sees a sign, "All books 20p", next to a box of animal books. She knows she has 40p in her pocket. She expects she will take home an animal book. She feels quite pleased. "40p, 20p books — two animal books coming home!" she thinks.
+On Saturday at 10:00 Gemma, who is 9, is at the Brookfield Library book sale. She sees a sign, "All books 20p", next to a box of animal books. She knows she has 40p in her pocket. She expects she will take home an animal book. She feels quite pleased. "My 40p buys two — two animal books coming home!" she thinks.
 
 **Rules.** Feeling box: low, medium or high; it is not used to build line 5. "calm" → low · "quite", "a bit" → medium · "very", "so", "really" → high. What-if card: change one line, copy the others word for word, rewrite line 5.
 
@@ -17,7 +17,7 @@ Fill lines 2 and 3 of Gemma's card.
 | 2 Noticed | |
 | 3 Remembered | |
 | 4 Expected | she will take home an animal book |
-| 5 Right now | "40p, 20p books — two animal books coming home!" |
+| 5 Right now | "My 40p buys two — two animal books coming home!" |
 
 ## Task 2 (1 point)
 

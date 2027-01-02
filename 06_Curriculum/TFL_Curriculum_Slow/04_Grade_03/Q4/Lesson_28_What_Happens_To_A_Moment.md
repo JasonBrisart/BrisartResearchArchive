@@ -14,7 +14,7 @@
 
 ## The idea
 
-Lesson 27 showed that a second moment can hold things from the first. That raises a bigger question the class cannot answer with the cards it has: when a moment ends, where does it go? Is it gone, or does it become part of what comes next, or some of each?
+Lesson 27 showed that a second moment can hold things from the first. That raises a bigger question the class cannot answer with the cards it has: what happens to a moment when it ends? Is it gone, or does it become part of what comes next, or some of each?
 
 Today students learn the term **open question**: a question we cannot yet answer with evidence, so we keep it open instead of guessing. They weigh two invented answers against card evidence, notice that the evidence supports part of one answer but cannot settle the whole question, and write a class chart that says exactly that. The chart is sealed and given to the Grade 4 teacher.
 

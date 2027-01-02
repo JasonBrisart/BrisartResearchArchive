@@ -4,7 +4,9 @@
 
 Name: ______  Date: ______
 
-A **label** is a word that describes a whole character as if it were true in every setting and at every time. A role sentence names a setting and the job or part a character has there.
+A **label** is a word that describes a whole character as if it were true in every setting and at every time. A role sentence names a setting. It says the job a character has there.
+
+Quinn is a quail. Read each sentence. Does it name a place and a time? Or is it one word about all of Quinn?
 
 ## Task 1 — Role or label? (4 points)
 
@@ -17,8 +19,8 @@ A **label** is a word that describes a whole character as if it were true in eve
 
 ## Task 2 — Repair a label (1 point)
 
-"Quinn is messy" came from this story line: **"On Tuesday at the Brookhollow School art table, Quinn spilled the blue paint twice."**
+"Quinn is messy" came from this line: **"On Tuesday at the school art table, Quinn spilled the blue paint twice."**
 
-Repair the label. Write the setting, the time and what happened. Leave no label word.
+Repair the label. Write the setting, the time and what happened. Leave out the label word.
 
 ______________________________________________________________

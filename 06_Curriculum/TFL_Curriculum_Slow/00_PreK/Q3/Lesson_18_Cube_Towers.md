@@ -90,13 +90,13 @@ Expected: Dot 3 cubes, Pip 2 cubes. Dot's swing-ride guess stuck longer. Both gu
 
 ## Goodbye (2 minutes)
 
-**Exit ticket** (with two ready-built towers on the table: a red tower of 4 labelled with Pip's jam-sandwich bubble and a yellow tower of 1 with Dot's cheese bubble):
+**Exit ticket** (a new case, with two ready-built towers on the table: a blue tower of 4 with Bumble's harmonica bubble, because he said "a harmonica" on four turns, and a yellow tower of 2 with Dot's xylophone bubble, because she said "a xylophone" on two turns):
 1. "Point to the guess that stuck longer."
-2. "How many turns did Dot say 'cheese'?" (say or hold up fingers)
+2. "How many turns did Dot say 'xylophone'?" (say or hold up fingers)
 
 **Answers**
-1. Pip's tower (4 cubes, jam sandwiches).
-2. One turn (one cube).
+1. Bumble's tower (4 cubes, the harmonica).
+2. Two turns (two cubes).
 
 Closing sentence: "One cube for every turn the puppet still says the guess: a tall tower is a guess that kept going." Next lesson, Pip and Dot make the *same* guess but their towers come out different, and we find out why.
 

@@ -1,83 +1,70 @@
-# Lesson 20 Student Printout: Possible Role Revision - Transfer
+# Lesson 20 Printout — How Many Before a Change?
 
-**06_Grade_05** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Grade 5** · Patterns Across Encounters · **Quarter 3** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What would count as a changed expectation?
+## Opening problem
 
-## What I think before the lesson
+A record's outcomes, in order: **not · not · can't tell · not** — and then the character changed.
 
-Ari first expects no requests, receives two, then predicts one. This changes a stated expectation but does not establish lasting identity change.
-My first answer, before explanation: __________________________________
+How many not-as-expected encounters in a row came before the change? ______
 
-## Words I need today
+## Key idea
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+**Run before a change (classroom convention):** "count the not-as-expected encounters in a row since the last change; can't-tell encounters are skipped (they neither add to the run nor end it)."
 
-## Follow-along notes
+- An **as-expected** encounter ends the run. Start again at 0.
+- No change yet? Count from the first row.
+- Write the result as **changed after ___** or **no change yet after ___**.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Worked example
 
-## Worked example : we do this together
+At 8:55 Hattie tells Mr Yarrow which set will get more people to stop.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| Week | Hattie said | Reel stopped | Air stopped | Outcome | Changed or stayed? | Run |
+|---|---|---|---|---|---|---|
+| 13 | reel | 2 | 9 | not as expected | — | 1 |
+| 14 | reel | 3 | 7 | not as expected | stayed | 2 |
+| 15 | reel | 4 | 8 | not as expected | stayed | 3 |
+| 16 | air | 3 | 10 | as expected | changed | — |
 
-## Guided practice
+Result: **Hattie changed after 3.**
 
+**Not right:** "Coach Dunmore changed after 4." She said 10 at every practice. She did not change. Write: **no change yet after 4.**
 
+## Practice
 
-### Example one
+Count each record. Then finish the sentence.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Character | Record | Run before the change | Result |
+|---|---|---|---|
+| Hattie | Weeks 13–16 | 3 | changed after 3 |
+| Marisol | Thursday 1: said dragon, asked for pirates. Thursday 2: said pirates. | | |
+| Coach Dunmore | Practices 1–4: said 10, took 15, 14, 16, 15. | | |
 
-### Example two : this one is different
+In these records, Hattie changed after ___, Marisol changed after ___, and Coach Dunmore had no change yet after ___. The records do not show ______________________________.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## On your own
 
-## My own work
+At 7:45 each Saturday, Cormac writes in his notepad how many people will ask for maps before 10:00. Mr Yarrow keeps the tally.
 
-Create one revision case and one no-revision case. State how later behavior would be observed. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+| Week | Cormac wrote | Map requests before 10:00 | Outcome |
+|---|---|---|---|
+| 13 | 12 | 12 | |
+| 14 | 12 | 8 | |
+| 15 | 12 | not counted — Mr Yarrow was putting up the new market map by the east gate | |
+| 16 | 9 | 9 | |
 
-### My work is complete when
+In which week did Cormac change? ______
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+Run before the change: ______
 
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Result: ______________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Count the run before each change.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. not · as expected · not · not → changed. Run: ______
+2. not · can't tell · as expected · can't tell · not → changed. Run: ______

@@ -78,7 +78,7 @@ Paper in progress (clock 38–46). There is no class discussion during the final
 3. E(t) appears nowhere inside an integration calculation.
 4. A passage letter or a section is given wherever an item asks for one.
 
-**Answers** — what each tick protects: (1) element marks for partial work; (2) the labelling elements in items 1, 2, 4 and 7; (3) the trace and cause elements in items 3 and 4 and the argument elements in item 7; (4) the passage elements in items 1, 3, 4, 5 and 7.
+**Answers** — what each tick protects: (1) element marks for partial work; (2) the labelling elements in items 1, 2, 4 and 7; (3) the trace and cause elements in items 3 and 4 and the argument elements in item 7; (4) the passage and section elements in items 1, 3, 4, 5, 6 and 7.
 
 Collect papers in name order at clock minute 50. Close: ‘That is the year. Papers are marked against the key, element by element; agreement with TFL earns nothing anywhere on it.’
 

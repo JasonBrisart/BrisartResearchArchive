@@ -1,37 +1,37 @@
-# Lesson 26 Homework: Repeated Congruence and Proposed Stabilization - Explain
+# Lesson 26 Homework — The Tamsworth Tennis Club
 
-**06_Grade_05** · Quarter 4 · **Points: 5**
+**Grade 5** · Patterns Across Encounters · **Quarter 4** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Pattern labels (classroom convention),** applied in this order to known encounters only:
+- **too few to tell** — fewer than 3 known encounters;
+- **one-off** — happened in exactly 1;
+- **repeated** — happened in 2 or more but not all;
+- **stable** — happened in every known encounter.
+- If it happened in none: "not seen in the record".
 
-## 1. Recall *(1 point)*
+Ms Petrakis coaches the Wednesday session at the Tamsworth tennis club. After each session she writes notes. Huw joined the club at session 5.
 
-Recall the distinction from memory: When might a pattern count as stable? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+| Session | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| The session started at exactly 6:00 | yes | yes | not written | yes | yes | yes |
+| A ball went over the fence | no | yes | no | no | yes | no |
+| The floodlights flickered | no | no | no | yes | no | no |
+| Huw served first | not in the club yet | not in the club yet | not in the club yet | not in the club yet | yes | yes |
+| Someone forgot their racket | no | no | no | no | no | no |
 
-## 2. The task *(2 points)*
+## Task 1 — Label four rows (4 points)
 
-Propose a stability measure and a separate identity indicator. Explain why agreement alone is insufficient. Explain the distinction in two forms: a short statement and a labeled record or diagram.
+| Row | Known sessions | Happened in | Label |
+|---|---|---|---|
+| Started at exactly 6:00 | | | |
+| A ball went over the fence | | | |
+| The floodlights flickered | | | |
+| Huw served first | | | |
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 2 — The last row (1 point)
 
-## 3. Explain it *(1 point)*
+Which label fits "Someone forgot their racket"? Why is it not "one-off"?
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+______________________________________________

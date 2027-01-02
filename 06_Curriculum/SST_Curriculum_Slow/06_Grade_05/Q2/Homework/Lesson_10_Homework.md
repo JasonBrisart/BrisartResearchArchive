@@ -1,37 +1,31 @@
-# Lesson 10 Homework: A Role Is Not the Whole Person - Explain
+# Lesson 10 Homework — Signe's Week in Fernley
 
-**06_Grade_05** · Quarter 2 · **Points: 5**
+**Grade 5** · Patterns Across Encounters · **Quarter 2** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Role-by-setting table (classroom convention):** Setting · Role · Role duties (what the role asks the person to do in that setting) · What the record shows (with counts). One row for each role. Counts stay in their own row.
 
-## 1. Recall *(1 point)*
+> **Saturday, 9:00 to 12:00 — the seed stall at Fernley market.** Signe helps at the seed stall. A seed-stall helper puts seed packets on the shelf and helps customers find the seeds they want. Signe put out 40 packets. She helped 12 customers find seeds.
+>
+> **Monday, 4:30 to 5:30 — the junior orchestra at Fernley Hall.** Signe plays the cello. A cellist plays her part and watches the conductor. The orchestra played 3 pieces. The conductor stopped the cellos 2 times to practise a bar.
+>
+> **Wednesday, 6:00 to 7:00 — Fernley swimming baths.** Signe is the lane marshal. A lane marshal tells swimmers which lane to use and keeps the lanes tidy. Signe sent 15 swimmers to the right lane. She moved 2 floats out of the fast lane.
 
-Recall the distinction from memory: What does a role describe? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 — Build the table (3 points)
 
-## 2. The task *(2 points)*
+| Setting | Role | Role duties | What the record shows (with counts) |
+|---|---|---|---|
+| Fernley market seed stall, Saturday 9:00–12:00 | | | |
+| Fernley Hall, Monday 4:30–5:30 | | | |
+| Fernley swimming baths, Wednesday 6:00–7:00 | | | |
 
-Give a fictional character two temporary roles, an expected response for each, and an unsupported whole-person conclusion. Explain the distinction in two forms: a short statement and a labeled record or diagram.
+## Task 2 — Use the table (2 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+A reader says: "Signe is bossy, because she tells people where to go."
 
-## 3. Explain it *(1 point)*
+(a) Which row of your table explains the telling? ______________________
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+(b) Why is that row a better explanation than "bossy"?
 
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+______________________________________________

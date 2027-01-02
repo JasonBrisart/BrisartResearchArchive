@@ -38,7 +38,7 @@ Teacher background. SST proposes that "feedback from one context is integrated a
 
 Point to the calendar strip ("we are here: Friday"). Read the notice:
 
-> **Kettle Square Pet Show** — Saturday, 2:00–4:00 pm, Kettle Square Hall. Ticket-table helper: Tobias. Organiser: Mr Lark.
+> **Kettle Square Pet Show** — Saturday, 2:00–4:00 pm, in Kettle Square Hall. Tobias helps at the ticket table. Mr Lark runs the show.
 
 Ask: "What does our record say happened at the Pet Show?"
 
@@ -90,7 +90,7 @@ Discuss statement 3 last: "Mrs Plum likes his stones" is itself a "what it meant
 
 New setting. Each student, alone.
 
-> **Kettle Square Library Book Sale** — Sunday of Week 2, 2:00–4:00 pm, Kettle Square Library. Price-sticker helper: Dot. It is Saturday of Week 2 in the story.
+> **Book Sale at Kettle Square Library** — Sunday of Week 2, 2:00–4:00 pm. Dot puts price stickers on the books. It is Saturday of Week 2 in the story.
 
 Statements:
 > j. "Dot will stick the prices on fast because she writes the market notebook fast."
@@ -116,7 +116,7 @@ Expected: j B · k A · l C · m D. "No record yet for the Library Book Sale." R
 
 ## Exit and Close (3 minutes)
 
-**Exit ticket**: Juniper will help at the Kettle Square Fair face-painting table next Monday. It is Sunday.
+**Exit ticket**: Next Monday, Juniper will help at the face-painting table at the Kettle Square Fair. It is Sunday now.
 1. Bin? "Juniper will paint faces well because she makes good lemonade."
 2. Bin? "Juniper painted 15 faces at the fair."
 3. Write what goes in the record for the fair today.

@@ -1,210 +1,73 @@
-# Lesson 11 Student Printout — Remembering Yesterday
+# Lesson 11 Printout — The Covered Tray
 
-**Kindergarten** · Noticing and Remembering · **Quarter 2**
+**Kindergarten** · Noticing and Remembering · **Quarter 2** · **20 minutes**
 
-Name: ______________________________    Date: ______________________
+Child: ______  Adult: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## For the adult
 
----
+1. Set up two real trays under tea towels: tray 1 (toy pig, yellow block, door key, red ribbon) and tray 2 (toy fish, green sock, paint pot, toy snail).
+2. Cut out the "said" cards below: Pip's three (pig, block, key) and Molly's four (fish, sock, paint pot, frog). As a puppet names each thing, lay its card in a row in front of the tray (classroom convention), so nobody has to hold the puppet's words in their head.
+3. For each pair, cut out one flap-tray card (tape a paper flap over the tray picture) and one set of Pip's four independent "said" cards.
+4. To check: lift the cover; hold each "said" card beside the tray. There → remembered right. Not there → that card is not right. On the tray with no card → missed.
 
-## Today's question
+## Opening problem (Gather)
 
-**Remembering Yesterday: children retrieve something from a longer interval?**
+Tray 1 is covered. "Can Pip notice what is under the cloth?" (No — it is hidden.) "Could he still tell us about it?"
 
-## What I think before the lesson
+## Key idea (say it)
 
-Answer this **before** your teacher explains anything.
+Pip can remember things he cannot see. A remembering can miss things or name something that is not there. We find out by lifting the cover and looking — not by asking again.
 
-My first answer to today's question:
+## Worked example (Show)
 
-____________________________________________________________
+| Step | What happens | Result |
+|---|---|---|
+| 1 | Show tray 1 for a slow count of five; cover it | — |
+| 2 | Pip: "a pig, a block and a key" — lay his three cards | pig · block · key |
+| 3 | "How can we find out?" Lift the cloth and look | — |
+| 4 | Hold each card beside the tray | pig, block, key: there — remembered right |
+| 5 | "Any thing with no card?" | the ribbon — Pip missed it |
+| Non-example | Cover again. Molly: "Pip, are you sure?" Pip: "Yes!" Molly: "Checked." | Not a check — nobody looked |
 
-____________________________________________________________
+## Practice (Play, whole group): Molly's tray
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+Show tray 2 for a slow count of five; cover it. Molly: "There's a fish, a sock, a paint pot… and a frog."
 
-Why:
+| Molly's card | Is it there? | Meaning |
+|---|---|---|
+| fish | yes | remembered right |
+| sock | yes | remembered right |
+| paint pot | yes | remembered right |
+| frog | no | not right |
+| (the snail, no card) | — | missed |
 
-____________________________________________________________
+## On your own (Play, pairs): the flap tray
 
-## Words I need today
+Flap-tray card (one per pair): a picture of a tray holding **sunglasses, a toy crab, a comb and a toy helicopter**, covered by a paper flap.
 
-**notice** — what I see, hear, or feel right now.
+Pip's four "said" cards (one set per pair): sunglasses · crab · helicopter · banana.
 
-My own example: ____________________________________________________________
+Read once: "Under the flap there's sunglasses, a crab, a helicopter and a banana." The pair lays the cards in a row, lifts the flap and puts each card on its picture.
 
-**remember** — what comes back from before.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Two jobs, both running at once."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Three items recalled before the chart is uncovered.
-
-| Step | What I write |
+| Expected | |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| remembered right | sunglasses, crab, helicopter |
+| not right | banana |
+| missed | comb |
 
-Why this is a valid example:
+## Exit ticket (adult asks; every child answers at the same moment)
 
-____________________________________________________________
+A toy horse and a hair clip go under an upturned paper plate. Pip: "Under the plate there's a horse and a cup."
 
-## Guided practice
+1. "Show me how we find out if Pip is right." (Mime lifting the plate and looking.)
+2. Lift the plate. "Point to the thing Pip remembered right." (The horse.)
 
-### Example one
+## Adult notes
 
-The case: A child recalls the card sort unprompted.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: Reading the chart and then reporting — that is not recall.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Cold recall of the previous session, tallied, then checked against the chart.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
-
-## Exit ticket
-
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Noticing means anything I can think of" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Some things came back on their own, from a whole week ago."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name something noticed right now and something remembered
-- [ ] Complete 'I remember ___ so I guess ___' with a connected pair
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Kindergarten | Lesson 11 | Student Printout
+| Child or pair | Task | What they did or said |
+|---|---|---|
+| | | |
+| | | |
+| | | |
+| | | |

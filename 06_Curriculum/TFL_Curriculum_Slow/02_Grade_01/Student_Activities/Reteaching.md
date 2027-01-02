@@ -46,7 +46,7 @@ Card colours as in the lessons: Notice yellow, Remember blue, Expect green, Find
 3. Fill the because frame together: "Ruby expects a worm because she sees the wet grass and remembers worms come up after rain."
 4. Cross through "just knew" on the bubble: "'Just knew' doesn't tell us *where from*. The cards do."
 
-**Check question.** "Someone says Ruby expects the bird bath to be full 'because she's a clever robin'. What question do we ask?" ("Knew from what?" — then look for what she noticed or remembered.)
+**Check question.** "Someone says Ruby expects the holly berries to be red 'because she's a clever robin'. What question do we ask?" ("Knew from what?" — then look for what she noticed or remembered.)
 
 **Then.** Lesson 10's three empty becauses; the Q2 practice set "Penny the Penguin at the Snow Slide", item 2.
 

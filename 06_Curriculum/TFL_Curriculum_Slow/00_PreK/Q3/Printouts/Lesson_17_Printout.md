@@ -68,8 +68,10 @@ Drawing space (adult or child may draw the puppet that kept guessing):
 
 ## Exit ticket
 
-1. Sign for Pip's drum guess: [ fist ] [ wiggle ]
-2. Sign for Dot's bell guess: [ fist ] [ wiggle ]
+New mini-show (a closed box): Dot says "toast" on turns 1, 2 and 3; Pip says "a muffin" on turn 1 only.
+
+1. Sign for Dot's toast guess: [ fist ] [ wiggle ]
+2. Sign for Pip's muffin guess: [ fist ] [ wiggle ]
 
 ## Adult notes
 

@@ -8,9 +8,10 @@ Listen to each item two times, then answer on your own sheet behind your folder;
 
 ## For the adult
 
-- **When.** After Lesson 8, in its own 25-minute lesson period. **Window:** the test period (items 1–7 for everyone; items 8–9 for children who finish early) and work time on the three school days after the test (items 8–9 for everyone else).
-- **Paper part, items 1–7 (about 17 minutes).** The whole group answers at once, each child with their own answer sheet inside a standing folder screen. Read the rules box once (1 minute). Read each item aloud two times, then wait; children circle, draw a line or write a number on their own sheet (about 2 minutes per item). Nobody answers aloud; a called-out answer is never scored, and the adult says only "Show me on your sheet." Collect sheets (1 minute).
-- **Conference part, items 8–9 (about 3 minutes per child).** One child at a time at the conference table, away from the others. Show the item's picture card, read the item two times, and write the child's words exactly. Each child takes each conference item once; the picture cards stay at the table.
+- **When.** After Lesson 8, in its own 25-minute lesson period. **Window:** the test period (items 1–7 for everyone; items 8–9 for children who finish early) and work time on the four school days after the test (items 8–9 for everyone else).
+- **Paper part, items 1–7 (about 17 minutes).** The whole group answers at once, each child with their own answer sheet inside a standing folder screen. Read the rules box once (1 minute). Read each item aloud two times, then wait; children circle, draw a line or write a number on their own sheet (about 2 minutes per item). After item 4, everyone stands and stretches for one minute behind their screens, sheets face down, then sits for item 5. Nobody answers aloud; a called-out answer is never scored, and the adult says only "Show me on your sheet." Collect sheets (1 minute).
+- **Conference part, items 8–9 (about 4 minutes per child: two items of about 2 minutes).** One child at a time at the conference table, away from the others. Show the item's picture card, read the item two times, and write the child's words exactly. Each child takes each conference item once; the picture cards stay at the table.
+- **Adult time (one assessing adult, class of 25).** 4 minutes + 1 minute changeover = 5 minutes a child; 25 × 5 = 125 adult minutes: one child in the last minutes of the test period, the rest over the four school days after it (about 30 minutes a day). No project session runs on those days.
 - **Have ready:** one answer sheet per child, pencils, folder screens, the picture cards for items 8 and 9, one recording grid per child.
 - **Reattempt (the same on every paper this year).** Any item that did not earn full marks may be taken once more, one-to-one, within the window. Re-read the item exactly, point to each picture in turn while naming it, and say only "Listen again and show me your answer." The better score counts.
 
@@ -23,7 +24,7 @@ Listen to each item two times, then answer on your own sheet behind your folder;
 
 **1.** The crab pot *(5 points)*
 
-Adult reads (two times): "Before Mrs Brindle the Cow opens the crab pot, two cards go on the Guess Board. Gumdrop the Lemur's card says 'a crab'. Oats the Yak's card says 'a fish'. Inside the pot is a crab. Circle a mark under each card. Then three friends speak. Gumdrop: 'My card said crab!' Oats: 'I knew it was a crab!' Mrs Brindle: 'I guessed crab too!' Circle every friend whose crab guess was on the board before the pot opened."
+Adult reads (two times): "Before Mrs Brindle the Cow opens the crab pot, two cards go on the Guess Board: Gumdrop the Lemur's says 'a crab', and Oats the Yak's says 'a fish'. Inside is a crab. Circle a mark under each card. Then Gumdrop says, 'My card said crab!' Oats says, 'I knew it was a crab!' Mrs Brindle says, 'I guessed crab too!' Circle every friend whose crab guess was on the board first."
 
 Child's sheet: [Picture: the Guess Board with two cards — Gumdrop's face and a crab; Oats's face and a fish. Beside it the open pot with a crab.] Under each card: [two socks the same] [two different socks] [closed box]. Below: three friends with their words written under them: Gumdrop, Oats, Mrs Brindle.
 
@@ -55,15 +56,15 @@ Child does: circles one mark, then circles one number.
 
 **4.** The bread oven *(4 points)*
 
-Adult reads (two times): "Mrs Brindle's bread goes into the oven in the morning. Three cards name a time. Gumdrop: 'Ready at lunch.' Oats: 'Ready at snack time.' Mrs Brindle: 'All sold by tomorrow.' At snack time the bread is not ready. At lunch it is ready. The story ends that evening. Circle a mark for each card. Then circle the time we check Gumdrop's card."
+Adult reads (two times): "Before the market opens, three cards go up. Gumdrop: 'The bread will be ready at snack time.' Oats: 'The bread will be ready at snack time.' Mrs Brindle: 'The bread will be ready before home time.' At snack time the bread is not ready. At lunch it is ready. Circle same guess or different guess for Gumdrop and Oats. Then circle a mark for each card."
 
-Child's sheet: three cards, each with the speaker's face and a time picture (lunch: a plate and a clock at twelve; snack time: an apple and a clock at ten; tomorrow: a moon, then a sun). Under each card: [two socks the same] [two different socks] [closed box]. Below: "We check Gumdrop's card at:" [snack-time picture] [lunch picture].
+Child's sheet: three cards, each with the speaker's face and a time picture (snack time: an apple and a clock at ten; before home time: a house with a clock at three and an arrow pointing back along the day). Above Gumdrop's and Oats's cards: [two speech bubbles, same picture] [two speech bubbles, different pictures]. Under each card: [two socks the same] [two different socks] [closed box]. Below the cards, the day as a strip of pictures: snack time (oven closed) · lunch (bread out on the stall) · home time.
 
-Child does: circles one mark under each card, then one time picture.
+Child does: circles same or different, then one mark under each card.
 
 **5.** Where the guesses came from *(4 points)*
 
-Adult reads (two times): "Before guessing, the friends had clues. Oats heard 'ring-ring'. Gumdrop smelled warm bread. Mrs Brindle saw little footprints. Here are four guesses. Draw a line from each guess to its clue. If the story shows no clue for a guess, draw the line to the closed book. a: Oats guessed a bicycle was coming. b: Gumdrop guessed the bakery stall was open. c: Mrs Brindle guessed a seagull walked there. d: Oats guessed the next boat would be yellow."
+Adult reads (two times): "Before guessing, Oats heard 'ring-ring', Gumdrop smelled warm bread and Mrs Brindle saw little footprints. Draw a line from each guess to its clue, or to the closed book if the story shows no clue. a: Oats guessed a bicycle was coming. b: Gumdrop guessed the bakery stall was open. c: Mrs Brindle guessed a seagull walked there. d: Oats guessed the next boat would be yellow."
 
 Child's sheet: left side, four guess pictures a to d (each with the speaker's face). Right side, in this order: [nose and warm loaves] [closed book] [ear and "ring-ring"] [eye and three-toed footprints].
 
@@ -111,7 +112,7 @@ Child does: says the answer; the adult writes the child's words exactly.
 | 1 | Gumdrop's card ___ Oats's card ___ · friends circled: ___ | /5 |
 | 2 | Gumdrop ___ Oats ___ · round 3 ___ | /5 |
 | 3 | mark ___ · sentence ___ | /4 |
-| 4 | Gumdrop ___ Oats ___ Mrs Brindle ___ · check time ___ | /4 |
+| 4 | same/different ___ · Gumdrop ___ Oats ___ Mrs Brindle ___ | /4 |
 | 5 | a → ___ b → ___ c → ___ d → ___ | /4 |
 | 6 | Gumdrop: ___ / ___ / ___ · Oats: ___ / ___ / ___ | /6 |
 | 7 | sentence ___ · half circled ___ | /4 |

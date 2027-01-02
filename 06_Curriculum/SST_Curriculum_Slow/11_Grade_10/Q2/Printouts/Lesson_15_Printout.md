@@ -26,7 +26,7 @@ ______________________________________________
 
 (α values: classroom convention C7, not manuscript values. The source rule is a classroom model.)
 
-Working rules: code intensity before seeing the changes (SST 5.3: SST "does not predict the valence or intensity of emotional responses in a universal way"); balance the cells; use ratios. More rounds in the same cells do not remove a confound.
+Working rules: code intensity before seeing the changes (the manuscript gives no coding rule, and SST 5.3 admits that SST "does not predict the valence or intensity of emotional responses in a universal way"); balance the cells; use ratios. More rounds in the same cells do not remove a confound.
 
 ## Worked example
 

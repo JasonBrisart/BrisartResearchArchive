@@ -10,7 +10,7 @@
 | **Before** | [Lesson 7 — Two Puppets, Two Guesses](Lesson_07_Two_Puppets_Two_Guesses.md) |
 | **After** | [Lesson 9 — The Story Stop](../Q2/Lesson_09_The_Story_Stop.md) |
 | **Student material** | [Printout](Printouts/Lesson_08_Printout.md) · [Homework](Homework/Lesson_08_Homework.md) |
-| **Materials** | Dot, Pip and Bumble; the three page-card stories printed on the Printout ("Dot's Busy Morning", 4 pages; "Bumble's Knock", 4 pages; "The Whistle In The Den", 3 pages), each page on its own card; three pointing tokens per child (a thought-bubble token, an ear token, an eye token) |
+| **Materials** | Dot, Pip and Bumble; the four page-card stories printed on the Printout ("Dot's Busy Morning", 4 pages; "Bumble's Knock", 4 pages; "The Whistle In The Den", 3 pages; "Pip's Beep-Beep", 3 pages, for the exit ticket), each page on its own card; three pointing tokens per child (a thought-bubble token, an ear token, an eye token) |
 | **Timing** | Gather 2 · Show 3 · Play 6 · Talk 2 · Goodbye 2 = 15 minutes |
 
 ## The idea
@@ -97,13 +97,14 @@ Each child places one token by themselves, then the group checks.
 
 ## Goodbye (2 minutes)
 
-**Exit ticket** (each child answers one, by pointing)
-1. In "Dot's Busy Morning", which page is the guess page?
-2. In "The Whistle In The Den", which page is the find-out page?
+**Exit ticket** (each child answers one, by pointing; a new three-page story, read once)
+Read "Pip's Beep-Beep" from the printout once and lay its three pages in a row: page 1, Pip hears a beep-beep outside; page 2, Pip says "A toy bus!"; page 3, Pip looks out and sees Bumble pushing a wagon with a horn.
+1. "Which page is the guess page?"
+2. "Which page is the find-out page?"
 
 **Answers**
-1. Page 2 ("A fish!").
-2. Page 3 (Dot sees Bumble whistling).
+1. Page 2 ("A toy bus!").
+2. Page 3 (Pip looks out and sees Bumble with the wagon).
 
 Closing sentence: "In a story too, the guess comes before finding out." Next quarter, stories stop just before the page turns, and we guess what comes next.
 

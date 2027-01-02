@@ -3,6 +3,8 @@
 
 Teacher only.
 
+**Administration.** Its own 50-minute period after Lesson 8; individual; calculators, no notes. The paper is 758 words to read (16.5 a point, limit 40) and a full-mark script runs to about 416 words and numbers (9.0 a point, limit 10): items 3, 4 and 6 are mostly numbers, and item 9, the bounded conclusion, is the longest piece of writing. At about a minute a point the 46 points fill the period. Length beyond the model answers earns nothing.
+
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) or convention | What it assesses |
@@ -23,13 +25,13 @@ Teacher only.
 - Error carried forward: in items 2–7 a later value computed correctly from an earlier wrong value earns its element.
 - Accept final answers within 0.01.
 - Agreement with SST earns nothing, and no element rewards saying the model is right. In items 1, 5(c), 6(c) and 9, a well-argued criticism of the manuscript that uses the text accurately can earn full marks.
-- Quotations: near-verbatim with the meaning intact earns the element; an invented quotation attributed to SST earns 0 for that element.
+- Quotations: words inside quotation marks count as a quotation only if they match the manuscript word for word, with the section named; a quotation that is not word for word earns nothing for a quotation element, and an invented quotation attributed to SST earns 0 for that element. An accurate paraphrase without quotation marks, with the section, earns any element that asks for what a section says (items 1, 5(c) and 9 ask for no exact quotation).
 
 ## Item-by-item key
 
 ### Item 1 (4 points)
 
-Answer: (a) Any two of: **2.3 = E(t)**: the Abstract's E(t) stands for "Environmental feedback", while 2.3 is the detection of the error, a mismatch; feedback and the error computed from it are different things. **2.2 = F(t)**: F(t) is "Feedback valence", a quality of feedback (favorable or unfavorable), while 2.2 describes sampling the cues themselves and assessing them "for congruence with the predicted outcome", which is about prediction, not valence. **2.5 = A(t)**: A(t) is "Affective weight", while 2.5 describes a state of high congruence and low prediction error; nothing in 2.5 is a weight. (b) No. The manuscript never states how the Abstract's list and the 2.1–2.5 list correspond, so even S(t) with 2.1 and R(t) with 2.4 are the reader's pairings; a shared word is a reason to suspect a match, not a statement of one. For any pairing to count as SST's, the manuscript would have to state the correspondence (for example, that R(t) is the quantity recalibrated in 2.4).
+**Model answer.** (a) 2.3 = E(t): E(t) is "Environmental feedback", but 2.3 is the detection of an error, a mismatch. 2.5 = A(t): A(t) is "Affective weight", but 2.5 describes high congruence and low error, not a weight. (b) No: the manuscript never states how the two lists correspond. It would have to say so, for example that R(t) is the quantity 2.4 recalibrates.
 
 | Element | Points |
 |---|---|
@@ -38,12 +40,14 @@ Answer: (a) Any two of: **2.3 = E(t)**: the Abstract's E(t) stands for "Environm
 | (b) shared words do not make a pairing SST's: the manuscript states no correspondence | 1 |
 | (b) what the manuscript would need to state | 1 |
 
+Why: a third acceptable doubt is 2.2 = F(t): F(t) is "Feedback valence", a quality of feedback, while 2.2 describes sampling cues and assessing them "for congruence with the predicted outcome", which is about prediction, not valence. Even S(t) with 2.1 and R(t) with 2.4 are the reader's pairings; a shared word is a reason to suspect a match, not a statement of one.
+
 Acceptable alternatives: in (a), a student may doubt 2.4 = R(t) by arguing that 2.4 recalibrates "the internal model of self-in-context", which includes more than role, if the reason is drawn from 2.4's wording; credit it as one pairing. A student who points out that Appendix B gives yet another list (S_t, F_t, F̂_t, ε_t, ΔS_t, α) with no crosswalk may use it in (b).
 Common errors: "2.3 = E(t) is right because E stands for error" (0 for that pairing: the Abstract says "Environmental feedback"); "the order matches, so the pairing is intended" (0 for the first (b) element).
 
 ### Item 2 (4 points)
 
-Answer: The flaw: 1 is a coldness score and 4 is a warmth score; the form's scale runs in the opposite direction to the warmth scale, so subtracting them directly is meaningless. Converted prediction (the form's mirror, so warmth = 10 − coldness): warmth = 10 − 1 = 9. ε = 4 − 9 = −5. The staff's response was 5 below the prediction, much colder than Freya predicted: the student's sign is reversed, and the size (3 instead of 5) is wrong too.
+**Model answer.** The form is reverse-coded (coldness), so 4 − 1 subtracts across opposite directions. Coldness 1 = warmth 9; ε = 4 − 9 = −5: the staff were much colder than Freya predicted, so the student's sign is reversed.
 
 | Element | Points |
 |---|---|
@@ -52,11 +56,13 @@ Answer: The flaw: 1 is a coldness score and 4 is a warmth score; the form's scal
 | ε = −5 | 1 |
 | Interprets the sign: response colder than predicted; the naive sign was reversed | 1 |
 
+Why: on the form's mirror scale warmth = 10 − coldness; the student's size (3 instead of 5) is wrong as well as the sign.
+
 Common errors: converting the observed 4 to coldness instead (10 − 4 = 6, then 6 − 1 = +5). That compares two coldness values, so +5 means 5 points colder than predicted; award the elements only where the student says so and also gives the warmth-scale error, −5. Converting with 10 − 1 = 9 but then subtracting in the wrong order (9 − 4 = +5) loses the ε element only.
 
 ### Item 3 (5 points)
 
-Answer: (a) ε = 4 − 7 = −3; ΔS = 0.25 × (−3) = −0.75; new state 6.25. (b) With α = 1.8: ΔS = 1.8 × (−3) = −5.4; new state 1.6. The state has moved past the feedback value 4 to the other side: overshoot. Against the same feedback next time the error would be 4 − 1.6 = +2.4, a sign flip with unchanged feedback. Classroom convention C4 keeps α between 0 and 1 to prevent this; B.2 sets no limit.
+**Model answer.** (a) ε = −3; ΔS = −0.75; new state 6.25. (b) ΔS = 1.8 × (−3) = −5.4; new state 1.6: the state overshoots past the feedback 4 to the other side.
 
 | Element | Points |
 |---|---|
@@ -66,19 +72,13 @@ Answer: (a) ε = 4 − 7 = −3; ΔS = 0.25 × (−3) = −0.75; new state 6.25.
 | α = 1.8 gives 1.6 | 1 |
 | Explains overshoot past the feedback (sign flip, or lands below 4) | 1 |
 
+Why: against the same feedback next time the error would be 4 − 1.6 = +2.4, a sign flip with unchanged feedback. Classroom convention C4 keeps α between 0 and 1 to prevent this; B.2 sets no limit.
+
 Common errors: new state 7.75 (sign of ε reversed; carry forward for later elements).
 
 ### Item 4 (6 points)
 
-Answer:
-
-| Rehearsal | S_t | ε_t | ΔS_t | S_{t+1} |
-|---|---|---|---|---|
-| 1 | 10 | −6 | −3 | 7 |
-| 2 | 7 | −3 | −1.5 | 5.5 |
-| 3 | 5.5 | −1.5 | −0.75 | 4.75 |
-
-(b) Each error is half the previous one (in general (1 − α) times it). The state approaches 4 from above, getting closer every rehearsal, without reaching it in any finite number of rehearsals.
+**Model answer.** (a) ε: −6, −3, −1.5; ΔS: −3, −1.5, −0.75; S: 7, 5.5, 4.75. (b) Each error is half the one before, so the state closes in on 4 without reaching it in any finite table.
 
 | Element | Points |
 |---|---|
@@ -87,11 +87,13 @@ Answer:
 | Pattern: each error is half (or 1 − α times) the previous | 1 |
 | State approaches 4 without reaching it in a finite table | 1 |
 
+Why: in general each error is (1 − α) times the one before.
+
 Common errors: positive errors (subtraction reversed); "the state will reach 4 at rehearsal 4" (0 for the last element).
 
 ### Item 5 (6 points)
 
-Answer: (a) α = 0.1: ε_1 = 6, S_2 = 3.6; ε_2 = −2.6, S_3 = 3.34. α = 0.5: S_2 = 6; ε_2 = −5, S_3 = 3.5. (b) Volatility (0.6 + 0.26) ÷ 2 = 0.43; (3 + 2.5) ÷ 2 = 2.75. (c) The α = 0.5 path matches "faster and more volatile". The match is built in: ΔS = α·ε, so on the same record a larger α always gives larger updates, and both α values were chosen, not estimated. C.3 is a proposed study whose hypothesis concerns people's estimated α and a trait measure; the manuscript reports no results, and an invented path contains neither people nor measurements.
+**Model answer.** (a) α = 0.1: 3.6, 3.34. α = 0.5: 6, 3.5. (b) 0.43; 2.75. (c) The α = 0.5 path. Not evidence: ΔS = α·ε, so a larger chosen α always gives larger updates; and C.3 is a proposal about people, with no reported results.
 
 | Element | Points |
 |---|---|
@@ -102,12 +104,14 @@ Answer: (a) α = 0.1: ε_1 = 6, S_2 = 3.6; ε_2 = −2.6, S_3 = 3.34. α = 0.5: 
 | Why not evidence: larger updates follow from the rule by construction (α chosen) | 1 |
 | Why not evidence: C.3 is a proposal about people with no reported results | 1 |
 
-Acceptable alternatives: for the last element, "the hypothesis is about a correlation with a trait measure, which our numbers do not contain."
+Why: α = 0.1: ε_1 = 6, S_2 = 3.6; ε_2 = −2.6, S_3 = 3.34. α = 0.5: S_2 = 6; ε_2 = −5, S_3 = 3.5. Volatilities (0.6 + 0.26) ÷ 2 and (3 + 2.5) ÷ 2. C.3's hypothesis concerns people's estimated α and a sensitivity measure; an invented path contains neither people nor measurements, and both α values were chosen, not estimated.
+
+Acceptable alternatives: for the last element, "the hypothesis is about a correlation with a sensitivity measure, which our numbers do not contain."
 Common errors: signed averages instead of volatility (0.17 and 0.25; no credit for that element); "the 0.5 path proves C.3" (0 for both last elements); noticing that both paths end near 3.4 and concluding α makes no difference (the paths differ at S_2 and in volatility).
 
 ### Item 6 (5 points)
 
-Answer: (a) F̂ = 6, ε = −1, ΔS = −0.5. (b) F̂ = 8, ε = −3, ΔS = −1.5. (c) k = −1: under f(S) = S − 1, F̂ = 5 and ε = 0. So the same round is a mismatch under two rules and a perfect match under a third: whether feedback "confirmed" the simulation depends on the f the modeller chose. B.2 names f only as "a predictive function mapping the current simulation to expected emotional feedback" and does not specify it, so the report must state which f it used before "confirmed" means anything.
+**Model answer.** (a) F̂ = 6, ε = −1, ΔS = −0.5. (b) F̂ = 8, ε = −3, ΔS = −1.5. (c) k = −1 (F̂ = 5, ε = 0). "Confirmed" depends on the f the modeller chose, which B.2 leaves unspecified, so the report must declare f.
 
 | Element | Points |
 |---|---|
@@ -117,11 +121,13 @@ Answer: (a) F̂ = 6, ε = −1, ΔS = −0.5. (b) F̂ = 8, ε = −3, ΔS = −1
 | (c) k = −1 (F̂ = 5, ε = 0) | 1 |
 | (c) "Confirmed" depends on the chosen f, which B.2 leaves unspecified, so the report must declare f | 1 |
 
+Why: the same round is a mismatch under two rules and a perfect match under a third. B.2 names f only as "a predictive function mapping the current simulation to expected emotional feedback".
+
 Common errors: k = +1 (sign slip: F̂ = 7, ε = −2; 0 for the fourth element); "f(S) = S is SST's rule, so the round did not confirm" (0 for the fifth element).
 
 ### Item 7 (5 points)
 
-Answer: (a) No-update rule: S_2 = 5 (ε 2), S_3 = 5 (no update), S_4 = 2.5 (ε −5). (b) Blank as 0: S_2 = 5, S_3 = 2.5 (ε −5), S_4 = 1.25 (ε −2.5). (c) Rehearsal 2 was cancelled: nothing was sampled, so there is no feedback from which to compute an error; reading it as 0 invents a cold rehearsal nobody observed. Rehearsal 3 did happen and was recorded as warmth 0 (the choir ignored the member): that is an observation and is updated normally under both paths.
+**Model answer.** (a) 5, 5, 2.5. (b) 5, 2.5, 1.25. (c) Rehearsal 2 sampled nothing, so there is no error to compute; reading it as 0 invents a cold response nobody observed. Rehearsal 3's 0 was observed (the choir ignored the member) and is updated normally.
 
 | Element | Points |
 |---|---|
@@ -131,21 +137,14 @@ Answer: (a) No-update rule: S_2 = 5 (ε 2), S_3 = 5 (no update), S_4 = 2.5 (ε �
 | (c) Reading the blank as 0 asserts a cold response nobody observed | 1 |
 | (c) Rehearsal 3's 0 is an observed response and is updated normally | 1 |
 
+Why: (a) ε 2, then no update, then ε −5; (b) ε −5 at the cancelled rehearsal, then ε −2.5.
+
 Acceptable alternatives: a student who also mentions that reading the blank as ε = 0 would give the same numbers as (a) but claim an observed match earns credit toward the fourth element if the third and fifth are present.
 Common errors: skipping rehearsal 3 as well ("0 means nothing"); this loses the fifth element (M2).
 
 ### Item 8 (5 points)
 
-Answer:
-
-| Event | ε | Valence | Grid cell |
-|---|---|---|---|
-| A (9, 6) | −3 | favorable | favorable, ε < 0 |
-| B (2, 4) | +2 | unfavorable | unfavorable, ε > 0 |
-| C (6, 6) | 0 | favorable | favorable, ε = 0 |
-| D (3, 1) | −2 | unfavorable | unfavorable, ε < 0 |
-
-Disconfirmatory: A, B and D (non-zero error: they do not match the prediction, in either direction; SST 2.2 ties disconfirmation to congruence with the predicted outcome). C confirms.
+**Model answer.** A: −3, favorable, favorable with ε < 0. B: +2, unfavorable, unfavorable with ε > 0. C: 0, favorable, favorable with ε = 0. D: −2, unfavorable, unfavorable with ε < 0. Disconfirmatory: A, B and D (a non-zero error, in either direction); C confirms.
 
 | Element | Points |
 |---|---|
@@ -155,11 +154,13 @@ Disconfirmatory: A, B and D (non-zero error: they do not match the prediction, i
 | Event D: ε and valence correct | 1 |
 | Disconfirmatory events A, B, D (all three, C excluded) | 1 |
 
+Why: valence comes from F (above 5 favorable, below 5 unfavorable), the sign from F − F̂; SST 2.2 ties disconfirmation to congruence with the predicted outcome.
+
 Common errors: A called unfavorable because ε < 0 (M1); disconfirmatory limited to A and D (negative errors only).
 
 ### Item 9 (6 points)
 
-Answer (one version): *Under the stated conventions (f(S) = S, α = 0.5), the table shows how a number for Marit's state changes when supplied feedback values are fed through the B.2 rule: the state fell from 6 to 4, held while feedback matched it, and rose to 4.5. The record is invented and the arithmetic was done by hand, so it shows nothing about any brain. SST 2.3 claims that "This error signal is not purely cognitive", but that is the manuscript's claim, not something a subtraction can test, and SST 5.1 says the model "has not yet been validated through direct neural tracing studies". The numbers depend on α = 0.5, a classroom convention: with α = 0.25, rehearsal 1 would have lowered the state only to 5, and the zero errors in rehearsals 2 and 3 would have been errors of −1 and −0.75.*
+**Model answer.** *Under f(S) = S and α = 0.5, the table shows how a number for Marit's state moves when the supplied feedback goes through B.2: from 6 to 4, level, then 4.5. It shows nothing about any brain: the record is invented and we did the subtraction. SST 2.3's claim that "This error signal is not purely cognitive" is not something arithmetic can test, and SST 5.1 says the model "has not yet been validated through direct neural tracing studies". With α = 0.25 the first update would be −1, so S_2 would be 5, not 4.*
 
 | Element | Points |
 |---|---|
@@ -186,10 +187,10 @@ Common errors: "The record is not proof but it is evidence for SST" (0 for the s
 
 **Item 5 (6 points)**
 
-- **Strong (6/6):** *α 0.1: 3.6, 3.34, volatility 0.43. α 0.5: 6, 3.5, volatility 2.75. The 0.5 path is faster and more volatile, which matches C.3's words, but that's automatic because ΔS = α·ε, so a bigger α always means bigger changes, and we picked both α values. C.3 is only a proposed experiment about people and a trait, with no results in the manuscript.*
+- **Strong (6/6):** *α 0.1: 3.6, 3.34, volatility 0.43. α 0.5: 6, 3.5, volatility 2.75. The 0.5 path is faster and more volatile, which matches C.3's words, but that's automatic because ΔS = α·ε, so a bigger α always means bigger changes, and we picked both α values. C.3 is only a proposed experiment about people and a sensitivity measure, with no results in the manuscript.*
 - **Partial (4/6):** *0.1: 3.6, 3.34; 0.5: 6, 3.5. Volatility 0.43 and 2.75. The 0.5 one matches C.3, so the hypothesis looks right for Elif.* Four calculation and identification elements; neither "why not evidence" element.
 - **Misconception (2/6):** *0.1: 3.6, 3.34; 0.5: 6, 3.5; volatility 0.17 and 0.25 (average change). The 0.1 path matches C.3 because it ends nearer its start. Anyway, a model can't prove things about people.* Both paths (2); signed volatility (0); wrong path named (0); no reason the match is built in (0); the closing remark names neither C.3's status as a proposal nor its lack of reported results, so it does not earn the last element (0).
-- **Revised after feedback (6/6):** after the teacher wrote "Absolute values; and what makes the bigger α swing more?": *Volatility 0.43 and 2.75. The 0.5 path matches "faster and more volatile", but only because ΔS = α·ε makes a larger α give larger updates on any record we pick; and C.3 is a proposal with no results, about people's estimated α and a trait measure, not an invented path.*
+- **Revised after feedback (6/6):** after the teacher wrote "Absolute values; and what makes the bigger α swing more?": *Volatility 0.43 and 2.75. The 0.5 path matches "faster and more volatile", but only because ΔS = α·ε makes a larger α give larger updates on any record we pick; and C.3 is a proposal with no results, about people's estimated α and a sensitivity measure, not an invented path.*
 
 ## Use of results
 

@@ -19,26 +19,26 @@ Twenty invented cards from two people who work on the Saltings: Odile Marr, ward
 
 | Card | Character | Sim(t) | Run (windows) | Outcome record | Accuracy |
 |---|---|---|---|---|---|
-| S1 | Odile | the spoonbills will be on the east lagoon at first light | 4 | six spoonbills on the east lagoon at 5:50 | accurate |
-| S2 | Abel | the tide will cover the oyster trestles by 11:00 | 4 | trestles still showing at 11:20 | inaccurate |
-| S3 | Odile | the hide door will be jammed by the overnight damp | 5 | door jammed; needed a shoulder | accurate |
-| S4 | Abel | the buyer's van will arrive before the 9:00 low tide | 5 | van arrived 9:35 | inaccurate |
-| S5 | Odile | the school group will see the marsh harrier | 6 | no harrier seen all morning | inaccurate |
-| S6 | Abel | the north bed will need re-staking after the storm | 4 | three stakes down; re-staked | accurate |
-| S7 | Odile | the boardwalk will flood at the spring tide | 7 | boardwalk stayed dry | inaccurate |
-| S8 | Abel | the sorting table will be dry enough to use by 10:00 | 4 | still wet at 10:30 | inaccurate |
-| S9 | Odile | the curlew count will be over forty | 5 | forty-three counted | accurate |
-| S10 | Abel | the gulls will be on the mussel bank at low water | 1 | gulls on the bank | accurate |
-| S11 | Odile | the volunteer rota will be short of two people | 2 | rota full | inaccurate |
-| S12 | Abel | the bags on row 3 will be heavier than last month | 3 | heavier, 2 kg on average | accurate |
-| S13 | Odile | the visitor car park will be full by noon | 3 | half empty at noon | inaccurate |
-| S14 | Abel | the tractor will start first time | 2 | started first time | accurate |
-| S15 | Odile | the swallows will be on the wires by the gate | 1 | wires empty | inaccurate |
-| S16 | Abel | the water sample will show the bed is clear to harvest | 3 | sample clear | accurate |
-| S17 | Odile | the tern raft will have drifted from its mooring | 2 | raft still moored | inaccurate |
-| S18 | Abel | the fog will lift before the 14:00 harvest | 3 | fog lifted 13:15 | accurate |
-| S19 | Odile | the new interpretation board will be delivered today | 1 | delivery moved to next week | inaccurate |
-| S20 | Abel | the oystercatchers will be feeding on the north bed | 2 | feeding on the north bed | accurate |
+| SA1 | Odile | the spoonbills will be on the east lagoon at first light | 4 | six spoonbills on the east lagoon at 5:50 | accurate |
+| SA2 | Abel | the tide will cover the oyster trestles by 11:00 | 4 | trestles still showing at 11:20 | inaccurate |
+| SA3 | Odile | the hide door will be jammed by the overnight damp | 5 | door jammed; needed a shoulder | accurate |
+| SA4 | Abel | the buyer's van will arrive before the 9:00 low tide | 5 | van arrived 9:35 | inaccurate |
+| SA5 | Odile | the school group will see the marsh harrier | 6 | no harrier seen all morning | inaccurate |
+| SA6 | Abel | the north bed will need re-staking after the storm | 4 | three stakes down; re-staked | accurate |
+| SA7 | Odile | the boardwalk will flood at the spring tide | 7 | boardwalk stayed dry | inaccurate |
+| SA8 | Abel | the sorting table will be dry enough to use by 10:00 | 4 | still wet at 10:30 | inaccurate |
+| SA9 | Odile | the curlew count will be over forty | 5 | forty-three counted | accurate |
+| SA10 | Abel | the gulls will be on the mussel bank at low water | 1 | gulls on the bank | accurate |
+| SA11 | Odile | the volunteer rota will be short of two people | 2 | rota full | inaccurate |
+| SA12 | Abel | the bags on row 3 will be heavier than last month | 3 | heavier, 2 kg on average | accurate |
+| SA13 | Odile | the visitor car park will be full by noon | 3 | half empty at noon | inaccurate |
+| SA14 | Abel | the tractor will start first time | 2 | started first time | accurate |
+| SA15 | Odile | the swallows will be on the wires by the gate | 1 | wires empty | inaccurate |
+| SA16 | Abel | the water sample will show the bed is clear to harvest | 3 | sample clear | accurate |
+| SA17 | Odile | the tern raft will have drifted from its mooring | 2 | raft still moored | inaccurate |
+| SA18 | Abel | the fog will lift before the 14:00 harvest | 3 | fog lifted 13:15 | accurate |
+| SA19 | Odile | the new interpretation board will be delivered today | 1 | delivery moved to next week | inaccurate |
+| SA20 | Abel | the oystercatchers will be feeding on the north bed | 2 | feeding on the north bed | accurate |
 
 ### The rules you need
 

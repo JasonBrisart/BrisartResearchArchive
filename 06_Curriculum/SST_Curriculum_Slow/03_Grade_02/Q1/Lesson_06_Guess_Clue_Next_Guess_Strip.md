@@ -23,7 +23,7 @@ This is the Keep-it rule (C1) applied to a picture strip: each panel keeps one s
 
 **Classroom convention, not from the manuscript (C12 guess frame):** *First ___ guessed ___. Then the clue said ___. So next ___ guessed ___.* For a second clue the middle repeats: *Then the clue said ___. So next ___ guessed ___.*
 
-Teacher background. SST's glossary describes a repeated cycle: "A repeated internal process where identity simulations are generated, tested against feedback, and revised." (SST Appendix A, Recursive Simulation Loop). Two turns of guess, clue, revised guess are the plain, object-level shape of such a cycle. Children are not told about SST, and nothing about identity is involved at this grade.
+Teacher background. SST's glossary describes a repeated cycle: "A repeated internal process where identity simulations are generated, tested against feedback, and revised." (SST Appendix A, Recursive Simulation Loop). Two turns of guess, clue, revised guess are the plain, object-level shape of such a cycle.
 
 **The misunderstanding this lesson prevents:** ordering a story by what "sounds right" or by working back from the reveal, instead of by which clue each guess fits.
 

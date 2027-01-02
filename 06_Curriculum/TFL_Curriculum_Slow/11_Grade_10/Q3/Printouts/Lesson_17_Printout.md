@@ -83,7 +83,7 @@ Verdicts to choose from: *answerable as written* · *answerable once a word is d
 | Run | Faces | E after each roll | Count under your definition |
 |---|---|---|---|
 | P | 6, 2, 4, 1 | 7, 6, 4, 3 | |
-| Q | 5, 3 | 4, 3 | |
+| Q | 4, 1 | 4, 3 | |
 
 ## Exit ticket
 

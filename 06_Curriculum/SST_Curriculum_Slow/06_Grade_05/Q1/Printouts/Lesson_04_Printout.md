@@ -1,83 +1,95 @@
-# Lesson 4 Student Printout: State the Prediction - Transfer
+# Lesson 4 Printout — From Cards to a Table
 
-**06_Grade_05** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Grade 5** · Patterns Across Encounters · **Quarter 1** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What was expected before the outcome?
+## Opening problem
 
-## What I think before the lesson
+Look at Marisol's five cards below. They are shuffled. In which weeks did she say blue? In which weeks did she say green?
 
-Ari expects acknowledgment of a club suggestion but is unsure whether it will be adopted. Acknowledgment and adoption are different predicted outcomes.
-My first answer, before explanation: __________________________________
+Blue: ______  Green: ______
 
-## Words I need today
+## Key idea
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+- **Encounter table:** a table with one row for each encounter, in time order, and the same columns in every row.
 
-## Follow-along notes
+**Encounter table (classroom convention):** columns Week · Said before (with time) · Response · Unknown · Said after. One row per encounter. Rows in time order.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+- Every encounter gets a row, even if nothing was said before.
+- Anything said after goes in the **Said after** column.
 
-## Worked example : we do this together
+## Marisol's cards (shuffled)
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| Card | Said before | Response | Unknown | Said after |
+|---|---|---|---|---|
+| Week 4 | 7:50: "Green this time." | green sold first, 9:10 | how many green ones sold that day | — |
+| Week 1 | 7:50: "I think a blue bookmark will sell first." | green sold first, 8:40 | why the woman chose green | — |
+| Week 5 | 7:50: "Green, I think." | red sold first, 8:50 | who bought it | 8:52: "Hooray, someone chose red! I've wanted a red one to go first." |
+| Week 3 | nothing said (arrived 8:20) | green sold first, 8:35 | who bought it | 12:50: "I knew it would be green." |
+| Week 2 | 7:50: "Blue again, I think." | green sold first, 8:25 | who bought it | — |
 
-## Guided practice
+## Worked example
 
+| Week | Said before (with time) | Response | Unknown | Said after |
+|---|---|---|---|---|
+| 1 | blue (7:50) | green first, 8:40 | why the woman chose green | — |
+| 2 | blue (7:50) | green first, 8:25 | who bought it | — |
+| 3 | | | | |
+| 4 | | | | |
+| 5 | | | | |
 
+**Not right:**
 
-### Example one
+| Week | Said before (with time) | Response | Unknown | Said after |
+|---|---|---|---|---|
+| 1 | blue (7:50) | green first, 8:40 | why the woman chose green | — |
+| 3 | green (12:50) | green first, 8:35 | who bought it | — |
+| 2 | blue (7:50) | green first, 8:25 | who bought it | — |
+| 4 | green (7:50) | green first, 9:10 | she was pleased | — |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Find four faults: ______________________________________________
 
-### Example two : this one is different
+## Practice
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Check your table.
 
-## My own work
+- Are the rows in time order? ______
+- Does every Said before entry have a time before its response, or say "nothing said"? ______
+- Is anything said after in the Said after column? ______
 
-Write two predictions for a fictional game proposal and specify the response that would match each. Explain why a later claim of prior certainty is inadequate. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+In how many weeks did Marisol say something before? ______
 
-### My work is complete when
+In which week is there something in Said after but nothing in Said before? ______
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+## On your own
 
-## Compare with a partner
+Cormac helps at the information table. Each Saturday at 7:45 he writes in his notepad how many people he thinks will ask for maps before ten. Mr Yarrow counts the map requests before 10:00.
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+| Card | Said before | Response | Unknown | Said after |
+|---|---|---|---|---|
+| Week 5 | 7:45: "12" | 11 map requests before 10:00 | how many asked after ten | — |
+| Week 1 | 7:45: "12" | 9 map requests before 10:00 | where the people were going | — |
+| Week 2 | 7:45: "10" | 10 map requests before 10:00 | how many asked after ten | 10:05: "Exactly ten, like I said." |
 
-## What my work showed
+Build the table.
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+| Week | Said before (with time) | Response | Unknown | Said after |
+|---|---|---|---|---|
+| | | | | |
+| | | | | |
+| | | | | |
 
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+One sentence that reads down one column: ______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+> **Mrs Odum, Market Week 2.** At 7:55 she said, "I think lavender will sell better than clover today." By 1:00 she had sold 9 clover jars and 4 lavender jars. At 1:10 she said, "I should have known clover would win."
 
-## Carry forward
+1. Write it as one row.
 
-“We can now distinguish ____. Next we need to know ____.”
+| Week | Said before (with time) | Response | Unknown | Said after |
+|---|---|---|---|---|
+| | | | | |
 
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+2. Which column does "I should have known clover would win" go in? ______

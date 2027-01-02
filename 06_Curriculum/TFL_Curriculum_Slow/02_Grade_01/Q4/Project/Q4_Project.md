@@ -9,7 +9,7 @@ Name: ______  Date: ______
 ## How this project is done (adult only)
 
 - **In class, not at home.** Each step is done in a supported class slot of about 10 minutes a week: one adult with a small group, each child with their own sheet behind a standing folder screen. The adult reads the story and each step aloud twice. Children circle, draw, stick cards or write a word on their own sheet; nobody says answers aloud to the group.
-- **Spoken answers one-to-one.** Any step where the child says or tells something is done one-to-one at the conference table (about 2 minutes per child in that week), and the adult writes the child's words exactly on the child's sheet.
+- **Spoken answers one-to-one, in one named turn.** Steps 1–3 and 5 are done on the sheet in the supported slot. Steps 4 and 6 are said in one conference turn in the four work-time days after the Quarter 4 quiz's conference days (the week of Lesson 29): about 4½ minutes per child (the three because sentences about 2½ minutes, the two questions about 2) and 1 minute to change over, so 25 × 5½ = about 138 adult minutes for one adult over 4 days, six or seven children a day, about 34 minutes a day. No other conference falls in those days. The adult writes the child's words exactly on the child's sheet.
 - **Only the child's own work is scored.** The sheet stays in school. An adult at home may read the story aloud with the child for enjoyment; nothing done at home is scored.
 
 ## The task in plain words

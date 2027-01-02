@@ -80,11 +80,11 @@ Arlo: confidence high → opposite way to E(t) (low intensity, high confidence).
 2. Which two moments point most clearly in opposite directions? *(Felix: E 9, low confidence; Arlo: E 2, high confidence. Accept Marisol (E 1, 'fairly sure') as a third, weaker case if the student says so.)*
 3. **Clara's table.** Clara copied the table but headed the E(t) column "E(t) (how sure)". Write the correct heading and say what to do with the 'Said' column. *(Heading: 'E(t) (felt intensity, coded 0–10)'; keep 'Said' as a separate column headed 'Confidence (what the character said)'. Clara's heading would make Felix's 9 mean 'very sure', which his own words contradict.)*
 4. **Sort.** Write I (about intensity), C (about confidence) or M (mixing the two):
- (a) 'Felix's E(t) was 9 in the final round.' *(I)*
- (b) 'Arlo said he was certain.' *(C)*
- (c) 'Priya's moment was so intense that she must have been certain.' *(M)*
- (d) 'Otto's E(t) was low, so he must have doubted his simulation.' *(M)*
- (e) 'Marisol said she was fairly sure.' *(C)*
+ (a) 'Otto's E(t) was low, so he must have doubted his simulation.' *(M)*
+ (b) 'Marisol said she was fairly sure.' *(C)*
+ (c) 'Felix's E(t) was 9 in the final round.' *(I)*
+ (d) 'Priya's moment was so intense that she must have been certain.' *(M)*
+ (e) 'Arlo said he was certain.' *(C)*
 
 ## Discussion (7 minutes)
 

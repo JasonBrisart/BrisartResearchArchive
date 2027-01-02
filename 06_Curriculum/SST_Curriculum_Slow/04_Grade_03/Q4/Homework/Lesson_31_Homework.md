@@ -29,15 +29,15 @@ The record does not show _______________________________________________. (1 poi
 
 ## Task 2 — Another reason (1 point)
 
-Give one reason the farm mouse might have bought late on Friday. Write "The story gives this line: ___" or "The story doesn't say."
+Why might the farm mouse have bought late on Friday? Give one reason. Then write "The story gives this line: ___" or "The story doesn't say."
 
 ____________________________________________________________________
 
 ## Task 3 — Two answers from the practice paper (2 points)
 
-These are invented answers to the Bike Booth practice paper. For each, say which idea it missed and write the right answer (1 point each).
+These answers to the Bike Booth practice paper are made up. Each one has a mistake. Say which idea it missed. Then write the right answer. (1 point each)
 
-**Answer B** (item 5): "The record shows Mr Hollis rang the bell on 2 out of 5 tries."
+**Answer B** (item 5a, "Is the helper right?"): "Yes. He rang it 2 times out of 5."
 
 ____________________________________________________________________
 
@@ -49,8 +49,8 @@ ____________________________________________________________________
 
 **The Final (Lesson 32)**
 
-- The Final is in Lesson 32, in our classroom, in the whole 35-minute period.
-- Bring a pencil; nothing else is needed. All the rules you need are printed on the paper.
-- Your teacher will read any item aloud if you ask — reading is not what is being marked.
-- Seats are set out in rows; find your name card when you come in.
+- The Final is in Lesson 32, in our classroom. It takes the whole 35-minute period.
+- Bring a pencil. You need nothing else. All the rules are printed in one box at the top of the paper.
+- Ask, and your teacher will read any item aloud. Reading is not what is marked.
+- Seats are in rows. Find your name card when you come in.
 - This homework is practice, not a test.

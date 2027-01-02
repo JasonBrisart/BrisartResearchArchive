@@ -1,83 +1,141 @@
-# Lesson 7 Student Printout: Avoid Reconstructing the Prediction Afterward - Integrate
+# Lesson 7 Printout — Gaps and Guesses
 
-**06_Grade_05** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Grade 5** · Patterns Across Encounters · **Quarter 1** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-How can hindsight change a record?
+## Opening problem
 
-## What I think before the lesson
+From the market newsletter: **Cormac's Map Corner.** "My guesses were spot on 4 weeks out of 5!"
 
-Ari predicts acceptance, receives rejection, then says rejection was expected. Keep the first record and label the later statement retrospective.
-My first answer, before explanation: __________________________________
+| Week | I said | Map requests before 10:00 |
+|---|---|---|
+| 1 | 12 | 9 |
+| 2 | 10 | 10 |
+| 3 | 14 | 14 |
+| 4 | 15 | about 15 |
+| 5 | 11 | 11 |
 
-## Words I need today
+What would you check before you believe the headline?
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+______________________________________________
 
-## Follow-along notes
+## Key idea
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+- **Gap:** a place where the record does not give the information. It is written "unknown", never filled with a guess.
+- **Audit:** checking a record line by line against the rules and repairing what is wrong.
 
-## Worked example : we do this together
+**Gap rule (classroom convention):** "If the record does not say, write unknown. Never fill a gap with a guess or with what happened later. To fix a wrong entry, draw one line through it and write the fix beside it with the reason."
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+- **nothing said:** the story shows the character said nothing before.
+- **unknown:** the record has lost it (a torn page, a count nobody made).
 
-## Guided practice
+Three kinds of fault:
+1. **filled from a later result** — an empty Said before filled with what happened;
+2. **guessed** — a number written where nobody counted;
+3. **changed** — a real entry swapped for a different one.
 
+**Audit strip:** Is it in the original? Is it the same? If not, which kind of fault?
 
+**Outcome labels (classroom convention):**
+- **As expected:** the response is what the character said before.
+- **Not as expected:** the response is different from what the character said before.
+- **Can't tell:**
+  - (a) nothing was said before, or
+  - (b) the response is unknown, or
+  - (c) what was said before and the response cannot be compared (for example, a tie when the character named one winner, or 'lots' when the response is a number).
 
-### Example one
+A lost Said before (a torn page) is can't tell (a).
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+**Tally (classroom convention):** "__ out of __ known [weeks] were as expected (__ [weeks] can't tell)." Known means not labelled can't tell.
 
-### Example two : this one is different
+## The original
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Cormac's notepad (written at 7:45) and Mr Yarrow's tally:
 
-## My own work
+| Week | Cormac's notepad | Mr Yarrow's tally: map requests before 10:00 |
+|---|---|---|
+| 1 | 12 | 9 |
+| 2 | 10 | 10 |
+| 3 | page torn — the number is missing | 14 |
+| 4 | 15 (written at 11:00 in Week 3) | not counted (Mr Yarrow was at a meeting) |
+| 5 | 12 | 11 |
 
-Design a four-column record and demonstrate a correction without hiding the original entry. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## Worked example
 
-### My work is complete when
+Week 3. The copy says "I said 14". The original has a torn page. The 14 came from Mr Yarrow's tally.
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+Fault: **filled from a later result.** Repair: ~~14~~ unknown — page torn; 14 was copied from the result.
 
-## Compare with a partner
+New label: can't tell (a).
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+**Not right:** ~~14~~ 12 — he usually says about 12. That fix is another guess.
 
-## What my work showed
+## Practice
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+Audit Weeks 1, 2, 4 and 5. Tick cells that match in green. Ring cells that differ in red.
 
-## Check myself
+| Week | Fault? Which kind? | Repair |
+|---|---|---|
+| 1 | | |
+| 2 | | |
+| 4 | | |
+| 5 | | |
 
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Label the repaired rows and write the honest tally.
+
+| Week | Copy's label | Repaired label |
+|---|---|---|
+| 1 | not as expected | |
+| 2 | as expected | |
+| 3 | as expected | |
+| 4 | as expected | |
+| 5 | as expected | |
+
+Honest tally: ______________________________________________
+
+## On your own
+
+Before each Tuesday practice, Coach Dunmore writes on the whiteboard at 3:50 how many players she expects. The register shows how many came.
+
+**Original**
+
+| Tuesday | Whiteboard at 3:50 | Players who came (register) |
+|---|---|---|
+| 1 | 10 | 10 |
+| 2 | nothing written (she was stuck in traffic and arrived at 4:10) | 9 |
+| 3 | 11 | 8 |
+| 4 | 9 | unknown (the register sheet blew away) |
+| 5 | 9 | 9 |
+| 6 | 12 | 11 |
+
+**Newsletter copy:** "Coach Dunmore's guesses came true 5 times out of 6!"
+
+| Tuesday | Coach expected | Players came |
+|---|---|---|
+| 1 | 10 | 10 |
+| 2 | 9 | 9 |
+| 3 | 11 | 8 |
+| 4 | 9 | about 9 |
+| 5 | 9 | 9 |
+| 6 | 11 | 11 |
+
+1. Find the three faults. Name each kind.
+
+______________________________________________
+
+2. Write each repair by the gap rule.
+
+______________________________________________
+
+3. Write the honest tally. How did the faults change the count?
+
+______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Hattie, Week 8. **Original:** at 8:55 she said "reel"; not counted (Mr Yarrow was at the gate). **Copy on the market noticeboard:** said reel · reel set 6 stopped · air set 4 stopped.
 
-## Carry forward
+1. Which entry in the copy is a fault, and what kind? ______________________________
 
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+2. Write the repair by the gap rule. ______________________________

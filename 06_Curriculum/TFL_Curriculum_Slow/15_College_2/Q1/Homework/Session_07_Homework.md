@@ -11,20 +11,20 @@ Bins: **A** Report can help (a sealed, coded report of content is the main evide
 
 | | Hypothesis | Bin | Reason |
 |---|---|---|---|
-| (a) | Participants can state, at the pause, which door they expect the group to take. | | |
-| (b) | When the final frame is dimmed so that two doors look equally lit, choices lean toward the door named at the pause. | | |
-| (c) | Clips in which an alarm bell rings keep the expected door recurring at later probes for longer than matched silent clips, beyond what a general arousal measure shows. | | |
-| (d) | The loop explains why the gallery looks vivid to the viewer. | | |
-| (e) | Participants who name the east door at the pause name it again ten minutes later. | | |
+| (a) | Clips in which an alarm bell rings keep the expected door recurring at later probes for longer than matched silent clips, beyond what a general arousal measure shows. | | |
+| (b) | Participants who name the east door at the pause name it again ten minutes later. | | |
+| (c) | The loop explains why the gallery looks vivid to the viewer. | | |
+| (d) | When the final frame is dimmed so that two doors look equally lit, choices lean toward the door named at the pause. | | |
+| (e) | Participants can state, at the pause, which door they expect the group to take. | | |
 
 ## Task 2 — The scope sentence (1 point)
 
-Copy the phrase from Core 5.4 that places hypothesis (d) outside the account.
+Copy the phrase from Core 5.4 that places hypothesis (c) outside the account.
 
 ## Task 3 — A hypothesis that fits no bin (2 points)
 
 (f) *Within a single cycle, memory of earlier tours is retrieved before the door expectation forms.* Explain why (f) fits none of the four bins, and say where it sits in relation to the Core's account. Cite the section that describes the order of events within a cycle.
 
-## Task 4 — Records for hypothesis (c) (2 points)
+## Task 4 — Records for hypothesis (a) (2 points)
 
-Name every record a study of hypothesis (c) would need, and say when each is taken and by whom so that the records stay independent of one another.
+Name every record a study of hypothesis (a) would need, and say when each is taken and by whom so that the records stay independent of one another.

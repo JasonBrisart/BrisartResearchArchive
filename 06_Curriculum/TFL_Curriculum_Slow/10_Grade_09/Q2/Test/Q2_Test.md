@@ -42,7 +42,7 @@ Answer every item; show every calculation, give Core sections where asked, and r
 | 3 | 7 | 8 | | | | 6 | | |
 | 4 | 10 | 6 | | | | 2 | | |
 
-**6.** Dev (an invented student) traced an invented record from the Harbour Town boat-lift, where a crew waits for the lift to start raising their boat (scale: 0 = "the lift is certainly not starting now", 10 = "the lift is certainly starting now"), with weights (0.5, 0.3, 0.2), threshold 5 and `Sim(1)` = 4. His trace contains two rule breaks. For each, give the row, the rule (T1, T2 or T3) and the Core passage behind the rule. *(6 points)*
+**6.** Dev (an invented student) traced an invented record from the Harbour Town boat-lift, where a crew waits for the lift to start raising their boat (scale: 0 = "the lift is certainly not starting now", 10 = "the lift is certainly starting now"), with weights (0.5, 0.3, 0.2), threshold 5 and `Sim(1)` = 4. His trace breaks the rules twice. Name the row of each break, the rule it breaks (T1, T2 or T3) and the Core passage behind that rule. *(6 points)*
 
 | Cycle | Input | Minfo | Sim | E | Dev's working | Dev's F | Dev's decision | Dev's Sim(t+1) |
 |---|---|---|---|---|---|---|---|---|

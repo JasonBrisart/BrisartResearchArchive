@@ -41,45 +41,45 @@ Teacher background. The quarter's teacher notes come together here: SST says cue
 
 Write on the board:
 
-> "Felix dropped the paper clips because he was nervous, and everybody laughed at him."
+> "Luca dropped the paper clips because he was nervous, and everybody laughed at him."
 
 Ask: "This sentence is about the newsroom on the Tuesday of Lesson 14. How many problems can you find?"
 
 Likely answers and what to do:
 - "'Nervous' — the story didn't say." — Checklist 4 (doesn't tell us), or 2 (meaning, not what happened).
 - "'Everybody' — only two laughed." — Yes. Checklist 4.
-- "'At him' — Juniper's laugh could have been for the headline; Amara's was for the clips, not Felix." — Checklist 6.
+- "'At him' — Gita's laugh could have been for the headline; Amara's was for the clips, not Luca." — Checklist 6.
 Say: "One short sentence failed three checks. Today we do this to a whole write-up."
 
 ## Mini-Lesson (9 minutes)
 
-Script: "On the Tuesday after Issue 3, at 2:30, Rosa opened the letters box and read four letters aloud. Then a class blog wrote about it. We check every sentence of the blog against the scene." Post the checklist.
+Script: "On the Tuesday after Issue 3, at 2:30, Yasmin opened the letters box and read four letters aloud. Then a class blog wrote about it. We check every sentence of the blog against the scene." Post the checklist.
 
 > **The scene — Tuesday after Issue 3, 2:30 pm, the newsroom table**
-> Rosa read four letters aloud.
+> Yasmin read four letters aloud.
 > - **Letter A** (no name): "The duck cartoon is the best thing in the Post."
 > - **Letter B** (Mr Pike): "Please don't leave copies on the wet floor by the door."
-> - **Letter C** (Lena): "Why wasn't there a photo of the pond? I love Felix's photos."
+> - **Letter C** (Lena): "Why wasn't there a photo of the pond? I love Luca's photos."
 > - **Letter D** (no name): "Theo writes too much."
 >
-> After letter C, Felix smiled and said, "There will be one in Issue 4."
+> After letter C, Luca smiled and said, "There will be one in Issue 4."
 > After letter D, Theo said nothing. He looked down at his shoes.
 
 > **The Room 4A blog**
-> (1) On Tuesday the Post team read four letters from readers. (2) Lena complained that Felix's photo was missing. (3) Mr Pike doesn't like the Post. (4) Felix said there would be a pond photo in Issue 4. (5) Theo was upset by letter D. (6) Everyone loved the duck cartoon.
+> (1) On Tuesday the Post team read four letters from readers. (2) Lena complained that Luca's photo was missing. (3) Mr Pike doesn't like the Post. (4) Luca said there would be a pond photo in Issue 4. (5) Theo was upset by letter D. (6) Everyone loved the duck cartoon.
 
 ### Worked example
 
-**Sentence 2 — "Lena complained that Felix's photo was missing."**
-- Checklist 3: Lena's letter asks "Why wasn't there a photo of the pond?" and says "I love Felix's photos." "Complained" is one possible meaning of her question; another is that she was simply asking, or looking forward to it. The blog tells one meaning as the only one.
+**Sentence 2 — "Lena complained that Luca's photo was missing."**
+- Checklist 3: Lena's letter asks "Why wasn't there a photo of the pond?" and says "I love Luca's photos." "Complained" is one possible meaning of her question; another is that she was simply asking, or looking forward to it. The blog tells one meaning as the only one.
 - Also checklist 1: the blog's retelling changes her words.
-- Rewrite: "Lena's letter asked why there wasn't a photo of the pond and said she loves Felix's photos."
+- Rewrite: "Lena's letter asked why there wasn't a photo of the pond and said she loves Luca's photos."
 
 ### Non-example
 
-> Sentence 4 rewritten as: "Felix promised Lena there would be a pond photo in Issue 4, because he felt bad."
+> Sentence 4 rewritten as: "Luca promised Lena there would be a pond photo in Issue 4, because he felt bad."
 
-Sentence 4 was already fair: Felix did say "There will be one in Issue 4." The "rewrite" adds a feeling (checklist 4: the story doesn't tell us) and makes his words a promise *to Lena* (checklist 6: the scene shows him saying it in the newsroom after her letter was read, not saying it to Lena). Keep sentence 4 as it is.
+Sentence 4 was already fair: Luca did say "There will be one in Issue 4." The "rewrite" adds a feeling (checklist 4: the story doesn't tell us) and makes his words a promise *to Lena* (checklist 6: the scene shows him saying it in the newsroom after her letter was read, not saying it to Lena). Keep sentence 4 as it is.
 
 ## Workshop (17 minutes)
 
@@ -102,7 +102,7 @@ Accept checklist 6 for sentence 3 (the letter's target is the copies on the floo
 
 Expected answer:
 1. Sentence 6 — checklist 4 (the story doesn't tell us about everyone; one unsigned letter praised the cartoon). Rewrite: "One letter, with no name, said the duck cartoon is the best thing in the Post."
-2. Sentence 1 — keep: four letters were read aloud by Rosa at the team meeting. Sentence 4 — keep: a fair retelling of "There will be one in Issue 4."
+2. Sentence 1 — keep: four letters were read aloud by Yasmin at the team meeting. Sentence 4 — keep: a fair retelling of "There will be one in Issue 4."
 3. For example: "Letter D, with no name, said 'Theo writes too much.' Theo said nothing and looked down at his shoes." A sentence that adds a feeling, a reason ("because it was mean") or a judgement of the letter writer does not pass.
 
 Tally: four sentences to fix (2, 3, 5, 6); two to keep (1, 4).
@@ -128,7 +128,7 @@ Tally: four sentences to fix (2, 3, 5, 6); two to keep (1, 4).
 
 **Exit ticket**
 
-A reader writes: "Felix promised Lena a photo."
+A reader writes: "Luca promised Lena a photo."
 
 1. Which checklist question does it fail? (Give one.)
 2. Rewrite it.
@@ -136,7 +136,7 @@ A reader writes: "Felix promised Lena a photo."
 **Answers**
 
 1. Question 6 (the scene shows it said in the newsroom after Lena's letter was read, not said to Lena), or question 1 (it changes his words into a promise), or question 3 (it tells one meaning as the only one).
-2. "After Lena's letter was read, Felix said, 'There will be one in Issue 4.'"
+2. "After Lena's letter was read, Luca said, 'There will be one in Issue 4.'"
 
 Close: "That is Quarter 2: one response can mean more than one thing, and careful readers say only what the story shows. The Quarter 2 Test comes next, in its own period. In Quarter 3, we look at what characters *expected* before a response — and compare it with what happened."
 
@@ -149,5 +149,5 @@ Close: "That is Quarter 2: one response can mean more than one thing, and carefu
 ## Homework notes
 
 The tree-planting morning (5 points).
-- Task 1 (3 points, 1 per faulty sentence): sentence 1 "Ms Lark thinks Gabe is bad at digging." — taken meaning told as the speaker's meaning (Gabe's reading, not Ms Lark's words; also about the person); sentence 2 "Iona laughed at Gabe." — who it was for: the dog ran off with a glove at the same moment, so we can't tell; sentence 4 "Everybody had a great time." — the story doesn't tell us. Sentence 3 is fair (keep). Accept any checklist question that truly applies. A student who marks sentence 3 as faulty loses no point but gets a feedback note (keep fair sentences).
-- Task 2 (2 points, 1 per rewrite; any two): 1 → "Ms Lark said, 'Dig the hole deeper.' Gabe told Iona, 'She thinks I'm doing it all wrong.'"; 2 → "Iona laughed at 10:20, when Gabe dropped the tree into the hole and a dog ran off with a glove."; 4 → "The story doesn't say how everybody felt" or simply removing the sentence with that reason. A rewrite earns its point only if it adds no new meaning.
+- Task 1 (3 points, 1 per faulty sentence): sentence 1 "Ms Fairley thinks Gabe is bad at digging." — taken meaning told as the speaker's meaning (Gabe's reading, not Ms Fairley's words; also about the person); sentence 2 "Iona laughed at Gabe." — who it was for: the dog ran off with a glove at the same moment, so we can't tell; sentence 4 "Everybody had a great time." — the story doesn't tell us. Sentence 3 is fair (keep). Accept any checklist question that truly applies. A student who marks sentence 3 as faulty loses no point but gets a feedback note (keep fair sentences).
+- Task 2 (2 points, 1 per rewrite; any two): 1 → "Ms Fairley said, 'Dig the hole deeper.' Gabe told Iona, 'She thinks I'm doing it all wrong.'"; 2 → "Iona laughed at 10:20, when Gabe dropped the tree into the hole and a dog ran off with a glove."; 4 → "The story doesn't say how everybody felt" or simply removing the sentence with that reason. A rewrite earns its point only if it adds no new meaning.

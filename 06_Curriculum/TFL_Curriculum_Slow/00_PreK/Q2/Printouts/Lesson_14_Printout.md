@@ -6,7 +6,7 @@ Child: ______  Adult: ______
 
 ## For the adult
 
-1. Cut out three surprised-Dot face cards (the same drawing three times: Dot with wide eyes and an open beak) and the five event cards.
+1. Cut out three surprised-Dot face cards (the same drawing three times: Dot with wide eyes and an open beak) and the six event cards (card (f) is only for the exit ticket).
 2. Cut out the thought-bubble card and the guess pictures. The thought-bubble card is our classroom way of showing a puppet's guess.
 3. The faces are Dot's. Do not ask children about their own surprises.
 
@@ -41,8 +41,10 @@ Pointing space: the child puts the event card under a face card, then points to 
 
 ## Exit ticket
 
-1. [surprised Dot] + event (a). "What did Dot guess?"
-2. [surprised Dot] alone. Thumbs up (we can tell her guess) or down (we cannot).
+Event card (f), exit ticket only: [Dot blowing her toy trumpet; bubbles float out, no sound].
+
+1. [surprised Dot] + event (f). "What did Dot guess?"
+2. Cover event (f) with a hand: [surprised Dot] alone. Thumbs up (we can tell her guess) or down (we cannot).
 
 ## Adult notes
 

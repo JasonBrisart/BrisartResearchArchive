@@ -14,15 +14,15 @@ An adult tells a picture-card story about Tucker the toucan (she) and Cal the ca
 
 | Page | Picture card | What the adult says |
 |---|---|---|
-| 1 | The quiet museum (a big room with a dinosaur skeleton and a "shh" finger sign) | "At the quiet museum, Tucker says, 'Hello, Cal!' Cal whispers, 'hello.'" |
-| 2 | The busy fair (a big wheel and flags) | "At the busy fair, Tucker says, 'Hello, Cal!' the same way. Cal shouts, 'HELLO!' and waves." |
+| 1 | The quiet museum (a big room with a dinosaur skeleton and a "shh" finger sign) | "At the quiet museum, Tucker says, 'Hello, Cal!' Cal holds up his museum map and points to the dinosaur." |
+| 2 | The busy fair (a big wheel and flags) | "At the busy fair, Tucker says, 'Hello, Cal!' the same way. Cal throws his hat in the air and cheers, 'Hooray!'" |
 | 3 | The fair, Monday: Cal hands Tucker a red balloon | "On Monday at the fair, Cal gives Tucker a balloon." |
 | 4 | The fair, Tuesday: Cal hands Tucker a red balloon | "On Tuesday at the fair, Cal gives Tucker a balloon." |
 | 5 | The museum, another day: Tucker and Cal by the dinosaur | "Tucker and Cal are at the museum. Will Cal give Tucker a balloon here?" |
 | 6 | The fair: Tucker whispering into a jar with a lid; the fair's balloon bell on a pole; Cal walking over with a balloon | "At the fair, Tucker whispers into a guess jar, 'Cal will bring a balloon.' Lid on. The fair's balloon bell rings. Cal brings Tucker a balloon." |
 | 7 | The museum: Cal holding a box, lid just lifting | "At the museum Cal opens a box. The story stops." |
 
-**Cards for each child's mat:** the two place cards (museum, fair) · happened cards in square frames: Cal whispering · Cal shouting and waving · a red balloon (one) · grey don't-know-yet cards (two) · counters (three) · cause cards: the guess jar · the balloon bell · ear cards: open ear · ear covered by a hand · three ending cards for page 7 (each with LEFT picture = Cal at the museum lifting the lid of the box): K1 "Cal opened the box and a toy dinosaur roared." (RIGHT: a roaring toy dinosaur) · K2 "Cal opened the box and said 'Look, Tucker!'" (RIGHT: a speech bubble) · K3 "Cal opened the box. We don't know yet what is inside." (RIGHT: grey question mark) · a "two times" card (two dots and a grey question mark) and an "always" card (a row of dots running off the edge).
+**Cards for each child's mat:** the two place cards (museum, fair) · happened cards in square frames: Cal holding up a map · Cal throwing his hat in the air · a red balloon (one) · grey don't-know-yet cards (two) · counters (three) · cause cards: the guess jar · the balloon bell · ear cards: open ear · ear covered by a hand · three ending cards for page 7 (each with LEFT picture = Cal at the museum lifting the lid of the box): K1 "Cal opened the box and a toy dinosaur roared." (RIGHT: a roaring toy dinosaur) · K2 "Cal opened the box and said 'Look, Tucker!'" (RIGHT: a speech bubble) · K3 "Cal opened the box. We don't know yet what is inside." (RIGHT: grey question mark) · a "two times" card (two dots and a grey question mark) and an "always" card (a row of dots running off the edge).
 
 ## Steps
 

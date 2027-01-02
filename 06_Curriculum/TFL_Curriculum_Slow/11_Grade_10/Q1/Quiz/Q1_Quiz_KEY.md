@@ -3,6 +3,8 @@
 
 Teacher only.
 
+**Administration.** 15 minutes in its own short period after Lesson 4, for 20 points: about a minute a point, reading included. Counted by script (words and numbers): about 560 words to read, 28.0 a point; the model answers total 188 words, 9.4 a point. The model answer is the italic *Model answer* line under each item, worded as a full-credit student would write it; the paragraph after it explains the answer for the teacher. Grade 9–12 limits: 40 words to read and 10 to write per point.
+
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) or classroom convention | What it assesses |
@@ -24,6 +26,8 @@ Teacher only.
 
 ### Item 1 (4 points)
 
+*Model answer (30 words):* (a) 4.0 + 1.5 + 0.4 = 5.9. (b) Still 5.9. (c) The integration relation, which has no E in it; E = 8 changes only whether Sim 2 is carried into cycle 2.
+
 (a) F(1) = 0.5·8 + 0.3·5 + 0.2·2 = 4.0 + 1.5 + 0.4 = **5.9**. (b) **5.9**, unchanged. (c) The integration relation, `F(t) = Integration[Input(t), Minfo(t), Sim(t)]`, has no E in it (Core 2.5: "Affective state is deliberately absent from this relation"). What E = 8 changes is the persistence decision: at E = 2 the simulation 2 is not carried into cycle 2; at E = 8 it is.
 
 | Element | Points |
@@ -37,6 +41,8 @@ Acceptable alternatives for (c): "the persistence relation — E only decides ca
 
 ### Item 2 (3 points)
 
+*Model answer (36 words):* R = Input, into integration; H = Minfo, into integration; X = Sim, into integration and named in the persistence rule; U = E, persistence rule only; S = F, produced by integration; the season rule = belief prior, in neither line.
+
 R(t) = Input(t): argument. H(t) = Minfo(t): argument. X(t) = Sim(t): argument **and** persistence relation. U(t) = E(t): persistence relation only. S(t) = F(t): output. "Wet autumns run slow" = belief prior: neither relation (a cross-cycle constraint, Core 2.1).
 
 | Element | Points |
@@ -48,6 +54,8 @@ R(t) = Input(t): argument. H(t) = Minfo(t): argument. X(t) = Sim(t): argument **
 Acceptable alternatives: for X(t), a note such as *its carry-over is what the persistence relation decides* instead of a tick. Common errors: U(t) ticked as an argument (the club's own name "how stirred up" invites it); the season rule mapped to E or to Minfo; S(t) also ticked as an argument (Core 2.5 has F(t) only on the left; lose the second point).
 
 ### Item 3 (4 points)
+
+*Model answer (50 words):* (a) No: the first table gives E(t) as persistence control only, not an integration input. (b) The second table: the current state integrates input, memory, simulation and affect. (c) From E(t) to the carry-over gate, not into F(t); Core 2.5 says affect is deliberately absent from integration.
 
 (a) **Not accurate.** The first Core 2.1 table gives E(t)'s role as "Persistence control only — not an integration input". (b) The second Core 2.1 table: "The current state reflects the best available integration of input, memory, simulation, and affect." (c) The course draws E(t)'s arrow to the carry-over gate between cycles, not into F(t): `F(t) = Integration[Input(t), Minfo(t), Sim(t)]`. Reason: any one of Core 2.5 "Affective state is deliberately absent from this relation"; Core 2.3 (affect "does not contribute representational content to the integrated state and does not alter integration weighting"); the first table says so in so many words; three explicit passages against one illustrative cell.
 
@@ -62,6 +70,8 @@ Common errors: calling the caption accurate (the student has the two tables reve
 
 ### Item 4 (3 points)
 
+*Model answer (23 words):* a D2: unease changes the weights. b D1: unease changes what the state says. c G: unease only keeps the dawn expectation going.
+
 (a) **D2** — unease changes how much two sources count. (b) **D1** — unease changes what the current state represents, with the same sources. (c) **G** — unease only keeps an already-formed expectation active.
 
 | Element | Points |
@@ -73,6 +83,8 @@ Common errors: calling the caption accurate (the student has the two tables reve
 A bin with no reason earns 0 for that card. Common errors: card a as D1 ("the state changes"; the card names two sources whose weights move, which is denial 2); card c as X because "nothing backed it up" (Core 2.3 lets E alone keep content active; whether it should is not the bin's question).
 
 ### Item 5 (6 points)
+
+*Model answer (49 words):* (a) H: 5 ≥ 4, so 7 is carried; L: 2 < 4, so the fresh 1. (b) H: 2.0 + 2.7 + 1.4 = 6.1; L: 2.0 + 2.7 + 0.2 = 4.9. (c) E(1) worked at the gate between cycles, choosing which Sim entered cycle 2; the difference is all in the Sim term.
 
 (a) H: 5 ≥ 4 → carried, Sim(2) = 7. L: 2 < 4 → not carried, Sim(2) = 1. (b) H: 0.5·4 + 0.3·9 + 0.2·7 = 2.0 + 2.7 + 1.4 = **6.1**. L: 2.0 + 2.7 + 0.2 = **4.9**. (c) The persistence route: E(1) worked at the gate between cycle 1 and cycle 2, deciding which simulation entered cycle 2. The whole difference (1.2 = 0.2 × (7 − 1)) sits in the Sim term of F(2); the Input and Minfo terms are identical.
 

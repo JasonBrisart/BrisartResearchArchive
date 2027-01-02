@@ -110,7 +110,7 @@ A child who puts the castle in "stays" because "Tavi built something both times"
 
 Close: "When a story moves, the place and the things change; who guessed and what happened to the guess can stay. Next time we find out how the place can help a character choose a guess."
 
-**Quarter project (shown today):** hold up the Gigi and Pablo picture book for [the project](Project/Q4_Project.md). "Over the next lessons you will help me make this book with the cards. Today we only look." Show the cover and the first page; do not tell the story yet.
+**Quarter project (shown today):** hold up the Ginger and Pablo picture book for [the project](Project/Q4_Project.md). "Over the next lessons you will help me make this book with the cards. Today we only look." Show the cover and the first page; do not tell the story yet.
 
 ## Support and extension
 

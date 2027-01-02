@@ -1,10 +1,10 @@
 # Quarter 1 Quiz Key — Roo's Lunch Bag
 
-**Pre-Kindergarten** · Before and After · **Quarter 1** · **One-to-one, about 7 minutes per child** · **20 points**
+**Pre-Kindergarten** · Before and After · **Quarter 1** · **One-to-one, about 7½ minutes per child** · **20 points**
 
 Teacher only.
 
-**Administration.** One-to-one: one recording adult with one child at a small table, each item's tray behind a low screen until the item starts, the other children at the play stations with the class teacher, out of sight and hearing. The first 3 school days after Lesson 4, in play-time blocks; Lesson 5 follows when the window closes, and the lesson periods are not shortened. Per child: about 6½ minutes: about 1 minute to settle and for the changeover to the next child, then item 1 about 1½ minutes, items 2 and 3 about 1 minute each, item 4 (three pairs) about 2 minutes. Total: 16 children × 6½ minutes ≈ 105 adult minutes, which is 3 school days at about 35 assessing minutes a day (five or six children a day). One recording grid per child. Nothing is scored from answers given in a group or in turn.
+**Administration.** One-to-one: one recording adult with one child at a small table, each item's tray behind a low screen until the item starts, the other children at the play stations with the class teacher, out of sight and hearing. The first 4 school days after Lesson 4, in play-time blocks; Lesson 5 follows when the window closes, and the lesson periods are not shortened. Per child: about 7½ minutes: about 1 minute to settle and for the changeover to the next child, then items 1, 2 and 3 about 1½ minutes each (each has two or three turns), item 4 (three pairs) about 2 minutes. Total: 16 children × 7½ minutes = 120 adult minutes, which is 4 school days at about 30 assessing minutes a day (four children a day). Paper load (SPEC §12, counted by script): the child reads 0 words and writes 0 words; the adult's spoken lines in the script come to about 90 words over 4 items (at most about 34 in one item), all short sentences. One recording grid per child. Nothing is scored from answers given in a group or in turn.
 
 ## Alignment and source
 
@@ -27,43 +27,43 @@ Teacher only.
 
 ### Item 1 (4 points)
 
-**Answer:** banana cloud card in BEFORE while the bag is shut; pear frame card in AFTER after the bag is opened.
+**Answer:** banana cloud card in BEFORE while the bag is shut; orange frame card in AFTER after the bag is opened.
 
 | Element | Points |
 |---|---|
 | 1A Banana cloud card placed in BEFORE while the bag is shut | 2 |
-| 1B Pear frame card placed in AFTER after the bag is opened | 2 |
+| 1B Orange frame card placed in AFTER after the bag is opened | 2 |
 
-**Acceptable alternatives:** sliding the card into the box, or pointing to the box and saying "there" while touching the right card. **Common errors:** picking up the pear card first because it sits nearer the BEFORE box (1A 0, unless the prompt gives 1); moving the banana card to AFTER once the pear appears, "because it's not a banana" (1A stays as first scored, note it; 1B is scored on the pear card only).
+**Acceptable alternatives:** sliding the card into the box, or pointing to the box and saying "there" while touching the right card. **Common errors:** picking up the orange card first because it sits nearer the BEFORE box (1A 0, unless the prompt gives 1); moving the banana card to AFTER once the orange aporanges, "because it's not a banana" (1A stays as first scored, note it; 1B is scored on the orange card only).
 
 **Reattempt case (another day):** Roo's lunch bag holds a toy carrot; Roo guesses "An apple!"; cards start with the carrot frame card under BEFORE and the apple cloud card under AFTER.
 
 ### Item 2 (4 points)
 
-**Answer:** Orla replies; Roo's guess is the *catching the ball* card.
+**Answer:** Orla replies; Roo's guess is the *swaying* card.
 
 | Element | Points |
 |---|---|
 | 2A Points to or names Orla as the one who will do something back | 2 |
-| 2B Points to the *catching the ball* card | 2 |
+| 2B Points to the *swaying* card | 2 |
 
-**Acceptable alternatives:** "the owl", "him", pointing to Orla's picture card; for 2B, miming a catch while looking at that card. **Common errors:** pointing to Roo "because she has the ball" (2A 0 unless prompted); pointing to the *sitting on the ball* card (2B 0 unless prompted).
+**Acceptable alternatives:** "the owl", "him", pointing to Orla's picture card; for 2B, swaying their own body while looking at that card. **Common errors:** pointing to Roo "because she is singing" (2A 0 unless prompted); pointing to the *flying up* card (2B 0 unless prompted).
 
-**Reattempt case:** Roo pushes the blue ball to Orla, guessing "Orla will peck it"; strip left to right: Orla pecking the ball, Orla flying away, Orla hiding behind a leaf.
+**Reattempt case:** Roo holds out a berry to Orla, guessing "Orla will take it"; strip left to right: Orla flying away, Orla hiding behind a leaf, Orla taking the berry.
 
 ### Item 3 (6 points)
 
-**Answer:** two flaps, one "Hoo!", nothing else.
+**Answer:** three hoots, one foot lifted, nothing else.
 
 | Element | Points |
 |---|---|
-| 3A Exactly two flaps | 2 |
-| 3B Exactly one hoot | 2 |
+| 3A Exactly three hoots | 2 |
+| 3B Lifts one foot | 2 |
 | 3C Nothing added (no extra move or sound) | 2 |
 
-**Acceptable alternatives:** arm flaps of any size; any owl-like sound once ("hoo", "whoo"); saying "flap, flap, hoo" instead of acting. Order is not scored separately. A child who hoots first and then flaps twice scores 3A and 3B, and 3C if nothing was added. **Common errors:** three flaps (3A 0 unless prompted); a hop or a spin added at the end (3C 0 unless the prompt gives 1).
+**Acceptable alternatives:** any owl-like sound ("hoo", "whoo"); either foot, lifted a little or high; saying "hoo, hoo, hoo, foot up" instead of acting. Order is not scored separately. A child who lifts a foot first and then hoots three times scores 3A and 3B, and 3C if nothing was added. **Common errors:** two or four hoots (3A 0 unless prompted); a flap or a spin added at the end (3C 0 unless the prompt gives 1).
 
-**Reattempt case:** Orla turns round once and hoots two times.
+**Reattempt case:** Orla hops once and hoots two times.
 
 ### Item 4 (6 points)
 
@@ -85,10 +85,10 @@ Teacher only.
 
 **Item 3 (6 points)**
 
-- **Strong.** The child flaps both arms twice and says "Hoo!" once, then stops. 3A 2, 3B 2, 3C 2. **6/6.**
-- **Partial.** The child flaps three times and says "Hoo!" once. Asked "Did Orla flap two times, or three times?" with two and three fingers shown, the child touches the two fingers. Nothing was added. 3A 1 (after the prompt), 3B 2, 3C 2. **5/6.**
-- **Misconception.** The child flaps twice, says "Hoo!", then jumps and says "And he flew away!" Offered the two acted versions, the child points to the one with the hop. 3A 2, 3B 2, 3C 0 (the added jump and flying away did not happen, and the prompt did not fix it). **4/6.** This is misconception M4, adding to what happened.
-- **Revised after feedback.** On the reattempt day, the same child is given the changed case (Orla turns round once and hoots two times). The child turns once, says "Hoo, hoo", and stops. Turn exact 2, hoots exact 2, nothing added 2. **6/6**, so the higher score (6) stands for item 3.
+- **Strong.** The child says "Hoo! Hoo! Hoo!", lifts one foot, then stops. 3A 2, 3B 2, 3C 2. **6/6.**
+- **Partial.** The child hoots twice and lifts one foot. Asked "Did Orla hoot two times, or three times?" with two and three fingers shown, the child touches the three fingers. Nothing was added. 3A 1 (after the prompt), 3B 2, 3C 2. **5/6.**
+- **Misconception.** The child says "Hoo! Hoo! Hoo!", lifts one foot, then flaps and says "And he flew away!" Offered the two acted versions, the child points to the one with the flap. 3A 2, 3B 2, 3C 0 (the added flap and flying away did not happen, and the prompt did not fix it). **4/6.** This is misconception M4, adding to what happened.
+- **Revised after feedback.** On the reattempt day, the same child is given the changed case (Orla hops once and hoots two times). The child hops once, says "Hoo, hoo", and stops. Hop exact 2, hoots exact 2, nothing added 2. **6/6**, so the higher score (6) stands for item 3.
 
 **Item 4 (6 points)**
 
@@ -99,7 +99,7 @@ Teacher only.
 
 ## Use of results
 
-- 1A placed in AFTER, or the pear card put in BEFORE → Lesson 1 Show (the shut box and the two kinds of card), then Reteaching routine M1 (Student_Activities, Reteaching) in small-group time.
+- 1A placed in AFTER, or the orange card put in BEFORE → Lesson 1 Show (the shut box and the two kinds of card), then Reteaching routine M1 (Student_Activities, Reteaching) in small-group time.
 - 2A pointing to Roo → Lesson 2 Gather and Talk prompt 2 ("who does something back?"). 2B errors → Lesson 2 Support (two-picture strip first).
 - 3A/3B counting errors → Lesson 3 Support (copy-strip cards laid out one per move). 3C added moves → Reteaching routine M4.
 - 4B "same because it's Orla" → Lesson 4 non-example and Support (cover everything but the action). Hands apart for every pair → Lesson 4 Gather object pairs, then the exit pairs again.

@@ -11,6 +11,7 @@ Answer every item on this paper; every rule and source sentence you need is prin
 - With no reinforcement, E(t) in the next window = E(t) in this window − the fading rate (never below 0). In a reinforced window the record states E(t) and the fading rate is not applied in that window. (classroom convention, not a manuscript value)
 - Long-running: a run of 4 windows or more. Short-lived: a run of 3 windows or fewer. (classroom convention, not a manuscript value)
 - Row rate = accurate in the row ÷ episodes in the row; give the fraction and the percent rounded to the nearest whole percent. (classroom convention, not a manuscript value)
+- Accurate: the outcome record shows that everything the Sim(t) said would happen did happen. Inaccurate: the outcome record shows that at least one part did not happen. (classroom convention, not a manuscript value)
 - One window is treated as 200 ms; seconds = windows × 0.2. (classroom convention, not a manuscript value)
 - An argument outline has five parts: claim · reason from the source · evidence from the records · counter-result · bounded conclusion. A landing challenge is a challenge that, if correct, makes one named part of an argument wrong or weaker.
 
@@ -36,7 +37,13 @@ The Rope Walk Deck, spring cards (15 cards):
 Selection note on the deck: only cards whose outcome was known the same day were kept; four cards waiting on next-day deliveries were left out.
 Counter-result, set down by the archive before the spring cards were sorted: *all long-running cards accurate, all short-lived cards inaccurate.*
 
-Write an argument outline in five parts about whether how long a simulation persisted is evidence that it was accurate. Use the spring cards for the evidence and quote a source with its section for the reason.
+Complete this argument outline. Use the spring cards for the evidence, and quote a source with its section for the reason.
+
+1. *Claim:* how long a simulation persisted is not, by itself, evidence that it was accurate.
+2. *Reason from the source:*
+3. *Evidence from the records:*
+4. *Counter-result:*
+5. *Bounded conclusion:*
 
 **2.** *Three challenges.* *(8 points)*
 
@@ -62,24 +69,24 @@ Four of Gideon's cards, with E(1), fading rate and record notes:
 
 | Card | Sim(t) | E(1) | Fading rate | Record notes | Accuracy |
 |---|---|---|---|---|---|
-| G1 | the coil will kink on the second pass | 8 | 3 | — | inaccurate |
-| G2 | Maud will ask for the thicker yarn | 7 | 2 | window 2 reinforced to 8 | inaccurate |
-| G3 | the rope will measure 60 metres exactly | 10 | 3 | — | accurate |
-| G4 | the delivery cart will block the doorway | 5 | 1 | — | accurate |
+| AP1 | the coil will kink on the second pass | 8 | 3 | — | inaccurate |
+| AP2 | Maud will ask for the thicker yarn | 7 | 2 | window 2 reinforced to 8 | inaccurate |
+| AP3 | the rope will measure 60 metres exactly | 10 | 3 | — | accurate |
+| AP4 | the delivery cart will block the doorway | 5 | 1 | — | accurate |
 
-(a) Find each card's run with θ = 4. (b) Find each card's run with θ = 6. (c) Using the 4-window cut-off, say which row each card is in at θ = 4 and at θ = 6, and name the card that changes row. (d) What do the manuscripts say about what sets the persistence threshold? Use the source sentences.
+(a) Find each card's run with θ = 4. (b) Find each card's run with θ = 6. (c) Using the 4-window cut-off, name the card that changes row when θ goes from 4 to 6, and say which row it moves to. (d) What do the manuscripts say about what sets the persistence threshold? Use the source sentences.
 
 **4.** *The marlinspike notice.* *(6 points)*
 
-A notice has been pinned in the Rope Walk office for five months: *Found: one brass marlinspike — ask at the office.* The owner collected the marlinspike in the notice's second week. Nobody has taken the notice down.
+A notice has been pinned in the Rope Walk office for five months: *Found: one brass marlinspike — ask at the office.* The owner collected the marlinspike in its second week on the wall, but nobody has taken it down.
 
-(a) What decided how long the notice stayed up? (b) What decided whether the notice was true, and when was it true or false? (c) Is the notice a TFL simulation? Give a reason with a section.
+(a) What decided how long it stayed up? (b) What decided whether it was true, and when was it true or false? (c) Is the notice a TFL simulation? Give a reason with a section.
 
 **5.** *Wren's paragraph.* *(6 points)*
 
 Wren is a fictional newcomer to the class. She wrote:
 
-> *(1) E(t) is one of the things combined into F(t). (2) Gideon's run of 6 windows means his simulation lasted 6 seconds. (3) Maud's simulation stopped after 1 window, so it must have been wrong.*
+> *(1) Gideon's F(t) was put together from four things: what he saw, what he remembered, his simulation and his E(t). (2) The Core gives each window 200 ms, so Gideon's 6-window run lasted 1.2 seconds. (3) Maud's first simulation was replaced after 2 windows, so the simulation that replaced it must have been the right one.*
 
 Correct each sentence. For each, give the section or classroom rule that corrects it.
 
@@ -89,13 +96,13 @@ Eight of Maud's autumn cards (θ = 5):
 
 | Card | Sim(t) | E(1) | Fading rate | Record notes | Accuracy |
 |---|---|---|---|---|---|
-| N1 | the hemp will arrive already combed | 6 | 1 | window 3 reinforced to 8 | accurate |
-| N2 | the yarn will snap at the third twist | 9 | 4 | — | inaccurate |
-| N3 | the drying shed will be warm by 9:00 | 8 | 2 | — | accurate |
-| N4 | the foreman will want the order by noon | 10 | 1 | window 2: E(t) recorded as 3 | inaccurate |
-| N5 | the walk will be clear of puddles | 9 | 1 | window 5: a different Sim(t), "the far end of the walk will be wet", is active | inaccurate |
-| N6 | the spindle will need a new belt | 1 | 2 | — | inaccurate |
-| N7 | the 30-metre line will pass the strength test | 10 | 2 | window 2 reinforced to 10 | accurate |
-| N8 | the oil can will be empty | 6 | 3 | — | inaccurate |
+| AU1 | the hemp will arrive already combed | 6 | 1 | window 3 reinforced to 8 | accurate |
+| AU2 | the yarn will snap at the third twist | 9 | 4 | — | inaccurate |
+| AU3 | the drying shed will be warm by 9:00 | 8 | 2 | — | accurate |
+| AU4 | the foreman will want the order by noon | 10 | 1 | window 2: E(t) recorded as 3 | inaccurate |
+| AU5 | the walk will be clear of puddles | 9 | 1 | window 5: a different Sim(t), "the far end of the walk will be wet", is active | inaccurate |
+| AU6 | the spindle will need a new belt | 1 | 2 | — | inaccurate |
+| AU7 | the 30-metre line will pass the strength test | 10 | 2 | window 2 reinforced to 10 | accurate |
+| AU8 | the oil can will be empty | 6 | 3 | — | inaccurate |
 
 (a) Find each card's run. (b) Sort the cards into the four-box table and compute the two row rates. (c) Write one bounded conclusion about these eight cards.

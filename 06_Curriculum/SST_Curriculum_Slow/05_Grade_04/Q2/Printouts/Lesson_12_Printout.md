@@ -6,7 +6,7 @@ Name: ______  Date: ______
 
 ## Opening problem
 
-> Issue 3 had Juniper's crossword: 10 clues in an 8 × 8 grid. Readers put answer cards in the puzzle box on the library door. By Friday there were 14 answer cards. 13 were correct. There was also one more card, with no name. It said: "Too easy! Make it harder."
+> Issue 3 had Gita's crossword: 10 clues in an 8 × 8 grid. Readers put answer cards in the puzzle box on the library door. By Friday there were 14 answer cards. 13 were correct. There was also one more card, with no name. It said: "Too easy! Make it harder."
 
 What do we know for sure? ______________________________________________
 
@@ -38,8 +38,8 @@ What are we just guessing? ______________________________________________
 | Statement | Label | Line or clue (if any) |
 |---|---|---|
 | 2. All readers found it easy. | | |
-| 4. The card writer is older than Juniper. | | |
-| 5. Juniper will make the next one harder. | | |
+| 4. The card writer is older than Gita. | | |
+| 5. Gita will make the next one harder. | | |
 | 6. The card writer wants a harder crossword. | | |
 
 ## On your own
@@ -57,7 +57,7 @@ What are we just guessing? ______________________________________________
 
 ## Exit ticket
 
-> On Friday a sticky note appeared on Felix's photo wall. It said: "Photos of the football pitch please!"
+> On Friday a sticky note appeared on Luca's photo wall. It said: "Photos of the football pitch please!"
 
 Write **shows**, **fair guess** or **doesn't tell us**.
 

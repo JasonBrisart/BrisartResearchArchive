@@ -13,7 +13,7 @@ You will be able to do each part after the lesson named beside it. Work on it as
 
 ## The record (invented)
 
-**Larch Hill Choir.** Dov leads the alto section. At the end of each of the six rehearsals of the summer term (numbered 1–6), the choir librarian codes the alto section's response to Dov's leadership on the feedback scale: whole numbers from −3 (strongly disapproving) to +3 (strongly approving), 0 neutral. Before rehearsal 1, Dov's stated expectation was +1.
+**Larch Hill Choir.** Dov leads the alto section. At the end of each of the six rehearsals of the summer term in his first year as section leader (numbered 1–6), the choir librarian codes the alto section's response to Dov's leadership on the feedback scale: whole numbers from −3 (strongly disapproving) to +3 (strongly approving), 0 neutral. Before rehearsal 1, Dov's stated expectation was +1.
 
 | Rehearsal (t) | 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|---|---|

@@ -64,7 +64,7 @@ Every game is about Ollie's guess (or the shop teddy's) and why.
 
 | Ollie does | The fix |
 |---|---|
-| From the five mixed cards, lays O8-b (a customer at the door) on the star, O8-a (nobody coming) on the door and O8-c on the arrow, and says "Finished!" | Lap 1: O8-a on the star, O8-b on the door, O8-c on the arrow. Lap 2: O8-c round to the star, O8-d on the door, O8-e on the arrow. Surprise on lap 1 (he thought nobody would come, but a customer came), so the guess changed; a match on lap 2, so it stayed. Not finished: the circle goes on. |
+| The adult names the five cards once as they are laid in a mixed-up row (as in the final). From the five mixed cards, Ollie lays O8-b (a customer at the door) on the star, O8-a (nobody coming) on the door and O8-c on the arrow, and says "Finished!" | Lap 1: O8-a on the star, O8-b on the door, O8-c on the arrow. Lap 2: O8-c round to the star, O8-d on the door, O8-e on the arrow. Surprise on lap 1 (he thought nobody would come, but a customer came), so the guess changed; a match on lap 2, so it stayed. Not finished: the circle goes on. |
 
 ## Final setup (Goodbye)
 

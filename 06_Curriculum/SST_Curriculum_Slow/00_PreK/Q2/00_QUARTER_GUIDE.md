@@ -25,8 +25,8 @@ Before this quarter: [Lesson 8 — The Whole Little Story](../Q1/Lesson_08_The_W
 
 | Assessment | When (window) | Length and adult time | Points | Files |
 |---|---|---|---|---|
-| Quiz — Brook and Pearl at the Boat Dock (Lessons 9–12) | 4 school days after Lesson 12 | one-to-one, about 7½ minutes per child; 120 adult minutes | 20 | [Quiz](Quiz/Q2_Quiz.md) · [Key](Quiz/Q2_Quiz_KEY.md) |
-| Test — The Tea Party (Lessons 9–16) | test period after Lesson 16, then 9 school days in all | two one-to-one sittings (about 10 and 8½ minutes) on different days; about 300 adult minutes | 46 | [Test](Test/Q2_Test.md) · [Key](Test/Q2_Test_KEY.md) |
+| Quiz — Olaf and Pearl at the Boat Dock (Lessons 9–12) | 4 school days after Lesson 12 | one-to-one, about 8 minutes per child; 128 adult minutes | 20 | [Quiz](Quiz/Q2_Quiz.md) · [Key](Quiz/Q2_Quiz_KEY.md) |
+| Test — The Tea Party (Lessons 9–16) | test period after Lesson 16, then 9 school days in all | two one-to-one sittings (about 10½ and 9 minutes) on different days; 312 adult minutes | 46 | [Test](Test/Q2_Test.md) · [Key](Test/Q2_Test_KEY.md) |
 | Project — Hattie Tries Again | Set in Lesson 9; three 5-minute one-to-one sessions after Lessons 10, 13 and 15; due after Lesson 16 | about 15 minutes per child in all (80 adult minutes per session) | 25 | [Project](Project/Q2_Project.md) · [Rubric](Project/Q2_Project_RUBRIC.md) |
 
 Every quiz and test is given **one-to-one**: one assessing adult with one child at a small table, each item's objects behind a low screen until the item starts, the other children at the play stations with the class teacher. Nothing is scored from answers given aloud in a group or in turn. Each paper names its window and its adult-minute budget for a class of 16 with one assessing adult (about 30–40 assessing minutes a day); the lesson periods are not shortened, and the next lesson follows when the window closes. Tests are given in two sittings on different days. One recording grid per child; the 2/1/0 observation code (classroom convention) is printed on every paper. Projects are one-to-one sessions at choice time, scored from the adult's notes on that child alone, and never fall inside a quiz or test window unless that window counts them. Home play is optional, about 5 minutes, never scored, and nothing comes back to school.
@@ -49,7 +49,7 @@ The manuscript is about people's expectations of emotional responses and about i
 
 ## Materials to prepare
 
-- Puppets: Pip (penguin, he), Bo (bear, he), Dot (duck, she), Rumi (rabbit, he), Moss (tortoise, he), Gus (goose, he). For the assessments only: Brook the otter, Pearl the pig, Captain Gil the goat (quiz); Gigi the giraffe, Koby the koala, Mrs Mallow the moose (test); Hattie the hamster, Ivo the iguana (project). Keep the assessment puppets out of sight during lessons.
+- Puppets: Pip (penguin, he), Bo (bear, he), Dot (duck, she), Rumi (rabbit, he), Moss (tortoise, he), Gus (goose, he). For the assessments only: Olaf the otter, Pearl the pig, Captain Gordon the goat (quiz); Goldie the giraffe, Koby the koala, Mrs Mallow the moose (test); Hattie the hamster, Ivo the iguana (project). Keep the assessment puppets out of sight during lessons.
 - From Quarter 1: the BEFORE/AFTER mats, cloud and frame cards, the Guess Jar, the surprise star, the grey don't-know-yet card.
 - New this quarter (classroom conventions): the try-again mat with four sun rows (Lesson 10; class size and small ones); Gus's bin; same and different tokens (Lesson 12); the clue spot (Lesson 13); yes, no and not-yet sorting cards (Lesson 14); the four way cards (Lesson 15).
 - Props: the red ball, a paper crown, a paper flower, a small watering can, Dot's stall with its bell and flag, paper buns, Bo's door signs (moon and sun), Rumi's bus with lights cards, toy blocks, the tidy-up bell, a cotton-wool snowball.

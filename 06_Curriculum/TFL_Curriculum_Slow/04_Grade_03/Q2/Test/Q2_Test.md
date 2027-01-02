@@ -3,127 +3,81 @@
 
 Name: ______  Date: ______
 
-Answer every item in short phrases. Use only what each story tells you. Our class rules:
+Use only what each story tells you. Short phrases are fine.
 
-- **Moment card (our class way of writing a moment):** 1 Who and when · 2 Noticed · 3 Remembered · 4 Expected · 5 Right now. A feeling goes in the feeling box beside the card, never in a line.
-- **Forward check:** Read lines 2, 3 and 4 in order. Would they build line 5? If not, something is wrong. A decomposition passes only if it matches the story and builds line 5. If any of lines 2–4 is "?", write "forward check: not complete — line n is ?".
-- **Wrong part:** the one line that does not match the story or would not help build line 5.
-- **Question mark (?):** write "?" on a line when the story does not tell us that part. Never write a guess beside it.
-- **Does not fit:** if the noticing is a jumble (so many things at once that the story cannot say what was noticed) or the story says the character was expecting nothing, label the moment "does not fit". If the story simply does not mention a part, write "?" — that is not "does not fit".
-- **Round trip outcomes:** same (says the same things as the hidden card) · different but passes (a line differs from the hidden card, but it is in the story and the forward check passes) · fails (the forward check fails).
+> **Moment card:** 1 Who and when · 2 Noticed · 3 Remembered · 4 Expected · 5 Right now. A feeling goes in the feeling box, never in a line.
+> **Forward check:** read lines 2, 3 and 4 in order. Would they build line 5? If not, something is wrong. A decomposition passes only if it matches the story and builds line 5. If any of lines 2–4 is ?, write "forward check: not complete — line n is ?".
+> **Wrong part:** the one line that does not match the story or would not help build line 5.
+> **Question mark (?):** write ? on a line when the story does not tell us that part. Never write a guess beside it.
+> **Does not fit:** if the noticing is a jumble (the story cannot say what was noticed) or the story says the character expected nothing, write "does not fit". If the story just does not mention a part, write ? on that line instead.
+> **Round trip:** same (says the same things as the hidden card) · different but passes (a line differs, but it is in the story and the forward check passes) · fails (the forward check fails).
 
-Items 1 and 3–6 follow Isla through one Saturday afternoon on Elm Road. Item 2 is from the Saturday after.
+**1.** Fill lines 2, 3 and 4. *(6 points)*
 
-**1.** Read the story. Fill lines 2, 3 and 4. *(6 points)*
+> Saturday. Isla, 8, is outside. A tinkly tune comes from the end of Elm Road. Isla knows the ice-cream van plays it every Saturday as it turns in. She is sure it will stop at number 12 in a minute. "Ice-cream van — grab my coins!"
 
-> On a hot Saturday afternoon Isla was drawing with chalk outside her house on Elm Road. A tinkly tune came from the end of the road. Isla knew the ice-cream van played that tune every Saturday when it turned into Elm Road. She was sure it would stop outside number 12 in a minute. "Ice-cream van — grab my coins!"
+2 ______________ 3 ______________ 4 ______________
 
-| Line | |
-|---|---|
-| 1 Who and when | Isla outside her house on Elm Road, Saturday afternoon, when the tune starts |
-| 2 Noticed | |
-| 3 Remembered | |
-| 4 Expected | |
-| 5 Right now | "Ice-cream van — grab my coins!" |
+**2.** A week later. Judge each: pass or fail? Explain why. *(6 points)*
 
-**2.** This story is from **one week later**. Read it, then mark each decomposition **pass** or **fail** and give the reason. *(6 points)*
-
-> One week later Isla was slow to find her coins. As she reached her gate she heard the van's engine start up. A cat was asleep on the wall. Isla remembered that the van always drives off a few seconds after its engine starts. She was sure it would pull away before she got there. "The van's going — I'm too late!"
+> At her gate Isla hears the van's engine start. A cat sleeps on the wall. She remembers the van leaves soon after its engine starts. She is sure it will go before she gets there. "The van's going — I'm too late!"
 
 | Line | R | S | T |
 |---|---|---|---|
-| 2 Noticed | the van's engine starting up | the van's music getting louder | a cat asleep on the wall |
-| 3 Remembered | the van drives off a few seconds after its engine starts | the van drives off a few seconds after its engine starts | cats sleep in the sun |
-| 4 Expected | it will pull away before she gets there | it will pull away before she gets there | the cat will wake up |
+| 2 | the engine starting | the music getting louder | a cat asleep on the wall |
+| 3 | the van leaves soon after its engine starts | same as R | cats sleep in the sun |
+| 4 | it will go before she gets there | same as R | the cat will wake up |
 
-R: pass / fail. Reason: ______________________________________________
+R: ______ because ______________ S: ______ because ______________ T: ______ because ______________
 
-S: pass / fail. Reason: ______________________________________________
+**3.** First Saturday, out of order. Write the letter for lines 1–4, then a line 5 that is one combined thing. *(6 points)*
 
-T: pass / fail. Reason: ______________________________________________
+> (A) Isla was sure the van would run out of choc ices before her turn. (B) Isla stood third in the queue. (C) Last Saturday the van ran out of choc ices before the end of the queue. (D) The van has come for three summers. (E) The boy at the front bought four, and the van man held up the last two.
 
-**3.** Back to the first Saturday afternoon. This story tells the parts out of order. Write the letter for each line, then write a line 5 that says one combined thing. *(6 points)*
+1 ______ 2 ______ 3 ______ 4 ______ 5 ______________________________
 
-> (A) Isla was sure the van would run out of choc ices before her turn. (B) Isla stood third in the queue at the van on Elm Road. (C) Last Saturday the van had run out of choc ices before the end of the queue. (D) The van had been coming to Elm Road for three summers. (E) Now she watched the boy at the front buy four choc ices at once, and the van man held up the last two.
+**4.** Nell, a pretend pupil, took this apart. One line is the wrong part. Find it, explain why, fix it. *(5 points)*
 
-Line 1 (who and when): ______ Line 2 (noticed): ______ Line 3 (remembered): ______ Line 4 (expected): ______
+> Isla holds out £1. The board says lollies are 80p. She remembers she brought exactly £1. She is sure she will get 20p change. "20p change for me!"
 
-Line 5 (right now): ______________________________________________
+Nell: 2 the board says lollies are 80p · 3 she brought exactly £1 · 4 the van will drive away
 
-**4.** At the hatch, Isla bought a lolly instead. Nell is a pretend Grade 3 student. One line of her decomposition is the wrong part. Name it, give the reason, and write the fixed line. *(5 points)*
+Wrong line: ______ Why: ______________________________ Fix: ______________________________
 
-> Isla held out her £1 coin. The price board on the van said lollies cost 80p. She remembered that she had brought exactly £1. She was sure the van man would give her 20p change. "£1 for an 80p lolly — 20p change for me!"
+**5.** *(6 points)*
 
-| Line | Nell wrote |
-|---|---|
-| 2 Noticed | the price board says lollies cost 80p |
-| 3 Remembered | she brought exactly £1 |
-| 4 Expected | the van will drive away |
+> At the van, Isla sees a red scooter on the pavement and hears the hatch slide open. She knows the boy at number 4 rides a red scooter to the van. She knows the hatch only opens when someone waits. She is sure she must queue. "Someone's here first — I'll have to queue!"
 
-Wrong part: line ______ Reason: ______________________________________________
+Build A: 2 the hatch sliding open · 3 the hatch only opens when someone waits · 4 she must queue
 
-Fixed line: ______________________________________________
+(a) Write Build B, a different build that also passes. 2 ______________ 3 ______________ 4 ______________
 
-**5.** This moment happened when Isla first reached the van, before she joined the queue. *(6 points)*
+(b) Then: *Isla had not heard the hatch; she was staring at the scooter.* Which build does this choose? Explain why. ______________________________
 
-> When Isla reached the van, she saw a red scooter lying on the pavement beside it, and she heard the van's hatch slide open. She knew the boy from number 4 rode a red scooter to the van every Saturday. She also knew the van man only opened the hatch when someone was already waiting. She was sure she would have to queue. "Someone's at the van before me — I'll have to queue!"
+**6.** Nell filled every line. Fix the line the story does not tell, then write the forward check. *(5 points)*
 
-Build A: Noticed "the hatch sliding open" · Remembered "the van man only opens the hatch when someone is already waiting" · Expected "she will have to queue".
+> On her wall with her lolly, Isla sees a pigeon hop along the wall towards her. She is sure it will peck the lolly. "Pigeon — lolly up high!"
 
-(a) Write Build B, a different decomposition that also passes the forward check.
+Nell: 2 a pigeon hopping towards her · 3 pigeons peck at any food · 4 the pigeon will peck the lolly
 
-| Line | Build B |
-|---|---|
-| 2 Noticed | |
-| 3 Remembered | |
-| 4 Expected | |
+Line ______ should be ______ because ______________________________ Forward check: ______________________________
 
-(b) The story goes on: *Isla had not heard the hatch at all over the van's tune; she was staring at the scooter.* Which build does this sentence choose, and why?
+**7.** Classify each: fits, ? or does not fit? Explain why. *(6 points)*
 
-______________________________________________________________
+(a) At the street party, music and whistles all start at once. Isla cannot tell what she notices first. ______________________________
 
-**6.** Later, Isla sat on her wall with the lolly. Nell filled every line of this card. Find the line the story does not tell, write it correctly, and write the forward check. *(5 points)*
+(b) On Sunday Isla hears the van's tune. She is sure it will stop by her gate. ______________________________
 
-> Isla sat on her front wall eating her lolly. A wasp buzzed round her head. She was sure it would land on the lolly. "Wasp — hold the lolly out of reach!"
+(c) Isla lies in the hammock looking at leaves, expecting nothing at all. ______________________________
 
-| Line | Nell wrote |
-|---|---|
-| 1 Who and when | Isla on her front wall, eating her lolly |
-| 2 Noticed | a wasp buzzing round her head |
-| 3 Remembered | Isla remembered that wasps love sweet things |
-| 4 Expected | the wasp will land on the lolly |
-| 5 Right now | "Wasp — hold the lolly out of reach!" |
+**8.** Nell hid lines 2–4. Two partners took line 5 apart. Judge each: same, different but passes, or fails? Explain why. *(6 points)*
 
-Line ______ should be: ______ Why? ______________________________________________
+> Sunday evening. The street lights flicker on and the church clock strikes seven. Isla remembers she must be in when the lights come on, and that seven means bedtime. She is sure she will be called in soon. "Time to go in!"
 
-Forward check: ______________________________________________
+Hidden card: 2 the street lights coming on · 3 she must be in when the lights come on · 4 she will be called in soon
 
-**7.** Write **fits**, **?** or **does not fit** for each moment, with the reason. *(6 points)*
+X: 2 the clock striking seven · 3 seven means bedtime · 4 she will be called in soon
 
-(a) At the Elm Road street party, the music, the flapping bunting and a dozen whistles all started at once. Isla could not tell what she was hearing or seeing first.
+Z: 2 the street lights coming on · 3 the van comes on Saturdays · 4 she will be called in soon
 
-______________________________________________________________
-
-(b) On Sunday Isla heard the van's tune again. She was sure it would stop by her gate. "Van again — more coins!"
-
-______________________________________________________________
-
-(c) Isla lay in the garden hammock looking at the leaves. She was not expecting anything at all.
-
-______________________________________________________________
-
-**8.** Nell built this card, then hid lines 2–4. Two partners decomposed line 5 from the story. For each, write **same**, **different but passes** or **fails**, and explain. *(6 points)*
-
-> On Sunday evening the street lights on Elm Road flickered on, and Isla heard the church clock strike seven. She remembered that she must be indoors when the street lights come on, and that seven o'clock on the church clock means bedtime soon. She was sure she would be called in any minute. "Time to go in!"
-
-Nell's hidden card: 2 the street lights flickering on · 3 she must be indoors when the street lights come on · 4 she will be called in any minute.
-
-| Line | Partner X | Partner Z |
-|---|---|---|
-| 2 Noticed | the church clock striking seven | the street lights coming on |
-| 3 Remembered | seven o'clock on the church clock means bedtime soon | the ice-cream van comes on Saturdays |
-| 4 Expected | she will be called in any minute | she will be called in any minute |
-
-X: ____________________ because ______________________________________________
-
-Z: ____________________ because ______________________________________________
+X: ______ because ______________________________ Z: ______ because ______________________________

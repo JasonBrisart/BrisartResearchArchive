@@ -27,7 +27,7 @@ All sixteen cards were written before the outcome was known. Runs counted with Î
 
 | Card | Character | `Sim(t)` | E(t) while active | Run | Outcome record | Accuracy |
 |---|---|---|---|---|---|---|
-| C1 | Nell Ashby | the barge Kittiwake will reach the lock before 10:00 | 9, 7, 5, 3 | 4 | arrived 10:25 | inaccurate |
+| C1 | Nell Ashby | the barge Dunlin will reach the lock before 10:00 | 9, 7, 5, 3 | 4 | arrived 10:25 | inaccurate |
 | C2 | Arlo Penn | the points at Mill Junction will be set to the left track | 3 | 1 | set left | accurate |
 | C3 | Priya Desai | the 9:00 delivery van will bring two crates, not three | 8, 7, 6, 5, 4 | 5 | two crates | accurate |
 | C4 | Otto Lind | the ferry will dock on the east side of the pontoon | 10, 8, 6, 4 | 4 | docked west | inaccurate |

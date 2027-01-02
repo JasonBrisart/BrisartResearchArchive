@@ -33,8 +33,8 @@ Teacher background. SST proposes that a person forms "a forward-facing simulatio
 
 Write two lines on the board:
 
-> Wednesday, 3:30 pm, Kettle Square Library: Tobias sat in the big reading chair and read *Pond Tales* aloud.
-> Saturday, 9:30 am, Saturday Market: Tobias sold a green stone at the Painted Stones table.
+> Wednesday, 3:30 pm, at the library: Tobias sat in the big chair. He read *Pond Tales* aloud.
+> Saturday, 9:30 am, at the market: Tobias sold a green stone at his stone table.
 
 Ask: "Is Tobias a reader or a seller?"
 
@@ -54,7 +54,7 @@ Script: "A **setting** is where and when something happens. A **role** is the jo
 Read page 1 of the printout aloud (lines 1–3, Wednesday Story Hour).
 
 1. Find the setting: the page heading — Wednesday Story Hour, 3:30–4:00 pm, Kettle Square Library.
-2. Find the character on the page: Tobias, line 2: "Tobias sat in the big reading chair and read the first page of *Pond Tales* aloud."
+2. Find the character on the page: Tobias, line 2: "Tobias sat in the big chair. He read the first page of *Pond Tales* aloud."
 3. Name the part he has there: he reads the book to the others → the reader.
 4. Write the role sentence: **"In Wednesday Story Hour, Tobias is the reader (line 2)."**
 5. Check the other characters: is Juniper on page 1? No line names her → **not in this setting**. Dot? No line → **not in this setting**.
@@ -109,7 +109,7 @@ Sample role sentences: "In the Sunday Kestrels practice, Juniper is the goalkeep
 ## Exit and Close (3 minutes)
 
 **Exit ticket**:
-1. New line: "Thursday, 4:45 pm, Kettle Square Hall: Tobias put the six drums back in the cupboard." Write a role sentence for Tobias.
+1. New line: "Thursday, 4:45 pm, drum class: Tobias put the six drums back in the cupboard." Write a role sentence for Tobias.
 2. A friend wrote: "Juniper is the goalkeeper." What part of a role sentence is missing?
 
 **Answers**: 1 "In Thursday Drum Class, Tobias is the drum set-up helper." (Accept "drum helper"; the setting must be named.) 2 The setting (e.g. "In the Sunday Kestrels practice").

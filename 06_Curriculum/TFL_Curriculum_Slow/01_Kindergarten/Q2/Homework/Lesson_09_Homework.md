@@ -1,79 +1,15 @@
-# Lesson 9 Homework — Remembering Comes Back
+# Lesson 9 Home Play — The Closed Book
 
-**Kindergarten** · Noticing and Remembering · **Quarter 2**
-**Follows:** Lesson 9 — Remembering Comes Back · **Points:** 5 · **Optional:** yes
+**Kindergarten** · Noticing and Remembering · **Quarter 2** · **5 minutes**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Optional. Not scored. Nothing to return.
 
-Name: ______________________   Date set: ________   Due: ________
+**For a grown-up at home.** You need any picture book and one soft toy.
 
----
+1. Sit the toy beside you and look at one page of the book together, as if the toy is looking too.
+2. Close the book. Make the toy say one thing from the page, for example: "There was a red boat!"
+3. Ask the child: "Is the red boat here now, or did it come back from before?" A child who shows a thumb pointing back over the shoulder, or says "from before", has it: the boat is not here, so the toy remembered it.
+4. Make the toy touch the cover and say what it can see now, for example: "This book is blue!" Ask the same question. (Here now: the toy noticed it.)
+5. If the child wants a turn, let the child make the toy say one thing from the page and one thing it can see now.
 
-## 1. Recall *(1 point)*
-
-Write the sentence Lesson 9 ended on, from memory:
-
-> "Remembering is what comes back from before, by itself."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Four unfinished phrases, then one remembered thing from this morning each.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** children distinguish a notice answer from a remember answer
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 10 is **Two Different Jobs**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+There is nothing to write down and nothing to send back to school.

@@ -10,7 +10,7 @@
 | **Before** | [Lesson 29 — Round Again Until It Changes](Lesson_29_Round_Again_Until_It_Changes.md) |
 | **After** | [Lesson 31 — Practice Final](Lesson_31_Practice_Final.md) |
 | **Student material** | [Printout](Printouts/Lesson_30_Printout.md) · [Homework](Homework/Lesson_30_Homework.md) |
-| **Materials** | Bumble and Dot puppets (Pip may sit with the children); a party hat for Bumble; the table circle mat; the six "Bumble's Birthday Cake" cards and two extra next-guess cards from the Lesson 30 printout; the Adult notes box |
+| **Materials** | Bumble and Dot puppets (Pip may sit with the children); a party hat for Bumble; the table circle mat; the six "Bumble's Birthday Cake" cards, two extra next-guess cards and the three exit cards (X, Y, Z) from the Lesson 30 printout; the Adult notes box |
 | **Timing** | Gather 2 · Show 3 · Play 6 · Talk 2 · Goodbye 2 = 15 minutes |
 
 ## The idea
@@ -82,15 +82,15 @@ Note in the Adult notes box whether the child said the guess before the find-out
 
 ## Goodbye (2 minutes)
 
-**Exit ticket** (each child, pointing at the mat):
-1. "Which card shows Bumble's surprise?"
+**Exit ticket** (each child, pointing at the mat; a new one-lap story on the printout's three exit cards): the adult lays card X on the star ("Pip guessed Bumble would bring cherries"), card Y on the door ("Bumble brought a pineapple") and card Z on the arrow ("Pip guessed a pineapple next time"), and tells it once to Dot.
+1. "Which card shows Pip's surprise?"
 2. "Tell Dot the surprise with our frame."
 
 **Answers**
-1. Card 2, the carrot cake.
-2. Any telling that names both the guess and what happened, e.g. "Bumble thought honey cake, but it was carrot cake."
+1. Card Y, the pineapple.
+2. Any telling that names both the guess and what happened, e.g. "Pip thought cherries, but it was a pineapple."
 
-Closing sentence: "To tell the whole circle, say the guess, what was found out, and the next guess." Next comes the Quarter 4 test, one child at a time in two short sittings in the play-time blocks of the next four days, and each child shows the Ziggy project one-to-one in those days; after that comes our Practice Final.
+Closing sentence: "To tell the whole circle, say the guess, what was found out, and the next guess." Next comes the Quarter 4 test window: over the play-time blocks of the next eleven days each child shows the Ziggy project one-to-one (days 1–3) and then has two short test sittings on different days, one child at a time; after that comes our Practice Final.
 
 ## Support and extension
 

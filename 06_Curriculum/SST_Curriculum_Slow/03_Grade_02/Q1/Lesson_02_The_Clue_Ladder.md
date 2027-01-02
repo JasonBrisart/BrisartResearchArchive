@@ -26,7 +26,7 @@ The lesson compares three records of one story and asks each record the three qu
 
 **Classroom convention, not from the manuscript (C1 Keep-it rule):** *We never rub out a guess. Each new guess goes below the clue that came just before it.* It grows out of Grade 1's keep-both rule.
 
-Teacher background. SST describes each new version as built on the last: "This is not a copy of the prior model but a recursive update, incorporating both past experiences and new contextual inputs." (SST 3.1). The ladder is the plain record of that idea: each guess sits under the guess before it and the new clue that came in between. Children are not told about SST.
+Teacher background. SST describes each new version as built on the last: "This is not a copy of the prior model but a recursive update, incorporating both past experiences and new contextual inputs." (SST 3.1). The ladder is the plain record of that idea: each guess sits under the guess before it and the new clue that came in between.
 
 **The misunderstanding this lesson prevents (M1):** *When you change your guess, the first one should be rubbed out* — and its Grade 2 cousin, *the guesses are enough; the clues don't need to be on the record.*
 

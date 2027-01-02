@@ -10,7 +10,7 @@ Answer every item in the space given; every number in a case is a classroom conv
 | Rule | Model card |
 |---|---|
 | R1 | F(t) = 0.6·Input(t) + 0.1·Minfo(t) + 0.3·Sim(t) |
-| R2 | A simulation is carried into the next cycle only while E(t) is above 6 |
+| R2 | Sim(t) persists into the next cycle if E(t) is greater than 6, and is released otherwise |
 | R3 | Every run lasts exactly five cycles |
 | R4 | Every code is set by two coders working separately, and the two codes are averaged |
 

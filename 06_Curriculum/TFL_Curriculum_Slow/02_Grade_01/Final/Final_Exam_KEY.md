@@ -8,208 +8,213 @@ Teacher only.
 
 | Item | Lesson(s) | Manuscript section(s) or classroom convention | What it assesses |
 |---|---|---|---|
-| 1 | 1, 2, 7 | Core 2.1 (teacher background); expectation boundary rule (classroom convention) | Sorting five statements into notice, remember, expect and wish by what each says |
-| 2 | 17, 3, 4, 24 | Core 2.1 (Retrieved memory content; second table, Predictive simulation row); Core 3.4 (Contradiction handling row); surprise grid, break test and surprise frame (classroom conventions) | Predicting, from two different sources, which result would surprise which character; telling the surprised character's surprise |
-| 3 | 12, 13, 16 | Core 2.1, 2.2 (teacher background); take-away test and source rule (classroom conventions) | Turning away the card from after, finding the card that is not a source, and tracing back to Remember and Notice, all on one expectation |
+| 1 | 1, 2, 7 | Core 2.1 (teacher background); expectation boundary rule (classroom convention) | Sorting four statements into notice, remember, expect and wish by what each says |
+| 2 | 17, 3, 4 | Core 2.1 (Retrieved memory content; second table, Predictive simulation row); Core 3.4 (Contradiction handling row); surprise grid, break test and surprise frame (classroom conventions) | Predicting, from two different sources, which result would surprise which character; naming the expectation a surprise shows |
+| 3 | 12, 13, 16 | Core 2.1, 2.2 (teacher background); take-away test and source rule (classroom conventions) | Turning away the card from after, finding the card that is not a source, and tracing back to Notice and Remember, all on one expectation |
 | 4 | 18, 20, 21 | Core 2.3; Core 4.1 (Persistence); Core 2.1 (second table, Predictive simulation row); because check and sticks/fades rule (classroom conventions) | Answering three separate questions about each of two expectations |
-| 5 | 22 | Core 3.2, 4.3 (teacher background); reminder (classroom definition) | Matching three things noticed now to two quiet expectations by likeness, and naming the reminder |
-| 6 | 26, 27, 28 | Core 2.2; Core 3.4 (Temporal cycle and Simulation coding rows); round and join rule (classroom convention) | Judging each join in a three-round chain (one broken by an older true card, one held in different words), mending it, and building the expectation the mended chain supports |
-| 7 | 23 | Core 3.3, 5.2 (teacher background); rule for a change that shows (classroom convention) | Choosing the one-thing change and rejecting the two-thing change |
-| 8 | 28, 27 | Core 2.2; Core 3.4 (Simulation coding row) | Explaining why a true card still breaks a join, why different words do not, and where the last find-out goes next |
-| 9 | 29, 24, 3, 18 | Core 2.1 (second table, Predictive simulation row); Core 2.2 | Answering a listener: the source of an expectation, the break test on a calm character, and wrong but well traced |
-| 10 | 21, 18 | Core 2.3; Core 4.1 | Repairing 'it stuck, so it was right' and 'it came true, so the because was good' |
+| 5 | 22 | Core 3.2, 4.3 (teacher background); reminder (classroom definition) | Matching three things noticed now to two quiet expectations by likeness, and finding the reminder for a named expectation when the story does not say which thing did it |
+| 6 | 26, 27, 28, 16 | Core 2.2; Core 3.4 (Temporal cycle and Simulation coding rows); join rule and source rule (classroom conventions) | Judging both joins of a three-round chain, where one holds in different words and the other is broken by a card from after; repairing it with a card made from the right find-out |
+| 7 | 23 | Core 3.3, 5.2 (teacher background); rule for a change that shows (classroom convention) | Choosing the one-thing change, naming the two-thing change, and saying what the surprise would show |
+| 8 | 19, 16, 18 | Core 2.1 (second table, Predictive simulation row); Core 3.4 (Contradiction handling row) | Turning away the card from after, reading which card each character uses from what they do, and judging both becauses |
+| 9 | 28, 16, 27 | Core 2.2; Core 3.4 (Simulation coding row) | Explaining why a true card from after breaks a join, why different words do not, and where the last find-out goes next |
+| 10 | 3, 17, 18, 29 | Core 2.1 (second table, Predictive simulation row); Core 3.4 (Contradiction handling row) | Answering a listener: the break test and source for the calm character, and wrong but well traced |
 
 ## Marking rules
 
-- **Administration.** Items 1–7: private sheet behind a folder screen in Lesson 32's period; every item read aloud twice; about 18 minutes of items for each child, inside the 25-minute period. Items 8–10: conference, one-to-one at the conference table during the final week, about 4 minutes per child (Lesson 32 sets the order and the slots). Every illustrative response below is one child's answer.
-- One supported reattempt per item, at the conference table: the adult rereads the item once and may ask one question that points back to the lesson, without giving the answer. Record both scores; the higher stands. The prompts used in the illustrative responses are the kind of question allowed.
-- Answer modes are equal. Ticks, circles, lines, drawings, a written word and (at the conference table) spoken words scribed exactly all earn the same marks. Spelling and drawing quality earn nothing and lose nothing.
+- **Administration.** Items 1–8: private sheet behind a folder screen in Lesson 32's 25-minute period; every item read aloud twice; about 2 minutes per item, reading included (16 minutes of items, a 1-minute stretch after item 5, 2 minutes' setting up, 2 minutes' collecting, 4 minutes spare). Read-aloud words for items 1–8, counted by script: 458 (about 920 spoken, read twice); children read nothing themselves and write at most a letter or a word per answer (one card in item 6). Items 9–10: conference, one-to-one with one adult, about 7 minutes per child (two items of about 2½ minutes including any reattempt, about 1 minute for one paper-item reattempt, and 1 minute to change over); 25 × 7 = 175 adult minutes over the five work-time blocks of the final week, five children a day, about 35 minutes a day (Lesson 32 sets the order). Conference words read aloud: 100, read twice. Every illustrative response below is one child's answer.
+- One supported reattempt per item: the adult rereads the item once and may ask one question that points back to the lesson, without giving the answer. Record both scores; the higher stands. A conference item's reattempt is given in the same turn; one paper item the child missed may be reattempted during the child's conference turn (about 1 minute, inside the turn's time). The prompts used in the illustrative responses are the kind of question allowed.
+- Answer modes are equal. Ticks, circles, crosses, lines, drawings, a written letter and (at the conference table) spoken words scribed exactly all earn the same marks. Spelling and drawing quality earn nothing and lose nothing.
 - Partial credit is given element by element, exactly as the tables say. An element is shown or not shown.
-- Error carried forward: in item 6, a child who marks the wrong join as broken can still earn the mending and Expect elements if the card they write mends the join they marked (by putting that join's find-out into the next Remember box) and the Expect connects to it; in item 8 the child's explanation is marked against the join they marked in item 6 if it applies the join rule correctly to that join.
-- Every rule is applied exactly as taught and as printed on the paper: the boundary rule (Lessons 1, 7), the break test (Lesson 3), the source rule and because check (Lessons 9, 15, 16, 18), the take-away test (Lesson 13), the sticks/fades rule (Lesson 20; never decided by coming true), the reminder (Lesson 22), the change that shows (Lesson 23), and the join rule (Lessons 26–28).
+- **Remember-card rule (the same in every Grade 1 key and rubric that scores a Remember card in a chain of rounds).** A Remember card that a child writes, draws or says earns two elements: (a) what it says comes from the find-out of the round just before; (b) it is shown as something from before — in words by a before-word ("last try", "last time", "yesterday") or the past tense ("it went in"), in a drawing by a thought cloud or a back-arrow to the earlier round. A drawing and words earn the same.
+- Error carried forward: in item 6, a child who marks the wrong join as broken still earns the card elements if the card they write puts the find-out of the round before into the Remember box at the join they marked, and the cross-out is marked on its own; in item 8, a child who crosses out the wrong card still earns the ox and magpie elements if each chosen card fits what that character does; in item 9, the explanation is marked against the join rule whatever the child circled in item 6.
+- Every rule is applied exactly as taught and as printed on the paper: the boundary rule (Lessons 1, 7), the break test (Lesson 3), the source rule and because check (Lessons 9, 15, 16, 18), the take-away test (Lesson 13), the sticks/fades rule (Lesson 20; never decided by coming true), the reminder (Lesson 22), the change that shows (Lesson 23), old and new cards (Lesson 19) and the join rule (Lessons 26–28).
 - No point depends on agreeing with any idea about how minds work, or on whether a character's expectation came true. A child who argues a different answer that meets every element of the rule earns full marks; the alternatives below are examples, not a closed list.
 
 ## Item-by-item key
 
-### Item 1 (5 points)
+### Item 1 (4 points)
 
-Answer: a wish · b remember · c expect · d wish · e notice.
+Answer: a wish · b remember · c expect · d notice.
 
 | Element | Points |
 |---|---|
 | a — Wish ("I hope") | 1 |
 | b — Remember ("last camp-out") | 1 |
 | c — Expect ("will flap") | 1 |
-| d — Wish ("I want") | 1 |
-| e — Notice ("I can hear", now) | 1 |
+| d — Notice ("I hear", now) | 1 |
 
-Acceptable alternatives: the child draws the eye, cloud, arrow or heart instead of ticking. Two ticks in one row earn 0 for that row.
-Common errors: c ticked Remember because card b is about the same flapping (it is the same topic, but c says what *will* happen); a ticked Expect (a hope about later is a wish, Lesson 7, M5).
+Acceptable alternatives: the child draws the eye, cloud, arrow or heart in the row instead of ticking. Two ticks in one row earn 0 for that row.
+Common errors: c ticked Remember because card b is about the same flapping (same topic, but c says what *will* happen); a ticked Expect (a hope about later is a wish, Lesson 7, M5).
 
-### Item 2 (7 points)
+### Item 2 (5 points)
 
-Answer: campfire lit — Otis no, Mira yes; no fire and lanterns — Otis yes, Mira no. Frame: "Otis expected the campfire (to be lit at 6 o'clock). Then there was no fire / the lanterns went on."
+Answer: campfire burning — Otis no, Mira yes; no fire and lanterns — Otis yes, Mira no. Otis expected the campfire burning.
 
 | Element | Points |
 |---|---|
-| Lit / Otis: no | 1 |
-| Lit / Mira: yes | 1 |
-| No fire / Otis: yes | 1 |
-| No fire / Mira: no | 1 |
-| Frame names Otis (word, initial or ox face) | 1 |
-| First blank: the fire lit at 6 / a campfire | 1 |
-| Second blank: no fire / the lanterns / it was dark | 1 |
+| Campfire / Otis: no | 1 |
+| Campfire / Mira: yes (she heard "No fire tonight") | 1 |
+| Lanterns / Otis: yes | 1 |
+| Lanterns / Mira: no | 1 |
+| Circles the burning campfire for what Otis expected | 1 |
 
-Acceptable alternatives: first blank "fire" or a drawn fire (1); second blank "lanterns" or a drawn lantern (1). A frame for Mira ("Mira expected no fire. Then no fire.") earns 0 for the name and 0 for the first blank, because nothing in it is a surprise; the second blank still earns 1 if it says what happened.
-Common errors: "no" in all four cells ("nobody minds lanterns": the grid is about what each character expected, not what is nice); "Mira expected the fire" in the first blank (she saw the water and heard the camp leader).
+Acceptable alternatives: a tick or a cross instead of a circle on "yes" or "no", if the same mark is used all through the grid.
+Common errors: "no" in all four cells ("nobody minds lanterns": the grid asks what each character expected, not what is nice, Lesson 17); circling the lanterns for what Otis expected (that is what happened, the "Then" of the frame, Lesson 4).
 
 ### Item 3 (5 points)
 
-Answer: (i) cross out A (the hoot at 8 o'clock is what she found out, after). (ii) circle C (covering the sleeping bag changes nothing). (iii) Remember D, Notice B, back-arrows Expect → Remember → Notice.
+Answer: cross out C (the 8 o'clock hoot came later: it is what Mira found out). Circle B (covering the green sleeping bag changes nothing). Notice A; Remember D; back-arrows from Expect to Remember and from Remember to Notice.
 
 | Element | Points |
 |---|---|
-| (i) A crossed out | 1 |
-| (ii) C circled | 1 |
-| (iii) D in the Remember box | 1 |
-| (iii) B in the Notice box | 1 |
-| (iii) Back-arrows drawn from Expect to Remember and from Remember to Notice | 1 |
+| C crossed out | 1 |
+| B circled | 1 |
+| A in the Notice box | 1 |
+| D in the Remember box | 1 |
+| Back-arrows drawn from Expect to Remember and from Remember to Notice | 1 |
 
-Acceptable alternatives: arrows drawn as one long line through the boxes from right to left (1). A child who also puts A in a box loses the box element where A was written.
-Common errors: crossing out C and circling A (the two tests swapped: A is true and in the story but came after; C is true but changes nothing); B in Remember ("it got dark before") — it is happening now, under the trees.
+Acceptable alternatives: one long arrow drawn from right to left through the boxes (1). A child who also writes C in a box loses the box element where C was written.
+Common errors: crossing out B and circling C (the two tests swapped: C is true and in the story but came after; B is true but changes nothing); A in Remember ("it got dark before") — it is happening now, under the trees.
 
 ### Item 4 (6 points)
 
-Answer: Otis — no · good · sticks. Mira — yes · not good · sticks.
+Answer: Otis — no · good · sticks. Mira — yes · not good · fades.
 
 | Element | Points |
 |---|---|
 | Otis: came true — no | 1 |
-| Otis: because — good (he noticed the clear sky all afternoon; in the story; before; connects) | 1 |
-| Otis: sticks (keeps looking out; asks Mira in the morning) | 1 |
+| Otis: because — good (he noticed the clear sky all afternoon; the story gives it; it came before; it connects) | 1 |
+| Otis: sticks (keeps peeking out) | 1 |
 | Mira: came true — yes | 1 |
-| Mira: because — not good ("my feathers are black and white" is not something she noticed or remembered, and does not connect to milk) | 1 |
-| Mira: sticks (keeps asking; keeps looking at the camp kitchen) | 1 |
+| Mira: because — not good ("my feathers are black and white" is not something she noticed or remembered about milk, and does not connect) | 1 |
+| Mira: fades (never thinks of it again) | 1 |
 
-Each cell is marked on its own. Common errors: Otis "not good" because there were no stars (M3); Mira "good" because the milk came (coming true does not mend a because); Otis "fades, because he was wrong" (M6).
+Each cell is marked on its own.
+Common errors: Otis "not good" because there were no stars (M3); Mira "good" because the milk came (coming true does not mend a because); Otis "fades, because he was wrong" or Mira "sticks, because it came true" (M6).
 
 ### Item 5 (4 points)
 
-Answer: A (toy fire engine) → fire-engine visit; B (toy rocket) → space museum trip; C (ladybird) → neither. The reminder in the story: B.
+Answer: A (toy rocket) → space-museum trip; B (ladybird) → neither; C (toy fire engine) → fire-engine visit. The reminder that brought the space-museum trip back: A.
 
 | Element | Points |
 |---|---|
-| A → fire-engine visit | 1 |
-| B → space museum trip | 1 |
-| C → neither | 1 |
-| Circles B | 1 |
+| A → space-museum trip | 1 |
+| B → neither | 1 |
+| C → fire-engine visit | 1 |
+| Circles A | 1 |
 
-Acceptable alternatives: the child writes the letters beside the expectations instead of drawing lines. Common errors: C → space museum ("ladybirds can fly"): matching by a made-up link, not by likeness; circling A because it is first or because a fire engine is exciting.
+Acceptable alternatives: the child writes the letters beside the expectations instead of drawing lines.
+Common errors: B → space-museum trip ("ladybirds fly"): a made-up link, not likeness; circling C because a fire engine is exciting (it is like the other expectation, which the story does not bring back).
 
-### Item 6 (6 points)
+### Item 6 (5 points)
 
-Answer: join from try 1 to try 2 — broken (try 2's Remember card is try 1's old card, not try 1's find-out, "the peg bends"); join from try 2 to try 3 — holds (the same find-out in different words). Mending card: "Last try, pushing it in by hand, the peg bent." Try 2 Expect, for example: "With the mallet, the peg will go in" or "The peg might bend again unless he taps it with the mallet."
+Answer: join from try 1 to try 2 — holds ("last try, it bent" is try 1's find-out, "the peg bends", in other words); join from try 2 to try 3 — broken (try 3's Remember card is try 3's own find-out, which Otis only found out after he expected). Cross out try 3's Remember card. The card that should be there: "Last try, with the mallet, it went in."
 
 | Element | Points |
 |---|---|
-| Try 1 → try 2: broken | 1 |
-| Try 2 → try 3: holds | 1 |
-| Mending card comes from try 1's find-out (the peg bent) | 1 |
-| Mending card is said as something from before ("last try", "it bent", a drawn bent peg in a thought cloud) | 1 |
-| Try 2 Expect says what will happen next (not a wish, not a noticing) | 1 |
-| Try 2 Expect connects to the bent peg, the mallet, or both | 1 |
+| Try 1 → try 2: holds | 1 |
+| Try 2 → try 3: broken | 1 |
+| Crosses out try 3's Remember card ("this try, the old peg snaps") | 1 |
+| The new card comes from try 2's find-out (with the mallet, the peg went in) | 1 |
+| The new card is shown as something from before (Remember-card rule) | 1 |
 
-Acceptable alternatives: mending card "The peg bent" (2); a drawing of a bent peg with "last time" (2). Expect "It will go in this time" (2, since it connects through the mallet he has just fetched); "It will bend" (2, it connects to the bent peg). Not accepted for the Expect: "I want it to go in" (a wish, 0 for both Expect elements); "the ground is hard" (a noticing, 0 for both).
-Common errors: marking the try 2 → try 3 join broken because the words differ (Lesson 28 non-example); mending with another old memory ("pegs are made of metal"), which earns 0 for the first mending element.
+Acceptable alternatives: a drawing of the mallet and a peg in the ground, inside a thought cloud (both card elements); "the mallet got it in" (both: past tense); "mallet" alone (the first card element only); an arrow from try 2's Find out box to the card instead of words (the first card element only).
+Common errors: marking try 1 → try 2 broken because the words differ (Lesson 28 non-example); marking try 2 → try 3 holds because the card is true (a true card from after still breaks the join); writing "the peg snaps" as the new card (that is the card from after again: 0 for both card elements).
 
 ### Item 7 (4 points)
 
-Answer: (i) D. (ii) cross on A (two things change: the batteries and the hook). (iii) "…she expected the torch to light up (when she pressed the button)."
+Answer: circle D. Cross A (two things change: the batteries and the hook). Circle the torch lighting up.
 
 | Element | Points |
 |---|---|
-| (i) Circles D | 2 |
-| (ii) Cross on A | 1 |
-| (iii) The torch lights up / comes on | 1 |
+| Circles D | 2 |
+| Crosses A | 1 |
+| Circles the torch lighting up | 1 |
 
-Acceptable alternatives: (iii) "light" or a drawn torch with a beam (1). If the child circles A in (i), (iii) can still earn its point. Common errors: circling A "because it is the biggest change" (Lesson 23, the bigger surprise tells us less); circling B (nothing changes, so nothing shows).
+Acceptable alternatives: if the child circles A, the last element can still be earned.
+Common errors: circling A "because it is the biggest change" (Lesson 23: the bigger change tells us less); circling B (nothing changes, so nothing shows); circling C for the picture (a new hook changes nothing about the light).
 
-### Item 8 (5 points) — conference
+### Item 8 (5 points)
 
-Answer: (i) It is true, but it is not what Otis found out on try 1. Try 1 found out that the peg bent; that is what should be in try 2's Remember box. The card is try 1's old Remember card copied down. (ii) Not broken: "tapping with the mallet got the peg in" says the same find-out as "with the mallet, the peg goes in", in other words. (iii) Try 3's find-out: the peg goes in (with the mallet).
-
-| Element | Points |
-|---|---|
-| (i) Says the card is not try 1's find-out | 1 |
-| (i) Names try 1's find-out (the peg bent) or says it is the old card copied from try 1 | 1 |
-| (ii) Not broken | 1 |
-| (ii) Same find-out, different words | 1 |
-| (iii) The peg went in with the mallet (try 3's find-out) | 1 |
-
-Acceptable alternatives: (i) "It should say the peg bent" (both elements); (ii) "It's the same thing, just said differently" (both). (iii) "Use the mallet, it went in" (1).
-Common errors: (i) "It's broken because it's not true" (0 for the first element: the card is true); (ii) "Broken, the words are different" (0 for both).
-
-### Item 9 (4 points) — conference
-
-Answer: (i) Otis remembers the campfire has been lit at 6 o'clock at every camp-out. (ii) No: Mira expected no fire. If the fire had been lit (the opposite), she would have been surprised; her expectation came from seeing the water and hearing "No fire tonight". (iii) No: his because was good — he remembered every camp-out; he did not see the water. Wrong, but well traced.
+Answer: cross out B (today's pancakes are what they found out, after they expected). Ox under A (Otis runs to the pancake pan: he is using yesterday's pancakes). Magpie under C (Mira takes a porridge bowl: she is using every camp-out's porridge). Otis's because good; Mira's because good (both remembered, in the story, from before, connected).
 
 | Element | Points |
 |---|---|
-| (i) Every camp-out the fire is lit at 6 / he remembers it | 1 |
-| (ii) No — Mira did expect something (no fire, lanterns) | 1 |
-| (ii) Break test (if the fire had been lit she would have been surprised) or names her source (she saw the water / heard the camp leader) | 1 |
-| (iii) Not bad: he remembered something real from before; he had not seen the water | 1 |
+| B crossed out | 1 |
+| Ox under A | 1 |
+| Magpie under C | 1 |
+| Otis's because: good | 1 |
+| Mira's because: good | 1 |
 
-Acceptable alternatives: (i) "Because it always is" (1). (iii) "His because was fine, he just didn't know" (1).
-Common errors: (i) "Because the fire wasn't there" (the find-out, 0); (ii) "Yes, she was just calm" (0 for both, M1); (iii) "Yes, because he was wrong" (0, M3).
+Common errors: magpie under A or "not good" for Mira ("she should have remembered yesterday": M3 — the older card is still a good because, Lesson 19); keeping B ("it's true"): true, but it came after.
 
-### Item 10 (4 points) — conference
+### Item 9 (6 points) — conference
 
-Answer: (i) Not right: Otis's expectation stuck and there were no stars; sticking does not tell us whether it came true. (ii) Not right: the milk came, but "my feathers are black and white" is not something Mira noticed or remembered and does not connect to milk; coming true does not make a because good.
+Answer: (i) Not right. The old peg snapping is what Otis found out on try 3; it happened after he expected, so he could not remember it yet. Try 3's Remember box needs try 2's find-out. (ii) Not broken: "last try, it bent" says try 1's find-out, "the peg bends", in other words. (iii) Try 3's find-out: the old peg snapped.
 
 | Element | Points |
 |---|---|
 | (i) Not right | 1 |
-| (i) Reason: it stuck but did not come true / sticking is about coming back, not being right | 1 |
-| (ii) Not right | 1 |
-| (ii) Reason: her because fails the check (not noticed or remembered / does not connect) or coming true does not make a because good | 1 |
+| (i) The card is try 3's own find-out / it came after Otis expected | 1 |
+| (i) Try 3's Remember card has to come from try 2's find-out / from the try before | 1 |
+| (ii) Not broken / it holds | 1 |
+| (ii) Same find-out in different words | 1 |
+| (iii) The old peg snapped (try 3's find-out) | 1 |
 
-Common errors: (i) "Right, because he kept looking" (0 for both); (ii) "Right, she got her milk" (0 for both).
+Acceptable alternatives: (i) "He can't remember it, it hasn't happened yet" (second element; the third too if the child says what should be there). (ii) "It's the same thing, bent and bends" (both (ii) elements). (iii) "The peg snapping" (1).
+Common errors: (i) "Right, the peg did snap" (0 for all of (i): true is not enough); (ii) "Broken, the words are different" (0 for both); (iii) "the peg bent" (try 1's find-out, two rounds back: 0).
+
+### Item 10 (6 points) — conference
+
+Answer: (i) Not right. If the fire had been lit (the opposite), Mira would have been surprised, so she did expect something: no fire, lanterns. She expected it because she heard the leader say "No fire tonight." (ii) Not right. Otis noticed the clear sky all afternoon; that is something he noticed, the story gives it, it came before and it connects, so it is a good because. Being wrong is a separate question: wrong, but well traced.
+
+| Element | Points |
+|---|---|
+| (i) Not right | 1 |
+| (i) Break test: if the fire had been lit, Mira would have been surprised / she expected no fire | 1 |
+| (i) Her source: she heard the leader say "No fire tonight" | 1 |
+| (ii) Not right | 1 |
+| (ii) His because passes the check: he noticed the clear sky (before, and it connects) | 1 |
+| (ii) Being wrong does not make a because bad / wrong but well traced | 1 |
+
+Acceptable alternatives: (i) "She knew there'd be no fire, she heard it" (second element only if the child also says she would be surprised by a fire; third element yes). (ii) "The sky was clear, so he was right to think it. The clouds came after" (second and third elements).
+Common errors: (i) "Right, she was just calm" (0 for all of (i), M1); (ii) "Right, he got it wrong" (0 for all of (ii), M3).
 
 ## Illustrative responses
 
 *Illustrative, not real student work.*
 
-**Item 2 (7 points)**
+**Item 9 (6 points)**
 
-- **Strong.** Grid: lit — Otis no, Mira yes; no fire — Otis yes, Mira no. Frame: "Otis expected fire. Then lanterns." 1 · 1 · 1 · 1 · name 1 · fire 1 · lanterns 1 = **7/7**.
-- **Partial.** Grid: lit — Otis no, Mira no; no fire — Otis yes, Mira no. Frame: draws an ox, then a fire, then a lantern. 1 · Mira in the lit row 0 · 1 · 1 · ox face 1 · fire 1 · lantern 1 = **6/7**.
-- **Misconception.** Grid: every cell "no". Frame: "Mira expected no fire. Then no fire." Lit/Otis "no" 1 · lit/Mira 0 · no fire/Otis 0 · no fire/Mira "no" 1 · Mira 0 · nothing surprising in the first blank 0 · "no fire" says what happened 1 = **3/7**. The child fills the grid by what seems nice rather than by each character's source.
-- **Revised after feedback.** At the conference table the adult rereads the story and asks, "Who saw the water?" The child: "Mira saw it. So Otis didn't know. If it's lit, Mira goes 'oh!' and Otis doesn't. No fire, Otis is surprised. Otis expected the fire. Then no fire." The adult records the reattempt: 1 · 1 · 1 · 1 · 1 · 1 · 1 = **7/7**; the higher score stands.
+- **Strong.** "(i) No. The peg snapped on try 3 — he didn't know that before. It should say what happened on try 2. (ii) It's not broken, bent and bends is the same thing. (iii) The peg snapped." Not right 1 · own find-out, not known before 1 · from try 2 1 · not broken 1 · same thing, other words 1 · peg snapped 1 = **6/6**.
+- **Partial.** "(i) No, it's the wrong card. (ii) It's fine. (iii) The peg snapped." Not right 1 · no reason given 0 · 0 · not broken 1 · no reason 0 · 1 = **3/6**.
+- **Misconception.** "(i) Yes, it's true, the old peg did snap. (ii) Broken, the words are different. (iii) The tent." 0 · 0 · 0 · 0 · 0 · 0 = **0/6**. The child accepts any true card as a join and judges joins by their words.
+- **Revised after feedback.** The adult rereads (i) and asks, "When did Otis find out the old peg snaps — before try 3 or during it?" The child: "During! So he can't remember it. It has to be try 2's — with the hammer it went in. The top one is fine, bent is the same as bends. And next time he'll remember it snapped." 1 · 1 · 1 · 1 · 1 · 1 = **6/6**; the higher score stands.
 
-**Item 6 (6 points)**
+**Item 10 (6 points)**
 
-- **Strong.** Try 1 → 2 broken; try 2 → 3 holds. Mending card: "last time the peg bent". Expect: "it will go in with the hammer". 1 · 1 · 1 · 1 · 1 · connects through the mallet 1 = **6/6**.
-- **Partial.** Try 1 → 2 broken; try 2 → 3 broken. Mending card: draws a bent peg (no "before" sign). Expect: "it will bend". 1 · 0 · from try 1's find-out 1 · not shown as from before 0 · 1 · connects to the bent peg 1 = **4/6**.
-- **Misconception.** Try 1 → 2 holds; try 2 → 3 broken. Mending card (for the join they marked): "pegs are made of metal". Expect: "I want it to go in". 0 · 0 · not a find-out 0 · not from the chain 0 · a wish 0 · 0 = **0/6**. The child treats any true card as joining and judges joins by the words.
-- **Revised after feedback.** At the conference table the adult asks, "Put your finger on try 1's Find out. What did Otis find out?" The child: "The peg bent! So try 2 should say last try it bent. That one's broken. The bottom one is the same thing, so it holds. Then he gets the mallet, so it will go in." 1 · 1 · 1 · 1 · 1 · 1 = **6/6**; the higher score stands.
+- **Strong.** "(i) No. If there was a fire, Mira would go 'oh!'. She heard the leader say no fire. (ii) No, he saw the clear sky, that's a good reason. He was just wrong." 1 · 1 · 1 · 1 · 1 · 1 = **6/6**.
+- **Partial.** "(i) No, she heard the leader. (ii) No, it was a good because." Not right 1 · no break test 0 · heard the leader 1 · not right 1 · no reason named 0 · 0 = **3/6**.
+- **Misconception.** "(i) Yes, she didn't do anything, so she didn't think anything. (ii) Yes, there weren't any stars." 0 · 0 · 0 · 0 · 0 · 0 = **0/6**. The child reads calm as no expectation (M1) and wrong as a bad because (M3).
+- **Revised after feedback.** The adult rereads (i) and asks, "If the fire had been lit, would Mira be surprised?" The child: "Yes! So she did think no fire. 'Cause the leader said. And Otis saw the sky was clear, so that's a good because, even if clouds came." 1 · 1 · 1 · (ii) not right, said as "that's a good because" 1 · clear sky 1 · "even if clouds came" 1 = **6/6**; the higher score stands.
 
-**Item 8 (5 points)**
+**Item 6 (5 points)**
 
-- **Strong.** "(i) It's true but it isn't what he found out. He found out the peg bent. (ii) Not broken, it's the same thing in other words. (iii) The peg went in with the mallet." 1 · 1 · 1 · 1 · 1 = **5/5**.
-- **Partial.** "(i) Because it's from home, not from camp. (ii) It's fine. (iii) Don't know." "From home" does not say it is not the find-out 0 · names neither the find-out nor the copied card 0 · not broken 1 · no reason 0 · 0 = **1/5**.
-- **Misconception.** "(i) It's broken because it's not true, pegs don't go in the lawn. (ii) Broken, the words are different. (iii) The lawn." 0 · 0 · 0 · 0 · 0 = **0/5**. The child judges a join by whether a card is true and by its wording.
-- **Revised after feedback.** The adult rereads (i) and asks, "Walk the wool from try 1's Find out. Where does it land?" The child: "On the lawn card. But try 1 found out the peg bent — so that's what should be there. The other one is the same thing in different words, so it holds. Next time he'll remember the peg went in with the mallet." 1 · 1 · 1 · 1 · 1 = **5/5**; the higher score stands.
+- **Strong.** Try 1 → 2 holds; try 2 → 3 broken; crosses out "this try, the old peg snaps"; writes "last try the mallet got it in". 1 · 1 · 1 · 1 · 1 = **5/5**.
+- **Partial.** Try 1 → 2 broken; try 2 → 3 broken; crosses out try 3's Remember card; draws the mallet and a peg in the ground, with no thought cloud. 0 · 1 · 1 · from try 2's find-out 1 · not shown as from before 0 = **3/5**. The child treats different words as a broken join.
+- **Misconception.** Try 1 → 2 holds; try 2 → 3 holds; crosses out nothing; writes "the peg snaps". 1 · 0 · 0 · the card from after again 0 · 0 = **1/5**. The child accepts the true card from after.
+- **Revised after feedback.** At the child's conference turn the adult uses the paper-item reattempt on item 6: rereads it and asks, "When did Otis find out that the old peg snaps?" The child: "On try 3! So he can't remember it on try 3. That one's broken — cross it. It should say last time the mallet got it in." The child circles try 1 → 2 holds and try 2 → 3 broken, crosses out try 3's Remember card and writes "last time mallet". 1 · 1 · 1 · 1 · 1 = **5/5**; the higher score stands.
 
 ## Use of results
 
 | Pattern | Go back to |
 |---|---|
 | Item 1 hopes and wants ticked Expect | Lesson 7; Student_Activities Reteaching M5 "Want or Will" |
-| Item 2 grid filled by what is nice or normal; frame given for the calm character | Lesson 17 (surprise grid) and Lesson 24; Reteaching M4 "Two Pictures, Two Memories" |
+| Item 2 grid filled by what is nice or normal; the lanterns circled as Otis's expectation | Lesson 17 (surprise grid), Lesson 4 (the frame's first blank); Reteaching M4 "Two Pictures, Two Memories" |
 | Item 3 the after-card kept, or the two tests swapped | Lessons 13 and 16; Reteaching M7 "Before Line" |
 | Item 4 or 10 any answer decided by coming true | Lessons 18 and 21; Reteaching M3 "Good Reason, Wrong Day" and M6 "Four Boxes" |
 | Item 5 matching by a made-up link rather than likeness | Lesson 22's alike / not alike support |
-| Item 6 or 8 any true card accepted as a join, or different words called broken | Lessons 27–28; Reteaching M8 "Pass the Pebble" |
+| Item 6 or 9 a true card from after accepted as a join, or different words called broken | Lessons 16 and 28; Reteaching M8 "Pass the Pebble" and M7 "Before Line" |
 | Item 7 the two-thing change chosen | Lesson 23's counter support |
-| Item 9 "Mira expected nothing" or "Otis's because was bad" | Lessons 3, 18 and 24; Reteaching M1 "Wobbly Stool" |
+| Item 8 the older card called not good | Lesson 19; Reteaching M3 "Good Reason, Wrong Day" |
+| Item 10 "Mira expected nothing" | Lessons 3 and 17; Reteaching M1 "Wobbly Stool" |

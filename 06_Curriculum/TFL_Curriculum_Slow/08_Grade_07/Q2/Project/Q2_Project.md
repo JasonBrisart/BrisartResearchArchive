@@ -62,7 +62,7 @@ The column "Said how sure" records what the person told the record-keeper, where
 3. **Build the four-box table** from the prospective, judged cards only. Write the card numbers and the count in each box, and list every card that stays out with its reason.
 4. **Compute both row rates** as fractions and whole percents.
 5. **Write a bounded conclusion** (60–100 words): what the table shows about this deck, one limit, and why it does not make any card's run evidence of that card's accuracy. Cite at least one Core section.
-6. **Check the columns.** One card has its rows filled in the wrong way round. Find it, say what went wrong and how you handled the card, and cite the section that tells you what E(t) is.
+6. **Check the rows.** One card has two of its rows filled in the wrong way round. Find it, say what went wrong and how you handled the card, and cite the section that tells you what E(t) is.
 
 ## What to hand in
 

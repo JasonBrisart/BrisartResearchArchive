@@ -6,7 +6,7 @@ Name: ______  Date: ______
 
 ## Opening problem
 
-The *Kettle Square Gazette* printed: "Marisol is loud." · "Marisol is quiet."
+The *Gazette* printed two lines about Marisol. One says, "Marisol is loud." The other says, "Marisol is quiet."
 
 Can both be true? ______ Why? ______________________________
 
@@ -24,14 +24,14 @@ Can both be true? ______ Why? ______________________________
 2. Mr Finch said, "Altos, sing softly when I raise my hand."
 3. At 6:20, Mr Finch raised his hand. Marisol sang softly.
 4. The choir finished at 7:00.
-5. Friday, 8:15 am, Kettle Square School gate: Marisol stood next to Mrs Oakes, the crossing guard, holding the Stop sign.
+5. Friday, 8:15 am, at the school gate: Marisol stood next to Mrs Oakes, the crossing guard. She held the Stop sign.
 6. Mrs Oakes said, "I expect my helper to hold the sign up until every child is across."
 7. Marisol held the sign up until the last duckling reached the gate at 8:44.
-8. Saturday, 9:00 am, Saturday Market: Marisol rang the market bell loudly.
+8. Saturday, 9:00 am, at the market: Marisol rang the bell loudly.
 9. At 12:00, she rang it again.
 10. Old Fennick said, "Thank you, Marisol — they heard that at the far end."
 11. Notice on the library door: "From next Wednesday, Marisol will help Mr Lark at Story Hour."
-12. On Sunday, Marisol walked past the Kestrels practice in Kettle Square Park.
+12. On Sunday, Marisol walked past the Kestrels in the park.
 
 ## Worked example and practice — the role map
 
@@ -44,25 +44,25 @@ Line __ shows Marisol is the ______ in ______. Others expect ______ (line __) / 
 | | | | | |
 | | | | | |
 
-Not a row: "Kestrels practice · Sunday · watcher · line 12 · not told." (Line 12 shows no role.)
+Not a row: "Kestrels practice · Sunday · watcher · line 12 · not told." Line 12 shows no role.
 
 ## On your own
 
 1. Fill the row for line 11 in the map above.
 2. Does line 12 get a row? ______ Why? ______________________________
-3. Repair the labels using the map (setting, time, what happened, line):
+3. Repair the labels with the map. Give the setting, the time, what happened and the line.
 
 "Marisol is loud." → ______________________________________________
 
 "Marisol is quiet." → ______________________________________________
 
-4. The two labels contradict each other. Do your two repaired sentences? Why?
+4. The two labels clash. Do your two repaired sentences clash? Why?
 
 ______________________________________________________________
 
 ## Exit ticket
 
-13. Thursday, 4:00 pm, Kettle Square Hall: Ms Quill said, "Marisol, please ring the hand bell to start drum class." Marisol rang it.
+13. Thursday, 4:00 pm, drum class: Ms Quill said, "Marisol, please ring the hand bell to start." Marisol rang it.
 
 1. Write the role map row.
 

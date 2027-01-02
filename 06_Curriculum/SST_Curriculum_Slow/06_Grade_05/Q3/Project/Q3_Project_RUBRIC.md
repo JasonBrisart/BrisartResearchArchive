@@ -1,15 +1,46 @@
-# Scoring Guide: Quarter 3 Project
+# Quarter 3 Project Rubric — Bryony's Sailing Board
 
-Teacher only. Target outcome: Describe a repeated pattern without turning it into a permanent trait.
+**Grade 5** · Patterns Across Encounters · **Quarter 3** · **25 points**
 
-| Element | Points | Full credit |
-|---|---|---|
-| Uses new material from this quarter or level | 5 | A new fictional case or hypothetical design, not a copied worked example |
-| Demonstrates the target outcome | 10 | The distinction is performed in an inspectable record |
-| Reasoning shown | 5 | Evidence and inference are explicitly connected |
-| Records made during the work | 3 | Initial response and labeled revisions retained |
-| Names what the work does not show | 2 | A specific excluded conclusion with its missing evidence |
-| Total | 25 | |
+Teacher only.
 
-## Commonest shortfall
-A theory label substitutes for evidence. Ask for the record supporting the claim. Preserve an indeterminate answer when warranted. A contrary conclusion can earn full credit. An accurate prediction receives no extra points.
+## Task summary
+
+Students work on an invented record from the Hollin Bay Sailing Club: ten Sundays on which Bryony (she, 12) writes at 8:30 how many of the club's 10 dinghies will go out, with the harbour log's count beside each, and a page of five club notes. They label every outcome and direction (Part A, Lesson 18); list the five changes with the run before each and describe one stretch with no change (Part B, Lessons 19–20); record how long each change was kept (Part C, Lesson 22); judge which club notes could explain a change, then give one change's responses-reason, other reason and a justified deciding clue (Part D, Lesson 23); and write, audit and revise a 4–6 sentence report (Part E, Lesson 24). The frames used in the lessons are faded here: the project is due after the last lesson of the quarter. The notes include two plausible other reasons (the strong-wind forecast before Sunday 6; the race notice before Sunday 10) and three that bear on neither change, so choosing a note that came before the change and could explain it is part of the task. Every rule is printed on the project sheet; all are classroom conventions. Teacher background: SST 2.4, SST 3.1 and SST Appendix A (Role Calibration), as in Lessons 17–22; SST 3.2 as a teacher note for Part D. Hollin Bay and Bryony appear nowhere else in Grade 5. Never scored: whether Bryony "should" have changed her number, or any view of sailing.
+
+| Criterion | Points | Full | Partial | Substantive error | Missing |
+|---|---|---|---|---|---|
+| Directions labelled with the edge cases (Part A) | 6 | All ten outcomes right (as expected on Sundays 4, 7, 8 and 10) and all ten direction entries right, including *stayed* after the as-expected Sundays 4, 7 and 8, *away* on Sunday 6 and *can't tell* after Sunday 10 (6). | One or two direction entries wrong, or one outcome wrong with the directions still read correctly from the numbers (4–5); three or four entries wrong (3). | Directions judged against the same Sunday's count (so Sunday 6 becomes *toward* because 6 went out that day), or *toward* or *away* written after an as-expected Sunday, or directions given a reason ("away because of the wind") inside the label column (1–2). | Part A not attempted (0). |
+| Changes and no changes described honestly (Part B) | 5 | The five changes listed — Sunday 3 (8 to 6), 4 (6 to 5), 6 (5 to 4), 7 (4 to 6), 10 (6 to 8) — with runs 2, 1, 1, 1, 1; the no-change description gives what she wrote, on which Sundays and what went out, and its *does not show* sentence names something unknown without inventing a reason (5). | Four of the five changes right, or all five with one run wrong (3–4); or the changes all right but the *does not show* sentence missing (3). | Runs counted across as-expected Sundays or from Sunday 1 every time (Sunday 10 given as 3 or more), or the no-change described with a reason the record does not give ("she wasn't checking the log") (1–2). | Part B not attempted (0). |
+| Carried forward / dropped (Part C) | 4 | All five rows right: Sunday 3's 6 kept 0, dropped Sunday 4 · Sunday 4's 5 kept 1, dropped Sunday 6 · Sunday 6's 4 kept 0, dropped Sunday 7 · Sunday 7's 6 kept 2, dropped Sunday 10 · Sunday 10's 8 record ends (4). | One or two rows wrong — most often the change Sunday itself counted as kept (2–3). | A not-as-expected result treated as a drop (Sunday 9 marked *dropped* because 9 went out, though she had written 6 again), or *kept* counted for a number never said again (1). | Part C not attempted (0). |
+| Other reasons with a deciding clue (Part D) | 5 | All five notes judged — the forecast could explain the Sunday 6 change, the race notice the Sunday 10 change, and the gate paint, the life-jacket hooks and the ice-cream van could not, with a reason — and, for the chosen change, the responses-reason with its direction, the matching note, and a deciding clue with the result that would point to each reason (5). See Reference values. | One note misjudged with the chosen change complete (4); or the notes right but the clue would come out the same either way, or the responses-reason gives no direction (3). | The other reason is not from the notes ("she was nervous"); or a note is matched to a change that came before the note (the race notice for Sunday 7); or the clue is a fact already in the record (1–2). | Part D not attempted (0). |
+| Report stays with the record (Part E) | 5 | Four to six sentences; every count and Sunday correct; at least one change described with its direction, run or weeks kept, and at least one stretch with no change; at least one thing the record does not show; no *better*, *worse*, *right* or *wrong*, no label about Bryony, no reason stated as fact (5). | One slip — one wrong count or Sunday, or no *does not show* sentence — with the rest sound (3–4). | A label about Bryony ("a careful sailor", "a good guesser"), a verdict ("she got better at it"), or a cause stated as fact ("she changed because of the wind") (1–2). | No report, or fewer than two sentences about the record (0). |
+
+## Reference values
+
+**Outcomes (Part A).** As expected: Sundays 4, 7, 8, 10 (4 of 10). Not as expected: Sundays 1, 2, 3, 5, 6, 9. No can't-tell Sundays.
+
+**Directions (Part A).** Sunday 2 **stayed** (Sunday 1's 5 was lower; 8 did not move) · 3 **toward** (4 was lower than 8; 8 to 6 is down) · 4 **toward** (5 was lower than 6; 6 to 5 is down) · 5 **stayed** (Sunday 4 was as expected; 5 again) · 6 **away** (7 was higher than 5; 5 to 4 is down) · 7 **toward** (6 was higher than 4; 4 to 6 is up) · 8 **stayed** (Sunday 7 as expected) · 9 **stayed** (Sunday 8 as expected) · 10 **toward** (9 was higher than 6; 6 to 8 is up) · after 10 **can't tell**. Totals: toward 4, away 1, stayed 4.
+
+**Changes and runs (Part B).** Sunday 3, 8 to 6, run **2** (Sundays 1, 2) · Sunday 4, 6 to 5, run **1** (Sunday 3) · Sunday 6, 5 to 4, run **1** (Sunday 5; Sunday 4 was as expected and ended the run) · Sunday 7, 4 to 6, run **1** (Sunday 6) · Sunday 10, 6 to 8, run **1** (Sunday 9; Sundays 7 and 8 were as expected).
+
+**No change (Part B).** Sunday 2: "Bryony wrote 8 again before Sunday 2, after 5 went out on Sunday 1. On Sunday 2, 4 went out." Sundays 7–9: "She wrote 6 before Sundays 7, 8 and 9. 6 went out on Sundays 7 and 8, and 9 went out on Sunday 9." *Does not show*, e.g.: why she kept the same number; what she noticed; whether she expected the Sunday 9 crowd.
+
+**Kept or dropped (Part C).** As in the Full descriptor. Only the Sunday 7 change was kept for more than one Sunday.
+
+**Which notes could explain a change (Part D, question 1).** Gate painted (Sunday 2): could not — paint has nothing to do with how many dinghies go out. Life-jacket hooks (Sunday 4): could not — hooks do not change how many dinghies go out, and on Sunday 4 her number went down. Strong-wind forecast (the Saturday before Sunday 6): could explain the Sunday 6 change — strong wind could mean fewer dinghies. Ice-cream van (Sunday 7): could not — a van has nothing to do with sailing numbers. Race notice (Sunday 9, 4:00 pm): could explain the Sunday 10 change — a race with all boats welcome could mean more dinghies. A reasoned "could" for one of the other three notes earns the note only if the note came before the change and the student says how it could move the number the way it moved.
+
+**Other reason (Part D, question 2).**
+- *Sunday 6:* responses-reason — Sunday 5's 7 was higher than 5, so toward was up; she went down to 4 (away), so the last response does not explain this move. Other reason — the strong wind forecast for Sunday 6. Deciding clue, e.g.: whether she heard the forecast before 8:30 on Sunday 6 (if she had, the forecast could be her reason; if not, it could not); or a later Sunday with a strong-wind forecast after a busy Sunday (if she writes a lower number, the forecast reason fits; if she writes a higher one, the responses fit).
+- *Sunday 10:* responses-reason — Sunday 9's 9 was higher than 6, so toward was up, and 6 to 8 is up. Other reason — the junior race notice for Sunday 10 ("All boats welcome"). Deciding clue, e.g.: a later race Sunday that follows a quiet Sunday (if she raises her number, the race reason fits; if she lowers it, the responses reason fits); or whether she saw the notice before 8:30 on Sunday 10.
+
+**Example report (5 sentences).** "Over ten Sundays, Bryony's number was as expected on 4 Sundays: 4, 7, 8 and 10. She changed her number five times — down on Sundays 3 and 4, down again on Sunday 6 even though 7 dinghies had gone out on Sunday 5, then up on Sundays 7 and 10. The 6 she wrote on Sunday 7 was kept for two Sundays, then changed to 8 after 9 went out on Sunday 9. The club notes give other possible reasons for two changes: a strong-wind forecast before Sunday 6 and a race notice before Sunday 10. The record does not show which reasons, if any, Bryony herself had."
+
+## Use of results
+
+- Part A directions judged against the same Sunday, or *toward/away* after as-expected Sundays → Lesson 18 Non-example and the cover-card support.
+- Part B runs counted across as-expected Sundays → Lesson 20 Mini-Lesson (the "back to 0" card); invented reasons in the no-change description → Lesson 19 reason check and Student_Activities Reteaching routine M6 ("No change is a result").
+- Part C drops after a not-as-expected Sunday → Lesson 22 Non-example.
+- Part D reasons from outside the notes, or clues that would come out the same → Lesson 23 Worked example and clue strip; Reteaching routine M8 ("Swap the setting").
+- Part E labels, verdicts or causes stated as fact → Lesson 24 repair checklist; Lesson 13 role-sentence frame; Reteaching routine M5 ("Add the setting").
+- Projects secure on every criterion → the Quarter 3 task in Student_Activities Extension; the project goes in the portfolio as the quarter's project (Portfolio_Guide).

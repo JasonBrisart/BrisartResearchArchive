@@ -8,13 +8,13 @@ Name: ______  Date: ______
 
 **Counting rule (classroom convention):** "Count matches out of comparable rows. Not-enough-information rows are listed but left out of the 'out of' number."
 
-Rowan counts crabs in one rock pool each morning on a seaside holiday. The night before, he writes how many he expects.
+Dario counts crabs in one rock pool each morning on a seaside holiday. The night before, he writes how many he expects.
 
 | Day | Expected | Crabs counted | Label |
 |---|---|---|---|
 | 1 | 4 | 4 | match |
 | 2 | 4 | 5 | mismatch |
-| 3 | 4 | not recorded — Rowan was at the dentist | not enough information |
+| 3 | 4 | not recorded — Dario was at the dentist | not enough information |
 | 4 | 4 | 4 | match |
 | 5 | 6 | 6 | match |
 | 6 | 6 | 2 | mismatch |
@@ -24,8 +24,8 @@ Rowan counts crabs in one rock pool each morning on a seaside holiday. The night
 
 | Sentence | Fair or unfair? |
 |---|---|
-| (a) "On the 5 days that were recorded, Rowan's expectation matched 3." | |
-| (b) "Rowan always expects too many crabs." | |
+| (a) "On the 5 days that were recorded, Dario's expectation matched 3." | |
+| (b) "Dario always expects too many crabs." | |
 | (c) "On day 7 there were no crabs." | |
 
 ## Task 2 — Your fair conclusion (2 points)

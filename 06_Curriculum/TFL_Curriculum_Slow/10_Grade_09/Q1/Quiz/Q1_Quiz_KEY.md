@@ -4,6 +4,8 @@
 
 Teacher only.
 
+**Administration.** One 15-minute period after Lesson 4, 20 points: short items at about three-quarters of a minute a point. Word counts (by script): 469 words to read — 23.4 per point, within the Grade 9 limit of 40; the model answers below total 148 words — 7.4 per point, within the limit of 10. Full marks never need more than the model answer's length.
+
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) or convention | What it assesses |
@@ -16,6 +18,7 @@ Teacher only.
 
 ## Marking rules
 
+- Length earns nothing. A short answer that contains every element earns full marks; the model answers below show the expected length.
 - Award the points in each element table; half points are allowed where stated.
 - **Error carried forward.** In items 4 and 5, a wrong product carried correctly into later steps loses only the element where the error occurred.
 - Exact symbols are expected in item 1 (`Input(t)` etc.); a correct name without "(t)" ("Input") earns the half point. The role labels may be abbreviated if unambiguous ("persistence control only").
@@ -26,7 +29,9 @@ Teacher only.
 
 ### Item 1 (6 points)
 
-**Answer.** K1 `Sim(t)`, Integration input (an expectation about what happens next, phrased as a feeling). K2 `Input(t)`, Integration input. K3 `Minfo(t)`, Integration input (one remembered sign, brought forward now). K4 belief prior, Cross-cycle constraint, not a momentary variable (a view built over many cycles). K5 `E(t)`, Persistence control only — not an integration input (the intensity of this cycle; it carries no content about the bus). K6 `F(t)`, Output of integration.
+**Answer.** K1 `Sim(t)`, integration input. K2 `Input(t)`, integration input. K3 `Minfo(t)`, integration input. K4 belief prior, cross-cycle constraint, not a momentary variable. K5 `E(t)`, persistence control only — not an integration input. K6 `F(t)`, output of integration.
+
+*Teacher note.* K1 `Sim(t)`, Integration input (an expectation about what happens next, phrased as a feeling). K2 `Input(t)`, Integration input. K3 `Minfo(t)`, Integration input (one remembered sign, brought forward now). K4 belief prior, Cross-cycle constraint, not a momentary variable (a view built over many cycles). K5 `E(t)`, Persistence control only — not an integration input (the intensity of this cycle; it carries no content about the bus). K6 `F(t)`, Output of integration.
 
 | Element | Points |
 |---|---|
@@ -42,7 +47,9 @@ Teacher only.
 
 ### Item 2 (3 points)
 
-**Answer.** (a) `Input(t)`, `Minfo(t)`, `Sim(t)`. (b) No; Core 2.5 ("Affective state is deliberately absent from this relation. It is not an argument of integration").
+**Answer.** (a) `Input(t)`, `Minfo(t)`, `Sim(t)`. (b) No — Core 2.5: "Affective state is deliberately absent from this relation."
+
+*Teacher note.* (a) `Input(t)`, `Minfo(t)`, `Sim(t)`. (b) No; Core 2.5 ("Affective state is deliberately absent from this relation. It is not an argument of integration").
 
 | Element | Points |
 |---|---|
@@ -55,7 +62,9 @@ Teacher only.
 
 ### Item 3 (4 points)
 
-**Answer.** (a) The second passage (Core 2.1 second table) conflicts with the first passage (and with Core 2.5): one includes affect in integration, the other excludes it. (b) `F(t) = Integration[Input(t), Minfo(t), Sim(t)]`. (c) Any two of: Core 2.5 is the passage that states the relation and says the absence of affect is deliberate; Core 2.3 says affective intensity "functions exclusively as a persistence condition" and "does not alter integration weighting"; the first Core 2.1 table gives the same role; the conflicting sentence sits in a column of illustrative descriptions.
+**Answer.** (a) The second passage conflicts with the first (and with Core 2.5): one includes affect in integration, the other excludes it. (b) `F(t) = Integration[Input(t), Minfo(t), Sim(t)]`. (c) Core 2.5 states the relation and says the absence is deliberate; Core 2.3 says affect "functions exclusively as a persistence condition".
+
+*Teacher note.* (a) The second passage (Core 2.1 second table) conflicts with the first passage (and with Core 2.5): one includes affect in integration, the other excludes it. (b) `F(t) = Integration[Input(t), Minfo(t), Sim(t)]`. (c) Any two of: Core 2.5 is the passage that states the relation and says the absence of affect is deliberate; Core 2.3 says affective intensity "functions exclusively as a persistence condition" and "does not alter integration weighting"; the first Core 2.1 table gives the same role; the conflicting sentence sits in a column of illustrative descriptions.
 
 | Element | Points |
 |---|---|
@@ -69,7 +78,9 @@ Teacher only.
 
 ### Item 4 (3 points)
 
-**Answer.** 0.3·7 + 0.3·4 + 0.4·5 = 2.1 + 1.2 + 2.0 = **5.3**. Conventions: the 0–10 coding of Mina's cycle, the weighted-sum form, and the weights (0.3, 0.3, 0.4).
+**Answer.** 0.3·7 + 0.3·4 + 0.4·5 = 2.1 + 1.2 + 2.0 = 5.3. The weights, the weighted-sum form and the 0–10 coding are classroom conventions.
+
+*Teacher note.* 0.3·7 + 0.3·4 + 0.4·5 = 2.1 + 1.2 + 2.0 = **5.3**. Conventions: the 0–10 coding of Mina's cycle, the weighted-sum form, and the weights (0.3, 0.3, 0.4).
 
 | Element | Points |
 |---|---|
@@ -82,7 +93,9 @@ Teacher only.
 
 ### Item 5 (4 points)
 
-**Answer.** (a) 0.6, 1.4, 1.0 (`F(t)` = 3.0, not required). (b) `Minfo(t)`. (c) Dominance depends on weight × value, not weight alone; `Input(t)` is coded only 1, so its contribution (0.6) is the smallest, while `Minfo(t)`'s value of 7 gives 1.4.
+**Answer.** (a) 0.6, 1.4, 1.0. (b) `Minfo(t)`. (c) Dominance is weight × value: `Input(t)` is coded only 1, so its 0.6 is smaller than `Minfo(t)`'s 1.4.
+
+*Teacher note.* (a) 0.6, 1.4, 1.0 (`F(t)` = 3.0, not required). (b) `Minfo(t)`. (c) Dominance depends on weight × value, not weight alone; `Input(t)` is coded only 1, so its contribution (0.6) is the smallest, while `Minfo(t)`'s value of 7 gives 1.4.
 
 | Element | Points |
 |---|---|

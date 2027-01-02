@@ -17,9 +17,9 @@
 
 In Quarter 1 children read an expectation *backwards* from a surprise: a puppet gasps, so it must have expected something else. In Quarter 2 they learned to trace an expectation to its source and to test that source. This lesson puts the two together and runs them *forwards*: if we know where each puppet's expectation came from, we can say **before anything happens** which result would surprise which puppet.
 
-Two puppets wait for the same thing. Each has a different source (one noticed something now, one remembers something from before), so each expects something different. For each possible result we ask the break test for each puppet: "If this happened, would Tess be surprised? Would Bruno?" The answers go in a **surprise grid**: one row for each possible result, one column for each puppet. A result surprises a puppet when it is not what that puppet expected. When the real result is shown, the grid has already told us who will gasp, and the surprise frame plus the traced source tells us why.
+Two puppets wait for the same thing. Each has a different source (one noticed something now, one remembers something from before), so each expects something different. For each possible result we ask the break test for each puppet, in its Lesson 3 wording: "If the opposite happened, would ___ be surprised?" In a surprise grid, "the opposite" is simply the result in that row, so for the bears row the teacher asks, "If bears came out, would Tess be surprised? Would Bruno?" The answers go in a **surprise grid**: one row for each possible result, one column for each puppet. A result surprises a puppet when it is not what that puppet expected. When the real result is shown, the grid has already told us who will gasp, and the surprise frame plus the traced source tells us why.
 
-The surprise grid is a classroom tool, not part of the manuscripts. The break test keeps its Lesson 3 wording: "If the opposite happened, would ___ be surprised?" In the grid, "the opposite" is simply the result in that row.
+The surprise grid is a classroom tool, not part of the manuscripts. The break test keeps its Lesson 3 wording everywhere it is printed; only the row result is filled in when it is asked aloud.
 
 The misunderstanding this lesson exists to prevent: that a surprise is a property of the result ("bears are a surprise", "a nice result surprises nobody"). Surprise belongs to the puppet: the same result surprises one puppet and not another, because they expected different things from different sources.
 
@@ -87,7 +87,7 @@ The sandpit cover (printed in the printout; the adult reads it twice):
 
 > Tess and Pip walk to the sandpit after lunch. Tess remembers that the sandpit cover is always off after lunch. Pip saw Mr Fennel pull the cover over the sandpit before lunch, because of the rain.
 
-Child does: fills the surprise grid (circle yes / no in each of the four cells), then the adult lifts the flap on the sandpit picture (the cover is on), and the child says or draws the surprise frame for the puppet who is surprised and points to that puppet's source card.
+Child does: fills the surprise grid (circle yes / no in each of the four cells); then the adult lifts the flap on the sandpit picture (the cover is on), and the child circles the puppet who is surprised, circles the two pictures that finish that puppet's surprise frame, and circles that puppet's source card. While the class works, the adult asks three or four children (a different few each lesson) to say their frame quietly and writes their words down; everyone else answers by circling.
 
 Expected answer: grid — cover off: Tess no, Pip yes; cover on: Tess yes, Pip no. The cover is on, so Tess is surprised: "Tess expected the cover off (the sandpit open). Then the cover was on." Her source: she remembers the cover is always off after lunch (blue card). A child who says "Pip is surprised because he wanted to play" has used wanting; ask: "What did Pip see before lunch?"
 
@@ -121,7 +121,7 @@ Expected answer: grid — cover off: Tess no, Pip yes; cover on: Tess yes, Pip n
 
 **Exit ticket** (adult reads; child points or says)
 
-The library van comes to Hollyhock Lane. Nia remembers the van has come at 10 o'clock every Monday. Lulu read a note on the lamp post this morning: "Van at 11 today."
+It is Thursday, and the library van is coming to Hollyhock Lane. Nia remembers the van has come at 10 o'clock every Thursday. Lulu read a note on the lamp post this morning: "Van at 11 today."
 
 1. "If the van comes at 11, who will be surprised?" Point to Nia or Lulu.
 2. "What did that puppet expect, and where did it come from?"
@@ -129,7 +129,7 @@ The library van comes to Hollyhock Lane. Nia remembers the van has come at 10 o'
 **Answers**
 
 1. Nia.
-2. Nia expected the van at 10 o'clock; she remembers it came at 10 every Monday.
+2. Nia expected the van at 10 o'clock; she remembers it came at 10 every Thursday.
 
 Closing sentence: "When we know where each puppet's expectation came from, we can tell who a result will surprise." Next lesson: a puppet is surprised, and we check several becauses for the same wrong expectation.
 

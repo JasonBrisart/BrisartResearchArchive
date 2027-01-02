@@ -3,6 +3,8 @@
 
 Teacher only.
 
+**Administration.** One 15-minute period after Lesson 12, 20 points: short items at about three-quarters of a minute a point. Word counts (by script): 472 words to read — 23.6 per point, within the Grade 9 limit of 40; the model answers below total 157 words — 7.8 per point, within the limit of 10. Full marks never need more than the model answer's length.
+
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) or classroom convention | What it assesses |
@@ -14,6 +16,7 @@ Teacher only.
 
 ## Marking rules
 
+- Length earns nothing. A short answer that contains every element earns full marks; the model answers below show the expected length.
 - Mark each element in the tables below independently; half points are allowed where shown.
 - Item 3: carry forward an arithmetic error. If F is wrong in (a), award (b) for X = 7.0 − (the student's F).
 - Agreeing with TFL earns nothing. In item 4, a student who argues that closure *is* mostly convenient can earn full marks if the response uses Core 3.4 accurately, credits the opposing point, and ends with a bounded conclusion.
@@ -24,21 +27,23 @@ Teacher only.
 
 ### Item 1 (4 points)
 
-Answer: (a) inside, `Minfo(t)`. (b) adds a variable (an "airstrip luck" force). (c) adds a latent stage (a separate hidden timing process). (d) inside, the belief prior.
+**Answer.** (a) Inside, `Minfo(t)`. (b) Adds a variable: an ‘airstrip luck’ force. (c) Adds a latent stage: a separate hidden clock process. (d) Inside, the belief prior.
 
 | Element | Points |
 |---|---|
 | (a) inside, `Minfo(t)` (half for verdict, half for item) | 1 |
 | (b) adds a variable, named (half for verdict, half for naming airstrip luck) | 1 |
-| (c) adds a latent stage, named (half for verdict, half for naming the timing process) | 1 |
+| (c) adds a latent stage, named (half for verdict, half for naming the clock process) | 1 |
 | (d) inside, belief prior (half for verdict, half for item) | 1 |
 
-Acceptable alternatives: the variable/stage verdict in (b) and (c) can turn on wording, so accept either verdict when the student's reason matches it: "adds a variable" with a reason that treats the element as an extra *quantity* in each cycle; "adds a latent stage" with a reason that treats it as an extra *process* or step. In (b), "adds a latent stage" because airstrip luck "brings planes in" (a process) earns the verdict half; in (c), "adds a variable" because the minutes ticked off are a running count (a quantity) earns the verdict half. A verdict whose reason points the other way earns no verdict half; the naming half is still available. (d) "`Minfo(t)` shaped by the belief prior" earns full marks.
+Acceptable alternatives: the variable/stage verdict in (b) and (c) can turn on wording, so accept either verdict when the student's reason matches it: "adds a variable" with a reason that treats the element as an extra *quantity* in each cycle; "adds a latent stage" with a reason that treats it as an extra *process* or step. In (b), "adds a latent stage" because airstrip luck "brings planes in" (a process) earns the verdict half; in (c), "adds a variable" because the minutes it counts are a running count (a quantity) earns the verdict half. A verdict whose reason points the other way earns no verdict half; the naming half is still available. (d) "`Minfo(t)` shaped by the belief prior" earns full marks.
 Common errors: calling (d) `Minfo(t)` alone (a long-standing view operating across cycles is the belief prior, Core 2.1); calling (c) "inside, `Minfo(t)`" because it involves the time of day.
 
 ### Item 2 (6 points)
 
-Answer: (a) absorbed into `Input(t)`. (b) absorbed into `Minfo(t)`. (c) not absorbed — reach limited, Core 3.4 "extreme physiological disruption".
+**Answer.** (a) Absorbed into `Input(t)`. (b) Absorbed into `Minfo(t)`. (c) Not absorbed — reach limited: "extreme physiological disruption" (Core 3.4).
+
+*Teacher note.* (a) absorbed into `Input(t)`. (b) absorbed into `Minfo(t)`. (c) not absorbed — reach limited, Core 3.4 "extreme physiological disruption".
 
 | Element | Points |
 |---|---|
@@ -54,7 +59,9 @@ Common errors: (c) inventing a "fever variable" (breaks closure); (a) mapping ra
 
 ### Item 3 (5 points)
 
-Answer: (a) F = 0.5·6 + 0.3·4 + 0.2·7 = 3.0 + 1.2 + 1.4 = 5.6. (b) 5.6 + X = 7.0, so X = 1.4. (c) For any record r on the 0–10 scale, X = r − 5.6 (between −5.6 and 4.4) makes it fit, so no possible record could contradict the extended model; it is not a testable claim (a testable claim is one some possible record could contradict).
+**Answer.** (a) 3.0 + 1.2 + 1.4 = 5.6. (b) X = 1.4. (c) Any record r fits with X = r − 5.6, so no possible record could contradict the extended model: it is no longer a testable claim.
+
+*Teacher note.* (a) F = 0.5·6 + 0.3·4 + 0.2·7 = 3.0 + 1.2 + 1.4 = 5.6. (b) 5.6 + X = 7.0, so X = 1.4. (c) For any record r on the 0–10 scale, X = r − 5.6 (between −5.6 and 4.4) makes it fit, so no possible record could contradict the extended model; it is not a testable claim (a testable claim is one some possible record could contradict).
 
 | Element | Points |
 |---|---|
@@ -69,7 +76,9 @@ Common errors: X = −1.4 (subtracting the wrong way); saying the extended model
 
 ### Item 4 (5 points)
 
-Answer (example): *Core 3.4 does not claim to explain every case: it says that where its conditions fall away, "the framework's explanatory reach becomes limited". Those conditions are written down in advance and include named situations such as chaotic input, absent simulation content and extreme physiological disruption, several of which can be checked without knowing whether a model fitted. The writer is right that "can plausibly govern persistence" has no test in the Core, and that anyone could invoke a condition after a case fails. But closure limits what the model uses to explain; it is not a rule for ignoring cases. So closure is principled as written, though it could be used conveniently if a condition is invoked only because a prediction failed.*
+**Answer.** ‘Core 3.4 does not claim to explain every case: where its conditions fall away, "the framework's explanatory reach becomes limited". Those conditions, such as extreme physiological disruption, are named in advance, not chosen after a miss. The writer is right that a condition could be misused after a case fails. But closure limits what the model explains with; it ignores nothing. So closure is principled as written; only its misuse after a miss would be convenient.’
+
+*Teacher note.* *Core 3.4 does not claim to explain every case: it says that where its conditions fall away, "the framework's explanatory reach becomes limited". Those conditions are written down in advance and include named situations such as chaotic input, absent simulation content and extreme physiological disruption, several of which can be checked without knowing whether a model fitted. The writer is right that "can plausibly govern persistence" has no test in the Core, and that anyone could invoke a condition after a case fails. But closure limits what the model uses to explain; it is not a rule for ignoring cases. So closure is principled as written, though it could be used conveniently if a condition is invoked only because a prediction failed.*
 
 | Element | Points |
 |---|---|

@@ -1,7 +1,10 @@
 # Quarter 4 Test — Key
 **Grade 3** · Right Now · **Quarter 4** · **35 minutes** · **46 points**
 
-Teacher only. The test is sat in its own period after Lesson 30. Hugo, Nesta, Beth and "The Fox and the Crow", and the hoopla-stall setting, are reserved for this test: no lesson, printout, homework, practice set or other paper uses these people or this situation.
+Teacher only. The test is sat in its own period after Lesson 30.
+
+**Administration.** Own 35-minute period after Lesson 30; 46 points, about three quarters of a minute a point. Words to read: 726 outside the rule box (15.8 a point). Expected writing: about 120 words (2.6 a point), counted from the model answers below.
+ Hugo, Nesta, Beth and "The Fox and the Crow", and the hoopla-stall setting, are reserved for this test: no lesson, printout, homework, practice set or other paper uses these people or this situation.
 
 ## Alignment and source
 
@@ -30,6 +33,8 @@ Teacher only. The test is sat in its own period after Lesson 30. Hugo, Nesta, Be
 
 ### Item 1 (6 points)
 
+**Model answer.** 4 · 2 and 3 · hoop bouncing off · "Bounced — aim higher!" · his words, strong: sure
+
 **Answer.** (a) Line 4, expected. (b) Lines 2 and 3 (line 4 did not match). (c) The hoop hitting the rocket's nose and bouncing off onto the grass. (d) One combined thing that fits the bounce, for example "Bounced off — aim higher next time!" (e) Support for line 4: his words "This one's going right over the rocket!" — strong. So we can be sure: the story says in his own words what he expected, and it says the hoop bounced off, so line 4 really did not match.
 
 | Element | Points |
@@ -47,12 +52,14 @@ Teacher only. The test is sat in its own period after Lesson 30. Hugo, Nesta, Be
 
 ### Item 2 (6 points)
 
-**Answer.** (a) Lines 1, 3 and 4. (b) A line 5 that uses the rocket lying on its side and still fits "his first hoop bounced off the nose" and "dropped from higher up", for example "Rocket's lying down — drop it from high, straight over!" (c) Line 2.
+**Model answer.** 3 and 4 · "On its side — drop it straight over!" · 2
+
+**Answer.** (a) Lines 3 and 4 (the table starts at line 2; "1, 3 and 4" is also right). (b) A line 5 that uses the rocket lying on its side and still fits "his first hoop bounced off the nose" and "dropped from higher up", for example "Rocket's lying down — drop it from high, straight over!" (c) Line 2.
 
 | Element | Points |
 |---|---|
-| (a) lists lines 1, 3 and 4 | 1 |
-| (a) lists no other line | 1 |
+| (a) lists lines 3 and 4 | 1 |
+| (a) lists no other line (not 2 or 5; line 1 may be added) | 1 |
 | (b) uses the new line 2 (the rocket lying on its side) | 1 |
 | (b) still fits the held lines 3 and 4 (the bounce; dropping from higher up) | 1 |
 | (b) one combined thing | 1 |
@@ -63,6 +70,8 @@ Teacher only. The test is sat in its own period after Lesson 30. Hugo, Nesta, Be
 **Common errors.** (a) includes line 5 (loses the second row). (b) "Higher this time — straight down over the nose!" unchanged (0 on the first row). A line 5 that says "throw it flat" earns 0 on the second row: line 4, which is held, says dropped from higher up.
 
 ### Item 3 (4 points)
+
+**Model answer.** 2 and 4 both changed; can't tell which; change one.
 
 **Answer.** Two lines were changed — line 2 (noticed) and line 4 (expected) — so we cannot tell which change made line 5 different. They should have changed only one line and copied the rest word for word (one what-if card per change).
 
@@ -79,10 +88,12 @@ Teacher only. The test is sat in its own period after Lesson 30. Hugo, Nesta, Be
 
 ### Item 4 (6 points)
 
+**Model answer.** settled flat · 3 · 2 · flat hoop wins · 3 · 3
+
 **Answer.** Any two of:
 
 - "my hoop settled flat a moment ago" — card 2 line 3 — from card 1 line 2;
-- "the sign says a flat hoop wins" — card 2 line 3 — from card 1 line 3;
+- "a flat hoop wins" (the sign's rule) — card 2 line 3 — from card 1 line 3;
 - getting the rocket — card 2 line 4 — from card 1 line 4 (accept card 1 line 5).
 
 | Element | Points |
@@ -96,9 +107,11 @@ Teacher only. The test is sat in its own period after Lesson 30. Hugo, Nesta, Be
 
 **Acceptable alternatives.** "the flat hoop", "the rule on the sign", "he'll get the rocket". The sign rule *is* in card 1 (line 3), so it is accepted.
 
-**Common errors.** "The bell" (new in card 2; 0 for that thing). Linking "It's mine — hands out!" to "I've won the rocket!" as a whole right-now line earns the first row only if the student names the rocket as the shared thing, and the line rows only if the lines given are correct.
+**Common errors.** "The bell" (new in card 2; 0 for that thing). Linking "It's mine — hands out!" to "Flat on the table — I've won!" as a whole right-now line earns the first row only if the student names the rocket as the shared thing, and the line rows only if the lines given are correct.
 
 ### Item 5 (4 points)
+
+**Model answer.** E1: part went on, not the rest; keep it open
 
 **Answer.** With E1: it shows some of a moment (the flat hoop) is in the next moment; it does not show what happened to the rest of the first moment, or whether all of it went on. With E2: the later card has nothing about hoops, but a card holds only what the story tells about that instant, so this does not prove the hoop moment is gone. Either way the evidence does not answer the question for every moment, so we keep it open instead of guessing.
 
@@ -114,6 +127,8 @@ Teacher only. The test is sat in its own period after Lesson 30. Hugo, Nesta, Be
 **Common errors.** "E1 proves a moment turns into the next one" (row 2 only if "something is in the next moment" is stated; row 3 lost). "E2 proves it's gone" (row 3 lost). "We don't know because nobody knows" (0 for rows 2–3).
 
 ### Item 6 (9 points)
+
+**Model answer.** same noticing, different memories · People can have different moments. · only noticing · Right now combines noticed, remembered and expected. · feelings aren't parts · "Very excited" goes in the box.
 
 **Answer.**
 
@@ -138,6 +153,8 @@ Teacher only. The test is sat in its own period after Lesson 30. Hugo, Nesta, Be
 **Common errors.** For (3), "'Very excited' goes on line 5, not as a part" (true-sounding, but puts the feeling in line 5: 0 on the last two rows). For (2), "Right now is what you see, hear and smell" (still only noticing: 0 on the last two rows). "Because Beth is new" as a reason (0).
 
 ### Item 7 (7 points)
+
+**Model answer.** the crow, asked to sing · the fox's praise · ? · he'll call her queen · strong · "I'll sing and be queen!" · not complete — line 3 is ?
 
 **Answer.**
 
@@ -166,6 +183,8 @@ Forward check: "forward check: not complete — line 3 is ?"
 **Common errors.** Line 3 "she remembered she had a good voice" or "she remembered the fox is a trickster" (invented: 0 on the line-3 row). Line 4 graded weak (0: "She was sure that…" says the expectation in the retelling's own words). Line 2 "the cheese falling" (a later instant). Forward check "pass" (0). Line 5 "Fox, sing, queen" (a list).
 
 ### Item 8 (4 points)
+
+**Model answer.** No: the accounts disagree · hoop flat round the block · hoop tipped on the block
 
 **Answer.** (a) Not yet. The two accounts disagree about what happened: if the hoop landed flat (the stall-holder), line 4 matched; if it landed tipped up (Hugo), line 4 did not match. Which happened is "?", so the "did not match" mark has to wait. (b) For example: "If the stall-holder hands Nesta the teddy and the hoop is still lying flat round the block when the next child comes up, that fits the stall-holder's account. If the hoop is still tipped on the block's edge, that fits Hugo's account."
 

@@ -6,7 +6,7 @@ Name: ______  Date: ______
 
 ## Opening problem
 
-"Felix dropped the paper clips because he was nervous, and everybody laughed at him."
+"Luca dropped the paper clips because he was nervous, and everybody laughed at him."
 
 How many problems can you find? List them.
 
@@ -32,26 +32,26 @@ If a sentence passes every question, **keep it**.
 
 ## The scene — Tuesday after Issue 3, 2:30 pm, the newsroom table
 
-> Rosa read four letters aloud.
+> Yasmin read four letters aloud.
 > - **Letter A** (no name): "The duck cartoon is the best thing in the Post."
 > - **Letter B** (Mr Pike): "Please don't leave copies on the wet floor by the door."
-> - **Letter C** (Lena): "Why wasn't there a photo of the pond? I love Felix's photos."
+> - **Letter C** (Lena): "Why wasn't there a photo of the pond? I love Luca's photos."
 > - **Letter D** (no name): "Theo writes too much."
 >
-> After letter C, Felix smiled and said, "There will be one in Issue 4."
+> After letter C, Luca smiled and said, "There will be one in Issue 4."
 > After letter D, Theo said nothing. He looked down at his shoes.
 
 ## The Room 4A blog
 
-> (1) On Tuesday the Post team read four letters from readers. (2) Lena complained that Felix's photo was missing. (3) Mr Pike doesn't like the Post. (4) Felix said there would be a pond photo in Issue 4. (5) Theo was upset by letter D. (6) Everyone loved the duck cartoon.
+> (1) On Tuesday the Post team read four letters from readers. (2) Lena complained that Luca's photo was missing. (3) Mr Pike doesn't like the Post. (4) Luca said there would be a pond photo in Issue 4. (5) Theo was upset by letter D. (6) Everyone loved the duck cartoon.
 
 ## Worked example
 
-**Sentence 2.** Checklist 3: Lena's letter asks a question and says she loves Felix's photos. "Complained" is only one possible meaning.
+**Sentence 2.** Checklist 3: Lena's letter asks a question and says she loves Luca's photos. "Complained" is only one possible meaning.
 
-Rewrite: "Lena's letter asked why there wasn't a photo of the pond and said she loves Felix's photos."
+Rewrite: "Lena's letter asked why there wasn't a photo of the pond and said she loves Luca's photos."
 
-**Not a fix:** changing sentence 4 to "Felix promised Lena a pond photo, because he felt bad." Sentence 4 was already fair. Keep it.
+**Not a fix:** changing sentence 4 to "Luca promised Lena a pond photo, because he felt bad." Sentence 4 was already fair. Keep it.
 
 ## Practice
 
@@ -74,7 +74,7 @@ ______________________________________________________________
 
 ## Exit ticket
 
-A reader writes: "Felix promised Lena a photo."
+A reader writes: "Luca promised Lena a photo."
 
 1. Which checklist question does it fail? ______
 2. Rewrite it. ______________________________________________

@@ -30,7 +30,7 @@ The five parts draw on the whole year:
 1. **What it proposes**: exact words with section, restated plainly (Lessons 1–6).
 2. **What the formal model adds**: its formal counterpart in Appendix B, or the absence of one (Lessons 9–16, 25, 26).
 3. **What evidence the manuscript reports**: tension 9, with sections: SST 5.0 calls SST "a coherent and empirically grounded model", SST 5.1 says it "has not yet been validated through direct neural tracing studies", Appendix C gives proposals with no results, and the manuscript's references were not supplied to us (Lessons 8, 27).
-4. **What would count against it**: a contrary record or a discriminating observation (Lessons 19, 24, 29).
+4. **What would count against it**: a contrary record or a discriminating observation (Lessons 19, 24, 29). When a verdict uses a supplied record, the record work belongs to this part: check the claim's condition in the record, compute what the record allows (for example a variability score or a congruent run), classify the record as contrary, compatible or indeterminate, and then say what record would count against the claim. A verdict that uses a record still has five parts, not six.
 5. **Where it stops**: scope limits and what no record can show (Lessons 22, 26), plus the reminder that the verdict concerns the text and invented records, not any person (Lesson 27).
 
 A verdict earns full marks for being bounded, not for being favourable. A well-argued verdict that SST's claim is weak is as good as a well-argued verdict that it is promising.
@@ -127,7 +127,7 @@ Expected elements (wording varies):
 **Exit ticket**
 
 1. Name the five parts of a bounded verdict.
-2. Which part is missing here? *‘SST 4.1 proposes that steady affirming feedback reduces variability in self-concept; B.2 has no symbol for self-concept variability; the manuscript reports no result for it (Appendix C.5 proposes a design only); and this concerns the text only.’*
+2. Which part is missing here? *‘SST 4.6 proposes that group-based identities become entrenched when in-group feedback loops reinforce shared simulations and suppress divergence; Appendix B has no symbol for a group or for entrenchment; the manuscript reports no result for it (Appendix C proposes designs only); and this concerns the text only.’*
 3. True or false: a verdict that SST's claim is weak cannot earn full marks.
 
 **Answers**

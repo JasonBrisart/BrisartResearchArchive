@@ -1,37 +1,25 @@
-# Lesson 4 Homework: State the Prediction - Transfer
+# Lesson 4 Homework — The Westerby Dog-Walking Club
 
-**06_Grade_05** · Quarter 1 · **Points: 5**
+**Grade 5** · Patterns Across Encounters · **Quarter 1** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Encounter table (classroom convention):** columns Week · Said before (with time) · Response · Unknown · Said after. One row per encounter. Rows in time order.
 
-## 1. Recall *(1 point)*
+Fenna leads the Westerby dog-walking club. The walk starts at 9:00 each Saturday. Here are three of her cards, shuffled.
 
-Recall the distinction from memory: What was expected before the outcome? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
-
-## 2. The task *(2 points)*
-
-Write two predictions for a fictional game proposal and specify the response that would match each. Explain why a later claim of prior certainty is inadequate. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
-
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Card | What the story says |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| Week 2 | At 8:45 Fenna said, "I think 6 dogs will come." 6 dogs came. The story does not say which dogs they were. |
+| Week 1 | Fenna's car was slow, and she arrived at 9:05. She said nothing about how many dogs would come. 8 dogs came. At 11:00 she said, "I thought it would be about eight." The story does not say why so many came. |
+| Week 3 | At 8:50 Fenna said, "Maybe 5 today." 7 dogs came. The story does not say how long the walk lasted. |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Build the table (5 points)
 
+One point each: rows in time order · Said before with times · the week with nothing said · the Said after column · the Response column.
+
+| Week | Said before (with time) | Response | Unknown | Said after |
+|---|---|---|---|---|
+| | | | | |
+| | | | | |
+| | | | | |

@@ -9,19 +9,24 @@ Name: ______  Date: ______
 Answer on your whiteboard.
 
 1. At 12:10 on Saturday 9, Juniper said, "I knew I'd sell lots today." Does it go on her expectation card?
-2. Card: "Marisol will ring the 9:00 bell and wave to Tobias." Record: "9:00 Marisol rang the bell. What she did next is not written." Mark each part.
+2. Card: "Marisol will ring the 9:00 bell and wave to Tobias."
+   Record: "9:00 Marisol rang the bell. What she did next is not written."
+   Mark each part.
 3. Write a role sentence for Marisol on Fridays.
 
 ## Key idea
 
-Full marks on the Final usually need three things:
-- **Not told** when the record is silent — never ✗, never "no".
-- **One mark per part** when an expectation has "and".
-- **A careful ending** with a count and no overclaim word.
+Full marks on the Final often need three things:
+- Write **not told** when the record is silent. Never write ✗ or "no".
+- Give **one mark per part** when an expectation has "and".
+- End with a **careful ending**. It has a count and no overclaim word.
+
+On the Final, the rules are in one box at the top. They are not next to the items. You pick the rule that fits. Today's practice paper works the same way.
 
 ## Worked example
 
-Fen the wren is Ruby's helper at the Bike Booth. Fen's card: "The young vole will borrow the pump at 9:00 and bring it back by 9:30." Record: "9:00 The young vole borrowed the pump. The page for 9:15–10:00 is missing."
+Fen the wren helps Ruby at the Bike Booth. Fen's card: "The young vole will borrow the pump at 9:00 and bring it back by 9:30."
+Record: "9:00 The young vole borrowed the pump. The page for 9:15–10:00 is missing."
 
 | Part | Mark |
 |---|---|
@@ -36,74 +41,68 @@ Not careful: "The record shows the young vole always borrows the pump on time."
 
 ## Practice
 
-**Practice paper — Bramblewood Bike Booth · 10 minutes · 10 points**
+**Practice paper — Bramblewood Bike Booth · 10 minutes · 15 points**
 
-Ruby the mole mends bikes at the Bramblewood Bike Booth on weekdays, 9:00 to 5:00. Mr Hollis the horse is one of her customers. A brass bell hangs on the booth; customers can ring it when they collect a bike.
+Ruby the mole mends bikes. Mr Hollis the horse is a customer.
 
-**1.** At 8:55 on Monday, Ruby says these. Write **Expect**, **Hope** or **Neither**. *(2 points)*
+> **Rules you may need (classroom conventions, not from SST).** The rules are not printed next to the items. Pick the one that fits.
+>
+> - **Expect or hope:** an expectation says what someone thinks will happen. A hope is what someone wants to happen.
+> - **Not told rule:** "If the record does not say, write 'not told'. Never write 'no' and never guess."
+> - **Marking rule:** "✓ match: the record shows the expected thing happening. ✗ mismatch: the record shows the same thing happening differently, or not happening. ? can't tell: the record is not told, or it is about a different thing."
+> - **Parts rule:** "If an expectation has two parts joined by 'and', give each part its own mark."
+> - **Tally rule:** "Count the ✓, ✗ and ? marks. Each part of a two-part expectation counts as one try. Write: '__ out of the __ tries that could be checked' (✓ out of ✓ + ✗), and say how many were ?."
+> - **Role sentence:** "In [setting], [name] is the [role]." A label describes a whole character as if it were true in every setting and at every time.
+> - **Another-reason frame:** "Another reason could be ___. The story gives this line: ___ / The story doesn't say."
+> - **Can't-decide frame:** "Can't decide yet. We would need ___."
+> - **Careful ending frame:** "The record shows ___. The record does not show ___." These words make an overclaim: always, never, everyone, loves or hates (what someone feels inside), and labels.
 
-An expectation says what someone thinks will happen. A hope is what someone wants to happen.
+**1.** Monday, 8:55. Write **Expect**, **Hope** or **Neither**. *(3 points)*
 
-| Ruby says | Expect, Hope or Neither? |
-|---|---|
-| a. "I hope it stays dry today." | |
-| b. "Mr Hollis will collect his blue bike at 4:00." | |
-
-**2.** Mark each pair ✓, ✗ or ?. *(3 points)*
-
-**Marking rule (classroom convention, not from SST):** "✓ match: the record shows the expected thing happening. ✗ mismatch: the record shows the same thing happening differently, or not happening. ? can't tell: the record is not told, or it is about a different thing."
-
-| Ruby's card | Record | Mark |
+| | Ruby says | Write |
 |---|---|---|
-| a. "Mr Hollis will pay with coins." | 4:05 Mr Hollis paid with coins. | |
-| b. "Mr Hollis will ride his bike home." | 4:10 Mr Hollis pushed his bike home. He did not ride it. | |
-| c. "Mr Hollis will say the brakes feel better." | 4:08 Mr Hollis tested the brakes. What he said is not written. | |
+| a | "I hope it stays dry today." | |
+| b | "Mr Hollis will collect his bike at 4:00." | |
+| c | "His bike has a new chain." | |
+
+**2.** Mark each card. *(3 points)*
+
+| | Card | Record | Mark |
+|---|---|---|---|
+| a | "Mr Hollis will pay with coins." | 4:05 He paid with coins. | |
+| b | "Mr Hollis will ride his bike home." | 4:10 He pushed his bike home. | |
+| c | "Mr Hollis will say thank you." | 4:08 He tested the brakes. His words are not written. | |
 
 **3.** Write **Role** or **Label**. *(2 points)*
 
-**Role sentence (classroom convention, not from SST):** "In [setting], [name] is the [role]." A label describes a whole character as if it were true in every setting and at every time.
-
-| Sentence | Role or Label? |
-|---|---|
-| a. On weekdays at the Bramblewood Bike Booth, Ruby is the bike mender. | |
-| b. Ruby is grumpy. | |
-
-**4.** Read the story lines. *(2 points)*
-
-1. On Wednesday at 4:30, Mr Hollis collected his bike.
-2. It was raining hard.
-3. The bell rope had been tied up high for cleaning.
-4. Mr Hollis did not ring the booth bell.
-
-Give one reason **other than the rain** that could explain line 4. Then write the line that gives it, or "The story doesn't say."
-
-**Another-reason frame (classroom convention, not from SST):** "Another reason could be ___. The story gives this line: ___ / The story doesn't say."
-
-Another reason could be ______________________________. The story gives this line: ______ / The story doesn't say.
-
-**5.** Ruby's card each time Mr Hollis collects a bike: "Mr Hollis will ring the booth bell when he collects his bike." *(1 point)*
-
-| Try | Record | Mark |
+| | Sentence | Write |
 |---|---|---|
-| 1 | rang the bell | ✓ |
-| 2 | notebook page smudged | ? |
-| 3 | did not ring the bell (Wednesday) | ✗ |
-| 4 | rang the bell | ✓ |
-| 5 | Ruby was away; nobody wrote it down | ? |
+| a | At the booth on weekdays, Ruby is the bike mender. | |
+| b | Ruby is grumpy. | |
 
-**Tally rule (classroom convention, not from SST):** "Count the ✓, ✗ and ? marks. Each part of a two-part expectation counts as one try. Write: '__ out of the __ tries that could be checked' (✓ out of ✓ + ✗), and say how many were ?."
+**4.** Wednesday. *(3 points)*
 
-**Careful ending frame (classroom convention, not from SST):** "The record shows ___. The record does not show ___." Words that turn an ending into an overclaim: always, never, everyone, loves/hates (what someone feels inside), and labels.
+1. At 4:30 it rained hard.
+2. The bell rope was tied up for cleaning.
+3. Mr Hollis collected his bike. He did not ring the bell.
 
-Write a careful ending.
+Ruby says, "It was the rain."
 
-The record shows ______________________________________________________.
+a. Give another reason for line 3, and its line.
 
-The record does not show _______________________________________________.
+b. Does the story show which is right?
+
+**5.** Ruby's card each time: "Mr Hollis will ring the bell when he collects his bike." Her marks, tries 1–5: ✓ ? ✗ ✓ ? *(4 points)*
+
+Her helper wrote, "He rang it on 2 out of 5 tries."
+
+a. Is the helper right?
+
+b. Rewrite it as a careful ending.
 
 ## On your own
 
-**Self-marking (after the 10 minutes).** Use the answer strip your teacher gives you. Mark items 1 and 2 with a coloured pencil. Beside any answer that is different from the strip, write the lesson number from the strip.
+**Self-marking (after the 10 minutes).** Use the answer strip your teacher gives you. Mark items 1 and 2 with a coloured pencil. Is your answer different from the strip? Then write the lesson number from the strip beside it.
 
 ## Exit ticket
 
@@ -121,6 +120,7 @@ ____________________________________________________________________
 |---|---|---|
 | 1a | Hope | 1 |
 | 1b | Expect | 1 |
+| 1c | Neither — it says what is true now | 1 |
 | 2a | ✓ | 10 |
-| 2b | ✗ — the record says he did not ride it | 10 |
-| 2c | ? — what he said is not written (not told) | 10 |
+| 2b | ✗ — he took his bike home, but pushed it: the same thing happening differently | 10 |
+| 2c | ? — his words are not written (not told) | 10 |

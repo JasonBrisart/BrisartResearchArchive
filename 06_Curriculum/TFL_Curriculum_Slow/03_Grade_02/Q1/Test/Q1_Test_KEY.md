@@ -21,7 +21,7 @@ Teacher only.
 
 ## Marking rules
 
-- **Administration.** Items 1–8: private sheet behind a folder screen, every item read aloud twice, in the test's own 30-minute period after Lesson 8 (about 20 minutes of items; setting up 2 minutes). Items 9–10: conference, one-to-one at the conference table. Conference part: one assessing adult, 25 children — items 9–10 about 4½ minutes, about 1 minute changeover and about ½ minute for one reattempt, so about 6 minutes per child and about 150 adult minutes, in work time on the 5 school days after the test (about 30 assessing minutes a day, five children a day), finished before the next lesson; no project showing is booked on these days. Every illustrative response below is one child's answer.
+- **Administration.** Items 1–8: private sheet behind a folder screen, every item read aloud twice, in the test's own 30-minute period after Lesson 8 (setting up 2 minutes; the class rules read once, about 1 minute; about 26 minutes of items). Items 9–10: conference, one-to-one at the conference table while the rest of the class carries on with its work-time task. Conference part: one assessing adult, 25 children — item 9 about 2 minutes and item 10 about 3½ minutes (each read twice, answered and written down), about 1 minute changeover and about ½ minute for one reattempt, so about 7 minutes per child and about 175 adult minutes, in work time on the 5 school days after the test (about 35 assessing minutes a day, five children a day), finished before the next lesson; no project showing is booked on these days. Words by script: on the paper part the adult reads about 835 words (about 23 a point; each item twice, about 13 minutes of reading at about 130 words a minute) and the class rules once (about 130 words); the child writes about 34 words (short frame answers: the two times, two memories, Ben's clue, two short reasons in items 4 and 7, two short halves in item 8) and makes 36 circles, ticks, crosses or letters. Item time is estimated at about 26½ minutes (about 10 seconds per circle, tick or letter and about 10 seconds per written word). At the conference the adult reads about 170 words, each item twice. Every illustrative response below is one child's answer.
 - **One supported reattempt per item** (the same rule on every Grade 2 paper, the final included). At the conference table, after the first answer is recorded, the adult rereads the item once and may give one of these prompts: "Read the class rule for this item again", "Show me on the picture card where your answer comes from", or "Look at the story again." The prompt never names, points at or narrows down the answer. Record both scores; the higher stands.
 - Answer modes are equal: a circle, a tick, a letter, a written word or (at the conference table) spoken words scribed exactly earn the same marks. Spelling and handwriting are never marked.
 - Partial credit follows the element tables. Each element is either shown or not. Error carried forward: in item 4, a cause circled for a pair the child marked DIFFERENT by mistake earns nothing, but a pair's cause is marked on its own even if another pair's circle was wrong.
@@ -33,16 +33,16 @@ Teacher only.
 
 ### Item 1 (3 points)
 
-Answer: "Ivy expects the shop will open at 9 o'clock, but Ben expects it will open at 10 o'clock." Both are thinking about when the toy shop will open.
+Answer: "Ivy expects the shop will open at 9 o'clock, but Ben expects it will open at 10 o'clock." Both are thinking about **when the toy shop opens** (the middle choice).
 
 | Element | Points |
 |---|---|
 | First blank: 9 o'clock (opening) | 1 |
 | Second blank: 10 o'clock | 1 |
-| Both thinking about: when the toy shop opens | 1 |
+| Circles "when the toy shop opens" | 1 |
 
-Acceptable alternatives: "nine", "ten"; "the shop opening", "the toy shop door".
-Common errors: blanks swapped (0 for each misplaced blank).
+Acceptable alternatives: "nine", "ten", "at 9", "at 10".
+Common errors: blanks swapped (0 for each misplaced blank); circling "the van" (a later picture; it is not what both are thinking about now: 0).
 
 ### Item 2 (5 points)
 
@@ -61,16 +61,16 @@ Common errors: "Ivy expects 9 o'clock because the door is shut" (a thing seen no
 
 ### Item 3 (4 points)
 
-Answer: different clue (third place on the line). Ben saw the shopkeeper turn the door sign to "Open". Ivy did not have it because the parked van hid the door from her.
+Answer: different clue (third place on the line). Ben saw the shopkeeper turn the door sign to "Open". Ivy did not have it because **the van was in the way** (the second box).
 
 | Element | Points |
 |---|---|
 | Circles "different clue" | 1 |
 | What was different for Ben: he saw the sign being turned to "Open" | 2 |
-| Ivy did not have it: the van was in the way / she couldn't see the door | 1 |
+| Ticks "the van was in the way" | 1 |
 
 Acceptable alternatives: "the Open sign" or "the shopkeeper turning the sign" earns 2; "he saw the shopkeeper" without the sign earns 1 of 2.
-Common errors: "Ben is in the café" (where he is, not what he saw: 1 of 2 only if the child adds that he could see the door); "Ivy wasn't looking" (blame, not position: 0 for the last element); circling "different memory" (both remember the same rule: 0).
+Common errors: "Ben is in the café" (where he is, not what he saw: 1 of 2 only if the child adds that he could see the door); ticking "she was not looking" (blame, not position: 0 for the last element) or "she forgot the rule" (the story says both remember it: 0); circling "different memory" (both remember the same rule: 0).
 
 ### Item 4 (6 points)
 
@@ -93,7 +93,7 @@ Sentence: "Ivy and Ben expect the same thing, but Ivy remembered the fish swimmi
 | Ben – Rhea cause: clue | 1 |
 | Sentence: Ivy's memory and Ben's clue both named | 1 |
 
-Acceptable alternatives: a circle in the cause column of the Ivy – Ben row loses nothing. For Ben – Rhea, "memory" is not accepted: Ben was not here last week, but Rhea's memory (fish swim up) is not what makes her expect hiding; the cat is.
+Acceptable alternatives: a circle in the cause column of the Ivy – Ben row loses nothing. For Ben – Rhea, "memory" is not accepted: Ben was not here last week, but Rhea's memory (fish swim up) is not what makes her expect hiding; the cat is. Both clue and memory circled for a different pair scores 0 for that pair's cause: in each pair the story gives one cause (Ivy and Rhea share the memory, and Rhea's memory points to the fish swimming up, not to hiding).
 Common errors: "Ivy remembered and Ben remembered" (0 for the sentence: Ben was not here last week).
 
 ### Item 5 (6 points)

@@ -5,7 +5,7 @@ Name: ______  Date: ______
 
 ## Opening problem
 
-> On Wednesday at 8:10, Priya is putting on her shoes in the hall at home. She looks at the clock: 8:10. She knows the number 7 is timetabled for 8:15 at the Oak Street stop. She grabs her bag and runs out of the front door. "Go, go, go!" she thinks. She reaches the stop at 8:13, two minutes before the timetable time. The red number 7 comes at 8:15. Later, at school, she tells Kayla, "I thought the bus would be late today."
+> It is 8:10 on Wednesday. Priya is putting on her shoes in the hall at home. She looks at the clock: 8:10. She knows the number 7 is timetabled for 8:15 at the Oak Street stop. She grabs her bag and runs out of the front door. "Go, go, go!" she thinks. She reaches the stop at 8:13. That is two minutes before the timetable time. The red number 7 comes at 8:15. Later, at school, she tells Kayla, "I thought the bus would be late today."
 
 At 8:10, what did Priya expect the bus to do? ______________________________
 
@@ -33,11 +33,11 @@ At 8:10, what did Priya expect the bus to do? ______________________________
 
 "Her words say she expected the bus to be late; her actions say she expected it on time; so we write ? on the expected line."
 
-**Not like this:** At 8:00 on Thursday Kayla says, "I think it will rain on the way to school," and puts on her raincoat. Writing "?" here is wrong: her words and action point the **same** way. Expected: rain on the way to school (strong).
+**Not like this:** At 8:00 on Thursday Kayla says, "I think it will rain on the way to school." She puts on her raincoat. Writing "?" here is wrong: her words and action point the **same** way. Expected: rain on the way to school (strong).
 
 ## Practice
 
-> On Saturday morning Milo carries his red kite up the hill by the Brookfield Park pond. At the top he ties on the long string, the one he only uses on windy days. That afternoon he tells Mr Dunn, "I thought there wouldn't be enough wind for flying today."
+> On Saturday morning Milo carries his red kite up the hill by the Brookfield Park pond. At the top he ties on the long string. He only uses that string on windy days. That afternoon he tells Mr Dunn, "I thought there wouldn't be enough wind for flying today."
 
 | Words | Actions |
 |---|---|
@@ -52,7 +52,7 @@ His words say ______________________; his actions say ______________________; so
 
 ## On your own
 
-> On Saturday at 6:00 Mr Okafor puts twice the usual number of trays of rolls into the oven at Crumb & Co. He carries out a second table for cakes and sets out extra paper bags by the till. At closing time he tells Kenji, "I expected a quiet morning today."
+> It is 6:00 on Saturday at Crumb & Co. Mr Okafor puts twice the usual number of trays of rolls into the oven. He carries out a second table for cakes. He sets out extra paper bags by the till. At closing time he tells Kenji, "I expected a quiet morning today."
 
 **(a)**
 
@@ -71,7 +71,7 @@ Expected line now: ______________________  Support: ____________________________
 
 > **A.** Nora tells a visitor, "I thought nobody would come to story time today." The story shows that at 10:50 she put out twenty cushions on the story-time rug.
 >
-> **B.** Hazel says, "I expect frost tonight," and covers the seedlings in bed 4 with fleece.
+> **B.** Hazel says, "I expect frost tonight." She covers the seedlings in bed 4 with fleece.
 
 1. In A, do Nora's words and actions point to the same expectation? ______
 2. What goes on Nora's expected line? ______

@@ -38,15 +38,15 @@ Teacher background. SST's introduction says people "engage in ongoing simulation
 
 Write on the board:
 
-> Rosa said to Felix: "Nice try."
-> Felix told Amara: "Rosa says my photo is no good."
+> Yasmin said to Luca: "Nice try."
+> Luca told Amara: "Yasmin says my photo is no good."
 
-Ask: "What did Rosa mean?"
+Ask: "What did Yasmin mean?"
 
 Likely answers and what to do:
-- "She meant his photo is no good." — Ask: "Who said that — Rosa, or Felix?" (Felix.) "So what do we actually know about Rosa's meaning?" (Nothing yet.)
-- "She meant he nearly got it right." — "That's a possible meaning. Is there a line where *Rosa* says so?" (No.)
-- "We don't know." — Exactly. "Today we build a table that keeps Rosa's meaning and Felix's meaning in different places."
+- "She meant his photo is no good." — Ask: "Who said that — Yasmin, or Luca?" (Luca.) "So what do we actually know about Yasmin's meaning?" (Nothing yet.)
+- "She meant he nearly got it right." — "That's a possible meaning. Is there a line where *Yasmin* says so?" (No.)
+- "We don't know." — Exactly. "Today we build a table that keeps Yasmin's meaning and Luca's meaning in different places."
 
 ## Mini-Lesson (9 minutes)
 
@@ -54,9 +54,9 @@ Script: "When something is said, the speaker might later say what they meant, an
 
 ### Worked example
 
-> **Monday, 1:30 pm.** Rosa moved Theo's interview "Twenty Years in the School Office" to the front page of Issue 4.
+> **Monday, 1:30 pm.** Yasmin moved Theo's interview "Twenty Years in the School Office" to the front page of Issue 4.
 > **Monday, 2:00 pm.** Mr Lindqvist said to Theo: "Shorter is better for the front page."
-> **Monday, 2:10 pm.** Theo said to Juniper: "He thinks my writing is bad."
+> **Monday, 2:10 pm.** Theo said to Gita: "He thinks my writing is bad."
 > **Tuesday, 9:00 am.** Theo asked Mr Lindqvist, "What did you mean about shorter?" Mr Lindqvist said: "The front page only fits 150 words; your story has 230."
 
 **The table on Monday at 2:30 pm**
@@ -87,35 +87,35 @@ The middle column has been filled from Theo's words. Theo is the listener; his w
 
 ### Guided practice (8 minutes)
 
-> **Wednesday, 11:00 am.** Rosa looked at Amara's new cartoon for Issue 4. She said: "The ducks need more room."
-> **Wednesday, 11:20 am.** Amara told Felix: "Rosa wants fewer ducks."
-> **Thursday, 9:00 am.** Amara asked Rosa, "Do you want fewer ducks?" Rosa said: "No. I meant make the boxes bigger, so the ducks aren't squashed."
+> **Wednesday, 11:00 am.** Yasmin looked at Amara's new cartoon for Issue 4. She said: "The ducks need more room."
+> **Wednesday, 11:20 am.** Amara told Luca: "Yasmin wants fewer ducks."
+> **Thursday, 9:00 am.** Amara asked Yasmin, "Do you want fewer ducks?" Yasmin said: "No. I meant make the boxes bigger, so the ducks aren't squashed."
 
 Fill the table for Wednesday at 11:30 am, then for Thursday at 9:05 am. Sentence frame on the printout: *At [time], the speaker's column says ___ because ___.*
 
 Expected:
-- **Wednesday 11:30 am:** said — "The ducks need more room." (Rosa) · meant — not recorded · taken — "Rosa wants fewer ducks." (Amara, 11:20 am).
-- **Thursday 9:05 am:** said — same · meant — "No. I meant make the boxes bigger, so the ducks aren't squashed." (Rosa, Thu 9:00 am) · taken — unchanged.
+- **Wednesday 11:30 am:** said — "The ducks need more room." (Yasmin) · meant — not recorded · taken — "Yasmin wants fewer ducks." (Amara, 11:20 am).
+- **Thursday 9:05 am:** said — same · meant — "No. I meant make the boxes bigger, so the ducks aren't squashed." (Yasmin, Thu 9:00 am) · taken — unchanged.
 
-Ask: "Was Amara's taken meaning the same as Rosa's stated meaning?" (No.) "Do we need to say Amara was silly?" (No — we record both.)
+Ask: "Was Amara's taken meaning the same as Yasmin's stated meaning?" (No.) "Do we need to say Amara was silly?" (No — we record both.)
 
 ### Independent application (9 minutes)
 
-> **Friday, 1:00 pm.** Juniper read the caption Felix had written under his new photo. She said: "Your caption is a bit long."
-> **Friday, 1:15 pm.** Felix told Theo: "Juniper doesn't like my photo."
-> The story ends on Friday. Nobody asks Juniper what she meant.
+> **Friday, 1:00 pm.** Gita read the caption Luca had written under his new photo. She said: "Your caption is a bit long."
+> **Friday, 1:15 pm.** Luca told Theo: "Gita doesn't like my photo."
+> The story ends on Friday. Nobody asks Gita what she meant.
 
 Tasks:
 1. Fill the meant/taken table for Friday at 3:00 pm.
-2. Answer: "Does the record show that Juniper doesn't like Felix's photo? Explain in two sentences."
+2. Answer: "Does the record show that Gita doesn't like Luca's photo? Explain in two sentences."
 
 Expected answer:
-1. said — "Your caption is a bit long." (Juniper, 1:00 pm) · meant — not recorded · taken — "Juniper doesn't like my photo." (Felix, 1:15 pm).
-2. No. The record shows Felix's taken meaning; Juniper never said what she meant. Also accepted (and stronger): her words point to the caption, not the photo, so they are about one piece of work — the photo is not mentioned.
+1. said — "Your caption is a bit long." (Gita, 1:00 pm) · meant — not recorded · taken — "Gita doesn't like my photo." (Luca, 1:15 pm).
+2. No. The record shows Luca's taken meaning; Gita never said what she meant. Also accepted (and stronger): her words point to the caption, not the photo, so they are about one piece of work — the photo is not mentioned.
 
 ## Discussion (6 minutes)
 
-1. "Juniper says: 'On Monday we knew what Mr Lindqvist meant — Theo told us!' What do you say?"
+1. "Gita says: 'On Monday we knew what Mr Lindqvist meant — Theo told us!' What do you say?"
    *Expected reasoning:* Theo told us what *he* took it to mean. That is a real record, but it belongs in the listener's column. Mr Lindqvist's meaning was not recorded until Tuesday.
    *Common wrong answer:* "Theo was there, so he knows."
    *Response:* "Being there means Theo heard the words. Does hearing words tell you what the speaker had in mind? Whose column do Theo's words go in?"
@@ -125,17 +125,17 @@ Expected answer:
    *Common wrong answer:* "Yes, Theo got it wrong and should feel silly."
    *Response:* "Our job is the record. What does each column say, and who said it? We leave out what anyone should feel."
 
-3. "Rosa says: 'Mr Lindqvist only *says* he meant the word limit. Maybe he really meant Theo's writing is bad.' How should the table handle that?"
-   *Expected reasoning:* The table's middle column records what the speaker *says* they meant, and it is labelled that way. The story gives no clue for Rosa's idea, so it would be *doesn't tell us* (Lesson 12). We don't replace Mr Lindqvist's stated meaning with a guess.
+3. "Yasmin says: 'Mr Lindqvist only *says* he meant the word limit. Maybe he really meant Theo's writing is bad.' How should the table handle that?"
+   *Expected reasoning:* The table's middle column records what the speaker *says* they meant, and it is labelled that way. The story gives no clue for Yasmin's idea, so it would be *doesn't tell us* (Lesson 12). We don't replace Mr Lindqvist's stated meaning with a guess.
    *Common wrong answer:* "She's right — people hide what they mean, so we can't fill the column."
-   *Response:* "Read the column heading: what the speaker *says* they meant. Did he say it? Then it goes in. Is there a clue for Rosa's idea? If not, what label does it get?"
+   *Response:* "Read the column heading: what the speaker *says* they meant. Did he say it? Then it goes in. Is there a clue for Yasmin's idea? If not, what label does it get?"
 
 ## Exit and Close (3 minutes)
 
 **Exit ticket**
 
-> Mr Lindqvist said to Juniper: "Clue 9 is tricky."
-> Juniper told Rosa: "He wants me to change clue 9."
+> Mr Lindqvist said to Gita: "Clue 9 is tricky."
+> Gita told Yasmin: "He wants me to change clue 9."
 > The story stops there.
 
 1. What goes in the speaker's column?

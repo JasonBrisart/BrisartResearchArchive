@@ -10,7 +10,7 @@
 | **Before** | [Lesson 2 — Five Channels of a Response](Lesson_02_Five_Channels_Of_A_Response.md) |
 | **After** | [Lesson 4 — Building a Response Record](Lesson_04_Building_A_Response_Record.md) |
 | **Student material** | [Printout](Printouts/Lesson_03_Printout.md) · [Homework](Homework/Lesson_03_Homework.md) |
-| **Materials** | Printout; Felix's eight Photo Day sentences on strips; two sorting mats per pair labelled **Observation** and **Interpretation**; a paper "camera" (a card with a rectangle cut out) and a paper "microphone" (a rolled card) per pair |
+| **Materials** | Printout; Luca's eight Photo Day sentences on strips; two sorting mats per pair labelled **Observation** and **Interpretation**; a paper "camera" (a card with a rectangle cut out) and a paper "microphone" (a rolled card) per pair |
 | **Timing** | Opening Problem 5 · Mini-Lesson 9 · Workshop 17 · Discussion 6 · Exit and Close 3 = 40 minutes |
 
 ## The idea
@@ -22,10 +22,10 @@ An **observation** is *what was seen or heard, written so someone else could che
 A camera catches blinking, squinting, standing at the end of a row. A microphone catches the exact words and how loud they were. Neither catches *bossy*, *bored*, *wanted to hide* or *hates*. Those are interpretations: someone looked at an observation and decided what it meant.
 
 Grade 3 used a camera test to sort "happened" from "meant". Grade 4 adds the microphone (so voice and exact words count) and a second step: **rewriting**. For each interpretation, students look in the same notes for the observation it was built from.
-- If the notes give one, the record keeps the observation and drops the interpretation: "Rosa was bossy" → "Rosa said 'Taller people at the back' twice."
-- If the notes give none, the interpretation stays only if it is labelled as an interpretation — or it is cut. Students may not invent an observation to fit ("Juniper yawned") just because it sounds likely.
+- If the notes give one, the record keeps the observation and drops the interpretation: "Yasmin was bossy" → "Yasmin said 'Taller people at the back' twice."
+- If the notes give none, the interpretation stays only if it is labelled as an interpretation — or it is cut. Students may not invent an observation to fit ("Gita yawned") just because it sounds likely.
 
-The rewrite does not make the interpretation true. Theo blinking in 3 of 4 photos is what Felix saw; "Theo hates having his photo taken" is one reading of it, and there are others (the sun came out; he blinks a lot). The record keeps what can be checked; meanings get their own careful treatment in Quarter 2.
+The rewrite does not make the interpretation true. Theo blinking in 3 of 4 photos is what Luca saw; "Theo hates having his photo taken" is one reading of it, and there are others (the sun came out; he blinks a lot). The record keeps what can be checked; meanings get their own careful treatment in Quarter 2.
 
 Interpretations are not banned. People need them. The rule is only that a record keeps them apart and labelled.
 
@@ -51,16 +51,16 @@ Likely answers and what to do:
 
 Script: "Today's test is the camera and the microphone. If a camera and a microphone could have caught it, it is an observation. If not, someone decided what it meant — an interpretation."
 
-Felix took the Room 4B class photo for Issue 2. His Photo Day notes:
+Luca took the Room 4B class photo for Issue 2. His Photo Day notes:
 
 > 1. Theo blinked in 3 of the 4 photos.
 > 2. Theo hates having his photo taken.
 > 3. Amara said, "Can I stand at the end?"
 > 4. Amara wanted to hide.
 > 5. The sun came out at 10:15 and everyone squinted.
-> 6. Rosa was bossy.
-> 7. Rosa said "Taller people at the back" twice.
-> 8. Juniper looked bored.
+> 6. Yasmin was bossy.
+> 7. Yasmin said "Taller people at the back" twice.
+> 8. Gita looked bored.
 
 ### Worked example
 
@@ -70,9 +70,9 @@ Sentence 2: "Theo hates having his photo taken." A camera sees a face, not a fee
 
 ### Non-example
 
-> Rosa said "Taller people at the back" in a bossy voice.
+> Yasmin said "Taller people at the back" in a bossy voice.
 
-It looks like an observation: it has her words, and voice is a channel. But "bossy" is not a sound a microphone records; a microphone records loud, fast, twice. The sentence hides an interpretation inside an observation. The observation part is "Rosa said 'Taller people at the back'"; "bossy" is the meaning.
+It looks like an observation: it has her words, and voice is a channel. But "bossy" is not a sound a microphone records; a microphone records loud, fast, twice. The sentence hides an interpretation inside an observation. The observation part is "Yasmin said 'Taller people at the back'"; "bossy" is the meaning.
 
 ## Workshop (17 minutes)
 
@@ -89,31 +89,31 @@ Pairs sort sentences 3–8 onto the two mats with the camera and microphone, the
 | 7 | observation | — |
 | 8 | interpretation | The notes give no observation for it. Keep it only labelled as an interpretation, or cut it. |
 
-For sentence 8, ask: "Could we write 'Juniper yawned' instead?" (No — nothing in the notes says she yawned. Making it up would be worse than the interpretation.)
+For sentence 8, ask: "Could we write 'Gita yawned' instead?" (No — nothing in the notes says she yawned. Making it up would be worse than the interpretation.)
 
 ### Independent application (8 minutes)
 
-Rosa's notes from the first Tuesday newsroom meeting, before Issue 1:
+Yasmin's notes from the first Tuesday newsroom meeting, before Issue 1:
 
 > 1. Theo read his lunchbox story out loud. It took 2 minutes.
-> 2. Felix was not listening.
-> 3. Juniper wrote "crossword?" on the board.
+> 2. Luca was not listening.
+> 3. Gita wrote "crossword?" on the board.
 > 4. Mr Lindqvist said, "Let's try it for four issues."
 > 5. Mr Lindqvist liked the plan.
 > 6. Amara was shy about her cartoon.
 
 Students label each sentence and do the rewrite step for each interpretation.
 
-Expected answers: 1 observation · 2 interpretation — no observation in the notes; label it or cut it · 3 observation · 4 observation · 5 interpretation — built from sentence 4; keep sentence 4 · 6 interpretation — no observation in the notes; label it or cut it. Not accepted: inventing an observation for 2 or 6 ("Felix looked out of the window").
+Expected answers: 1 observation · 2 interpretation — no observation in the notes; label it or cut it · 3 observation · 4 observation · 5 interpretation — built from sentence 4; keep sentence 4 · 6 interpretation — no observation in the notes; label it or cut it. Not accepted: inventing an observation for 2 or 6 ("Luca looked out of the window").
 
 ## Discussion (6 minutes)
 
-1. "Sentence 7 says Rosa said 'Taller people at the back' twice. Does sentence 7 prove sentence 6, 'Rosa was bossy'?"
-   *Expected reasoning:* No. Sentence 7 is what was heard. "Bossy" is one reading. Another reading: Rosa was organising a photo so everyone could be seen. The words fit both.
+1. "Sentence 7 says Yasmin said 'Taller people at the back' twice. Does sentence 7 prove sentence 6, 'Yasmin was bossy'?"
+   *Expected reasoning:* No. Sentence 7 is what was heard. "Bossy" is one reading. Another reading: Yasmin was organising a photo so everyone could be seen. The words fit both.
    *Common wrong answer:* "Yes — saying it twice is bossy."
    *Response:* "Imagine a photographer saying it twice so the short people are seen. Same words, same 'twice'. Is that bossy? The observation is the same; the meaning is the part we added."
 
-2. "Sentence 1: Felix only knows about the blinks by looking at the photos afterwards. Is it still an observation?"
+2. "Sentence 1: Luca only knows about the blinks by looking at the photos afterwards. Is it still an observation?"
    *Expected reasoning:* Yes. The photos are what a camera caught; anyone can count the blinks again. The test is whether it could be caught and checked, not when someone looked.
    *Common wrong answer:* "No — he didn't see it happen."
    *Response:* "Could someone else check it? Hand them the four photos. If they can count three blinks, it's an observation."
@@ -128,9 +128,9 @@ Expected answers: 1 observation · 2 interpretation — no observation in the no
 **Exit ticket**
 
 Write **O** (observation) or **I** (interpretation).
-1. Felix's camera clicked 12 times.
-2. Felix was proud of his photos.
-3. Felix said, "One more, everybody!"
+1. Luca's camera clicked 12 times.
+2. Luca was proud of his photos.
+3. Luca said, "One more, everybody!"
 
 **Answers**
 

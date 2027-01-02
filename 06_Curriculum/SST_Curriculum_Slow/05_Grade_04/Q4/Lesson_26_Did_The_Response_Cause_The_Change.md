@@ -10,7 +10,7 @@
 | **Before** | [Lesson 25 — What Changed on the Next Try?](Lesson_25_What_Changed_On_The_Next_Try.md) |
 | **After** | [Lesson 27 — Same Response, Different Next Steps](Lesson_27_Same_Response_Different_Next_Steps.md) |
 | **Student material** | [Printout](Printouts/Lesson_26_Printout.md) · [Homework](Homework/Lesson_26_Homework.md) |
-| **Materials** | Printout; Theo's timeline on five large cards (Mon 1:30 pm, Mon 2:00 pm, Tue 9:00 am, Tue planner, Wed 8:30 am) to peg on a string across the board; a sixth card kept face down (Wed, Theo to Felix); a four-column reasons table on the board |
+| **Materials** | Printout; Theo's timeline on five large cards (Mon 1:30 pm, Mon 2:00 pm, Tue 9:00 am, Tue planner, Wed 8:30 am) to peg on a string across the board; a sixth card kept face down (Wed, Theo to Luca); a four-column reasons table on the board |
 | **Timing** | Opening Problem 5 · Mini-Lesson 9 · Workshop 17 · Discussion 6 · Exit and Close 3 = 40 minutes |
 
 ## The idea
@@ -33,16 +33,16 @@ Teacher background. SST 2.5 (second paragraph) proposes: "When social feedback c
 
 ## Opening Problem (5 minutes)
 
-> On Thursday, Rosa started writing the date at the top of every planning sheet.
+> On Thursday, Yasmin started writing the date at the top of every planning sheet.
 > On Tuesday, Mr Lindqvist had said, "Your planning sheets get mixed up."
 > On Wednesday, the Post got a new planning pad with a box for the date printed at the top.
 
-Ask: "Why did Rosa start writing the date?"
+Ask: "Why did Yasmin start writing the date?"
 
 Likely answers and what to do:
 - "Because Mr Lindqvist told her." "That came before. What else came before?"
 - "The new pad has a date box." "Yes — another thing that came before."
-- "Both." "Maybe. Does any line *say* why Rosa did it?" (No.) "So what can we honestly write?" → "The story does not say why. Two things came before."
+- "Both." "Maybe. Does any line *say* why Yasmin did it?" (No.) "So what can we honestly write?" → "The story does not say why. Two things came before."
 
 ## Mini-Lesson (9 minutes)
 
@@ -50,7 +50,7 @@ Script: "When something happens just before a change, it is easy to say it cause
 
 Peg up Theo's timeline. He is writing an interview with Ms Varga, "Twenty Years in the School Office".
 
-> - **Monday 1:30 pm** — Rosa moves Theo's interview to the front page.
+> - **Monday 1:30 pm** — Yasmin moves Theo's interview to the front page.
 > - **Monday 2:00 pm** — Mr Lindqvist says to Theo, "Shorter is better for the front page."
 > - **Tuesday 9:00 am** — Mr Lindqvist says, "The front page only fits 150 words; your story has 230."
 > - **Tuesday** — Theo's planner says: "football match 4 pm — no time!"
@@ -70,7 +70,7 @@ Conclusion at Wednesday 8:30: "Theo cut his story from 230 to 148 words. Three t
 
 Now turn over the sixth card:
 
-> **Wednesday, 10:00 am** — Theo says to Felix, "I cut the bit about the stapler collection because it didn't fit the box."
+> **Wednesday, 10:00 am** — Theo says to Luca, "I cut the bit about the stapler collection because it didn't fit the box."
 
 "Now a line gives a reason. Whose account is it?" (Theo's.) Update the last column for the 150-word row: "yes — Theo's account". New conclusion: "Theo says he cut the stapler part because it didn't fit the box. That is Theo's account."
 
@@ -84,12 +84,12 @@ The comment came before, but no line says it was the reason — and the only rea
 
 ### Guided practice (8 minutes)
 
-Felix's photo captions (printed on the printout):
+Luca's photo captions (printed on the printout):
 
-> - **Friday 2** — Felix's captions are handwritten.
+> - **Friday 2** — Luca's captions are handwritten.
 > - **Wednesday** — Mr Lindqvist says, "Some captions are hard to read."
 > - **Thursday** — the Room 4B printer is fixed. It had been broken for two weeks.
-> - **Friday 4** — Felix's captions are typed.
+> - **Friday 4** — Luca's captions are typed.
 
 Fill the reasons table together. Support: the column headings and the first cell of each row are printed.
 
@@ -98,16 +98,16 @@ Fill the reasons table together. Support: the column headings and the first cell
 | Mr Lindqvist's comment | Wednesday "Some captions are hard to read." | yes | no |
 | The printer was fixed | Thursday — printer fixed after two weeks | yes | no |
 
-Then: "What line *would* tell us Felix's reason?" — Felix saying or writing why he typed them (for example, "I typed them because …"). That would be Felix's account.
+Then: "What line *would* tell us Luca's reason?" — Luca saying or writing why he typed them (for example, "I typed them because …"). That would be Luca's account.
 
 ### Independent application (9 minutes)
 
 Amara's Issue 5 cartoon (on the printout):
 
 > - **Issue 4** — Amara's cartoon has 4 panels.
-> - **Monday 9:00 am** — Rosa says, "Page 3 is crowded this week."
+> - **Monday 9:00 am** — Yasmin says, "Page 3 is crowded this week."
 > - **Monday 2:30 pm** — the Spring Concert advert is added to page 3. It takes half the page.
-> - **Tuesday 10:00 am** — Amara says to Juniper, "I used three panels because the joke works better in three."
+> - **Tuesday 10:00 am** — Amara says to Gita, "I used three panels because the joke works better in three."
 > - **Issue 5** — Amara's cartoon has 3 panels.
 
 Students fill the table with every possible reason and answer: "Does the story give a reason? Whose account is it? Write one fair sentence."
@@ -116,11 +116,11 @@ Expected answer:
 
 | Possible reason | Story line | Came before the change? | Does a line say it was the reason? |
 |---|---|---|---|
-| Rosa's comment | Mon 9:00 am "Page 3 is crowded this week." | yes | no |
+| Yasmin's comment | Mon 9:00 am "Page 3 is crowded this week." | yes | no |
 | The advert took half of page 3 | Mon 2:30 pm | yes | no |
 | The joke works better in three | Tue 10:00 am, Amara's words | yes | yes — Amara's account |
 
-Fair sentence: "Amara says she used three panels because the joke works better in three. That is her account. The advert and Rosa's comment also came before." Accept any sentence that names the reason as Amara's account and does not say the comment or the advert caused it.
+Fair sentence: "Amara says she used three panels because the joke works better in three. That is her account. The advert and Yasmin's comment also came before." Accept any sentence that names the reason as Amara's account and does not say the comment or the advert caused it.
 
 ## Discussion (6 minutes)
 
@@ -137,13 +137,13 @@ Fair sentence: "Amara says she used three panels because the joke works better i
 3. "If a story has no line giving a reason, is the answer 'nothing caused it'?"
    *Expected reasoning:* No. Something may well have caused it; the story just does not tell us which. "The story does not say" is about the story, not about the world.
    *Common wrong answer:* "Then nothing caused it."
-   *Response:* "Rosa did start writing the date. Something led to that. We are only saying the story doesn't tell us what."
+   *Response:* "Yasmin did start writing the date. Something led to that. We are only saying the story doesn't tell us what."
 
 ## Exit and Close (3 minutes)
 
 **Exit ticket**
 
-> On Friday, Juniper's puzzle box had a new lock.
+> On Friday, Gita's puzzle box had a new lock.
 > On Monday, Mr Pike had said, "That box needs a lock."
 > On Wednesday, two answer cards fell out of the box onto the floor.
 

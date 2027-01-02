@@ -5,7 +5,7 @@ Teacher only.
 
 ## Task summary
 
-Students run SST Appendix B.2 by hand on the invented Larch Hill Choir record (Dov, the six summer-term rehearsals; F = −1, −1, 0, 0, 1, 0; S_1 = 1) at α = 0.5 and α = 1, declare every convention, write a B.1 symbol glossary, and write a bounded paragraph on what the tables show and do not show. Set in Lesson 9, due after Lesson 16. Calculation errors are carried forward: a row that follows correctly from the student's own previous S_{t+1} earns the row.
+Students run SST Appendix B.2 by hand on the invented Larch Hill Choir record (Dov, the six summer-term rehearsals of his first year; F = −1, −1, 0, 0, 1, 0; S_1 = 1) at α = 0.5 and α = 1, declare every convention, write a B.1 symbol glossary, and write a bounded paragraph on what the tables show and do not show. Set in Lesson 9, due after Lesson 16. Calculation errors are carried forward: a row that follows correctly from the student's own previous S_{t+1} earns the row.
 
 ## Criteria
 

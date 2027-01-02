@@ -49,7 +49,7 @@ Script: "After Issue 2, readers stuck notes about Amara's cartoon on the Post's 
 > Bottom row, by the door: "Funny ducks!" · "Make the words bigger" · "I like the hats" · "Words too small to read"
 > Top row: "More ducks please" · "Can the duck have a name?" · "Too many words" · "Draw the pond too" · "Best page!"
 >
-> Amara said to Rosa, "I read the four by the door."
+> Amara said to Yasmin, "I read the four by the door."
 >
 > In Issue 3, Amara's cartoon had bigger words (6 mm high instead of 3 mm). One duck now had a name: "Captain Quack".
 
@@ -114,7 +114,7 @@ Expected answer: Only "Can the duck have a name?" is about a name. It was availa
 
 **Exit ticket**
 
-> Juniper found three notes in the puzzle box with the crossword answers: A "Use bigger squares", B "Add a joke", C "Put the answers on page 4". Juniper said, "I only read the one about the answers." In Issue 3, the answers were on page 4.
+> Gita found three notes in the puzzle box with the crossword answers: A "Use bigger squares", B "Add a joke", C "Put the answers on page 4". Gita said, "I only read the one about the answers." In Issue 3, the answers were on page 4.
 
 1. How many notes were available? How many were noticed?
 2. Could note A explain any change? Why or why not?
@@ -122,7 +122,7 @@ Expected answer: Only "Can the duck have a name?" is about a name. It was availa
 **Answers**
 
 1. 3 available, 1 noticed (C).
-2. No — the story doesn't show Juniper noticing it, and gives no other way it reached her. (Also, the story shows no change to the squares.)
+2. No — the story doesn't show Gita noticing it, and gives no other way it reached her. (Also, the story shows no change to the squares.)
 
 Close: "So far each record had one writer. Next lesson: two people record the same moment — and their records don't quite agree."
 
@@ -134,7 +134,7 @@ Close: "So far each record had one writer. Next lesson: two people record the sa
 
 ## Homework notes
 
-Coral's swimming-gala poster (5 points). Six notes on the notice board: top: "Date too small", "Where is the pool?"; lower: "Nice colours", "Add a map", "Spell 'gala' right", "Start time?". Coral said, "I read the two at the top." Next poster: bigger date; a map.
+Olwen's swimming-gala poster (5 points). Six notes on the notice board: top: "Date too small", "Where is the pool?"; lower: "Nice colours", "Add a map", "Spell 'gala' right", "Start time?". Olwen said, "I read the two at the top." Next poster: bigger date; a map.
 - Task 1 (2 points): 6 available (1), 2 noticed (1).
 - Task 2 (2 points): the bigger date (1) could be explained by "Date too small" (1). Also accepted: the map (1) and "Where is the pool?" (1) — a noticed note that a map would answer.
-- Task 3 (1 point): No — "Add a map" was not shown as noticed (Coral read only the top two), and the story gives no other way it reached her. A student who adds that the noticed note "Where is the pool?" could explain the map has reasoned well; say so in feedback (it is a possible explanation, not the reason).
+- Task 3 (1 point): No — "Add a map" was not shown as noticed (Olwen read only the top two), and the story gives no other way it reached her. A student who adds that the noticed note "Where is the pool?" could explain the map has reasoned well; say so in feedback (it is a possible explanation, not the reason).

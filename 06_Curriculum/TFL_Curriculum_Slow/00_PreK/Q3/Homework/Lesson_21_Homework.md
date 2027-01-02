@@ -1,4 +1,4 @@
-# Lesson 21 Home Play — The Sound That Brought It Back
+# Lesson 21 Home Play — Make It Come Back
 
 **Pre-Kindergarten** · Guessing Games · **Quarter 3** · **About 5 minutes** · **Not scored**
 
@@ -6,9 +6,11 @@ Not scored. Nothing to return.
 
 ## One play idea for a family
 
-You need: a soft toy (the guesser), a bunch of keys and a wooden spoon.
+You need: a soft toy (the guesser) and a round yellow jar lid.
 
-1. Out of the toy's sight, jingle the keys. The toy says: "The door is opening!" Put the keys away.
-2. Play two short games (roll a ball, sing a song). The toy says nothing more about it.
-3. Ask the child: "Which sound will bring the toy's guess back: the jingle again, or tapping the spoon?" Try the spoon tap: the toy stays quiet. Try the jingle: "The door is opening!"
-4. Ask: "What brought the guess back?" (The same jingle as before.)
+1. Hold the yellow lid up to the toy. The toy says: "A lemon!" Put the lid away out of sight.
+2. Play something else for a minute (a song, a tickle). The toy says nothing more about a lemon.
+3. Now the child is the helper: "Can you find something that will make the toy say 'a lemon!' again?" Let the child look around the room and bring things to show the toy, one at a time. The toy says "A lemon!" only for the yellow lid, or for anything round and yellow that looks like it; for anything else it stays quiet.
+4. Ask: "Why did that one bring the toy's guess back?" (It looks the same as the lid the toy saw before.)
+
+The game is only about the soft toy's guess. There is nothing to write down.

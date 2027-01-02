@@ -9,7 +9,7 @@
 | **Source** | Teacher background: SST 3.5 Role Compression and Identity Fixation |
 | **Before** | [Lesson 23 — Not Always the Lookout](Lesson_23_Not_Always_The_Lookout.md) |
 | **After** | [Lesson 25 — Same Story, New Place](../Q4/Lesson_25_Same_Story_New_Place.md) |
-| **Student material** | [Printout](Printouts/Lesson_24_Printout.md) · [Home play](Homework/Lesson_24_Homework.md) · [Q3 Test](Test/Q3_Test.md) — window opens after this lesson (two one-to-one sittings on different days, in play-time blocks) · [Q3 Project](Project/Q3_Project.md) due: one-to-one sitting after this lesson |
+| **Student material** | [Printout](Printouts/Lesson_24_Printout.md) · [Home play](Homework/Lesson_24_Homework.md) · [Q3 Test](Test/Q3_Test.md) — window opens after this lesson (two one-to-one sittings of about 8 minutes on different days, in the play-time blocks of the next eight school days) · [Q3 Project](Project/Q3_Project.md) due: one-to-one sitting of about 8 minutes on Days 9–12 after this lesson |
 | **Materials** | Puppets Pip, Momo, Rosa, Tavi, Gus; the cardboard bus; a small toy bus bell (rung once at each pretend stop — not the tidy-up bell); the tidy-up bell; the basket; badges driver, rider, bus-bell-ringer (two rounds' worth), baker, customer (printout); a large job chart for the group and a small one per child |
 | **Timing** | Gather 3 · Show 4 · Play 8 · Talk 3 · Goodbye 2 = 20 minutes |
 
@@ -110,4 +110,4 @@ Close: "A job is for this game, and for this round. Next quarter the puppets go 
 
 ## Homework notes
 
-Home play (optional, about 5 minutes, not scored, nothing to return): Sock Puppet Sam and Teddy play a pretend game for two rounds and swap jobs in round 2 (for example, shopkeeper and shopper). The child says who had which job in each round. Nothing is written down.
+Home play (optional, about 5 minutes, not scored, nothing to return): Sock Puppet Sam and Teddy play a pretend car wash for two rounds — washer and driver — and swap jobs in round 2, laying their badges on a folded paper with a "round 1" side and a "round 2" side. The child reads the little chart: who washed in round 1, who washed in round 2, and whether Sam washed in both rounds. Nothing is written down.

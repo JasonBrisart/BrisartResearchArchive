@@ -28,7 +28,7 @@ Answer every item on this paper; show every line of every calculation. Unless an
 
 **5.** One update step each (α = 0.5). Give ε_t, ΔS_t and S_{t+1}. *(6 points)*
 
-(a) S_t = 1.5, F_t = −0.5.
+(a) S_t = −2.5, F_t = 1.
 (b) S_t = 2.5, F_t = 0.
 
 **6.** Harrow Point Rowing Club (invented). Ilse's October outings, numbered 1–4. Going into outing 1, Ilse's simulation is S_1 = −2. The coach's codes for outings 1–4 are F = 0, 1, 2, 2. Complete the iteration table. *(8 points)*
@@ -40,7 +40,7 @@ Answer every item on this paper; show every line of every calculation. Unless an
 | 3 | | | 2 | | | |
 | 4 | | | 2 | | | |
 
-**7.** A what-if record: S_1 = 1, and the feedback is coded F = 0 at two steps in a row. *(7 points)*
+**7.** A what-if record: S_1 = 0, and the feedback is coded F = −2 at two steps in a row. *(7 points)*
 
 (a) Compute S_2 and S_3 with α = 0.25, and again with α = 1.5 (each a classroom convention).
 

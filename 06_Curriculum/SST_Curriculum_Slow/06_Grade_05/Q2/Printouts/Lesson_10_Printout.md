@@ -1,83 +1,71 @@
-# Lesson 10 Student Printout: A Role Is Not the Whole Person - Explain
+# Lesson 10 Printout — One Character, Three Settings
 
-**06_Grade_05** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Grade 5** · Patterns Across Encounters · **Quarter 2** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What does a role describe?
+## Opening problem
 
-## What I think before the lesson
+> Saturday: greeted 23 shoppers. · Tuesday: spoke 4 times. · Thursday: used 3 voices.
 
-A fictional character keeps score in one game and plays in another. Neither job exhausts the character’s identity.
-My first answer, before explanation: __________________________________
+All three are Marisol, in one week. A reader asks, "What is Marisol like?"
 
-## Words I need today
+What is missing from these snapshots? ______________________________________________
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+## Key idea
 
-## Follow-along notes
+- **Role duties:** what a role asks the person to do in that setting.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**Role-by-setting table (classroom convention).** One row for each role the story records.
 
-## Worked example : we do this together
+| Setting | Role | Role duties | What the record shows (with counts) |
+|---|---|---|---|
+| place and occasion | the job or part | what the role asks | what happened, with numbers |
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Two rules:
+1. **Counts stay in their own row.** They count different things in different settings.
+2. **No row, no record.** If the story has no record of a role, we cannot say what the person does there.
 
-## Guided practice
+## Worked example
 
+> **Saturday, Market Week 9 — stall 3, 8:00 to 1:00.** Marisol sells her hand-painted bookmarks at Page Corner. A bookmark seller greets shoppers, tells them prices and sells bookmarks. That morning Marisol greeted 23 shoppers. She told the price 11 times. She sold 9 bookmarks.
 
+| Setting | Role | Role duties | What the record shows (with counts) |
+|---|---|---|---|
+| Stall 3, Copper Bridge Saturday Market, Market Week 9, 8:00–1:00 | Bookmark seller (Page Corner) | Greet shoppers; tell prices; sell bookmarks | Greeted 23 shoppers; told the price 11 times; sold 9 bookmarks |
 
-### Example one
+**Not right:** Setting "everywhere" · Role "friendly girl" · Duties "being nice" · Record "lots of talking". No place, a label instead of a job, no duty, no count.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## Practice
 
-### Example two : this one is different
+> **Tuesday after Market Week 9 — Otters practice, 4:00 to 5:00.** Marisol is the Otters' scorekeeper. The scorekeeper writes down every goal and calls out the score at the end of each quarter. The two practice teams scored 31 goals between them. Marisol wrote down all 31. She spoke 4 times: once at the end of each quarter, to call out the score.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Starters: *The story says a ___ must ___.* · *The record shows ___ (number) ___.*
 
-## My own work
+| Setting | Role | Role duties | What the record shows (with counts) |
+|---|---|---|---|
+| | | | |
 
-Give a fictional character two temporary roles, an expected response for each, and an unsupported whole-person conclusion. Explain the distinction in two forms: a short statement and a labeled record or diagram.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## On your own
 
-### My work is complete when
+> **Thursday after Market Week 9 — Copper Bridge Library story club, 3:30 to 4:15.** Marisol reads aloud to the under-7s. The reader reads the books aloud and does the characters' voices. Marisol read 2 books. She used 3 different voices. 9 children listened.
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+| Setting | Role | Role duties | What the record shows (with counts) |
+|---|---|---|---|
+| | | | |
 
-## Compare with a partner
+(a) Find one count in the Saturday, Tuesday or Thursday rows that is about what **other people** did, not what Marisol did.
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+______________________________________________
 
-## What my work showed
+(b) A reader writes: "Marisol did 23 + 4 + 2 = 29 things this week." What is wrong?
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+> **Saturday, Market Week 9 — Copper Bridge Saturday Market.** Mr Yarrow is the market manager. The manager rings the opening and closing bells and answers stallholders' questions. That Saturday he rang 2 bells. He answered 6 stallholders' questions.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+| Setting | Role | Role duties | What the record shows (with counts) |
+|---|---|---|---|
+| | | | |

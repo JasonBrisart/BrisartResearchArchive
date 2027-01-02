@@ -1,46 +1,33 @@
-# Portfolio Guide: Roles in Stories
+# Portfolio Guide
 
-## Outcome
-Tie a role to a named setting rather than a whole-person label.
+**Grade 3** · Roles in Stories · **Quarters 1–4** · **Three pieces per quarter**
 
-## Activity
-Retain an initial record, a labeled revision, a successful transfer, an indeterminate case, an assessment with feedback, and a bounded final conclusion. Add a short index explaining how each artifact demonstrates the level outcome.
+Your portfolio is a folder. It holds your best story work from this year. Each quarter, three pieces go in. Each piece is about a made-up story. Nothing in it is about you or anyone you know.
 
-## Released vocabulary
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+## What goes in each quarter
 
-## Practice case 1: State the Prediction
-Ari expects acknowledgment of a club suggestion but is unsure whether it will be adopted. Acknowledgment and adoption are different predicted outcomes.
+| Quarter | 1. The project | 2. One repaired item (before and after) | 3. One careful sentence |
+|---|---|---|---|
+| 1 | The Rainy-Day Puppet Show Notebook | A vague card you made clear, or a "meant" sentence you rewrote as what happened | One record line with "not told" written where the story is silent |
+| 2 | Mr Crumb's Six Nights | A mark you changed after checking the marking rule (for example ✗ → ? for a record that was not told) | One tally sentence: "__ out of the __ tries that could be checked; __ can't tell" |
+| 3 | A Role Map for Pepper | A label you repaired with the setting, the time and what happened | One role sentence: "In [setting], [name] is the [role]." |
+| 4 | Fixing the Sandcastle Contest Report | A report sentence you fixed, with the idea it broke | One careful ending: "The record shows ___. The record does not show ___." |
 
-Task: Write two predictions for a fictional game proposal and specify the response that would match each. Explain why a later claim of prior certainty is inadequate.
+## How to choose the repaired item
 
-Evidence: __________
-Reasoning: __________
-Unknown or limit: __________
+1. Look through your homework and marked papers.
+2. Find one answer you got wrong first and fixed later.
+3. Copy the first answer. Copy the fixed answer under it.
+4. Write one line: "I fixed it because the rule says ___." Name the lesson.
 
-## Practice case 2: One Character, Different Contexts
-Ari expects detailed questions at a planning meeting and brief acknowledgment in casual chat.
+## How to choose the careful sentence
 
-Task: Construct two settings for the same fictional action. Explain the different predictions and identify missing evidence for an identity claim.
+Pick a sentence you wrote that says only what the record shows. Check it for overclaim words. Look for always, never and everyone. Look for loves, hates and labels.
 
-Evidence: __________
-Reasoning: __________
-Unknown or limit: __________
+## For the teacher
 
-## Practice case 3: Possible Role Revision
-Ari first expects no requests, receives two, then predicts one. This changes a stated expectation but does not establish lasting identity change.
-
-Task: Create one revision case and one no-revision case. State how later behavior would be observed.
-
-Evidence: __________
-Reasoning: __________
-Unknown or limit: __________
-
-## Self-check and recovery
-The record separates facts from interpretations, includes a new application, and leaves a genuine unknown open. If not, use the reteaching activity before another case. Keep the original response.
-
-## Scope
-Use fictional cases and explicit story statements only. Do not diagnose, infer private states of real people, rate classmates, or solicit personal disclosures. Preserve contrary and indeterminate results. Prediction accuracy and agreement with SST are never graded.
+- **Reviewed for reasoning only.** Check that each piece follows the rule it names. A card answers the three questions. A mark follows the marking rule. A tally leaves out the ? tries. A role names a setting. A careful ending has no overclaim. Neatness, length and spelling are not judged.
+- **Not graded.** Each project was scored with its rubric. The portfolio adds no new score.
+- **Nothing personal.** Students choose only from work on invented cases. They never add their own expectations, feelings, roles or labels. Nobody asks how a piece made them feel.
+- **When to build it.** Ten minutes after each quarter's test is returned. In Quarter 4, build it after the Final is returned; the Final itself does not go in.
+- **Passing it on.** At the end of the year the portfolio goes home or to the Grade 4 teacher, as the school decides. Grade 4 builds on these sentences.

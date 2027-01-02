@@ -6,7 +6,7 @@ Name: ______  Date: ______
 
 ## Opening problem
 
-(a) Ms Coll said, "Nice jingle." Arlo told Nia, "She said the jingle was the best part." Fair or changed?
+(a) Ms Coll said, "Nice jingle." Zak told Nia, "She said the jingle was the best part." Fair or changed?
 
 ______________________________________________
 
@@ -22,8 +22,8 @@ ______________________________________________
 
 - 50 points in 40 minutes. About 35 minutes are for writing.
 - Short labels are quick. Reasons take about a minute a point.
-- Every rule you need is printed in a box above the item.
-- Read the story first. Then the rule. Then answer.
+- Every rule you need is printed in the rules box at the top.
+- Read the story first. Then find the rule in the box. Then answer.
 - Stuck? Put a dot in the margin. Move on. Come back.
 
 ## Worked example
@@ -42,13 +42,21 @@ ______________________________________________
 
 ## Practice paper — 15 points, 14 minutes
 
-**The story.** Fox Lane School has a lunchtime radio show every Friday. Nia and Arlo are the DJs. Ms Coll is their adviser. Listeners put request cards in a box.
+**The story.** Nia and Zak run the Fox Lane School lunchtime radio show on Fridays. Ms Coll is their adviser. Listeners post request cards.
 
-**1.** After Show 1, Ms Coll said to the DJs: "Great songs. The talking was too fast." *(3 points)*
+**Rules (classroom conventions)**
+- **Exact-words rule:** "Use quotation marks only around words copied exactly. Anything else is a retelling and has no quotation marks."
+- **Camera-and-microphone test:** "If a camera and a microphone could have caught it, it is an observation."
+- **Not-recorded rule:** "When nobody recorded, write 'not recorded' — never 'no' or 0. Before reading a zero, ask: Could anyone respond? Was anyone recording?" Labels: response recorded · no response when people could respond · nobody could respond · not recorded.
+- **Possible-meaning rule:** "Every possible meaning needs a 'because' that points to a clue in the story."
+- **Comparison rule:** "Match: the response is what was expected, on the same question. For numbers, match means exactly the same number.
+  - Mismatch: the response is different from what was expected, on the same question.
+  - Not enough information: the response was not recorded for all or part of the time the expectation is about,
+  - or it is about a different question,
+  - or the expectation is too vague to check."
+- **Gap wording:** "more than expected by n" / "fewer than expected by n"; a match has no gap; a not-enough-information row has no gap. No plus or minus signs.
 
-**Exact-words rule (classroom convention):** "Use quotation marks only around words copied exactly. Anything else is a retelling and has no quotation marks."
-
-Write **fair** or **changed**.
+**1.** After Show 1, Ms Coll said: "Great songs. The talking was too fast." Fair or changed? *(3 points)*
 
 | Retelling | Fair or changed? |
 |---|---|
@@ -58,36 +66,24 @@ Write **fair** or **changed**.
 
 **2.** Write **O** (observation) or **I** (interpretation). *(3 points)*
 
-**Camera-and-microphone test (classroom convention):** "If a camera and a microphone could have caught it, it is an observation."
-
 | Sentence | O or I? |
 |---|---|
 | (a) Nia was nervous on the microphone. | |
-| (b) On Show 2, Arlo spoke for 4 minutes before the first song. | |
+| (b) On Show 2, Zak spoke for 4 minutes before the first song. | |
 | (c) Ms Coll tapped her watch twice. | |
 
-**3.** The Show 3 request cards were thrown away before anyone counted them. *(2 points)*
+**3.** Show 3's cards were thrown away before anyone counted them. Write the entry, and say why it is not 0. *(2 points)*
 
-**Not-recorded rule (classroom convention):** "When nobody recorded, write 'not recorded' — never 'no' or 0. Before reading a zero, ask: Could anyone respond? Was anyone recording?" Labels: response recorded · no response when people could respond · nobody could respond · not recorded.
+______________________________________________
 
-Write the entry for Show 3: ______________________
+**4.** On Monday Ms Coll said, "Pick songs nobody has played before." On Show 2, Zak played a drums-only song. Ms Coll raised her eyebrows: "Hmm, bold choice." She moved it to the end of the list. Write two different meanings of "Hmm, bold choice", each with a clue. *(3 points)*
 
-Why is it not 0? ______________________________________________
+| | Meaning | Clue |
+|---|---|---|
+| A | | |
+| B | | |
 
-**4.** On Monday Ms Coll told the DJs, "Pick songs nobody has played on the show before." On Show 2, Arlo played a song with only drums. Ms Coll raised her eyebrows and said, "Hmm, bold choice." Then she moved the song to the end of the list. *(3 points)*
-
-**Possible-meaning rule (classroom convention):** "Every possible meaning needs a 'because' that points to a clue in the story."
-
-Write two different meanings of "Hmm, bold choice", each with a clue.
-
-Meaning A: ______________________ because ______________________
-
-Meaning B: ______________________ because ______________________
-
-**5.** Nia wrote down how many request cards she expected for each show. *(4 points)*
-
-**Comparison rule (classroom convention):** "Match: the response is what was expected, on the same question. For numbers, match means exactly the same number. Mismatch: the response is different from what was expected, on the same question. Not enough information: the response was not recorded for all or part of the time the expectation is about, or it is about a different question, or the expectation is too vague to check."
-**Gap wording (classroom convention):** "more than expected by n" / "fewer than expected by n". A match has no gap. No plus or minus signs.
+**5.** Nia's expected request cards per show. Label each row and give any gap. *(4 points)*
 
 | Show | Expected | Recorded | Label | Gap (if any) |
 |---|---|---|---|---|
@@ -100,14 +96,14 @@ Meaning B: ______________________ because ______________________
 
 More of the Fox Lane story:
 
-> After Show 2, Ms Coll said to Arlo, "Keep the talking short." The next week, the show was cut from 20 minutes to 15 minutes. On Show 3, Arlo talked for 2 minutes before the first song.
+> After Show 2, Ms Coll said to Zak, "Keep the talking short." The next week, the show was cut from 20 minutes to 15 minutes. On Show 3, Zak talked for 2 minutes before the first song.
 
 Which idea did each answer miss?
 
 1. "Show 3: 0 requests, so listeners didn't like the show." ______________________
 2. "'Hmm, bold choice' means Ms Coll hated the song." ______________________
 3. "Show 4 was 1 fewer than expected." ______________________
-4. "Arlo shortened his talk because Ms Coll told him to." ______________________
+4. "Zak shortened his talk because Ms Coll told him to." ______________________
 
 ## Exit ticket
 

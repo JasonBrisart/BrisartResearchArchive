@@ -9,13 +9,13 @@ One adult gives every item to this child alone, in two sittings on different day
 ## How it runs (adult only)
 
 - **Who and where.** One assessing adult and one child at a small table away from the group. A low screen (a standing folder) hides each item's objects until the item starts. The other children are at play stations with a second adult. Nothing is scored from answers spoken in a group or in turn.
-- **Window, sittings and adult minutes.** The play-time blocks of eight school days after Lesson 30; the lesson periods are not shortened, and Lesson 31 is taught after the window closes. **Sitting A** (items 1–4) is given on Days 1–4 and **Sitting B** (items 5–8) on Days 5–8, so each child's two sittings fall on different days. Each item takes about 2 minutes with its objects: about 8 minutes a sitting, plus about 1 minute to change over. A class of 16 needs 32 sittings, about 288 adult minutes with one assessing adult: four children a day, about 36 assessing minutes a day, for eight days. The second adult runs the play stations and never assesses.
+- **Window, sittings and adult minutes.** The play-time blocks of eight school days after Lesson 30; the lesson periods are not shortened, and Lesson 31 is taught after the project sittings on Days 9–12. **Sitting A** (items 1–4) is given on Days 1–4 and **Sitting B** (items 5–8) on Days 5–8, so each child's two sittings fall on different days. Each item takes about 2 minutes with its objects: about 8 minutes a sitting, plus about 1 minute to change over. A class of 16 needs 32 sittings, about 288 adult minutes with one assessing adult: four children a day, about 36 assessing minutes a day, for eight days. The second adult runs the play stations and never assesses. The Quarter 4 Project's one-to-one sittings (about 144 adult minutes) follow on Days 9–12, after this window, so no day asks the assessing adult for more than about 36 minutes.
 - **Script.** Read each item's *Adult says* words exactly, once, then wait. The child answers by placing, pointing or saying; all three earn the same points, in any language or by a clear gesture. Do not point, nod or add words.
 - **"Show me again" (one supported reattempt, the same on every Kindergarten paper).** If an answer is incomplete or the child seems unsure, say once, "Show me again," and read the item's words again exactly. No other help. Score the better answer.
 - **Clear the table between items.** Every card goes back in the envelope and every object back behind the screen before the next item. No item uses another item's cards or story.
 - **Never scored:** the child's own guesses, whether any guess came true, drawing, neatness or how clearly the child speaks.
 
-**Card envelope (classroom conventions, from the Lesson 2–30 printouts):** two cloud cards, two eye cards, two question cards, two same cards, two different cards, a "stays / changes" mat, a two-halves mat and a 6-box story strip. Items 3 and 8 add bead strings; item 5 adds a trim strip (the adult holds the safety scissors).
+**Card envelope (classroom conventions, from the Lesson 2–30 printouts):** two cloud cards, three eye cards, two question cards, two same cards, two different cards (more than any answer needs, so the cards left over never give an answer away), a "stays / changes" mat, a two-halves mat and a 6-box story strip. Items 3 and 8 add bead strings; item 5 adds a trim strip (the adult holds the safety scissors).
 
 **Characters (pictures or puppets):** Peony the porcupine (she), Coop the crab (he), and Gus the goose (he), the puppet who sometimes mixes things up.
 
@@ -39,11 +39,11 @@ One adult gives every item to this child alone, in two sittings on different day
 
 *Child does:* places two guess cards and two shape cards, and answers.
 
-**3.** Always, never, one time (Lesson 27). *(6 points)*
+**3.** Always? Never? (Lesson 27). *(6 points)*
 
-*Materials:* bead string A on a five-day strip, Monday to Friday: green, white, green, green, green ("Did Peony share her plums that day?"). Bead string B: one white bead on Monday only ("Did Coop lend his net that day?").
+*Materials:* bead string A on a five-day strip, Monday to Friday: green, white, green, green, green ("Did Peony share her plums that day?"). Bead string B on a three-day strip, Monday to Wednesday: white, white, green ("Did Coop lend his net that day?").
 
-*Adult says:* (string A, touching each bead and saying its day) "Coop says, 'Peony always shares her plums.' How many green beads? How many white? Is Coop right? Show me." (Wait.) "How many beads would need to be green for 'always'?" (Wait. String B.) "On Monday Coop did not lend his net. Peony says, 'Coop never lends his net.' Is Peony right?"
+*Adult says:* (string A, touching each bead and saying its day) "Coop says, 'Peony always shares her plums.' How many green beads? How many white? Is Coop right? Show me." (Wait.) "How many beads would need to be green for 'always'?" (Wait. String B, touching each bead and saying its day.) "Peony says, 'Coop never lends his net.' Is Peony right? Show me."
 
 *Child does:* counts, points and answers.
 

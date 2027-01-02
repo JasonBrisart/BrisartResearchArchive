@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Question** | What happens after the expectation? |
-| **By the end** | Children add a fourth box, Find out, to a puppet's expect strip; place what really happened in it; and say that the find-out cannot be the because, since it came after the expectation. |
+| **By the end** | Children add a fourth box, Find out, to a puppet's expect strip; place what really happened *this time* in it, and leave out a look-alike card from before; and say that the find-out cannot be the because, since it came after the expectation. |
 | **Source** | Teacher background: Core 2.2 Loop Structure; Core 3.4 Variable Closure and Boundary Conditions (Simulation coding row) |
 | **Before** | [Lesson 24 — One Surprise, Two Puppets](../Q3/Lesson_24_One_Surprise_Two_Puppets.md) |
 | **After** | [Lesson 26 — It Goes Around](Lesson_26_It_Goes_Around.md) |
@@ -15,7 +15,7 @@
 
 ## The idea
 
-All year the strip has stopped at Expect. But a story does not stop there: something then really happens, and the character finds out. Today the strip gets a fourth box, **find out**: *the fourth box: what really happened*. The four-box strip is a classroom tool, not part of the manuscripts. Find out cards are white.
+In Kindergarten children walked a four-stop circle twice, the second lap starting from the check (Kindergarten Lesson 30, "Around Again"). Grade 1 starts from there and asks for more. All year the strip has stopped at Expect. But a story does not stop there: something then really happens, and the character finds out. Today the strip gets a fourth box, **find out**: *the fourth box: what really happened*. The four-box strip is a classroom tool, not part of the manuscripts. Find out cards are white.
 
 The find-out does two jobs this quarter. Today it lets children set the expectation beside what really happened (were they the same? was it a surprise?). From Lesson 26 it becomes the thing a character remembers next time.
 
@@ -23,7 +23,7 @@ What it must never do is act as the because. The source rule from Lesson 16 stil
 
 Teacher background. The Core summarises the loop as "encode, retrieve, simulate, integrate, propagate, update, and reloop" (Core 2.2). It has no variable for finding out; the fourth box is a classroom simplification of what the character takes in next and of the updating step. The Core's reason for keeping an expectation identifiable is exactly the comparison children make today: "The active simulation must remain identifiable so later cycles can be compared against it" (Core 3.4, Simulation coding row). Children never hear these words.
 
-The one misunderstanding this lesson exists to prevent: *what happened afterwards can explain why the character expected it.*
+The one misunderstanding this lesson exists to prevent: *the find-out is just another Remember card.* Once a white box sits on the strip, children put what happened this time into the Remember box (or a memory of something like it into the Find out box), and some let the find-out grade the because. The tool that sorts it is the Lesson 16 before rule, applied to the new box: the Remember card is from before the expectation; the find-out is from this time, after it. Today's cards therefore include a look-alike: a memory from last week that sounds like this time's find-out.
 
 ## Opening Problem (4 minutes)
 
@@ -72,18 +72,18 @@ Then ask: "Was Tess surprised?" (No.) "Could 'she whizzes down faster than ever'
 
 ### Independent application
 
-On the printout, Bruno's paper aeroplane, first throw. Children cut and place (or number 1–4) four cards: A "Bruno expects it will fly far." · B "Bruno has folded sharp, pointy wings." · C "Bruno's paper plane with pointy wings flew far last week." · D "The plane hits the wall."
+On the printout, Bruno's paper aeroplane, first throw. Five cards, four boxes: children cut and place (or write the letters for) four cards and put one card in the "not this strip" space: A "Bruno expects it will fly far." · B "Bruno has folded sharp, pointy wings." · C "Last week, Bruno's pointy-winged plane flew far." · D "This time, the plane hits the wall." · E "Last week, a floppy paper plane hit the wall."
 
-Expected answer: Notice B · Remember C · Expect A · Find out D. Then the child circles the face: Bruno is surprised (the find-out is not what he expected). A child who puts D in the Remember box is asked: "Did it hit the wall before Bruno threw it?"
+Expected answer: Notice B · Remember C · Expect A · Find out D; E is left out (it is from last week, so it cannot be this throw's find-out, and a floppy plane hitting the wall does not connect to expecting *this* plane to fly far). Then the child circles the face: Bruno is surprised (the find-out is not what he expected). A child who puts D in the Remember box is asked: "Did it hit the wall before Bruno threw it?" A child who puts E in the Find out box is asked: "Is that what happened this time, or last week?"
 
 Throw the folded paper plane gently into a wall as the reveal.
 
 ## Discussion (4 minutes)
 
-**Prompt 1.** "Lulu says Nia expected a big splash because there was a big splash. Is Lulu right?"
-*Expected reasoning:* No. The big splash is what Nia found out; it happened after she expected it. Her because is the puddle she saw and the splash she remembered from last rainy day.
-*Common wrong answer:* "Yes, there *was* a big splash."
-*Response:* "There was. Put your finger on the white box. Now go back to the moment Nia expected the splash — the bus has not reached the puddle yet. Has the splash happened? No. So it can't be why she expected it."
+**Prompt 1.** "Cards D and E both show a plane hitting the wall. Why does only D go in Bruno's white box, and why is E not his Remember card either?"
+*Expected reasoning:* D is what happened this time, after Bruno expected, so it is the find-out. E happened last week, before, so it could only be a Remember card; but it is about a floppy plane and does not lead to expecting this pointy plane to fly far, so it is not his Remember card. His Remember card is C. The white box holds this time; the blue box holds before.
+*Common wrong answer:* "They're the same, both planes hit the wall," or "E goes in Remember because it's from last week."
+*Response:* "Same kind of thing, different time. Put them on the before line: E is last week, D is after Bruno threw. Only this time goes in the white box. Then ask the because check about E: does a floppy plane hitting a wall lead to expecting a pointy plane to fly far? No. So E is not on this strip at all."
 
 **Prompt 2.** "Bruno's plane hit the wall. Does that mean Bruno's because was bad?"
 *Expected reasoning:* No. His because (pointy wings flew far last week) still connects. The find-out only shows he was surprised this time; a wrong expectation can have a good because.

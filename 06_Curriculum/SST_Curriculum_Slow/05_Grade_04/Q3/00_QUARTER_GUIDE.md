@@ -4,7 +4,7 @@
 
 ## What this quarter teaches
 
-Quarters 1 and 2 recorded a response and read its possible meanings. Quarter 3 sets a character's expectation beside the response and compares them fairly. Lessons 17–20 build the comparison one step at a time. First, find a stated expectation, not a hope, a reader's guess or something said afterwards (17). Then check that the expectation and the record answer the same question (18). Then label each row *match*, *mismatch* or *not enough information* under one written rule (19). Then say how far apart two numbers were, in words and with a direction (20). Lessons 21–24 ask students to hold more at once. They split two-part expectations and handle a record that covers only part of the time (21). They name the kind of a mismatch without calling it bad (22). They count a several-week table as "matches out of comparable rows" (23). Finally they write fair conclusions that also say what the records do not show (24). The lesson cases come from *The Pebble Bay Post*: the Post's stall at the Pebble Bay Winter Fair (the Fair cards F1–F8), the Issue 5 launch, Felix's Friday photo wall and Rosa's draft tray. What happens after a response — the next try — waits for Quarter 4.
+Quarters 1 and 2 recorded a response and read its possible meanings. Quarter 3 sets a character's expectation beside the response and compares them fairly. Lessons 17–20 build the comparison one step at a time. First, find a stated expectation, not a hope, a reader's guess or something said afterwards (17). Then check that the expectation and the record answer the same question (18). Then label each row *match*, *mismatch* or *not enough information* under one written rule (19). Then say how far apart two numbers were, in words and with a direction (20). Lessons 21–24 ask students to hold more at once. They split two-part expectations and handle a record that covers only part of the time (21). They name the kind of a mismatch without calling it bad (22). They count a several-week table as "matches out of comparable rows" (23). Finally they write fair conclusions that also say what the records do not show (24). The lesson cases come from *The Pebble Bay Post*: the Post's stall at the Pebble Bay Winter Fair (the Fair cards F1–F8), the Issue 5 launch, Luca's Friday photo wall and Yasmin's draft tray. What happens after a response — the next try — waits for Quarter 4.
 
 ## Lessons
 
@@ -13,7 +13,7 @@ Quarters 1 and 2 recorded a response and read its possible meanings. Quarter 3 s
 | [17 — What Did the Character Expect?](Lesson_17_What_Did_The_Character_Expect.md) | Which lines in a story are expectations we can check? | Four expectation labels; three clue questions (who, when, what kind of words); only stated expectations said before are compared |
 | [18 — Same Question Before Comparing](Lesson_18_Same_Question_Before_Comparing.md) | Are the expectation and the response about the same thing? | Turning a card into a question; same place but different count, same count but different place; naming the record a different-question pair would need |
 | [19 — Match, Mismatch, or Not Enough Information](Lesson_19_Match_Mismatch_Or_Not_Enough_Information.md) | Which of the three does each row show? | The comparison rule and its four-step ladder; exact numbers only; three reasons for *not enough information* |
-| [20 — How Big Is the Gap?](Lesson_20_How_Big_Is_The_Gap.md) | How far apart were the expected and recorded numbers? | First calculation: gaps in words with direction measured from the recorded number; "no gap" for matches and not-enough-information rows |
+| [20 — How Big Is the Gap?](Lesson_20_How_Big_Is_The_Gap.md) | How far apart were the expected and recorded numbers? | First calculation: gaps in words, with the direction measured from the expected number (start at the expected number: is the recorded number more or fewer?); "no gap" for matches and not-enough-information rows |
 | [21 — Checking Part by Part](Lesson_21_Checking_Part_By_Part.md) | What do we do when one expectation has two parts? | Split rule; parts as rows; a record covering part of the time, checked with "could the missing time change the answer?" |
 | [22 — Different Is Not Bad](Lesson_22_Different_Is_Not_Bad.md) | Which way did the mismatch go — and is "bad" the right word? | Three kinds of mismatch, including *a different kind of response*; rewriting verdict sentences |
 | [23 — Counting Over Several Weeks](Lesson_23_Counting_Over_Several_Weeks.md) | What does a whole table show when we count it? | Counting rule; comparable rows; not-enough-information rows listed but left out of the "out of" |
@@ -53,8 +53,8 @@ Every rule students use this quarter — the expectation labels, the same-questi
 - Lesson 20: a 0–40 number line on the board and a 0–20 number line per pair; counters in two colours; the two gap sentence strips.
 - Lesson 21: the three two-part cards (F3, F7, F4) on long strips; scissors per pair; a 10:00–1:00 timeline with 10:00–12:00 shaded.
 - Lesson 22: six Issue 5 card-and-record strips per pair; three kind-of-mismatch mats; the "word bin" poster.
-- Lesson 23: Felix's eight-Friday table enlarged with an empty Label column; green, orange and grey sticky dots; a three-row tally frame.
-- Lesson 24: Felix's labelled table; six sentence strips; "fair" and "unfair" cards; the five-problem poster; Rosa's draft-tray table.
+- Lesson 23: Luca's eight-Friday table enlarged with an empty Label column; green, orange and grey sticky dots; a three-row tally frame.
+- Lesson 24: Luca's labelled table; six sentence strips; "fair" and "unfair" cards; the five-problem poster; Yasmin's draft-tray table.
 
 ## Printing
 

@@ -6,7 +6,7 @@
 | **Question** | Can we take a new record through every component in words and in numbers, declaring every convention? |
 | **By the end** | Without sentence frames or pre-headed tables, students produce a five-component account of an invented record, a correct four-step B.2 table, a conventions box, a list of what the record leaves unmeasured, and a classification of one moment as match, mismatch or indeterminate. |
 | **Source** | SST 2.1 Affective Simulation Engine · SST 2.2 Real-Time Feedback Sampling · SST 2.3 Prediction Error Detection · SST 2.4 Role Recalibration · SST 2.5 Synchronization Stabilization · SST Appendix B.1 Core Loop Variables · SST Appendix B.2 Loop Dynamics |
-| **Before** | [Lesson 27 — Clinical Sections as Claims](Lesson_27_Clinical_Sections_As_Claims.md) |
+| **Before** | [Lesson 27 — Claims About the Text](Lesson_27_Claims_About_The_Text.md) |
 | **After** | [Lesson 29 — A Rival Model for the Same Numbers](Lesson_29_A_Rival_Model_For_The_Same_Numbers.md) |
 | **Student material** | [Printout](Printouts/Lesson_28_Printout.md) · [Homework](Homework/Lesson_28_Homework.md) |
 | **Materials** | Printout (the parts list; Dov's two-rehearsal worked rebuild; the flawed rebuild for the non-example; Nadia's Saltgate tour log, lines 1–7; blank space only, no tables or frames for Nadia) |
@@ -67,7 +67,7 @@ Teacher script, in short:
 
 ### Worked example
 
-Dov, Larch Hill Choir, two rehearsals in March (numbered 1–2). Record: before rehearsal 1 Dov tells the choir librarian he expects 'no particular reaction' to his new warm-up (librarian's code 0). Rehearsal 1: the librarian codes the section's response −1. Rehearsal 2: Dov shortens the warm-up; code +1.
+Dov, Larch Hill Choir, two rehearsals in March of his second year (numbered 1–2). Record: before rehearsal 1 Dov tells the choir librarian he expects 'no particular reaction' to his new warm-up (librarian's code 0). Rehearsal 1: the librarian codes the section's response −1. Rehearsal 2: Dov shortens the warm-up; code +1.
 
 *Conventions:* feedback scale −3 to +3, coded by the choir librarian; f(S) = S; α = 0.5 (all classroom conventions, not manuscript values).
 

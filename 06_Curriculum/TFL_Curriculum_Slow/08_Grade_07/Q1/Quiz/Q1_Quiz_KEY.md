@@ -3,11 +3,13 @@
 
 Teacher only.
 
+**Administration.** Its own short period after Lesson 4: 20 points in 15 minutes (about three-quarters of a minute a point). Counted by script: the paper has 436 words to read outside the printed rules box (21.8 per point; the limit for Grades 6–8 is 30), and the model answers below total 120 words (6.0 per point; the limit is 7).
+
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) or classroom convention | What it assesses |
 |---|---|---|---|
-| 1 | 1 | Core 2.3, Core 2.5 | sorting statements about a new case into consistent / inconsistent / silent with respect to the persistence rule |
+| 1 | 1 (with 2) | Core 2.3 (no content, no weighting), Core 2.5 (the rule; a threshold with no value) | sorting four new statements about Rosa into consistent / inconsistent / silent, with the deciding sentence for two of them |
 | 2 | 2 | classroom conventions C2, C3 (Core 2.5 names the threshold) | applying "at or above" and the run-counting rule; the window below θ is still active |
 | 3 | 2 | Core 2.5; Core 4.6 ("parameter values"); classroom convention C2 | source tension 2: the threshold is named with no value; labelling a convention |
 | 4 | 3 | classroom conventions C2–C4 | runs under two thresholds; the direction rule and its reason |
@@ -25,21 +27,21 @@ Teacher only.
 
 ### Item 1 (4 points)
 
-Answer: (a) inconsistent; (b) consistent; (c) silent; (d) inconsistent.
+**Model answer.** (a) Inconsistent: E(t) "does not alter integration weighting" (Core 2.3). (b) Silent. (c) Consistent. (d) Silent: being carried says nothing about whether it comes true.
 
 | Element | Points |
 |---|---|
-| (a) inconsistent — the content ("the clock will strike first") comes from what she hears and remembers; E(t) "does not contribute representational content" (Core 2.3) | 1 |
-| (b) consistent — the persistence rule (Core 2.5) gives E(t) exactly this job | 1 |
-| (c) silent — the rule names no level; Core 2.5 names a threshold but gives no value | 1 |
-| (d) inconsistent — "Affective state is deliberately absent from this relation" (Core 2.5) | 1 |
+| (a) inconsistent, with Core 2.3's "does not alter integration weighting" (or "does not contribute representational content to the integrated state") | 1 |
+| (b) silent — the rule and Core 2.3 say what E(t) does, not what makes it high | 1 |
+| (c) consistent — the rule, with the threshold that Core 2.5 names | 1 |
+| (d) silent, with a reason: the rule is about carrying forward only, and says nothing about whether the prediction comes true | 1 |
 
-Acceptable alternatives: none for the bins themselves. Each other bin earns 0: (a) *consistent* or *silent* misses that Core 2.3 rules out E(t) as a source of content; (b) *silent* misses that this is what the rule says; (c) *consistent* claims the rule supplies a level it does not supply, and *inconsistent* treats the rule as denying something it does not address; (d) *consistent* or *silent* follows the second Core 2.1 table row against Core 2.3 and 2.5 (the course follows 2.3 and 2.5, as taught in Lesson 1).
-Common errors: (a) as *consistent* because "high E(t)" and "simulation" both appear (Lesson 1 Discussion prompt 1); (c) as *consistent* because the threshold is "part of the rule".
+Every bin a student might choose: (a) *consistent* or *silent* earns 0 (Core 2.3 rules out any effect on weighting). (b) *consistent* earns 0 (no printed sentence says what makes E(t) high; Core 2.1's "felt intensity" names what E(t) is, not its cause); *inconsistent* earns 0 (nothing printed rules it out). (c) *silent* earns 0 (the rule and Core 2.5's threshold sentence say exactly this); *inconsistent* earns 0. (d) *inconsistent* also earns the point if the reason is that E(t) "functions exclusively as a persistence condition" and adds no content, so being carried cannot make the clock strike first; *consistent* earns 0.
+Common errors: (b) as *consistent* because "whirring" sounds like input that raises intensity; (d) as *consistent* because a carried simulation "must be a good one" (M1, taught from Lesson 11).
 
 ### Item 2 (4 points)
 
-Answer: (a) carried into the next window from windows 1, 2 and 3 (E = 7, 6, 5 are at or above 5); not carried from window 4 (E = 4). (b) Run = 4. Window 4 counts: the simulation is active there because it was carried in from window 3, where E(3) = 5 is at θ; it is simply not carried out.
+**Model answer.** (a) Carried from windows 1, 2 and 3; not from window 4. (b) Run 4: window 4 is active because E(3) = 5 is at θ; it is just not carried out.
 
 | Element | Points |
 |---|---|
@@ -53,7 +55,7 @@ Common errors: window 3 marked not carried ("5 is not above 5") — the "at or a
 
 ### Item 3 (3 points)
 
-Answer: e.g. *Core 2.5 names a persistence threshold but gives it no value; θ = 5 is a classroom convention, not a manuscript value.*
+**Model answer.** *Core 2.5 names a persistence threshold but gives it no value; θ = 5 is a classroom convention, not a manuscript value.*
 
 | Element | Points |
 |---|---|
@@ -66,7 +68,7 @@ Common errors: "Core 2.5 sets it at a different number"; "there is no threshold 
 
 ### Item 4 (5 points)
 
-Answer: (a) θ = 4: 8, 7, 6, 5, 4, 3 → carried out of windows 1–5; window 6 (E = 3) active, not carried → **run 6**. (b) θ = 6: 8, 7, 6, 5 → carried out of windows 1–3; window 4 (E = 5) active, not carried → **run 4**. (c) Shorter. Window 4's E = 5 is at or above 4 but below 6, so at θ = 6 the simulation is not carried out of window 4; a higher θ makes the test harder in every window, so raising θ never lengthens a run (it shortens it or leaves it the same).
+**Model answer.** (a) 8, 7, 6, 5, 4, 3: run 6. (b) 8, 7, 6, 5: run 4. (c) Shorter: E(4) = 5 passes θ = 4 but not θ = 6; raising θ never lengthens a run.
 
 | Element | Points |
 |---|---|
@@ -81,7 +83,7 @@ Common errors: (b) as 3 by counting carries; (c) "longer, because a higher thres
 
 ### Item 5 (4 points)
 
-Answer: rate 3: 10, 7, 4 → **run 3**. Rate 2: 10, 8, 6, 4 → **run 4**.
+**Model answer.** Rate 3: 10, 7, 4, run 3. Rate 2: 10, 8, 6, 4, run 4.
 
 | Element | Points |
 |---|---|
@@ -113,7 +115,7 @@ Score: (a) 1 · (b) 1 · direction 1 · reason 1 · general statement 0 (still o
 
 ### Item 2
 
-**Strong.** "(a) yes, yes, yes, no. (b) Run 4. Window 4 counts because E(3) = 5 is at the threshold, so the simulation was carried into window 4. E(4) = 4 only stops it going into window 5."
+**Strong.** "(a) yes, yes, yes, no. (b) Run 4. Window 4 counts because E(3) = 5 is at the threshold, so the simulation was carried into window 4. E(4) = 3 only stops it going into window 5."
 Score: 1 · 1 · 1 · 1 = **4/4**.
 
 **Partial.** "(a) yes, yes, yes, no. (b) Run 3, because window 4 is below the threshold so it doesn't count."
@@ -127,7 +129,7 @@ Score: 1 · 1 · 1 · reason 0 ("still going" does not say why: it was carried i
 
 ## Use of results
 
-- Item 1 (a) or (d) wrong → Lesson 1 workshop cards 1 and 5; the "two arrows" board routine from Lesson 1 Discussion prompt 1.
+- Item 1 (a) or (c) wrong → Lesson 1 Mini-Lesson (what Core 2.3 rules out) and the "two arrows" board routine from Lesson 1 Discussion prompt 1; (b) or (d) wrong → Lesson 1 Discussion on silent statements.
 - Item 2 run 3, or window 3 marked not carried → Lesson 2 non-example and support (number line with counters); re-check "at or above".
 - Item 3 "the Core sets 5" → Reteaching routine M8 "Find the sentence" (Student_Activities/Reteaching.md).
 - Item 4 direction backwards → Reteaching routine M2 "Pass mark"; Lesson 3 opening table.

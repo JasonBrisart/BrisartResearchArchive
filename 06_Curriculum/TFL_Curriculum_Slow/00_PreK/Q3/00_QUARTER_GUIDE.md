@@ -21,13 +21,13 @@ In Quarters 1 and 2 each guess lasted one turn: the puppet guessed, found out, a
 
 ## Assessments
 
-All three are scored one child at a time, with no other child within earshot; the child answers by saying, pointing, moving or placing a card, and the adult records on that child's own grid. The quiz (one sitting, about 6 minutes per child) and the test (two sittings of about 5–6 minutes per child, on different days) run in play-time blocks after their lesson; no lesson period is shortened.
+All three are scored one child at a time, with no other child within earshot; the child answers by saying, pointing, moving or placing a card, and the adult records on that child's own grid. Every window is sized for a class of 16 with one assessing adult and about 35 assessing minutes in each day's play-time block, each item budgeted at its real length and 1 minute per child to change over; no lesson period is shortened.
 
 | Assessment | When | Length | Points | Paper | Teacher file |
 |---|---|---|---|---|---|
-| Quiz — Fern and Max at the Fair | the four play-time blocks after Lesson 20 | one sitting, about 6 minutes per child | 20 | [Q3 Quiz](Quiz/Q3_Quiz.md) | [Q3 Quiz key](Quiz/Q3_Quiz_KEY.md) |
-| Test — Taro and Bea in the Snowy Garden | the four play-time blocks after Lesson 24 (sitting A in the first two, sitting B in the last two) | two sittings of about 5–6 minutes per child | 46 | [Q3 Test](Test/Q3_Test.md) | [Q3 Test key](Test/Q3_Test_KEY.md) |
-| Project — Poppy the Pony's Sticky Guesses | set in Lesson 17; built across the quarter with an adult; scored at a one-to-one showing in the test window | about 6 minutes per child (showing) | 25 | [Q3 Project](Project/Q3_Project.md) | [Q3 Project rubric](Project/Q3_Project_RUBRIC.md) |
+| Quiz — Fern and Max at the Fair | the play-time blocks of the five days after Lesson 20 (days 1–4 sittings, day 5 spare) | one sitting, about 6 minutes per child; 112 adult minutes for 16 | 20 | [Q3 Quiz](Quiz/Q3_Quiz.md) | [Q3 Quiz key](Quiz/Q3_Quiz_KEY.md) |
+| Test — Taro and Bea in the Snowy Garden | the play-time blocks of the eleven days after Lesson 24: days 1–3 the Poppy showings, days 4–6 sitting A, days 7–10 sitting B, day 11 spare; the Quarter 4 quiz window waits until it closes | two sittings of about 5½ and 6½ minutes per child, on different days; 224 adult minutes for 16 (320 with the showings) | 46 | [Q3 Test](Test/Q3_Test.md) | [Q3 Test key](Test/Q3_Test_KEY.md) |
+| Project — Poppy the Pony's Sticky Guesses | set in Lesson 17; built across the quarter with an adult; scored at a one-to-one showing on days 1–3 of the test window | about 5 minutes per child (showing); 96 adult minutes for 16 | 25 | [Q3 Project](Project/Q3_Project.md) | [Q3 Project rubric](Project/Q3_Project_RUBRIC.md) |
 
 Home play after every lesson is optional, about 5 minutes, never scored, and nothing is returned.
 
@@ -50,13 +50,13 @@ Classroom conventions this quarter (each labelled where used): stick and fade ha
 
 - Puppets: Pip (grey mouse, red scarf), Dot (yellow duck, blue bow), Bumble (brown bear).
 - Bumble's music basket with only a hand bell inside (Lessons 17, 23), plus a second hand bell for the Lesson 17 non-example.
-- About 30 linking cubes in at least two colours, and gap cards (Lessons 18–24, quiz, test, project).
+- About 30 linking cubes in at least two colours (Lessons 18–24, quiz, test, project), and gap cards (Lessons 21–22).
 - Big heart and small heart cards (Lessons 19–20, 24, quiz, test, project).
-- Bumble's long thin parcel: an umbrella wrapped in brown paper (Lessons 19–20); a flat square parcel (a wrapped picture book) and a soft squashy cloth bag with a small cushion (Lesson 19).
+- Bumble's long thin parcel: an umbrella wrapped in brown paper (Lessons 19–20); a flat square parcel (a wrapped picture book), a soft squashy cloth bag with a small cushion, and a small closed box of rattling beads for the exit ticket (Lesson 19); a closed gift box with a folded tissue inside (Lesson 20 exit ticket).
 - Dot's blue bucket and a red cup; two copies of an oak-leaf card and a pine-cone card; two matching green fuzzy pipe cleaners and a wooden brick; a fluffy white pompom and a blue spoon for the exit ticket (Lesson 21).
 - Stick/fade mat and right/not-right mat (Lesson 22): fist | wiggle; tick | cross made with craft sticks.
-- Lesson 23: a pair of blue wellies (or cut-outs) and a red-wellies picture; Lesson 24: the Little House and a paper wind chime, a toy kitten, a lidded basket, a small table with a tablecloth, a jigsaw piece, a small rug and a sock, and a shoebox wardrobe with a doll's raincoat.
-- Assessment sets, kept apart from lesson materials: the Fair cards (quiz), the Snowy Garden cards and objects (test), Poppy's Farm Fair story cards and an orange bucket (project).
+- Lesson 23: a pair of blue wellies (or cut-outs) and a red-wellies picture, a toy kazoo (or its picture) and a paper wrapper for the exit ticket; Lesson 24: the Little House and a paper wind chime, a toy kitten, a lidded basket, a small table with a tablecloth, a jigsaw piece, a small rug and a sock, and a shoebox wardrobe with a doll's raincoat.
+- Assessment sets, kept apart from lesson materials: the Fair cards (quiz), the Snowy Garden cards and objects (test), Poppy's Farm Fair story and picture cards, the grey pony card and the striped tent card (project).
 
 ## Printing
 
@@ -67,7 +67,7 @@ Classroom conventions this quarter (each labelled where used): stick and fade ha
 | 19 | Printout (heart cards, kite/book/pillow bubbles) — one per group; extra heart cards for each child |
 | 20 | Printout (nine cards) — one per group |
 | 21 | Printout (bubbles, oak-leaf card ×2, pine-cone card, gap cards) — one per group |
-| 22 | Printout (six guess cards with flaps, two mats) — one set per group |
+| 22 | Printout (six guess cards and exit cards 7–8 with flaps, two mats) — one set per group |
 | 23 | Printout (two ending cards and bubbles) — one per group; ending cards — one pair per child |
 | 24 | Printout (picture-strip frames and bubbles) — one per group |
 | Quiz | Paper once per child (it holds the child's own recording grid); Fair cards once per assessing adult; Key for the adult |

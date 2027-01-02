@@ -1,37 +1,49 @@
-# Lesson 32 Homework: Stable Predictions and Favorable Predictions - Review
+# Lesson 32 Homework — The Merrow Hill Weather-Vane Club
 
-**06_Grade_05** · Quarter 4 · **Points: 5**
+**Grade 5** · Patterns Across Encounters · **Quarter 4** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+A summer task. Hand it in when your marked final comes back.
 
-## 1. Recall *(1 point)*
+**Pattern sentence frame (classroom convention):** "In __ out of __ known [encounters] at [setting], from [first] to [last], [what happened] ([unknowns named])."
 
-Recall the distinction from memory: Does matching mean good? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+**Pattern labels (classroom convention),** applied in this order to known encounters only:
+- **too few to tell** — fewer than 3 known encounters;
+- **one-off** — happened in exactly 1;
+- **repeated** — happened in 2 or more but not all;
+- **stable** — happened in every known encounter.
+- If it happened in none: "not seen in the record".
 
-## 2. The task *(2 points)*
+The Merrow Hill weather-vane club looks after the weather vane on top of Merrow Hill. On Friday evening, Osian writes which way he thinks the vane will point. On Saturday at 9:00, the club writes which way it did point.
 
-Fill all four cells of a matched/mismatched by favorable/unfavorable grid. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
+| Saturday | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| Osian wrote on Friday | west | west | nothing | west | west | "I hope it points east" | west | west |
+| Vane at 9:00 | west | west | fog — could not see | west | east | west | west | west |
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 1 — Pattern sentence (2 points)
 
-## 3. Explain it *(1 point)*
+Write the pattern sentence for "the vane pointed west at 9:00".
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+______________________________________________
 
-## 4. Carry forward *(1 point)*
+______________________________________________
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+## Task 2 — Label (1 point)
 
-## How this is marked
+Label: ______________
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+## Task 3 — Hope or expectation? (1 point)
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+Before Saturday 6, Osian wrote: "I hope it points east." Is this what he **expected** or what he **wanted**? What goes in the Said before box for Saturday 6?
 
+______________________________________________
+
+## Task 4 — The club newsletter (1 point)
+
+The newsletter says: "Osian is a weather genius — he is never wrong."
+
+Give the Saturday that shows this is wrong, even inside the record. Say why.
+
+Saturday ____ because ______________________________

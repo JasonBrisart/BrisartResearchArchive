@@ -77,13 +77,13 @@ Mr Fennel's milk (printed in the printout). Read aloud:
 
 > For months, the milk bottles have been left on the front step of Fennel's Bakery every morning. On Thursday they were at the back door instead. On Friday morning, Mr Fennel goes to the back door first. Bruno, who helps in the bakery, opens the front door and looks down at the step.
 
-Cards: A — "for months, the milk was on the front step"; B — "on Thursday, the milk was at the back door"; C — "on Friday, the milk was on the front step".
+Cards (in this order, so that the letter never tells which card is which): A — "on Friday, the milk was on the front step"; B — "for months, the milk was on the front step"; C — "on Thursday, the milk was at the back door".
 
-Together, with the printout table (Puppet · What it did · Card A or B? · Expects):
+Together, with the printout table (Puppet · What it did · Which card? · Expects):
 
-- C first: Friday's find-out comes after Friday's expectation, so it is turned away.
-- Mr Fennel: went to the back door first → card B → expects the milk at the back door.
-- Bruno: opened the front door and looked at the step → card A → expects the milk on the front step.
+- First find the card from after: A is Friday's find-out, which comes after Friday's expectation, so it is turned away.
+- Mr Fennel: went to the back door first → card C → expects the milk at the back door.
+- Bruno: opened the front door and looked at the step → card B → expects the milk on the front step.
 - Both becauses good? Yes: both remembered, in the story, from before, and connect.
 
 ### Independent application
@@ -92,11 +92,11 @@ The glue-stick pot (printed in the printout; the adult reads it twice):
 
 > For weeks, the glue-stick pot stood on the art table. On Tuesday it was on the windowsill. On Wednesday, Tess walks straight to the windowsill. Pip walks to the art table and looks all over it. Nia sits down and waits.
 
-Cards: A — "for weeks, the pot was on the art table"; B — "on Tuesday, the pot was on the windowsill"; C — "on Wednesday, the pot was on the windowsill again".
+Cards: A — "on Tuesday, the pot was on the windowsill"; B — "on Wednesday, the pot was on the windowsill again"; C — "for weeks, the pot was on the art table".
 
-Child does: crosses out the card that is not a Remember card for Wednesday; for Tess and Pip circles A or B and says the clue; for Nia circles "card A / card B / no clue"; and says whether Pip's because is good.
+Child does, by circling only: crosses out the card that is not a Remember card for Wednesday; for Tess and for Pip circles one card (A, B or C) and circles the picture of what that puppet did; for Nia circles a card or "no clue"; and circles whether Pip's because is good. While the class works, the adult asks three or four children (a different few each lesson) to say Tess's clue quietly and writes their words down.
 
-Expected answer: C crossed out (it is Wednesday's find-out, after the expectation). Tess → B (clue: straight to the windowsill), expects the pot on the windowsill. Pip → A (clue: goes to the art table and looks all over it), expects the pot on the art table. Nia → no clue (sitting and waiting fits either card). Pip's because is good: he remembers weeks of the pot on the art table; it passes all four checks.
+Expected answer: B crossed out (it is Wednesday's find-out, after the expectation). Tess → A (clue: straight to the windowsill), expects the pot on the windowsill. Pip → C (clue: goes to the art table and looks all over it), expects the pot on the art table. Nia → no clue (sitting and waiting fits either card). Pip's because is good: he remembers weeks of the pot on the art table; it passes all four checks.
 
 ## Discussion (4 minutes)
 
@@ -142,14 +142,14 @@ Closing sentence: "After a surprise there are two Remember cards; what a puppet 
 
 ## Support and extension
 
-**Support.** Put the two cards A and B at the two ends of the carpet (window end and door end). The child walks a puppet to where it went first and stands on the card it landed by. Standing on the card earns the same as saying it.
+**Support.** Put the old card and the new card at the two ends of the carpet (window end and door end). The child walks a puppet to where it went first and stands on the card it landed by. Standing on the card earns the same as saying it.
 
 **Extension.** Continue the beanbag story: "On Wednesday the beanbag is back by the window. On Thursday, Pip walks to the window, stops, then walks to the door." Ask: which cards does Pip have now? (Weeks by the window; Monday and Tuesday by the door; Wednesday by the window.) What does his stopping and turning show? (He is not sure; the clue fits neither card alone.) The child explains why a puppet with cards pulling both ways might check both places.
 
 ## Homework notes
 
-Homework 19 (the Bramble Farm hay bales; 5 points). For weeks the hay bales were stacked in the field. Yesterday they were in the barn. Today Freya pulls her red wagon straight to the barn. Olive walks to the field. Cards: A "for weeks, the bales were in the field"; B "yesterday, the bales were in the barn"; C "today, the bales are in the barn again".
+Homework 19 (the Bramble Farm hay bales; 5 points). For weeks the hay bales were stacked in the field. Yesterday they were in the barn. Today Freya pulls her red wagon straight to the barn. Olive walks to the field. Cards: A "today, the bales are in the barn again"; B "yesterday, the bales were in the barn"; C "for weeks, the bales were in the field".
 
-- **Task 1 (2 points).** Freya is using card B (2). Card A earns 0. Card C earns 0 (it is today's find-out).
+- **Task 1 (2 points).** Freya is using card B (2). Card C earns 0. Card A earns 0 (it is today's find-out).
 - **Task 2 (1 point).** The clue: she pulls her wagon straight to the barn (1).
-- **Task 3 (2 points).** Olive expects the bales in the field (1); she is using card A (1). Accept "the old card" or "weeks in the field" for card A.
+- **Task 3 (2 points).** Olive expects the bales in the field (1); she is using card C (1). Accept "the old card" or "weeks in the field" for card C.

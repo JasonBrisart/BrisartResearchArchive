@@ -1,83 +1,78 @@
-# Lesson 22 Student Printout: Carrying a Revised Expectation Forward - Repair
+# Lesson 22 Printout — Carrying a Change Forward
 
-**06_Grade_05** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Grade 5** · Patterns Across Encounters · **Quarter 3** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What persists into the next encounter?
+## Opening problem
 
-## What I think before the lesson
+> Week 9: Marisol said red. Green sold first.
+> Week 10: she said red. Green sold first.
+> Week 11: she said **green**. Green sold first.
 
-Ari repeats a revised expectation at the next club meeting. No other setting is observed.
-My first answer, before explanation: __________________________________
+A reader asks, "Was that a one-week change, or did it last?" What would you look at to find out?
 
-## Words I need today
+______________________________________________
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+## Key idea
 
-## Follow-along notes
+- **Carried forward:** a changed expectation that is said again at the following encounters.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**Carried forward (classroom convention):** "kept" if the changed expectation is said again at the next encounter, "dropped" if a different one is said; give the number of weeks kept.
 
-## Worked example : we do this together
+- Look only at what is **said** next. A not-as-expected week does not drop anything.
+- The week of the change is not counted as kept.
+- If the record stops, write "record ends".
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example
 
-## Guided practice
+At 7:50 Marisol says which colour will sell first.
 
+| Week | Said before | First sold | Outcome | Changed or stayed? | Kept / dropped |
+|---|---|---|---|---|---|
+| 9 | red | green | not as expected | — | — |
+| 10 | red | green | not as expected | stayed | — |
+| 11 | green | green | as expected | changed | (the change) |
+| 12 | green | green | as expected | stayed | kept (1) |
+| 13 | green | red | not as expected | stayed | kept (2) |
+| 14 | green | green | as expected | stayed | kept (3) |
 
+Marisol changed to green in Week 11 and kept it for 3 weeks: Weeks 12, 13 and 14. The record ends after Week 14.
 
-### Example one
+**Not right:** "Marisol dropped green in Week 13, because red sold first." Before Week 14 she said green again. So green was kept.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## Practice
 
-### Example two : this one is different
+At 3:25 on story-club Thursdays, Marisol says what the children will ask for.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Thursday | Marisol said | Children asked for | Outcome | Changed or stayed? | Kept / dropped |
+|---|---|---|---|---|---|
+| 1 | dragon | pirates | not as expected | — | — |
+| 2 | pirates | pirates | as expected | changed | (the change) |
+| 3 | pirates | space | not as expected | | |
+| 4 | space | space | as expected | | |
 
-## My own work
+Marisol changed to ______ on Thursday ___, kept it for ______, and ______________________________.
 
-Specify immediate, delayed same-context, and delayed different-context measurement occasions. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## On your own
 
-### My work is complete when
+Before each spring practice, Cormac says how many goals he will score in the shooting drill.
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+| Practice | Cormac said | Goals | Outcome | Direction | Kept / dropped |
+|---|---|---|---|---|---|
+| 4 | 5 | 4 | | — | — |
+| 5 | 3 | 3 | | | (the change) |
+| 6 | 3 | 5 | | | |
+| 7 | 3 | 4 | | | |
+| 8 | 4 | 4 | | | |
 
-## Compare with a partner
+For how many practices was the 3 kept? ______
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Result: ______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Week 1 said 8 · Week 2 said 6 (a change) · Week 3 said 6 · Week 4 said 6 · Week 5 said 9.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. For how many weeks was the 6 kept? ______
+2. In which week was it dropped? ______

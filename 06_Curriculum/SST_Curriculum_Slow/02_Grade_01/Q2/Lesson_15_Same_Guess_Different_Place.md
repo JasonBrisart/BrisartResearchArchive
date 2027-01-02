@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Question** | Can the same guess match in one place and not another? |
-| **By the end** | Children check one guess separately in two places, give each place its own mark, name "the place was different" as the reason the replies differ, and choose the guess card that fits what a place shows (a sign, a sleeping puppet). |
+| **By the end** | Children check one guess separately in two places, using the every-part rule inside each place and naming the part that did not happen, give each place its own mark, name "the place was different" as the reason the replies differ (not a meaning about the character), and choose the guess card that fits what a place shows (a sign, a sleeping puppet). |
 | **Source** | Teacher background: SST 2.1 Affective Simulation Engine — "The individual generates a forward-facing simulation of expected emotional outcomes based on context." This lesson practises checking one guess in two places; it does not teach or test SST. |
 | **Before** | [Lesson 14 — Every Part of the Guess](Lesson_14_Every_Part_Of_The_Guess.md) |
 | **After** | [Lesson 16 — Counting With a Tally](Lesson_16_Counting_With_A_Tally.md) |
@@ -21,7 +21,9 @@ Two things children get wrong here. First, they carry the mark across: "It match
 
 So the strong explanation is the one the story actually gives: **the place was different.** Children then help Pip choose a guess card that fits each place, using what the place shows (the sign). This is choosing between two printed cards using story clues; it is not the children's own guess and it is never scored.
 
-Every-part checking (Lesson 14) still applies inside each place.
+Every-part checking (Lesson 14, the lesson before) works inside each place. In the independent application a two-part card ("clap and shout 'Hooray!'") matches in one place and loses one part in the other, so the child gives two marks and names the missing part.
+
+Kindergarten sorted what stays the same and what changes when a story moves, and placed guesses on the place they fit. Grade 1 asks for more at once: one guess about what someone will do is checked in each place with its own card and its own mark, every part is counted, and the reason for the different marks is kept to what a camera could see (the place), never a meaning about the character.
 
 Teacher background. SST 2.1 says the individual "generates a forward-facing simulation of expected emotional outcomes based on context." Our lesson only uses the plain idea that where a story happens can change how a puppet replies. Giving each place its own card and its own mark is a classroom rule, not something from the manuscript.
 
@@ -78,14 +80,14 @@ Reason: the place was different. Support: the frame "In the ___, Zara ___."
 
 ### Independent application
 
-Benny's guess card: "Pip will shout 'Hooray!'"
+Benny's guess card has two parts: "Pip will clap and shout 'Hooray!'"
 
-- In the garden, Pip scores a goal in the ball game. He shouts, "Hooray!"
-- On the story-time rug, Ms Tully finishes a story Pip loves. Everyone is sitting quietly. Pip claps quietly.
+- In the garden, Pip scores a goal in the ball game. He claps and shouts, "Hooray!"
+- On the story-time rug, Ms Tully finishes a story Pip loves. Everyone is sitting quietly. Pip claps quietly and says nothing.
 
-Child does: circles a mark for each place on the printout, circles the reason, and says the frame "On the story-time rug, Pip ___." (adult scribes).
+Child does: circles a mark for each place on the printout, circles the part that did not happen on the rug, circles the reason, and says the frame "On the story-time rug, Pip ___." (adult scribes).
 
-Expected answer: garden match; story-time rug not a match; reason "the place was different"; "On the story-time rug, Pip clapped quietly."
+Expected answer: garden match (both parts happened); story-time rug not a match, because the shout-"Hooray!" part did not happen (the clap did); reason "the place was different"; "On the story-time rug, Pip clapped quietly." A child who marks the rug "match because he clapped" is crediting one part: hold up two fingers, one per part, and check each.
 
 ## Discussion (4 minutes)
 
@@ -104,6 +106,14 @@ Expected answer: garden match; story-time rug not a match; reason "the place was
 *Common wrong answer:* "Yes, Pip is a bad guesser."
 
 *Response:* "Let's describe, not judge. 'Pip guessed Benny would laugh. In the playroom, what happened was …? In the library corner, what happened was …?'"
+
+**Prompt 3.** "On the story-time rug, Pip clapped. Benny's card said 'clap and shout Hooray!' Is clapping enough for a match?"
+
+*Expected reasoning:* No. The card has two parts, and every part must happen. Pip clapped but did not shout, so on the rug it is not a match, and the missing part is the shout. In the garden both parts happened, so there it is a match.
+
+*Common wrong answer:* "Yes, he clapped, so it's nearly a match."
+
+*Response:* "One finger for each part. Clap?" (Yes.) "Shout 'Hooray!'?" (No.) "One part missing: not a match on the rug, and we say which part. The garden still has its own mark."
 
 ## Exit and Close (2 minutes)
 

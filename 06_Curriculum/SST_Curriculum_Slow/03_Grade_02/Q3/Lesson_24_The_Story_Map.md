@@ -27,7 +27,7 @@ One more rule makes every Match? box decidable. **Match? asks whether the respon
 
 **Classroom convention, not from the manuscript (C7 story map):** *Expect, then for each try: Try · Response · Match?*
 
-Teacher background. SST's glossary describes "A repeated internal process where identity simulations are generated, tested against feedback, and revised." (SST Appendix A, Recursive Simulation Loop). A three-row story map is the plain, story-level picture of a repeated cycle: an expectation, a try, what came back, and the next try. Children are not told about SST, and nothing about identity is involved at this grade.
+Teacher background. SST's glossary describes "A repeated internal process where identity simulations are generated, tested against feedback, and revised." (SST Appendix A, Recursive Simulation Loop). A three-row story map is the plain, story-level picture of a repeated cycle: an expectation, a try, what came back, and the next try.
 
 **The misunderstanding this lesson prevents:** treating a map as boxes to fill in any order — writing meanings in response boxes, a new expectation in each row, or leaving out a try that did not work.
 

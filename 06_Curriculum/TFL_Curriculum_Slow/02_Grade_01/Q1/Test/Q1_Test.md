@@ -12,16 +12,16 @@ The same rules are used for every Grade 1 paper.
 
 - **Paper part.** Each child has their own copy behind a standing folder screen. The adult reads every item aloud twice, shows any picture, and then waits. Children answer only on their own sheet: they circle, tick, draw a line, draw, or write a word. Nobody answers aloud, and no answer is spoken to the group.
 - **Conference part.** Items marked **Conference** need an explanation. Each child answers them one-to-one at the conference table, away from the others: the adult reads the item aloud twice and writes the child's words exactly.
-- **One supported reattempt per item.** At the conference table, after the first answer is recorded, the adult may reread an item once and ask one question that points back to the lesson, without giving the answer. Record both scores; the higher stands.
+- **One supported reattempt per item.** After the first answer is recorded, the adult may reread an item once and ask one question that points back to the lesson, without giving the answer; record both scores, and the higher stands. A conference item's reattempt is given in the same turn. For the paper part, the adult may reread one paper item the child missed, during the child's conference turn (about 1 minute, counted in the turn below).
 - Circling, ticking, drawing, writing a word and (at the conference table) saying earn the same marks. Spelling and drawing quality are never marked.
 
-**Window and time.** Paper part (items 1–9, 43 points): the test's own 25-minute period after Lesson 8 — setting up 2 minutes, items 1–6 and 9 about 2 minutes each, items 7 and 8 about 3 minutes each (20 minutes), 3 minutes spare. Conference part (item 10, 3 points): one-to-one at the conference table, about 1 minute per child, in work time on the two days after the test.
+**Window, time and adult minutes.** Paper part (items 1–9, 43 points): the test's own 25-minute period after Lesson 8 — setting up 2 minutes, items 1–6 and 9 about 2 minutes each, items 7 and 8 about 3 minutes each, reading included (20 minutes); one minute to stand and stretch after item 5; 2 minutes spare. The words read aloud for items 1–9 come to 513 (counted by script, with item 7's story and item 8's cards), read twice: about 1,030 words spoken, about 9 minutes at 120 words a minute. Conference part (item 10, 3 points): one adult at the conference table in the work-time blocks of the five days after the test. Each child's turn is about 5½ minutes: item 10 about 1½ minutes, including any reattempt; the Quarter 1 project's Week 4 telling, about 2 minutes (the project is shown in this window, in the same turn); about 1 minute for one paper-item reattempt if the child needs it; and 1 minute to change over. 25 children × 5½ minutes = about 138 adult minutes over 5 days: five children a day, about 28 minutes a day.
 
 Mimi the mouse (she) and Rolo the rat (he) spend the morning at the Puddle Street library. A mouse picture and a rat picture help; nothing is staged.
 
 ## Paper part
 
-**1.** Next or not next? *(5 points)*
+**1.** Next or not next? Sort the five things Mimi says. *(5 points)*
 
 | Adult reads | Child does |
 |---|---|
@@ -35,7 +35,7 @@ Mimi the mouse (she) and Rolo the rat (he) spend the morning at the Puddle Stree
 | D. "The rug is blue." | ➡ | 🕒 |
 | E. "The library was shut on Sunday." | ➡ | 🕒 |
 
-**2.** Put Mimi's cards in order. *(3 points)*
+**2.** Story time: put Mimi's three cards in their boxes. *(3 points)*
 
 | Adult reads | Child does |
 |---|---|
@@ -45,7 +45,7 @@ Mimi the mouse (she) and Rolo the rat (he) spend the morning at the Puddle Stree
 |---|---|---|
 | | | |
 
-**3.** Fill the empty box. *(4 points)*
+**3.** The book cart: fill the empty Remember box. *(4 points)*
 
 | Adult reads | Child does |
 |---|---|
@@ -55,7 +55,7 @@ Mimi the mouse (she) and Rolo the rat (he) spend the morning at the Puddle Stree
 |---|---|---|
 | The book cart squeaks towards Mimi. | | Mimi expects a new book. |
 
-**4.** Two break tests. *(6 points)*
+**4.** Two break tests: apply the test to the slot and the lamp, then draw what Mimi expected. *(6 points)*
 
 | Adult reads | Child does |
 |---|---|
@@ -66,7 +66,7 @@ Mimi the mouse (she) and Rolo the rat (he) spend the morning at the Puddle Stree
 | (a) return slot | YES &nbsp; NO | |
 | (b) reading lamp | YES &nbsp; NO | |
 
-**5.** The missing page. *(3 points)*
+**5.** The missing page: finish the surprise frame. *(3 points)*
 
 | Adult reads | Child does |
 |---|---|
@@ -76,7 +76,9 @@ Picture: a mouse with wide eyes holding an open book; the last page is a torn ed
 
 Mimi expected ______________________. Then ______________________.
 
-**6.** The same sign. *(4 points)*
+*Stand up, stretch, sit down (1 minute).*
+
+**6.** The same sign: match each Remember card to the expectation it helps. *(4 points)*
 
 | Adult reads | Child does |
 |---|---|
@@ -87,7 +89,7 @@ Mimi expected ______________________. Then ______________________.
 | Mimi: "I will wait a little." | | **A.** Last time this sign was up, the wait went on until the library closed. |
 | Rolo: "I will wait a long time." | | **B.** Every time before, the librarian came back quickly. |
 
-**7.** Stop and draw. *(6 points)*
+**7.** Rain and the bell: stop and draw what Mimi expects at each stop. *(6 points)*
 
 | Adult reads | Child does |
 |---|---|
@@ -99,7 +101,7 @@ STOP 1: ______________________________
 
 STOP 2: ______________________________
 
-**8.** Rolo's eight cards. *(8 points)*
+**8.** Rolo's eight cards: sort each one as notice, remember, expect or wish. *(8 points)*
 
 | Adult reads | Child does |
 |---|---|
@@ -116,7 +118,7 @@ STOP 2: ______________________________
 | 7. "I see a cat poster on the wall." | ○ | ○ | ○ | ○ |
 | 8. "I read the dinosaur book on Monday." | ○ | ○ | ○ | ○ |
 
-**9.** Fix Mimi's strip. *(4 points)*
+**9.** Fix Mimi's strip: find the wrong card and repair the strip. *(4 points)*
 
 | Adult reads | Child does |
 |---|---|
@@ -128,9 +130,9 @@ STOP 2: ______________________________
 
 New card: ______________________________
 
-## Conference part (one-to-one, in the two days after the test)
+## Conference part (one-to-one, in the five days after the test)
 
-**10.** Conference — the same sign. *(3 points)*
+**10.** Conference — the same sign: say whether one of them is silly, and why. *(3 points)*
 
 | Adult reads | Child does |
 |---|---|

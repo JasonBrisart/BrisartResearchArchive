@@ -16,7 +16,7 @@ Dot gave Marisol's card one ✗. Juniper gave it one ✓. Who is right? ________
 
 - **Two-part expectation**: an expectation with two parts joined by "and"; each part gets its own mark.
 - **Parts rule (classroom convention, not from SST):** "If an expectation has two parts joined by 'and', give each part its own mark."
-- Mark each part with the marking rule: same thing? does the record say? then ✓ or ✗.
+- Use the marking rule on each part. Is it the same thing? Does the record say? Then mark it.
 
 **Marking rule (classroom convention, not from SST):** "✓ match: the record shows the expected thing happening. ✗ mismatch: the record shows the same thing happening differently, or not happening. ? can't tell: the record is not told, or it is about a different thing."
 
@@ -54,7 +54,7 @@ Record: "11:45 Fennick read the notebook."
 ## Exit ticket
 
 1. **Saturday 3.** At 8:20 Juniper said: "Tobias will bring me a blue stone and help me carry the table."
-   Record: "8:30 Tobias helped Juniper carry the table. The notebook does not say anything about a stone."
+   Record: "8:30 Tobias helped Juniper carry the table. The notebook says nothing about a stone."
 
 | Part | Part in Juniper's words | Mark |
 |---|---|---|

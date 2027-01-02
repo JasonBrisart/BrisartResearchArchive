@@ -1,79 +1,18 @@
-# Lesson 19 Homework — The Guess Jar
+# Lesson 19 Home Play — The Folded Guess
 
-**Kindergarten** · Noticing and Remembering · **Quarter 3**
-**Follows:** Lesson 19 — The Guess Jar · **Points:** 5 · **Optional:** yes
+**Kindergarten** · Noticing and Remembering · **Quarter 3** · **5 minutes**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Optional. Not scored. Nothing to return.
 
-Name: ______________________   Date set: ________   Due: ________
+**What we learned in class.** Some guesses can only be checked much later. So we keep the guess in a drawing, seal it, and open it on the check day. Then the drawing shows what the guess really was, even if someone remembers it differently.
 
----
+**A game to play if you like (about 5 minutes, with a break in the middle).**
 
-## 1. Recall *(1 point)*
+1. A grown-up wraps one household thing in newspaper (a slipper, a tin of beans, a shoe).
+2. A soft toy makes a guess about what is inside. The grown-up draws the toy's guess, shows the drawing, folds it and tucks it under a cup.
+3. Sing a song or read a short story.
+4. Now the grown-up makes the toy say a different guess: "I guessed an umbrella!"
+5. Lift the cup and unfold the drawing first. "What did the toy really guess?"
+6. Then unwrap the thing together and say "match" or "no match".
 
-Write the sentence Lesson 19 ended on, from memory:
-
-> "We will find out much later. Your guess is safe in there."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Guesses recorded and sealed. Revisited in Lesson 29.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every child records a number or a drawing
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 20 is **Checking A Guess**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+There is nothing to write down or send back.

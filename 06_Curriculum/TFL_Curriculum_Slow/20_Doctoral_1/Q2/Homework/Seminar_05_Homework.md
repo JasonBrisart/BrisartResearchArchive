@@ -1,79 +1,39 @@
-# Seminar 5 Homework — The Audit Document
+# Seminar 5 Homework — The Abbotsgarth Case File
+**Doctoral Year 1** · Specification Audit · **Quarter 2** · **about 2 hours** · **10 points**
 
-**Doctoral Year 1** · Specification Audit · **Quarter 2**
-**Follows:** Seminar 5 — The Audit Document · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Work alone, with both editions open. Every case below is invented for this course. Cite sections for every passage you use; quote exact words in quotation marks, or paraphrase without them.
 
-Name: ______________________   Date set: ________   Due: ________
+## The Abbotsgarth case file
 
----
+An invented methods group keeps a file of situations that have come up in its reading of TFL studies and models.
 
-## 1. Recall *(1 point)*
+1. A rendering that keeps E(t) and its persistence rule, but has no belief prior.
+2. A system whose inputs are random noise.
+3. A study comparing its TFL rendering with an uncertainty-only account and an arousal-only account, but with no habit-based account.
+4. A rendering that never computes mismatch, so nothing can ever contradict a simulation.
+5. A rendering whose belief prior acts on retrieval only; simulation generation ignores it.
+6. A system whose simulations can be told apart only by their timing: two active simulations anticipate the same outcome but were formed on different cycles.
 
-Write the sentence Seminar 5 ended on, from memory:
+## Task 1 (6 points)
 
-> "Without a location, a finding cannot be checked by anybody but you."
+Classify each situation as a scope, identity or research-rendering case (Card 5). For each, give the passage (section, with exact words or a close paraphrase) that makes it that kind, in one or two sentences. One point per situation; a kind with no passage earns nothing.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+For situation 5, say which condition list (Core 3.4's defining conditions or Core 4.6's non-permitted list), read alone, would admit the rendering, and which passage decides instead. For situation 6, state the reading you adopt of what makes content "distinguishable".
 
-____________________________________________________________
+## Task 2 (4 points)
 
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Complete the document and peer-audit every entry for textual evidence.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every entry carries a checkable textual location
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's seminar to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Seminar 6 is **Auditing The Audit**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
+Choose two of the six situations. For each, write two or three sentences: what a failed prediction would show in that case (1 point), and what it would not show (1 point).
 
 ---
 
-## How this is marked
+**Optional, not scored.** If your Q2 project point involves a rendering fragment, note which of today's three kinds of condition your fragment could break.
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+**Printed for reference.**
 
-You may revise and resubmit this once.
+- **Card 5 · Condition types.** Scope condition: a condition on the systems or situations TFL applies to (Core 3.4, first paragraph). If it fails, a failed prediction does not count against TFL, and TFL says nothing about the case. Identity condition: a condition a model must keep to count as TFL (Core 3.4 defining conditions; Core 4.6 non-permitted list). A model that breaks it is not a TFL rendering, and its results say nothing about TFL. Research-rendering condition: a condition on how a study of TFL is set up (Core 4.6 "meaningful comparison against uncertainty-only, arousal-only, and habit-based alternatives"). A study that breaks it cannot count as a test of TFL as the Core frames testing. Classroom convention: the manuscripts give no such rule.
+- **K4** Core 2.4: "Belief is treated as an affectively stabilized structural prior that constrains memory retrieval and simulation generation under ambiguity. It does not function as an independent stage within each cycle, but as a directional constraint on what retrieved content is reinstated and which simulations are preferentially sustained when input remains underdetermined."
+- **K8** Core 3.4 (table and last paragraph): "Strong affective support tends to keep a simulation active across cycles." · "Mismatch can trigger revision or release of the active simulation." · "As contradiction intensifies, the active simulation becomes more likely to be revised or let go." · "The framework remains coherent only if its defining conditions are preserved: bounded cycles, distinguishable simulation content, affective persistence, belief-constrained interpretation under ambiguity, and the possibility of contradiction-driven revision or release."
+- **K9** Core 4.6: "Adaptations are not permitted if they eliminate fixed temporal windows, content-identifiable simulation, affective persistence, belief-constrained retrieval, contradiction-driven updating or suppression, or meaningful comparison against uncertainty-only, arousal-only, and habit-based alternatives."
+- **RR2** Core 3.4's "the possibility of contradiction-driven revision or release" and Core 4.6's "contradiction-driven updating or suppression" are kept when at least one of the named outcomes can occur. The both-possible reading is reported wherever it changes a verdict. Classroom convention: the manuscripts give no such rule.

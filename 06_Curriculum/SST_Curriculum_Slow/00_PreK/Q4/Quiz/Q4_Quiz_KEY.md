@@ -1,10 +1,10 @@
 # Quarter 4 Quiz — Key
 
-**Pre-Kindergarten** · Before and After · **Quarter 4** · **One-to-one, about 8 minutes per child** · **20 points**
+**Pre-Kindergarten** · Before and After · **Quarter 4** · **One-to-one, about 8½ minutes per child** · **20 points**
 
 Teacher only.
 
-**Administration.** One-to-one: one recording adult with one child at a small table, each item's tray behind a low screen until the item starts, the other children at the play stations with the class teacher, out of sight and hearing. The first 4 school days after Lesson 28, in play-time blocks; Lesson 29 follows when the window closes, and the lesson periods are not shortened. Per child: about 8 minutes: about 1 minute to settle and for the changeover, then item 1 about 1 minute, item 2 about 2½ minutes, item 3 about 1½ minutes, item 4 about 2 minutes. Total: 16 children × 8 minutes = 128 adult minutes, which is 4 school days at about 32 assessing minutes a day (four children a day). One recording grid per child. Nothing is scored from answers given in a group or in turn.
+**Administration.** One-to-one: one recording adult with one child at a small table, each item's tray behind a low screen until the item starts, the other children at the play stations with the class teacher, out of sight and hearing. The first 4 school days after Lesson 28, in play-time blocks; Lesson 29 follows when the window closes, and the lesson periods are not shortened. Per child: about 8½ minutes: about 1 minute to settle and for the changeover, then item 1 about 1½ minutes, item 2 about 2½ minutes, item 3 about 1½ minutes, item 4 about 2 minutes. Total: 16 children × 8½ minutes = 136 adult minutes, which is 4 school days at about 34 assessing minutes a day (four children a day). Paper load (SPEC §12, counted by script): the child reads 0 words and writes 0 words; the adult's spoken lines in the script come to about 210 words over 4 items (at most about 66 in one item), all short sentences. One recording grid per child. Nothing is scored from answers given in a group or in turn.
 
 ## Alignment and source
 
@@ -31,30 +31,30 @@ All cases (Hana, Felix, the reading tent, the splash pool, the lily pad house, t
 
 ### Item 1 (4 points)
 
-Answer: whisper card on the reading tent; shouting card on the splash pool.
+Answer: book card on the reading tent; diving card on the splash pool.
 
 | Element | Points |
 |---|---|
-| 1a whisper card placed on the reading tent | 2 |
-| 1b shouting card placed on the splash pool | 2 |
+| 1a book card placed on the reading tent | 2 |
+| 1b diving card placed on the splash pool | 2 |
 
-Two-choice prompts: holding the whisper card, "Does this go on the pool or on the tent?" (gesture to both place cards equally); holding the shouting card, "Does this go on the tent or on the pool?"
-Acceptable alternatives: the child acts the whisper beside the tent and the shout-jump beside the pool instead of placing; the child places both and says "quiet here, loud there".
-Common errors: both cards on one place card (usually the pool: "Felix is loud"); the shouting card on the tent because it was on top of the pile.
+Two-choice prompts: holding the book card, "Does this go on the pool or on the tent?" (gesture to both place cards equally); holding the diving card, "Does this go on the tent or on the pool?"
+Acceptable alternatives: the child acts showing a book beside the tent and a dive beside the pool instead of placing; the child places both and says "book here, swimming there".
+Common errors: both cards on one place card (usually the pool: "Felix likes swimming"); the diving card on the tent because it was on top of the pile.
 
 ### Item 2 (6 points)
 
-Answer: 2a don't-know-yet on the pool; 2b splashing card on the pool; 2c three counters back on the tent.
+Answer: 2a don't-know-yet on the pool; 2b rubber-ring card on the pool; 2c three counters back on the tent.
 
 | Element | Points |
 |---|---|
 | 2a don't-know-yet card on the splash pool before the reveal | 2 |
-| 2b splashing card on the splash pool after the reveal | 2 |
+| 2b rubber-ring card on the splash pool after the reveal | 2 |
 | 2c all three counters moved back to the reading tent | 2 |
 
-Two-choice prompts: 2a "This card or this card?" (sticker, don't-know-yet); 2b "On the tent or on the pool?" holding the splashing card; 2c "Do the counters go on the pool or on the tent?"
+Two-choice prompts: 2a "This card or this card?" (sticker, don't-know-yet); 2b "On the tent or on the pool?" holding the rubber-ring card; 2c "Do the counters go on the pool or on the tent?"
 Acceptable alternatives: 2a — the child places don't-know-yet and also says "maybe a sticker" (the card placed is what is scored); 2c — the child moves the counters back and says "three in the tent". A child who moves two counters back and leaves one on the pool scores 0 for 2c (the element is all three back), and the note records "two of three".
-Common errors: 2a sticker card on the pool ("he always gives stickers"); 2b splashing card put on the tent; 2c counters left on the pool because Hana moved them.
+Common errors: 2a sticker card on the pool ("he always gives stickers"); 2b rubber-ring card put on the tent; 2c counters left on the pool because Hana moved them.
 
 ### Item 3 (4 points)
 
@@ -89,9 +89,9 @@ Common errors: 4a the Guess Jar ("Hana guessed it and it happened"); 4b open ear
 
 **Item 2 (6 points)**
 
-- **Strong.** Child A puts the don't-know-yet card on the pool at once. After Felix splashes, swaps it for the splashing card on the pool. When Hana moves the counters, slides all three back to the tent and says, "No, Hana, the tent." 2a 2 · 2b 2 · 2c 2 = **6**.
-- **Partial.** Child B puts the sticker card on the pool. After the reveal, puts the splashing card on the pool. When Hana moves the counters, leaves them on the pool; after the two-choice prompt "On the tent or on the pool?", moves all three to the tent. 2a 0 (the sticker card) · 2b 2 · 2c 1 (after the prompt) = **3**.
-- **Misconception.** Child C puts the sticker card on the pool ("he always gives stickers"), puts the splashing card on the tent, and leaves the counters on the pool even after the prompt. 2a 0 · 2b 0 · 2c 0 = **0**. Pattern: what happened here is carried to there (Lesson 26).
+- **Strong.** Child A puts the don't-know-yet card on the pool at once. After Felix floats by, swaps it for the rubber-ring card on the pool. When Hana moves the counters, slides all three back to the tent and says, "No, Hana, the tent." 2a 2 · 2b 2 · 2c 2 = **6**.
+- **Partial.** Child B puts the sticker card on the pool. After the reveal, puts the rubber-ring card on the pool. When Hana moves the counters, leaves them on the pool; after the two-choice prompt "On the tent or on the pool?", moves all three to the tent. 2a 0 (the sticker card) · 2b 2 · 2c 1 (after the prompt) = **3**.
+- **Misconception.** Child C puts the sticker card on the pool ("he always gives stickers"), puts the rubber-ring card on the tent, and leaves the counters on the pool even after the prompt. 2a 0 · 2b 0 · 2c 0 = **0**. Pattern: what happened here is carried to there (Lesson 26).
 - **Revised after feedback.** On the reattempt day (changed case: a different pair of puppets, three crayons given at the painting table, then the sandbox), Child C places the don't-know-yet card on the sandbox before the reveal, puts the reveal card on the sandbox, and, when the puppet moves the counters, moves only two back; after the prompt moves the third. 2a 2 · 2b 2 · 2c 1 (all three only after the prompt) = **5**; the higher score (5) stands.
 
 **Item 4 (6 points)**

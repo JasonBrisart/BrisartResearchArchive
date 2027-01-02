@@ -4,7 +4,7 @@
 
 Name: ______  Date: ______
 
-The adult reads every line. The child points, draws a line, does thumbs, or says (the adult writes the words down exactly).
+The adult reads every line. The child points, draws a line, circles, does thumbs, or says (the adult writes spoken words down exactly).
 
 ## Opening problem
 
@@ -32,14 +32,14 @@ Not hard to tell: [picture: Stripes sitting in front of the curtain, in plain si
 
 ## Practice — Pip and Lulu at the park
 
-[picture: a round orange thing half-hidden in the long grass by the bench]
+[picture: a small shiny silver thing half-hidden in the long grass by the bench]
 
 Draw a line from each puppet to their card.
 
 | Puppet | | Remember card (blue) |
 |---|---|---|
-| Pip | | Has often seen picnic oranges dropped by the bench |
-| Lulu | | Has often seen Bruno's orange ball left on the grass by the bench |
+| Pip | | Has often seen foil yoghurt lids dropped by the bench |
+| Lulu | | Has often seen Nia drop her bus keys on the grass by the bench |
 
 Frame: "___ expects ___ because ___ has often seen ___."
 
@@ -56,8 +56,13 @@ Draw lines: puppet → Remember card → Expect card.
 
 | Adult reads | Child does |
 |---|---|
-| "Say one puppet's because." | Says it. |
+| "Which one more thing, if Mr Fennel and Nia both noticed it, would make it not hard to tell? Circle it." | Circles **A**, **B** or **C**. |
+| "If they both noticed that, would they expect the same thing or different things?" | Circles **same** / **different**. |
 | "Is one of them silly?" | Thumbs up (yes) or thumbs down (no). |
+
+**A** [the oven light flashing and a smell of hot bread] · **B** [another "ding"] · **C** [rain on the bakery window]
+
+For three or four children only (a different few each lesson), the adult writes one puppet's because as the child says it: ______________________________________
 
 ## Exit ticket
 

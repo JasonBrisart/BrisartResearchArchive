@@ -22,7 +22,8 @@ Teacher only.
 
 ## Marking rules
 
-- **Administration.** Part A (items 1–9) is a private written response: each child answers on his or her own sheet behind a folder screen in the test's own 30-minute period, every item read aloud twice; score only what is on the sheet. Part B (items 10–11) is a one-to-one conference at the conference table during work time on the two school days after the test, about 2 minutes per child; score only the adult's word-for-word record.
+- **Administration.** Part A (items 1–9) is a private written response: each child answers on his or her own sheet behind a folder screen in the test's own 30-minute period, every item read aloud twice; score only what is on the sheet. Part B (items 10–11) is a one-to-one conference with one assessing adult at the conference table, in work time on the four school days after the test: about 2 minutes for each item plus 1 minute to change over, so 5 minutes a child and about 125 adult minutes for 25 children, over four days of about 31 minutes; score only the adult's word-for-word record.
+- **Words by script (counted).** Part A: the adult reads 538 words of items (their stories included) twice and 180 words of class rules — about 1,260 words, about 10½ minutes of reading at 120 words a minute inside the 30-minute period. Children read nothing unaided and write only ticks, circles and one number. Part B: prompts of 48 and 50 words, each read twice; the model answers are about 35 and 60 words, said by the child and written by the adult.
 - **One reattempt, without hints.** In Part B the adult may say "Tell me again" once per item and nothing else; score the better answer. Part A has no reattempt during the test.
 - **Partial credit** is by the element tables; each element is scored on its own.
 - **Reasons in the child's words** earn an element when they give what it requires about this story. Spelling and handwriting are never scored.
@@ -61,14 +62,14 @@ Teacher only.
 
 ### Item 3 (4 points)
 
-**Answer:** (a) Dot — "It is long"; Clover — "It is green". (b) both sensible. (c) a cucumber.
+**Answer:** (a) Dot — "It is long"; Clover — "It is green". (b) both sensible. (c) a green bean (long and green, so it fits both clues).
 
 | Element | Points |
 |---|---|
 | (a) Dot row: "It is long" only | 1 |
 | (a) Clover row: "It is green" only | 1 |
 | (b) both circled sensible | 1 |
-| (c) circles a cucumber | 1 |
+| (c) circles a green bean | 1 |
 
 **Acceptable alternatives:** none needed. **Common errors:** (b) "not sensible" for either because "it was a cucumber" (M2); (c) a carrot or a cabbage — each fits only one clue (Lesson 4: fit every clue).
 

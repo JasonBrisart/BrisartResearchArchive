@@ -10,7 +10,7 @@ The adult reads every item aloud twice; the child answers on this sheet behind a
 
 - **Paper part.** Each child has their own sheet behind a standing folder screen. The adult reads each item aloud twice, shows its picture or story card, and waits. Children circle, tick, write a letter or number, or write a word or a short frame answer on their own sheet. Nobody answers aloud.
 - **Conference part (items 2(b), 4(c), the "why" in 8(b) and 8(c), 7 points).** One-to-one at the conference table: the adult reads the question twice and writes the child's words exactly.
-- **Window and time.** Paper part: the test's own 30-minute period after Lesson 16 — setting up 2 minutes; eight read-aloud items about 2½ minutes each (about 20 minutes); 8 minutes spare. Conference part: one assessing adult, 25 children — the four conference parts about 3½ minutes, about 1 minute changeover and about ½ minute for one reattempt, so about 5 minutes per child and about 125 adult minutes, in work time on the 4 school days after the test (about 31 assessing minutes a day, five children a day), finished before the next lesson; no project showing is booked on these days.
+- **Window and time.** Paper part: the test's own 30-minute period after Lesson 16 — setting up 2 minutes; items about 26 minutes (item 1 about 4, item 2(a) about 1, item 3 about 3, item 4(a)–(b) about 3½, item 5 about 2½, item 6 about 5, item 7 about 3½, item 8 about 3½); about 2 minutes spare. Conference part: one assessing adult, 25 children — the four conference parts about 3½ minutes, about 1 minute changeover and about ½ minute for one reattempt, so about 5 minutes per child and about 125 adult minutes, in work time on the 4 school days after the test (about 31 assessing minutes a day, five children a day), finished before the next lesson; no project showing is booked on these days.
 
 ---
 
@@ -105,7 +105,7 @@ Class 3 says: **"Ziggy sits on his warm rock when the window blind is up."**
 | Morning | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Blind | up | up | down | up | down | down | up | down | up | down |
-| Ziggy on his rock? | yes | no | yes | no | yes | no | yes | yes | no | no |
+| Ziggy on his rock? | no | no | no | yes | yes | no | no | no | no | yes |
 
 Child does:
 - Count (2 points). Blind up: on his rock on ____ of 5 mornings. Blind down: on his rock on ____ of 5 mornings.
@@ -138,7 +138,7 @@ a. **Maths** (3 points). Claim: **52 is more than 27.**
 |---|---|
 | ▮▮▮▮▮ (5 tens) ▪▪ (2 ones) | ▮▮ (2 tens) ▪▪▪▪▪▪▪ (7 ones) |
 
-Child does: circle the part to point at (**tens** / **ones**) and finish: I point at ____ tens in 52 and ____ tens in 27.
+Child does: circle the part to point at (**tens** / **ones**), then write how many of that part each number has: 52 has ____; 27 has ____.
 
 b. **Science** (3 points). Claim: **The ice melted faster on the radiator shelf.**
 
@@ -152,7 +152,7 @@ c. **Reading** (3 points). Claim: **The giant was hungry.**
 |---|---|---|
 | "The giant's tummy rumbled like thunder." | "He sat down on a hill." | "The sky was grey." |
 
-Child does: circle the card that is the evidence. Cross out the card about the weather. **Conference:** *Adult asks one-to-one:* "Why does the card you crossed out not help?"
+Child does: circle the card that is the evidence. Cross out one card that does not show the claim. **Conference:** *Adult asks one-to-one:* "Why does the card you crossed out not show the claim?"
 
 ---
 

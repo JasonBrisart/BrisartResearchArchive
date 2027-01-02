@@ -379,7 +379,7 @@ Every term the year teaches, with the definition used word for word in lessons, 
 
 **Non-example.** Nadia's errors 0.5, −0.5, 1, 0.25, 0: no three steps in a row qualify. (And no run is B.3's synchronization.)
 
-### claim about the text — [Lesson 27](../Q4/Lesson_27_Clinical_Sections_As_Claims.md)
+### claim about the text — [Lesson 27](../Q4/Lesson_27_Claims_About_The_Text.md)
 
 **Definition.** A sentence that reports what the manuscript proposes, with its section and status, without applying it to any person.
 
@@ -399,6 +399,6 @@ Every term the year teaches, with the definition used word for word in lessons, 
 
 **Definition.** A short judgement on an SST claim that states what it proposes, what the formal model adds, what evidence the manuscript reports, what would count against it, and where it stops.
 
-**Example.** A five-part verdict on SST 4.1: what it proposes, its formal counterpart, its evidence status (no result reported; Appendix C proposes designs only; SST 5.0 against SST 5.1), what would count against it, and where it stops.
+**Example.** A five-part verdict on SST 2.5: what it proposes (the simulation becomes synchronized and "becomes the new baseline for future social interactions"), what the formal model adds (B.3 defines synchronization as a limit; "new baseline" has no worked counterpart), its evidence status (no result reported; Appendix C proposes designs only; SST 5.0 against SST 5.1), what would count against it (a long congruent run followed by an unexplained fresh start), and where it stops (no finite record shows B.3's limit; the thresholds are classroom conventions; it concerns the text, not any person).
 
 **Non-example.** ‘SST is nonsense’: a dismissal with none of the five parts.

@@ -15,7 +15,7 @@ One adult gives every item to this child alone, reading every word; the child pl
 - **Clear the table between items.** Every card goes back in the envelope and every picture back behind the screen before the next item.
 - **Never scored:** the child's own guesses, whether any guess came true, drawing, neatness or how clearly the child speaks.
 
-**Card envelope (classroom conventions, from the Lesson 2–12 printouts):** one purple cloud (Lumi's guesses), one orange cloud (Parsnip's guesses), one eye card, two question cards, two same cards and two different cards, and a two-row guess board (one row per character, one shared reveal box).
+**Card envelope (classroom conventions, from the Lesson 2–12 printouts):** one purple cloud (Lumi's guesses), one orange cloud (Parsnip's guesses), one eye card, two question cards, three same cards and three different cards (more than any answer needs, so the cards left over never give an answer away), and a two-row guess board (one row per character, one shared reveal box).
 
 **Characters (pictures or puppets):** Lumi the llama (she, purple cloud), Parsnip the pig (he, orange cloud), and Gus the goose (he), the puppet who sometimes mixes things up.
 
@@ -47,9 +47,9 @@ One adult gives every item to this child alone, reading every word; the child pl
 
 **4.** Did the story say why? (Lesson 12). *(5 points)*
 
-*Materials:* a picture of the top of the hill with Lumi and Parsnip; a speech bubble for each, read by the adult; one question card in reach.
+*Materials:* a picture of the little slope beside the big hill, running straight down to a log, with a red flag off to one side, and Lumi and Parsnip at the top; a speech bubble for each, read by the adult; one question card in reach.
 
-*Adult says:* "Before the third run, Parsnip says: 'The sled will stop at the fence, because last time it stopped at the fence.' Lumi says: 'The sled will stop at the tree.'" (Wait.) "Why did Parsnip guess the fence?" (Wait.) "Why did Lumi guess the tree?" (Wait.) "Gus says: 'Lumi guessed the tree because she likes trees.' Did the story say that?"
+*Adult says:* "On the little slope, Parsnip says: 'The sled will stop at the log, because the slope runs straight down to the log.' Lumi says: 'The sled will stop at the flag.'" (Wait.) "Why did Parsnip guess the log?" (Wait.) "Why did Lumi guess the flag?" (Wait.) "Gus says: 'Lumi guessed the flag because she likes flags.' Did the story say that?"
 
 *Child does:* says or shows each reason, or places the question card where the story did not say.
 

@@ -1,37 +1,39 @@
-# Lesson 18 Homework: Possible Role Revision - Explain
+# Lesson 18 Homework — The Hazelmere Bowling Alley
 
-**06_Grade_05** · Quarter 3 · **Points: 5**
+**Grade 5** · Patterns Across Encounters · **Quarter 3** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Direction labels (classroom convention):** judged against the last response before the new expectation —
+- **toward**: moved in the direction of that response (down if it was lower than expected, up if higher);
+- **away**: moved the other way;
+- **stayed**: did not change.
+- After an as-expected encounter: "stayed" if unchanged, "moved after an as-expected result" if changed.
+- If the old expectation or the last response is unknown, or there is no next expectation: **can't tell**.
 
-## 1. Recall *(1 point)*
+Mr Penrose runs the Hazelmere bowling alley. It has 10 lanes. Every Monday he writes how many lanes will be booked on Saturday at 2:00.
 
-Recall the distinction from memory: What would count as a changed expectation? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+| Week | Mr Penrose wrote (Monday) | Lanes booked (Saturday, 2:00) |
+|---|---|---|
+| 1 | 8 | 5 |
+| 2 | 9 | 6 |
+| 3 | 6 | 6 |
+| 4 | 6 | not recorded — the booking book was lost |
+| 5 | 7 | 7 |
 
-## 2. The task *(2 points)*
+## Task 1 — Label each new number (4 points)
 
-Create one revision case and one no-revision case. State how later behavior would be observed. Explain the distinction in two forms: a short statement and a labeled record or diagram.
+Look back at the week before. Was the number booked lower or higher than what he wrote? Lower means toward is down. Higher means toward is up.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Week | Label |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| 2 | |
+| 3 | |
+| 4 | |
+| 5 | |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Task 2 — Explain (1 point)
 
+Why does Week 5 get the label you gave it?
+
+______________________________________________

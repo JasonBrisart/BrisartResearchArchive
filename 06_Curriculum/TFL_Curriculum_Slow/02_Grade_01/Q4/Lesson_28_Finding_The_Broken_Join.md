@@ -121,4 +121,4 @@ Task 1 (2 points): circles the join between throw 2 and throw 3 (2). No credit f
 
 Task 2 (1 point): why — throw 3's Remember card ("Olive had fish for lunch") is not what Olive found out on throw 2 / the find-out was that the round stone sank (1).
 
-Task 3 (2 points): fix — "Last throw, the round stone sank" or "the stone went plop and sank" (2). 1 point for "the stone skipped twice" (a real find-out, but from throw 1, not throw 2).
+Task 3 (2 points, by the Remember-card rule of Lesson 26): fix — "Last throw, the round stone sank" or "the stone went plop and sank" (2). 1 point for "the round stone sinks", said as now (the right find-out, not shown as from before); 1 point for "the stone skipped twice" (shown as from before, but throw 1's find-out, not throw 2's).

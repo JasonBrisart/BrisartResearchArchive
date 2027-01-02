@@ -3,6 +3,8 @@
 
 Teacher only.
 
+**Administration.** 50 minutes in its own period after Lesson 8, for 46 points: about a minute a point, reading included. Counted by script (words and numbers): about 1069 words to read, 23.2 a point (the classification card printed in item 7, known from Lesson 7, adds 120 more and is not counted); the model answers total 357 words, 7.8 a point. The model answer is the italic *Model answer* line under each item, worded as a full-credit student would write it; the paragraph after it explains the answer for the teacher. Grade 9–12 limits: 40 words to read and 10 to write per point.
+
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) or classroom convention | What it assesses |
@@ -29,6 +31,8 @@ Teacher only.
 
 ### Item 1 (4 points)
 
+*Model answer (55 words):* (a) F(t) = Integration[Input(t), Minfo(t), Sim(t)]; persistence of Sim(t) into the next cycle depends on E(t). (b) It leaves the form and the numbers open, so our weighted sum is a convention; it does not let Quint add E, because Core 2.5 says affect is deliberately absent from integration.
+
 (a) `F(t) = Integration[Input(t), Minfo(t), Sim(t)]` and `Persistence of Sim(t) into the next cycle depends on E(t)`. (b) The sentence leaves open the *form* of integration: Core 2.5 names "Relative integration weights" but gives no formula and no values, so the class's 0.5/0.3/0.2 weighted sum is a classroom convention, not a manuscript value. It does not license adding E: the same passage goes on to say the compact form "commits the framework to nothing beyond what has already been described: affective state remains outside the integration that produces the current state", and says just before that "Affective state is deliberately absent from this relation." Quint has changed *what* is integrated, not *how*.
 
 | Element | Points |
@@ -41,6 +45,8 @@ Teacher only.
 Common errors: treating "notational summary" as "not binding" (0 for the fourth element); writing the weighted sum as Core 2.5's relation.
 
 ### Item 2 (5 points)
+
+*Model answer (60 words):* (a) Includes: Core 2.1's second table (integration of input, memory, simulation and affect). Excludes: Core 2.5, affect deliberately absent. (b) The formal relation leaves E out; Core 2.3 says affect adds no content and does not change weighting. (c) One Core table includes affect, but the formal relation and two other passages exclude it; the course follows the formal relation.
 
 Model note: *The second Core 2.1 table says the current state "reflects the best available integration of input, memory, simulation, and affect". The first Core 2.1 table marks affective state "Persistence control only — not an integration input", and Core 2.5 says "Affective state is deliberately absent from this relation." The two readings are not equally supported: Core 2.3 and 2.5 state the exclusion explicitly and Core 2.5 is the formal statement, while the inclusive wording comes from a table of illustrative descriptions.* Rewrite: *The Core has one passage that lists affect among what is integrated, but its formal statement and two other passages leave affect out; this course follows the formal statement.*
 
@@ -55,6 +61,8 @@ Model note: *The second Core 2.1 table says the current state "reflects the best
 Acceptable reasons: Core 2.5 is the formal statement; "deliberately absent" is explicit; Core 2.3's two denials; the first table in the same section says "not an integration input"; the second table's column is headed "Illustrative description"; Exploratory 2.2 and 3.1 agree, if presented as supporting rather than deciding. Two reasons that are the same point reworded earn one mark. Common errors: agreeing that the choice is free; claiming the inclusive sentence is not in the Core; a compromise rewrite ("affect counts a little").
 
 ### Item 3 (6 points)
+
+*Model answer (38 words):* a D1: content changes. b G: intensity only carries the expectation. c D2: weights change. d X: E can change later states through carry-over. e G: E picks which expectation persists. f D1: E changes the simulation's content.
 
 a **D1** — with the same sources, E changes what the current state represents. b **G** — E keeps an already-formed expectation active. c **D2** — E changes integration weighting. d **X** — consistent with Core 2.3's denials, but wrong: through the persistence relation E decides which simulation enters the next cycle, so it can change later F values (Core 2.5; the Lesson 4 persistence route). e **G** — E decides which of two already-formed expectations stays active; it made neither and moved no weight (Core 2.3: content "remains active across temporal windows or is released, replaced, or allowed to decay"). f **D1** — E shapes what Sim anticipates, so E-made content reaches F through Sim; outside Core 2.3's restriction of E's role.
 
@@ -71,6 +79,8 @@ Acceptable alternatives: card f answered "outside the gate — breaks Core 2.3's
 
 ### Item 4 (6 points)
 
+*Model answer (18 words):* (a) No (3 < 4); yes (6 ≥ 4). (b) 9. (c) 2.5 + 1.5 + 1.8 = 5.8. (d) Yes: 4 ≥ 4.
+
 (a) Cycle 1 → 2: E(1) = 3 < 4, **not** carried; cycle 2 uses its fresh 9. Cycle 2 → 3: E(2) = 6 ≥ 4, **carried**; Sim(3) = 9, not the fresh 2. (b) **9**. (c) F(3) = 0.5·5 + 0.3·5 + 0.2·9 = 2.5 + 1.5 + 1.8 = **5.8**. (d) E(3) = 4 ≥ 4: **carried** (the threshold is inclusive).
 
 | Element | Points |
@@ -86,6 +96,8 @@ Error carried forward: a student who decides nothing is carried from cycle 2 int
 
 ### Item 5 (6 points)
 
+*Model answer (38 words):* (a) K. (b) K's gap is already −1.3 at showing 1, before anything could be carried. (c) The sign does not matter: any first-showing difference breaks Core 2.3. (d) J is consistent with TFL, not proof of it.
+
 Gaps (high − low): J 0.1, 1.2, 1.9. K −1.3, −1.1, −1.4. L 0.2, 0.3, 0.1.
 (a) **K**. (b) K's showing-1 gap is −1.3, of size 1.3 ≥ 1.0, at a point where no expectation from earlier could have been carried (none existed before showing 1). A difference there cannot come through the persistence route, so E is acting on the cycle itself, which Core 2.3 rules out. J and L have showing-1 gaps of 0.1 and 0.2. (c) Core 2.3 says affect "does not alter integration weighting" and "does not contribute representational content" — in either direction. A showing-1 difference counts against the gate whichever group is higher; the direction matters for the Core 4.1 prediction, not for the gate. (d) J is *consistent with* the gate and with the Core 4.1 bias prediction (no showing-1 difference, a gap that grows later). Consistent is not confirmed: other accounts could produce J too (Core 4.5 names uncertainty-only, arousal-only and habit-based rivals).
 
@@ -100,6 +112,8 @@ Gaps (high − low): J 0.1, 1.2, 1.9. K −1.3, −1.1, −1.4. L 0.2, 0.3, 0.1.
 Acceptable alternatives for (d): "J fits but so would a simpler account"; naming Core 4.5's rivals. Common errors: choosing J because its last gap is largest; agreeing with the first classmate; choosing L ("affect did nothing" — L bears on Core 4.1, not the gate).
 
 ### Item 6 (7 points)
+
+*Model answer (59 words):* (a) 2, 4, 6, 8, 10, 12. (b) 2, 4, 6, 8, 9, 9. (c) Both: not out of cycle 1; out of cycles 2–6. (d) Buys a fixed scale; costs an assumption neither edition makes. (e) The flat 9 comes from the bound; Sim still recurs and mismatch stays high, so nothing shows escalation stopped (Core 3.1).
 
 (a) 2, 4, 6, 8, 10, 12. (b) 2, 4, 6, 8, 9, 9. (c) Not carried out of cycle 1 (E = 2 < 4); carried out of cycles 2–6 in both series. The bound changes no carry-over decision. (d) Buys: E stays on a fixed scale, so values are comparable and the model cannot run off its scale. Costs: an assumption neither edition makes; from cycle 5 the bounded E column is flat and no longer shows the rise. (e) The flat run at 9 is produced by the added bound, not by the loop: the uncapped series is still rising (10, 12). Core 3.1 defines regimes by "changes across windows in simulation recurrence, affective intensity, and the degree of alignment or mismatch between simulation and incoming input"; the capped E column can no longer show change, but the simulation still recurs and the contradiction is still unresolved, so nothing in the record shows escalation has stopped.
 
@@ -117,6 +131,8 @@ Acceptable alternative reading: a student who treats "six cycles" as six rises (
 
 ### Item 7 (6 points)
 
+*Model answer (44 words):* R1: no row fits: high mismatch rules out sustained recurrence, steady E rules out escalation. R2: rapid resolution: stops after window 5, still the first half of 10; E below 4; mismatch high first. R3: escalation: recurs throughout, E up exactly 3, mismatch high.
+
 R1 **no row fits.** It recurs in every window and E is steady (7 to 7), but mismatch is high throughout: sustained recurrence needs low mismatch, and escalation needs E to rise by at least 3. The card names no regime. R2 **rapid resolution** — a ten-window record, so the first half is windows 1–5: recurrence stops after window 5, inside the first half, and does not return; E falls below 4 at window 5; mismatch is high before it stops (gate check: carried into window 5 because E(4) = 4; not into window 6 because E(5) = 3). R3 **escalation** — recurs in all 8 windows; E rises from 6 to 9, exactly 3, which meets "at least 3"; mismatch high and unresolved throughout.
 
 | Element | Points |
@@ -131,6 +147,8 @@ R1 **no row fits.** It recurs in every window and E is steady (7 to 7), but mism
 Acceptable alternatives for R1: *recurrence with unresolved contradiction but steady E — between sustained recurrence and escalation; the card does not name it* earns both marks. A student who calls R1 sustained recurrence and notes the mismatch column does not fit earns the second mark only. Common errors: R1 as sustained recurrence on E alone; R2 as "not rapid" because recurrence lasts five windows (the card's test is the first half of *this* record); R3 as "not escalation" because the rise is "only 3".
 
 ### Item 8 (6 points)
+
+*Model answer (45 words):* (a) 4.4 for both. (b) 4.4 at E = 3; 0.6 + 4.0 + 1.0 = 5.6 at E = 8. (c) Denial 2. (d) Compare high and low E at cycle 1 with Input, Minfo and Sim equal; Input must differ from Minfo, or swapping their weights changes nothing.
 
 (a) TFL: 0.5·2 + 0.3·8 + 0.2·5 = 1.0 + 2.4 + 1.0 = **4.4** for both E values. (b) Seesaw, E = 3: classroom weights, **4.4**; E = 8: 0.3·2 + 0.5·8 + 0.2·5 = 0.6 + 4.0 + 1.0 = **5.6**. (c) **Denial 2**: E alters integration weighting. (d) Compare high and low E in the first cycle, before any simulation can have been carried, with Input, Minfo and Sim held equal across the two; Seesaw predicts a difference, the gate none. Condition: Input and Minfo must differ — if they are equal, swapping their weights changes nothing and Seesaw also predicts no difference.
 

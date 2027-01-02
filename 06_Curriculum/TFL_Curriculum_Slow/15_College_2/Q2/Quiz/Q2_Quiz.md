@@ -32,9 +32,9 @@ The Tarrant Mill pilot (n = 30) compares two candidate intensity indicators, A a
 
 | Pair | Correlation |
 |---|---|
-| Indicator A – Indicator B | .52 |
-| Indicator A – arousal index | .12 |
-| Indicator B – arousal index | .57 |
+| Indicator A – Indicator B | .36 |
+| Indicator A – arousal index | .41 |
+| Indicator B – arousal index | .05 |
 
 Which indicator has the better discriminant evidence as an intensity indicator? Name the figures you compare and explain what the weaker indicator's pattern means for a persistence result that uses it.
 

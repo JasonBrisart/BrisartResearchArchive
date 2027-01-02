@@ -4,22 +4,25 @@
 
 Name: ______  Date: ______
 
-The adult reads every item aloud twice; the child answers items 1–8 on this sheet and items 9–11 one-to-one at the conference table.
+The adult reads every item aloud twice; the child answers items 1–8 on this sheet and items 9–10 one-to-one at the conference table.
 
 ## How this paper is given (adult only)
 
 The same rules are used for every Grade 1 paper.
 
-- **Paper part.** Each child has their own copy behind a standing folder screen. The adult reads every item aloud twice, shows any picture, and then waits. Children answer only on their own sheet: they circle, tick, draw a line, draw, or write a word. Nobody answers aloud, and no answer is spoken to the group.
+- **Paper part.** Each child has their own copy behind a standing folder screen. The adult reads the words in quotation marks aloud twice, exactly as printed, points to the pictures while reading, and then waits. Children answer only on their own sheet: they tick, circle, cross out, draw a line, draw, or write a letter or a word. Nobody answers aloud, and no answer is spoken to the group.
 - **Conference part.** Items marked **Conference** need an explanation. Each child answers them one-to-one at the conference table, away from the others: the adult reads the item aloud twice and writes the child's words exactly.
-- **One supported reattempt per item.** At the conference table, after the first answer is recorded, the adult may reread an item once and ask one question that points back to the lesson, without giving the answer. Record both scores; the higher stands.
-- Circling, ticking, drawing, writing a word and (at the conference table) saying earn the same marks. Spelling and drawing quality are never marked.
+- **One supported reattempt per item.** After the first answer is recorded, the adult may reread an item once and ask one question that points back to the lesson, without giving the answer; record both scores, and the higher stands. A conference item's reattempt is given in the same turn. For the paper part, the adult may reread one paper item the child missed, during the child's conference turn (about 1 minute, counted in the turn below).
+- Ticking, circling, drawing, writing a word and (at the conference table) saying earn the same marks. Spelling and drawing quality are never marked.
 
-**Window and time.** Paper part (items 1–8, 34 points): the test's own 25-minute period after Lesson 30 — setting up 2 minutes, items 1–8 about 20 minutes, 3 minutes spare. Conference part (items 9–11, 12 points): one-to-one at the conference table, about 3 minutes per child, in work time on the three days after the test (Lesson 31 does not use the conference table).
+**Window, time and adult minutes.**
 
-**Who is in the paper.** Poppy the pig (she) and Cleo the cow (she) run a lemonade stand in the park. A pig picture and a cow picture help; nothing is staged.
+- **Paper part** (items 1–8, 38 points): the test's own 25-minute period after Lesson 30. Setting up 2 minutes; items 1, 5, 6 and 7 about 2 minutes each and items 2, 3, 4 and 8 about 2½ minutes each, reading included (18 minutes); one minute to stand and stretch after item 4; 2 minutes spare; collecting papers 2 minutes. The words read aloud for items 1–8 come to 521 (counted by script), read twice: about 1,040 words spoken, about 9 minutes at 120 words a minute, which leaves about a minute per item for answering. Only the chain boxes named in an item are read aloud; the other boxes are pictures.
+- **Conference part** (items 9–10, 8 points): one adult at the conference table in the work-time blocks of the five days after the test (Lesson 31 does not use the conference table). Each child's turn is about 6 minutes: items 9 and 10 about 2 minutes each, including any reattempt, about 1 minute for one paper-item reattempt if the child needs it, and 1 minute to change over. 25 children × 6 minutes = 150 adult minutes over 5 days: five children a day, about 30 minutes a day. No project is shown in this window (the Quarter 4 project's conference turn is in the week of Lesson 29).
 
-**Rule cards (show each one when its item names it).**
+**Who is in the paper.** Poppy the pig (she) and Cleo the cow (she) run a lemonade stand in the park. Each item's pictures are described in square brackets for the person preparing the paper; nothing is staged.
+
+**Rule cards** (on the board, pointed to when an item uses them, not read aloud during the paper):
 
 - **Strip:** Notice (now) · Remember (from before) · Expect (what will happen next) · Find out (what really happened).
 - **Because check:** a good because is something the character noticed or remembered, that the story gives, that came before the expectation, and that connects to it. The find-out is never the because.
@@ -31,74 +34,78 @@ The same rules are used for every Grade 1 paper.
 
 ## Paper part
 
-**1.** A hot day: place the four cards. *(4 points)* — about 2 minutes
+**1.** A hot day: sort the four cards into their boxes, then decide whether Poppy was surprised. *(5 points)* — about 2 minutes
 
 | Adult reads | Child does |
 |---|---|
-| "Here are four pictures about Poppy. Write each letter in its box." **A.** By lunchtime the jug is empty and every cup is gone. **B.** The sun is hot, and lots of animals are walking in the park right now. **C.** 'Every cup will be gone today.' **D.** 'On the last hot day, every cup of lemonade went.' | Writes A, B, C or D in each box. |
+| "Four cards about Poppy. Write each letter in its box. A: by lunchtime every cup is gone. B: the sun is hot, and lots of animals are in the park right now. C: 'Every cup will be gone today.' D: 'On the last hot day, every cup went.' Then circle: was Poppy surprised?" | Writes A, B, C or D in each box; circles yes or no. |
 
 | Notice | Remember | Expect | Find out |
 |---|---|---|---|
 | | | | |
 
-**2.** Poppy's ice: carry the find-out into round 2 and build round 2's expectation on it. *(5 points)* — about 2½ minutes
+Was Poppy surprised? **yes** / **no**
+
+**2.** Poppy's ice: carry round 1's find-out into round 2, and build her next expectation on it. *(5 points)* — about 2½ minutes
 
 | Adult reads | Child does |
 |---|---|
-| "Look at round 1. (i) Draw a line from round 1's box that goes into round 2. (ii) Write or draw what Poppy remembers in round 2. (iii) Write or draw what she might expect in round 2." | Draws one line; writes or draws two cards. |
+| "Poppy's ice. In round 1 she remembers that on cool days the ice lasts all afternoon, so she expects it to last. She finds out: on this hot day, it has melted by lunch. Round 2 is the next hot day. Draw the line from round 1 into round 2. Write or draw what Poppy remembers in round 2, and what she might expect." | Draws one line; writes or draws two cards. |
 
 | | Notice | Remember | Expect | Find out |
 |---|---|---|---|---|
-| Round 1 | Poppy drops ice cubes in the jug. | On cool days the ice lasts all afternoon. | The ice will last all afternoon. | It is a hot day: the ice has melted by lunch. |
-| Round 2 (the next hot day) | Poppy drops ice cubes in the jug again. | | | |
+| Round 1 | [Poppy dropping ice in the jug] | [thought cloud: ice in a jug on a cool day] | [ice still there in the afternoon] | [a sun; water and no ice in the jug at lunch] |
+| Round 2 (the next hot day) | [Poppy dropping ice in the jug again] | | | |
 
-**3.** Three batches of lemonade: fill each round from the round before. *(8 points)* — about 3 minutes
+**3.** Three batches of lemonade: construct each batch's Remember and Expect cards from the batch before. *(8 points)* — about 2½ minutes
 
 | Adult reads | Child does |
 |---|---|
-| "Poppy makes lemonade three times. Fill the boxes marked a, b, c and d." | Writes a word or draws in each box. |
+| "Poppy makes lemonade three times. Batch 1: she puts in 2 spoons of sugar and expects it sweet. She finds out: too sour! Batch 2: 3 spoons; she finds out: just right. Batch 3: 3 spoons again; she finds out: just right. Fill boxes a, b, c and d." | Writes a word or draws in each box. |
 
 | | Notice | Remember | Expect | Find out |
 |---|---|---|---|---|
-| Batch 1 | Poppy has big new lemons. She puts in 2 spoons of sugar. | Last summer, 2 spoons of sugar made it sweet. | Sweet lemonade. | Too sour! |
-| Batch 2 | Poppy puts in 3 spoons of sugar. | **a** | **b** | Just right. |
-| Batch 3 | Poppy puts in 3 spoons of sugar again. | **c** | **d** | Just right. |
+| Batch 1 | [2 spoons of sugar] | [thought cloud: last summer, a sweet glass] | [a smiling face: sweet] | [a puckered face: too sour] |
+| Batch 2 | [3 spoons of sugar] | **a** | **b** | [a smiling face: just right] |
+| Batch 3 | [3 spoons of sugar] | **c** | **d** | [a smiling face: just right] |
 
 a: ________________ b: ________________ c: ________________ d: ________________
 
-**4.** Cleo's sunshade: decide whether each join holds, and repair the broken one. *(4 points)* — about 2½ minutes
+**4.** Cleo's sunshade: judge each join, repair the broken one, and carry the last find-out forward. *(6 points)* — about 2½ minutes
 
 | Adult reads | Child does |
 |---|---|
-| "Cleo puts up the stand's sunshade three days in a row. Walk the wool. (i) Decide whether each join holds or is broken: circle **holds** or **broken** for each join. (ii) Repair the broken join: write or draw the Remember card that mends it." | Circles one word for each join; writes or draws the mending card. |
+| "Cleo's sunshade, three days. Day 1 finds out: the wind blows it over. Day 2 remembers: the sunshade is yellow. Day 2 finds out: tied with string, it stays up. Day 3 remembers: yesterday, tied with string, it did not blow over. Circle holds or broken for each join. Cross out the card that breaks a join, and write or draw the card that mends it. Then star the box that goes into a day 4 Remember box." | Circles one word for each join; crosses out one card; writes or draws one card; draws one star. |
 
 | | Notice | Remember | Expect | Find out |
 |---|---|---|---|---|
-| Day 1 | The sunshade is up over the stand. | On calm days the sunshade stays up. | It will stay up. | The wind blows the sunshade over. |
-| Day 2 | Cleo ties the sunshade to the table with string. | On calm days the sunshade stays up. | It will stay up now. | It stays up. |
-| Day 3 | Cleo ties it with string again. | Yesterday, tied with string, it did not blow over. | It will stay up. | It stays up. |
+| Day 1 | [the sunshade up over the stand] | [thought cloud: a calm day, the sunshade up] | [the sunshade staying up] | [the sunshade blown over] The wind blows it over. |
+| Day 2 | [Cleo tying the sunshade with string] | [thought cloud: a yellow sunshade] The sunshade is yellow. | [the sunshade staying up] | [the sunshade up, tied with string] Tied with string, it stays up. |
+| Day 3 | [the string tied again] | [thought cloud: the tied sunshade standing] Yesterday, tied with string, it did not blow over. | [the sunshade staying up] | [the sunshade up] It stays up. |
 
 Day 1 to day 2: **holds** / **broken** · Day 2 to day 3: **holds** / **broken**
 
 Mending card: ______________________________
 
-**5.** Cleo missed the weekend: find the boxes that answer her questions. *(3 points)* — about 2½ minutes
+*Stand up, stretch, sit down (1 minute).*
+
+**5.** Cleo missed the weekend: trace her question back to the Remember box and the join that answer it. *(3 points)* — about 2 minutes
 
 | Adult reads | Child does |
 |---|---|
-| "Cleo was not at the stand last weekend or this weekend. Here is Poppy's chain. Cleo asks: 'Why did Poppy expect a long line this Saturday?' (i) Circle the box that answers Cleo. (ii) Draw the join that put that card there. Cleo asks: 'Where did Poppy's Sunday Remember card come from?' (iii) Put a star in the box it came from." | Circles one box; draws one line; draws one star. |
+| "Last Saturday finds out: a long line, when the band played. This Saturday remembers: last Saturday, with the band, a long line. This Saturday finds out: a long line, with the band again. Sunday remembers: yesterday, the long line came with the band. Cleo asks: 'Why did Poppy expect a long line this Saturday?' Circle the Remember box that answers her. Draw the join that put that card there. Then star the box Sunday's Remember card came from." | Circles one box; draws one line; draws one star. |
 
 | | Notice | Remember | Expect | Find out |
 |---|---|---|---|---|
-| Last Saturday | The park is quiet. | Saturdays are usually quiet. | A short line. | A long line! The park band played. |
-| This Saturday | The band is setting up by the stand. | Last Saturday, when the band played, there was a long line. | A long line. | A long line. |
-| Sunday | No band today. | On Saturday the long line came while the band played. | A short line. | A short line. |
+| Last Saturday | [a quiet park] | [thought cloud: a quiet Saturday] | [a short line] | [a long line; the band playing] A long line, when the band played. |
+| This Saturday | [the band setting up by the stand] | [thought cloud: the band and a long line] Last Saturday, with the band, a long line. | [a long line] | [a long line; the band playing] A long line, with the band again. |
+| Sunday | [no band] | [thought cloud: the band and a long line] Yesterday, the long line came with the band. | [a short line] | [a short line] |
 
-**6.** The tip jar: choose the idea that fits each moment. *(3 points)* — about 2½ minutes
+**6.** The tip jar: classify each moment as expect, surprise, sticks or reminder. *(3 points)* — about 2 minutes
 
 | Adult reads | Child does |
 |---|---|
-| "Listen. **(A)** Poppy put a new tip jar on the stand. She thought, 'The jar will be full of coins by home time.' **(B)** At lunch she looked in, and there was only one button in the jar. Poppy squealed and jumped back. **(C)** All afternoon she kept peeking into the jar, and at home time she asked Cleo twice, 'Is it full yet?' For each moment, circle the card that fits it: **expect**, **surprise**, **sticks** or **reminder**." | Circles one card for each moment. |
+| "Listen. A: Poppy puts out a new tip jar and thinks, 'It will be full of coins by home time.' B: At lunch there is only one button in it. Poppy squeals and jumps back. C: All afternoon she keeps peeking in, and at home time she asks Cleo twice, 'Is it full yet?' For each moment, circle expect, surprise, sticks or reminder." | Circles one card for each moment. |
 
 | Moment | Circle one card |
 |---|---|
@@ -106,51 +113,45 @@ Mending card: ______________________________
 | B | expect · surprise · sticks · reminder |
 | C | expect · surprise · sticks · reminder |
 
-**7.** Sunday's because: run the because check inside the chain. *(3 points)* — about 2 minutes
+**7.** Sunday's because: judge three becauses inside the chain. *(3 points)* — about 2 minutes
 
 | Adult reads | Child does |
 |---|---|
-| "Look at Sunday in item 5. On Sunday Poppy expects a short line. Three becauses. **A.** because on Saturday the long line came while the band played, and today there is no band. **B.** because on Sunday the line was short. **C.** because Poppy likes Sundays. (i) Run the because check on each one and decide which because passes: circle it. (ii) Cross out the because that came after." | Circles one letter; crosses out one letter. |
+| "Look at Sunday in item 5. On Sunday Poppy expects a short line. A: because yesterday the long line came with the band, and today there is no band. B: because on Sunday the line was short. C: because Poppy likes Sundays. Circle the because that passes the check. Cross out the because that came after." | Circles one letter; crosses out one letter. |
 
-A · B · C
+**A** · **B** · **C**
 
-**8.** The lemons ran out: decide which card each one is using, and whether the older card is a good because. *(4 points)* — about 2½ minutes
+**8.** The lemons ran out: work out which card each one is using, and judge both becauses. *(5 points)* — about 2½ minutes
 
 | Adult reads | Child does |
 |---|---|
-| "For weeks, one bag of lemons has lasted all day at the stand. On Monday the lemons ran out by noon, and Poppy and Cleo both saw it. On Tuesday morning Poppy brings two bags of lemons. Cleo brings one bag, as she always has. Here are three cards. **A.** On Monday, the lemons ran out by noon. **B.** On Tuesday, the lemons lasted all day. **C.** For weeks, one bag lasted all day. (i) Cross out the card that is not a Remember card for Tuesday morning. (ii) Decide which card each of them is using: write P on Poppy's card and C on Cleo's card. (iii) Decide whether Cleo's because is good: circle one." | Crosses out one card; writes P and C; circles good or not good. |
+| "For weeks, one bag of lemons lasted all day. On Monday they ran out by noon, and Poppy and Cleo both saw it. On Tuesday morning Poppy brings two bags; Cleo brings one, as always. A: for weeks, one bag lasted. B: Monday, they ran out by noon. C: Tuesday, they lasted all day. Cross out the card from after. Circle the pig under Poppy's card and the cow under Cleo's. Is each because good?" | Crosses out one card; circles one pig and one cow; circles good or not good twice. |
 
-A · B · C &nbsp;&nbsp;&nbsp;&nbsp; Cleo's because: **good** / **not good**
+| A [one bag of lemons; a calendar with many pages] | B [an empty lemon bag at noon; a calendar page marked Monday] | C [lemons left at home time; a calendar page marked Tuesday] |
+|---|---|---|
+| [pig] [cow] | [pig] [cow] | [pig] [cow] |
 
-## Conference part (one-to-one, in the three days after the test)
+Poppy's because: **good** / **not good** · Cleo's because: **good** / **not good**
+
+## Conference part (one-to-one, in the five days after the test)
 
 The adult sits with one child at the conference table, with that child's own paper, and reads each item aloud twice. The adult writes the child's words exactly.
 
-**9.** Conference — the sunshade joins: explain why one is broken and one holds. *(4 points)*
+**9.** Conference — Cleo's questions about the weekend: explain where this Saturday's expectation came from, and judge last Saturday's because. *(4 points)*
 
 | Adult reads | Child does |
 |---|---|
-| Point to item 4. "(i) The day 2 card says, 'On calm days the sunshade stays up.' That is true. Explain why the join from day 1 to day 2 is broken. (ii) The day 3 card says, 'Yesterday, tied with string, it did not blow over.' Decide whether the join from day 2 to day 3 is broken, and explain why." | Says each answer. |
+| Point to item 5. "(i) Cleo asks: 'Why did Poppy expect a long line this Saturday?' (ii) Cleo asks: 'Last Saturday Poppy expected a short line, and she was wrong. Was her because a bad one?'" | Points to the boxes and says each answer. |
 
 Adult writes (i): ______________________________
 
 (ii): ______________________________
 
-**10.** Conference — Cleo's questions: answer them and explain. *(4 points)*
+**10.** Conference — repair a because, and decide whether Cleo is silly. *(4 points)*
 
 | Adult reads | Child does |
 |---|---|
-| Point to item 5. "(i) Cleo asks: 'Why did Poppy expect a long line this Saturday?' (ii) Cleo asks: 'Last Saturday Poppy expected a short line and she was wrong. Was her because a bad one?'" | Points to the boxes and says each answer. |
-
-Adult writes (i): ______________________________
-
-(ii): ______________________________
-
-**11.** Conference — repair Poppy's because, and decide whether Cleo is silly. *(4 points)*
-
-| Adult reads | Child does |
-|---|---|
-| "(i) Poppy says: 'I expected a long line this Saturday because the line was long.' Explain what is wrong with that because, and repair it. (ii) Point to item 8. Cleo brought one bag, as she always has. Is Cleo silly? Why?" | Says each answer. |
+| "(i) Poppy says: 'I expected a long line this Saturday because the line was long.' What is wrong with that because? (ii) Point to item 8. Cleo brought one bag, as always. Is Cleo silly? Why?" | Says each answer. |
 
 Adult writes (i): ______________________________
 
@@ -160,15 +161,14 @@ Adult writes (i): ______________________________
 
 | Item | Part | Points available | Points given | Reattempt used |
 |---|---|---|---|---|
-| 1 | Paper | 4 | | |
+| 1 | Paper | 5 | | |
 | 2 | Paper | 5 | | |
 | 3 | Paper | 8 | | |
-| 4 | Paper | 4 | | |
+| 4 | Paper | 6 | | |
 | 5 | Paper | 3 | | |
 | 6 | Paper | 3 | | |
 | 7 | Paper | 3 | | |
-| 8 | Paper | 4 | | |
+| 8 | Paper | 5 | | |
 | 9 | Conference | 4 | | |
 | 10 | Conference | 4 | | |
-| 11 | Conference | 4 | | |
 | Total | | 46 | | |

@@ -1,83 +1,77 @@
-# Lesson 23 Student Printout: Carrying a Revised Expectation Forward - Integrate
+# Lesson 23 Printout — Other Reasons for a Change
 
-**06_Grade_05** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Grade 5** · Patterns Across Encounters · **Quarter 3** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What persists into the next encounter?
+## Opening problem
 
-## What I think before the lesson
+> Cormac's noon crowd. In Weeks 13–15 he said 15. In Week 14, 22 gathered. In Week 15, 21 gathered.
+> At 11:45 in **Week 16** he said **20**.
+> Also in the story: at the Week 15 noon notices, Mr Yarrow announced a **noon raffle for Week 16**.
 
-Ari repeats a revised expectation at the next club meeting. No other setting is observed.
-My first answer, before explanation: __________________________________
+Why did Cormac say 20? Write every reason the story allows.
 
-## Words I need today
+______________________________________________
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+## Key idea
 
-## Follow-along notes
+- **Other reason:** a different reason, given or possible in the story, that could explain the same change or pattern.
+- **Deciding clue:** a later piece of information that would come out differently for two possible meanings (or two reasons), so it could tell them apart.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+For every change, fill three boxes:
 
-## Worked example : we do this together
+| Responses-reason | Other reason | Deciding clue |
+|---|---|---|
+| What were the last responses before the change? Which way did they point? | What else in the story came before the change? | What could we find out that would come out one way for each reason? |
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+- Both reasons can be true at once.
+- "The story gives no other reason" does not prove the responses caused it.
 
-## Guided practice
+## Worked example
 
+**Cormac, Week 16**
 
+- **Responses-reason:** in Weeks 14 and 15, 22 and 21 gathered. Both were higher than 15. Toward was up, and 15 to 20 is up.
+- **Other reason:** a raffle was announced for Week 16. A raffle could bring a bigger crowd.
+- **Deciding clue:** a later week when a raffle is announced after **small** crowds. If he raises his number, the raffle reason fits. If he lowers it, the crowds reason fits.
 
-### Example one
+**Not right:** "The story gives no other reason for Hattie's change in Week 16, so the crowds must have caused it." Stories leave things out. The crowds are the only reason *in the story*. That does not show they caused it.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## Practice
 
-### Example two : this one is different
+**Coach Dunmore, practice 5.** At practices 1–4 she said 10 minutes. The warm-ups took 15, 14, 16 and 15 minutes. At practice 5 she said 15.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Also in the story: between practices 4 and 5, the club put a new rule on the clubhouse door: "Warm-up lasts 15 minutes." The story does not say when Coach Dunmore first heard about it.
 
-## My own work
+Responses-reason: The last responses were ______________, so toward was ______.
 
-Specify immediate, delayed same-context, and delayed different-context measurement occasions. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+Other reason: Also in the story, ______________________________.
 
-### My work is complete when
+Deciding clue: We could find out ______________________________. If ______________, the ______ reason fits; if ______________, the ______ reason fits.
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+## On your own
 
-## Compare with a partner
+**Marisol, Week 8.** At 7:50 she says which colour will sell first.
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+| Week | Said before | First sold | Outcome |
+|---|---|---|---|
+| 5 | green | red | not as expected |
+| 6 | green | none sold — heavy rain; market closed at 10:00 | can't tell (b) |
+| 7 | green | green | as expected |
+| 8 | red | red | as expected |
 
-## What my work showed
+Also in the story: on the Friday before Week 8, Marisol painted 20 new red bookmarks.
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+1. Run before the Week 8 change: ______ What was the last response before it? ______________
+2. Other reason: ______________________________________________
+3. Deciding clue: ______________________________________________
+4. One sentence the record supports: ______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+A stallholder said "10 visitors" in Week 1 (6 came) and in Week 2 (5 came). Before Week 3, a poster said, "Road to the market closed on Saturday." In Week 3 she said 4.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Responses-reason: ______________________________
+2. Other reason: ______________________________
+3. One deciding clue: ______________________________

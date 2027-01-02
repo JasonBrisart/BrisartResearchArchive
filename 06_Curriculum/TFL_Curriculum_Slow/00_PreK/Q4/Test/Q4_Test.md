@@ -71,9 +71,9 @@ Lay T1-a, T1-b, T1-c and T1-d in a mixed-up row. Say: "Bea guessed the blue pain
 
 **2.** Two next guesses: one kept, one changed. *(7 points)*
 
-Say: "Taro guessed his brush was in the jar. He looked: it is in the jar." Ask: "What does Taro guess next time? Why?" (Choices: T2-jar · T2-floor.) Then say: "Bea guessed her paper was white. She unrolled it: it is yellow!" Ask: "What does Bea guess next time? Why?" (Choices: T2-white · T2-yellow.) Then ask: "Why did Taro's guess stay the same, but Bea's guess changed?"
+Say: "Taro guessed his brush was in the jar. He looked: it is in the jar." Ask: "What does Taro guess next time? Why?" (Choices: T2-jar · T2-floor.) Then say: "Bea guessed her paper was white. She unrolled it: it is yellow!" Ask: "What does Bea guess next time? Why?" (Choices: T2-white · T2-yellow.) Then ask: "When Taro and Bea looked, what was different for them?"
 
-| Taro's next guess | Why (child's words) | Bea's next guess | Why (child's words) | Why one stayed and one changed |
+| Taro's next guess | Why (child's words) | Bea's next guess | Why (child's words) | What was different when they looked |
 |---|---|---|---|---|
 | | | | | |
 
@@ -117,7 +117,7 @@ First tell the story once, with Bea and no cards: "Taro is painting a picture. B
 
 **7.** Bea's Painting: lap 2, and is the guessing finished? *(7 points)*
 
-Whatever the child built in item 6, now lay Bea's second lap yourself: "Here is Bea's second lap." Put T6-3 on the star ("Bea guesses more flowers") and T6-4 on the door ("She looks: three flowers"); leave the arrow empty. Ask: "Was that a surprise for Bea? Why? Is Bea's guessing finished now? What might she guess next?"
+Whatever the child built in item 6, now lay Bea's second lap yourself: "Here is Bea's second lap." Put T6-3 on the star ("Bea guesses more flowers") and T6-4 on the door ("She looks: three flowers"); leave the arrow empty. Ask: "Was that a surprise for Bea? Why? Is Bea's guessing finished now?" Only if the child does not say it is finished, ask: "What might she guess next?"
 
 | Surprise or no surprise | Why (child's words) | Finished? | Next guess (child's words) |
 |---|---|---|---|

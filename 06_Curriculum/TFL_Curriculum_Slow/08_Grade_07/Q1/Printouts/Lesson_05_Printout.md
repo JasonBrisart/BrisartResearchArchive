@@ -47,19 +47,24 @@ An ending label is about the **run**. It says nothing about whether the simulati
 
 Not this: *"Two crates: released, because E(t) dropped below θ."* The fall 5 → 3 equals the fading rate, so it is **decayed**.
 
-## Practice — Nell
+## Worked example — partly completed: Nell's (a), done together
 
 θ = 5, fading rate 1.
 
 | Simulation | Record |
 |---|---|
-| (a) "the cruiser Heron will ask to go through first" | E(1) = 9, no other values recorded |
+| (a) "the cruiser Avocet will ask to go through first" | E(1) = 9, no other values recorded |
 | (b) "the upstream paddle will stick halfway" | E(t) 9, 8; in window 3 "the paddle will open fully" is active |
 | (c) "the lock will need topping up from the weir" | E(t) 7, 6; window 3 states E = 1 |
 
 | | Last active window | Its E(t) | At or above θ? | How it got there / what came next | Run | Ending |
 |---|---|---|---|---|---|---|
-| (a) | | | | | | |
+| (a) | window 6 (9, 8, 7, 6, 5, 4) | 4 | no | 5 − 1 = 4: a step of ______ | ______ | ______ |
+
+## Practice — Nell's (b) and (c)
+
+| | Last active window | Its E(t) | At or above θ? | How it got there / what came next | Run | Ending |
+|---|---|---|---|---|---|---|
 | (b) | | | | | | |
 | (c) | | | | | | |
 

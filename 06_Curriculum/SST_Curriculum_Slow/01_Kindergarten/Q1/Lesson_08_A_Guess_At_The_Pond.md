@@ -96,7 +96,7 @@ Expected answer for the adult: cloud on the lily pad, eye on the reeds, **differ
 
 Close: "Our cards work at the playground and at the pond. Next time two friends guess different things about the same thing — and we'll find out how to keep track of whose guess is whose."
 
-**After this lesson:** the Quarter 1 Test window opens — two short one-to-one sittings for each child on different days, in play-time blocks ([test](Test/Q1_Test.md)) — and each child's one-to-one project sitting ([project](Project/Q1_Project.md)).
+**After this lesson:** the Quarter 1 Test window opens — two one-to-one sittings of about 8 minutes for each child on different days, in the play-time blocks of the next eight school days ([test](Test/Q1_Test.md)) — and on Days 9–12 each child's one-to-one project sitting of about 6 minutes ([project](Project/Q1_Project.md)). One assessing adult; the lesson periods are not shortened.
 
 ## Support and extension
 

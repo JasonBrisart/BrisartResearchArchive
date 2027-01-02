@@ -3,7 +3,7 @@
 
 ## What this quarter teaches
 
-Students hold SST's prose and its formula side by side. They find by computation that the B.2 update rule, by itself, does not do what SST 2.2 and 3.5 say (equal-size updates for errors of either sign; no memory of history) and that B.5 names compression without a rule. They then judge congruence in finite records with a labelled classroom convention and learn why no finite record can show the B.3 stability criterion (tension 10, disclosed here and developed in Grade 11). They study SST's clinical sections strictly as claims with the manuscript's own testing status, applied to no one. They rebuild the whole loop on a new record without frames, set a rival model against SST's reading of the same numbers, and write a bounded verdict on the proposal. The last two lessons are a practice final with error analysis and the Final itself.
+Students hold SST's prose and its formula side by side. They find by computation that the B.2 update rule, by itself, does not do what SST 2.2 and 3.5 say (equal-size updates for errors of either sign; no memory of history) and that B.5 names compression without a rule. They then judge congruence in finite records with a labelled classroom convention and learn why no finite record can show the B.3 stability criterion (tension 10, disclosed here and developed in Grade 11). They report SST's applications on conformity, online personas and group identity as claims about the text, with the manuscript's own testing status, applied to no one. They rebuild the whole loop on a new record without frames, set a rival model against SST's reading of the same numbers, and write a bounded verdict on the proposal. The last two lessons are a practice final with error analysis and the Final itself.
 
 ## Lessons
 
@@ -11,7 +11,7 @@ Students hold SST's prose and its formula side by side. They find by computation
 |---|---|---|
 | [25 — Does the Formula Say What the Prose Says?](Lesson_25_Does_The_Formula_Say_What_The_Prose_Says.md) | Does B.2 by itself contain SST 2.2's sensitivity to disconfirming feedback and SST 3.5's resistance to change? | Computational checks of prose claims against the formula; prose features with no symbol (tension 6); B.5 as an unspecified function. Terms: formal counterpart, identity compression. Q4 Project set. |
 | [26 — Congruence in a Finite Record](Lesson_26_Congruence_In_A_Finite_Record.md) | When may we call part of a finite record "congruent", and what can no finite record show? | A labelled threshold applied to error records; verdicts that change with the threshold; tension 10 disclosed (B.3, SST 5.5). Term: congruent run. |
-| [27 — Clinical Sections as Claims](Lesson_27_Clinical_Sections_As_Claims.md) | How do we study SST's clinical claims without applying them to anyone? | Status table for SST 4.2, 4.4, 4.7 and Appendix C.4, with C.3 read as part of tension 9; rewriting person-applied sentences; tension 9 (SST 1.0 versus 5.5). Term: claim about the text. |
+| [27 — Claims About the Text](Lesson_27_Claims_About_The_Text.md) | How do we report what SST proposes about everyday social life, with its section and its status, without turning it into a statement about anyone? | Status table for SST 4.3, 4.5, 4.6 and Appendix C.2; where a claim's status is found; rewriting person-applied sentences; tension 9 (SST 1.0's stated reach versus 5.1). Term: claim about the text. |
 | [28 — Rebuilding the Loop End to End](Lesson_28_Rebuilding_The_Loop_End_To_End.md) | Can we take a new record through every component in words and numbers, declaring every convention? | Unscaffolded synthesis: no frames and no pre-headed tables for the main case. |
 | [29 — A Rival Model for the Same Numbers](Lesson_29_A_Rival_Model_For_The_Same_Numbers.md) | If an audience-learning model computes the same table as SST, what observation could separate them? | A model-level rival with identical arithmetic; a discriminating observation about meaning; the SST side labelled as an inference from SST 3.4. Term: rival model. |
 | [30 — A Bounded Verdict on the Proposal](Lesson_30_A_Bounded_Verdict_On_The_Proposal.md) | What can a careful reader say about SST as a whole, and what can they not say? | Ranking and repairing verdicts against five parts; SST 6.0's closing claims read as claims. Term: bounded verdict. Q4 Project due. |
@@ -38,11 +38,12 @@ All from *Simulation Synchronization Theory* (Jason Brisart, June 2025).
 | Section | Used in | Why |
 |---|---|---|
 | Abstract (the five-symbol list; "neurocognitively grounded"; "falsifiable") | 25, 30 | Prose features with no formal counterpart; the manuscript's description of itself |
-| 1.0 Introduction ("immediate implications") | 27 | Stated reach versus stated status (tension 9) |
-| 2.1–2.5 | 25, 26, 28, 30 | The loop rebuilt; 2.2 and 2.5 tested against the formula |
+| 1.0 Introduction ("a testable pathway") | 27 | Stated reach versus stated status (tension 9) |
+| 2.1–2.5 | 25, 26, 28, 30 (2.1 in Q4 Quiz item 3; 2.4's last sentence judged in Q4 Test item 6) | The loop rebuilt; 2.2 and 2.5 tested against the formula |
 | 3.4, 3.5 | 25, 29, 30 | Resistance to change; the cross-context inference behind Lesson 29's SST side |
-| 4.1 | 30 (and the Q4 Test and Project; Lesson 31 practice item 7) | A prediction that names something observable |
-| 4.2, 4.4, 4.7 | 27 (and Q4 Quiz item 3, on 4.4) | Clinical claims studied as claims |
+| 4.1 | 30 (and the Q4 Project; Lesson 31 practice item 7; Final item 7) | A prediction that names something observable |
+| 2.3, 3.1, 3.3, 4.1 | Q4 Project | The four claims students may choose from for their bounded verdict |
+| 4.3, 4.5, 4.6 | 27 (4.6 also in Lesson 30's exit ticket) | Applications reported as claims about the text, with their status |
 | 5.0, 5.1, 5.5 | 26, 27, 30 | Evidence status (tension 9); untested under disruption (tension 10) |
 | 6.0 | 30 | Closing claims read as claims |
 | Appendix A | 25, 26 (Affective Prediction Error and Feedback Synchronization checked against B.2 in Q4 Test item 1) | "Identity Compression", "Synchronization Stabilization" |
@@ -50,7 +51,7 @@ All from *Simulation Synchronization Theory* (Jason Brisart, June 2025).
 | Appendix B.3 | 26 (disclosed again in Q4 Quiz item 2(c) and Q4 Test item 2(c)) | The stability criterion as a limit no finite record can show |
 | Appendix B.5 | 25, 30 (named only in Q4 Test item 1(b)) | Compression named without a rule |
 | 4.5 | 31 (practice item 9) | The modelled bounded verdict |
-| Appendix C (C.3, C.4 and the closing sentence; C.5 in the Final) | 27 (C.3 again in Q4 Test item 3); Final item 9 | Proposed paradigms with no results |
+| Appendix C (the closing sentence; C.1, C.2, C.5) | 27 (C.2), 30 (C.1 and C.5 named as designs without results); C.1 in Q4 Test item 3; C.5 in Final item 9 | Proposed paradigms with no results |
 
 Appendix B.4 is not used this quarter. The `> Measurement:` lines of Appendix C are paraphrased, never quoted.
 
@@ -64,7 +65,7 @@ Classroom conventions used this quarter, labelled wherever they appear: feedback
 - Lesson 28: coloured pencils for tagging log lines; blank paper (no templates).
 - Lesson 29: sticky notes labelled ‘inference from SST 3.4’.
 - Lesson 30: five-box verdict planners for students who need them.
-- Lesson 31: a visible timer; the six part headings of a bounded verdict ready to write on the board for the modelled item 9; the answers to practice items 1, 2, 4 and 7 ready to project; the answer slip for take-home items 3, 5, 6 and 8 (half-sheet, one per student); coloured pens; the M-code card; the Final's seating plan and accommodations list, to announce at the close.
+- Lesson 31: a visible timer; the five parts of a bounded verdict (the record work inside part 4) ready to write on the board for the modelled item 9; the answers to practice items 1, 2, 4 and 7 ready to project; the answer slip for take-home items 3, 5, 6 and 8 (half-sheet, one per student); coloured pens; the M-code card; the Final's seating plan and accommodations list, to announce at the close.
 - Lesson 32: before the bell, the seating plan on the door and one Final paper (face down) and cover sheet on each desk; spare pens; accommodations rooms arranged in advance.
 
 ## Printing

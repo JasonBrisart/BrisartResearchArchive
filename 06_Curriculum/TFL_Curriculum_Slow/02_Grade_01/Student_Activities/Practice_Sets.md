@@ -108,13 +108,13 @@ Tiko the turtle (he) visits Mrs Pine's toy shop every day after school. His frie
 
 | Adult reads | Child does |
 |---|---|
-| "For weeks the marbles were in the green jar. On Monday they were in the yellow jar. On Tuesday Tiko reaches straight into the yellow jar, and Hal looks in the green jar. Cards: **A** for weeks, the green jar; **B** on Monday, the yellow jar; **C** on Tuesday, the yellow jar again. Cross out the card that is not a Remember card for Tuesday. Which card is Tiko using? Which is Hal using? Is Hal silly?" | Crosses out one card; points to a card for each; says yes or no. |
+| "For weeks the marbles were in the green jar. On Monday they were in the yellow jar. On Tuesday Tiko reaches straight into the yellow jar, and Hal looks in the green jar. Cards: **A** on Tuesday, the yellow jar again; **B** for weeks, the green jar; **C** on Monday, the yellow jar. Cross out the card that is not a Remember card for Tuesday. Which card is Tiko using? Which is Hal using? Is Hal silly?" | Crosses out one card; points to a card for each; says yes or no. |
 
 **4. Three expectations, one week.**
 
 | Adult reads | Child does |
 |---|---|
-| "On Monday Tiko expects three things: the red kite will be back on the shelf on Saturday (it matters a lot to him: he has saved up for it); a box of new crayons will come on Tuesday; the shop cat will sleep in the window. On Tuesday the crayons come, and Tiko never thinks about them again. On Wednesday Tiko looks at the empty kite hook, then helps Hal count the teddy bears on the bottom shelf. On Thursday he asks Mrs Pine, 'Is it Saturday yet?' The cat sleeps on the counter all week, and Tiko never thinks about the cat again. Which expectations stick and which fade? What is a clue for each? Is counting the teddy bears a clue?" | Points to sticks or fades for each; says the clues; says yes or no. |
+| "On Monday Tiko expects three things: the red kite will be back on the shelf on Saturday; a box of new crayons will come on Tuesday (they matter a lot to him: he has saved up for them); the shop cat will sleep in the window. On Tuesday the crayons come, and Tiko never thinks about them again. On Wednesday Tiko looks at the empty kite hook, then helps Hal count the teddy bears on the bottom shelf. On Thursday he asks Mrs Pine, 'Is it Saturday yet?' The cat sleeps on the counter all week, and Tiko never thinks about the cat again. Which expectations stick and which fade? What is a clue for each? Is counting the teddy bears a clue?" | Points to sticks or fades for each; says the clues; says yes or no. |
 
 **5. Which reminder?**
 
@@ -209,8 +209,8 @@ Rex the rooster (he) lives at the windmill with the miller.
 **Quarter 3 — Tiko.**
 1. Grid: twinkly star — Tiko no, Hal yes; marching tune — Tiko yes, Hal no. "Tiko expected the twinkly star tune. Then the marching tune played." Not accepted: a frame for Hal (his expectation matched).
 2. (b) passes all four checks. (a) fails "came before" (it is what happened). (c) fails "noticed or remembered" and "connects". Came true: no. Wrong, but well traced.
-3. Cross out C (Tuesday's find-out). Tiko uses B (he reaches straight into the yellow jar); Hal uses A (he looks in the green jar). Hal is not silly: weeks of the green jar is a good because.
-4. Red kite: sticks (looks at the empty hook; asks "Is it Saturday yet?"); it mattered a lot to him. Crayons: fades (came true). Cat: fades (did not come true). Counting the teddy bears is not a clue for any of the three: he is thinking about the bears. Sticking and coming true are separate questions.
+3. Cross out A (Tuesday's find-out). Tiko uses C (he reaches straight into the yellow jar); Hal uses B (he looks in the green jar). Hal is not silly: weeks of the green jar is a good because.
+4. Red kite: sticks (looks at the empty hook; asks "Is it Saturday yet?"). Crayons: fades (came true; the story says they mattered a lot, but no clue shows them coming back, and only the clues decide). Cat: fades (did not come true). Counting the teddy bears is not a clue for any of the three: he is thinking about the bears. Sticking and coming true are separate questions.
 5. A (whistle) → train set; B (curtain) → puppet show; C (pencil) → neither. The reminder in the story: A. The balloon: brand-new.
 6. B. D changes two things (the spring and the colour), so a surprise could be about either. A changes nothing; C changes something Tiko has no expectation about.
 7. Tiko expected the train to keep going round. Hal expected it to stop (no batteries). Hal's source: he saw Mrs Pine take the batteries out. "Just knew" is not a because: it hides what Hal saw. Neither is silly.

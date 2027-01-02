@@ -19,6 +19,7 @@ Teacher only.
 
 ## Marking rules
 
+- **Administration.** One sitting of 45 minutes after Lesson 24, no notes; 46 points, about a minute a point. Word counts: about 830 words to read (about 18 a point, with item 7's quotation box; the warmth and coolness scale lines are not counted); the model answers below (the **Answer** lines) come to about 270 words, about 5.9 a point (numbers and signs not counted).
 - Mark element by element as in each table. Half marks are not used.
 - **Error carried forward:** in item 4, wrong warmth conversions followed by correct subtraction of the student's own numbers earn the (b) mark; in item 6, a wrong difference carried correctly into (b)–(e) earns those marks; in item 9, a sentence using the student's own (wrong) item 6 numbers earns the "numbers" mark only if those numbers follow from their item 6 work.
 - A nonzero difference without its sign is wrong for that row.
@@ -29,8 +30,7 @@ Teacher only.
 
 ### Item 1 (4 points)
 
-(a) **Same.** Both are about visitors at the poetry stall asking questions about the poems: same people, same kind of response, same place.
-(b) **Different.** The expectation is about enjoyment (and "enjoy" is itself an interpretation); the observation is about how long the session lasted. Twelve minutes says nothing about enjoyment.
+**Answer:** (a) Same: both are visitors at the poetry stall asking questions about the poems. (b) Different: enjoyment against how long the session lasted.
 
 | Element | Points |
 |---|---|
@@ -39,12 +39,13 @@ Teacher only.
 | (b) different | 1 |
 | (b) enjoyment vs length of session | 1 |
 
+**Why:** (a) Same people, same kind of response, same place. (b) *Enjoy* is itself an interpretation, and twelve minutes says nothing about enjoyment.
 **Acceptable alternatives:** for (b), "the expectation isn't checkable as written, and the observation is about time" earns both marks.
 **Common errors:** (a) "different, because 'at least one' is not 'two'" — confuses how it came out with what it is about.
 
 ### Item 2 (5 points)
 
-1 **match**; 2 **mismatch**; 3 **cannot tell** (missing); 4 **cannot tell** (different dimension: tickets bought, not warmth); 5 **match**.
+**Answer:** 1 match; 2 mismatch; 3 cannot tell (missing); 4 cannot tell (tickets bought, not warmth); 5 match.
 
 | Element | Points |
 |---|---|
@@ -59,7 +60,7 @@ Teacher only.
 
 ### Item 3 (6 points)
 
-0, **+2**, **−2**, 0, **−1**, **−2** (3 − 3, 5 − 3, 2 − 4, 2 − 2, 4 − 5, 1 − 3).
+**Answer:** 0, +2, −2, 0, −1, −2 (3 − 3, 5 − 3, 2 − 4, 2 − 2, 4 − 5, 1 − 3).
 
 | Element | Points |
 |---|---|
@@ -74,9 +75,7 @@ Teacher only.
 
 ### Item 4 (5 points)
 
-(a) Row 1: warmth expected 6 − 2 = **4**, observed 6 − 4 = **2**. Row 2: expected 6 − 3 = **3**, observed 6 − 2 = **4**.
-(b) Row 1: 2 − 4 = **−2**. Row 2: 4 − 3 = **+1**.
-(c) Row 1: the visitors stopped and looked without words (warmth 2) when Gauge expected them to smile and chat briefly (warmth 4): two steps cooler than expected. Row 2: the visitors smiled and chatted briefly (warmth 4) when "says at least one word back" (warmth 3) was expected: one step warmer.
+**Answer:** (a) Row 1: warmth 4 and 2; row 2: 3 and 4. (b) −2 and +1. (c) Row 1: they stopped and looked without words when smiling and chatting was expected (two steps cooler). Row 2: they smiled and chatted when one word back was expected (one step warmer).
 
 | Element | Points |
 |---|---|
@@ -86,13 +85,13 @@ Teacher only.
 | (c) row 1 meaning: cooler than expected, with anchor or step count | 1 |
 | (c) row 2 meaning: warmer than expected, with anchor or step count | 1 |
 
+**Why:** Warmth = 6 − coolness: 6 − 2 = 4 and 6 − 4 = 2; 6 − 3 = 3 and 6 − 2 = 4. Then 2 − 4 = −2 and 4 − 3 = +1.
 **Acceptable alternatives:** meanings stated on the coolness scale ("two steps higher on coolness, so cooler") are fine if the direction is right.
 **Common errors:** reading the coolness +2 as "nicer" (M5); converting with 5 − score.
 
 ### Item 5 (5 points)
 
-(a) **The helper is wrong.** Same dimension: yes — both are about the customer's response to the greeting, and the greeting card's anchors are our warmth anchors. Same steps: yes — the same five anchors, each matched exactly, but numbered 0–4 instead of 1–5. Same direction: yes — higher means warmer on both. So the conversion is exact: warmth = greeting score + 1. Greeting 3 is "smiles and chats briefly" = warmth **4**. Honest difference: 4 − 3 = **+1**, a **mismatch** (one step warmer than Hester expected), not a match.
-(b) **Same dimension fails.** The sales card's anchors are about how much the customer bought, not how the customer responded to the greeting — even though it has five steps and runs in one direction. Comparison column: *cannot tell — the record is about buying, not warmth.* A record that would fix it: a helper scores the bread stall's first customer with the warmth anchors (or the greeting card, then converted).
+**Answer:** (a) All three checks pass: same anchors and direction, numbered 0–4, so warmth = greeting + 1. Greeting 3 = warmth 4; 4 − 3 = +1, a mismatch, not a match. (b) Same dimension fails: the sales card is about buying, not warmth. Comparison column: *cannot tell*; next time, score the first customer with the warmth anchors.
 
 | Element | Points |
 |---|---|
@@ -102,16 +101,13 @@ Teacher only.
 | (b) the dimension check fails, with the evidence (the anchors are about buying) | 1 |
 | (b) *cannot tell* in the comparison column, and a record that would make the pair comparable | 1 |
 
+**Why:** Same dimension: both are about the customer's response to the greeting, and the greeting card's anchors are our warmth anchors. Same steps: the same five anchors, each matched exactly, but numbered 0–4 instead of 1–5. Same direction: higher means warmer on both. So the conversion is exact, and greeting 3 (smiles and chats briefly) is warmth 4: one step warmer than Hester expected. The sales card has five steps and runs one way, but its anchors are about how much the customer bought, so no conversion can turn it into warmth.
 **Acceptable alternatives:** (a) converting Hester's expectation instead (warmth 3 = greeting 2; 3 − 2 = +1) earns all three marks. (b) "the steps match but the question is different" for the dimension element; a conversion offered for pair B earns nothing (no conversion can turn buying into warmth).
 **Common errors:** (a) accepting the helper's 0 because the numbers are the same (numbers compared, anchors not read — M6); "the greeting card has six numbers" (it has five steps, 0 to 4); converting with 6 − score (that is the coolness rule, for a reversed scale); (b) "the steps are the same, so +2 is fine"; "cannot tell" with no reason.
 
 ### Item 6 (7 points)
 
-(a) 0, **+1**, 0, **−2**, 0, 0, **+2**, 0.
-(b) **5 out of 8**.
-(c) Total size 1 + 2 + 2 = **5**.
-(d) 5 ÷ 8 = **0.625**.
-(e) Above **2** (rows 2, 7); below **1** (row 4).
+**Answer:** (a) 0, +1, 0, −2, 0, 0, +2, 0. (b) 5 out of 8. (c) 1 + 2 + 2 = 5. (d) 5 ÷ 8 = 0.625. (e) Above 2 (rows 2, 7); below 1 (row 4).
 
 | Element | Points |
 |---|---|
@@ -127,7 +123,7 @@ Teacher only.
 
 ### Item 7 (5 points)
 
-The +2 is observed 5 minus expected 3: two scores on paper. The ledger records what the group did (warmth 5: "laughs, asks a question and stays over a minute"); "thrilled" adds a feeling that nothing in the ledger records, and "proves" claims more than two numbers can show. SST's affective prediction error is defined in SST Appendix A as "The discrepancy between predicted and observed emotional responses during social interaction." and SST 2.3 says it is "encoded in physiological and emotional responses" — a proposed inner signal, not our column. In SST's description the error belongs to the person who made the prediction; in this row the prediction came from a program, and no visitor's prediction is recorded. Robot test: Piston has differences but no feelings, so a difference cannot show a feeling. Rewrite: *In row 2, the observed warmth (5) was two steps higher than Piston's expected warmth (3).*
+**Answer:** The +2 is observed 5 minus expected 3, two scores on paper: it shows what the group did, not that they were thrilled, and cannot *prove* a feeling. SST's error is "encoded in physiological and emotional responses" (SST 2.3) — not our column. Piston has differences but no feelings. Rewrite: *In row 2 the observed warmth (5) was two steps above Piston's expected 3.*
 
 | Element | Points |
 |---|---|
@@ -137,15 +133,13 @@ The +2 is observed 5 minus expected 3: two scores on paper. The ledger records w
 | Robot test or equivalent: differences exist without feelings | 1 |
 | Rewrite stays inside the ledger | 1 |
 
+**Why:** The ledger records what the group did (warmth 5: ‘laughs, asks a question and stays over a minute’). SST's affective prediction error is defined in SST Appendix A as "The discrepancy between predicted and observed emotional responses during social interaction." — a proposed inner signal. In SST's description the error belongs to the person who made the prediction; in this row the prediction came from a program, and no visitor's prediction is recorded.
 **Acceptable alternatives:** instead of the robot test, "a volunteer's score of what the group did cannot show what anyone felt" earns that mark. The rewrite may name the anchor ("the group laughed, asked a question and stayed over a minute, two steps above Piston's expected 3").
 **Common errors:** *A plus means a good surprise, so the sentence is nearly right* (reads the sign as a feeling; M5 and M7); *SST 2.3 says pride is an example, so they felt proud* — treats SST's proposal as a record of these visitors; a rewrite that keeps "happy" or "pleased".
 
 ### Item 8 (6 points)
 
-(a) Marisol 6 ÷ 10 = 0.6 = **60%**; Wendell 9 ÷ 10 = 0.9 = **90%**.
-(b) The **same-scale** check fails. The other two checks pass (same ten groups, same entrance and morning; ten rounds each). Wendell's reply check has only two answers, and *yes* covers everything from one word to a long conversation, so a reply-check match is far easier to get than a match on one exact warmth step out of five. 90% and 60% are shares of different kinds of match.
-(c) Marisol's expected warmth as reply check: yes, yes, no, yes, yes, yes, no, yes, yes, yes. Observed as reply check: yes, yes, no, yes, yes, yes, no, yes, yes, yes. **10 of 10** match (Wendell: 9 of 10; group 7 is his only mismatch).
-(d) Example: *For the same ten school groups on Thursday morning, Marisol's expected warmth matched exactly in 6 (60%), and on the reply check her expectations matched in 10 of 10 against Wendell's 9 of 10; ten groups on one morning do not show who expects visitors better in general.*
+**Answer:** (a) 6 ÷ 10 = 60%; 9 ÷ 10 = 90%. (b) Same scale fails: a yes/no check matches far more easily than one exact step out of five. (c) Marisol as yes/no: Y Y N Y Y Y N Y Y Y; observed the same: 10 of 10. (d) *On the reply check, Marisol matched 10 of 10 groups and Wendell 9 of 10; one morning does not show who expects better.*
 
 | Element | Points |
 |---|---|
@@ -156,12 +150,13 @@ The +2 is observed 5 minus expected 3: two scores on paper. The ledger records w
 | (c) Marisol matches 10 of 10 on the reply check | 1 |
 | (d) a comparison that uses one scale for both (or names the different scales) and claims nothing beyond the records | 1 |
 
+**Why:** The other two checks pass (same ten groups, same entrance and morning; ten rounds each). Wendell's *yes* covers everything from one word to a long conversation, so 90% and 60% are shares of different kinds of match. Wendell's only reply-check mismatch is group 7.
 **Acceptable alternatives:** (a) fractions that show what was divided (6/10, 9/10). (b) "a different scale, so the matches mean different things" earns the first (b) mark; the second needs the reason. (c) Error carried forward: a single slip in converting one group, followed by a correct count of the student's own rows, earns the count mark. (d) A sentence that gives 60% and 90% and says the scales differ, so the percentages cannot be compared, earns the mark.
 **Common errors:** "Wendell is better because 90% is more than 60%" (no scale check); (b) "the contexts are different" (they are the same here); (c) converting only Marisol's expectations and not the observations; (d) "Marisol is better at expecting" (a general claim that ten groups on one morning cannot carry).
 
 ### Item 9 (3 points)
 
-Example: *In Piston's 8 comparable rounds on Wednesday, the expected warmth matched in 5 (average size of mismatch 0.625, with 2 rounds above and 1 below expected); this record says nothing about the visitors' feelings or about other days.*
+**Answer:** *In Piston's 8 comparable rounds on Wednesday, the expected warmth matched in 5 (average size 0.625); this record says nothing about the visitors' feelings or about other days.*
 
 | Element | Points |
 |---|---|

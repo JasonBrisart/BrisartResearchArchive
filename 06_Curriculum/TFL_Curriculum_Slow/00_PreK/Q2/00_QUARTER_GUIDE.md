@@ -23,11 +23,13 @@ Terms defined this quarter (adults use these words exactly): **pattern** — the
 
 ## Assessments
 
+Every window is sized for a class of 16 with one assessing adult and about 35 assessing minutes in each day's play-time block, each item budgeted at its real length and 1 minute per child to change over; no lesson period is shortened.
+
 | Assessment | When | Length | Points | File |
 |---|---|---|---|---|
-| Quiz — Fern at Lily Pond | The four play-time blocks after Lesson 12 | One sitting of about 5 minutes per child, one child at a time, adult records | 20 | [Q2 Quiz](Quiz/Q2_Quiz.md) · [Key](Quiz/Q2_Quiz_KEY.md) |
-| Test — Taro and Bea's Seaside Day | The four play-time blocks after Lesson 16 (sitting A in the first two, sitting B in the last two) | Two sittings of about 5 minutes per child, on different days, one child at a time, adult records | 46 | [Q2 Test](Test/Q2_Test.md) · [Key](Test/Q2_Test_KEY.md) |
-| Project — Gus the Goat's Surprise Book | Set in Lesson 9; made in three short adult-led sittings; scored at a one-to-one showing in the test window | About 5 minutes per child (showing) | 25 | [Q2 Project](Project/Q2_Project.md) · [Rubric](Project/Q2_Project_RUBRIC.md) |
+| Quiz — Fern at Lily Pond | The play-time blocks of the five days after Lesson 12 (days 1–4 sittings, day 5 spare) | One sitting of about 6 minutes per child, one child at a time, adult records; 112 adult minutes for 16 | 20 | [Q2 Quiz](Quiz/Q2_Quiz.md) · [Key](Quiz/Q2_Quiz_KEY.md) |
+| Test — Taro and Bea's Seaside Day | The play-time blocks of the eleven days after Lesson 16: days 1–3 the Gus showings, days 4–6 sitting A, days 7–10 sitting B, day 11 spare; the Quarter 3 quiz window waits until it closes | Two sittings of about 5½ and 6½ minutes per child, on different days, one child at a time, adult records; 224 adult minutes for 16 (304 with the showings) | 46 | [Q2 Test](Test/Q2_Test.md) · [Key](Test/Q2_Test_KEY.md) |
+| Project — Gus the Goat's Surprise Book | Set in Lesson 9; made in three short adult-led sittings; scored at a one-to-one showing on days 1–3 of the test window | About 4 minutes per child (showing); 80 adult minutes for 16 | 25 | [Q2 Project](Project/Q2_Project.md) · [Rubric](Project/Q2_Project_RUBRIC.md) |
 
 Home play after every lesson is optional, about 5 minutes, never scored, and nothing is returned.
 
@@ -49,11 +51,11 @@ Classroom conventions used this quarter: the thought-bubble card (from Lesson 1)
 - Lesson 11: a small drum or tin and stick, a cup of water and a spoon (or a squeaky duck), a rice shaker, a small bell.
 - Lesson 12: a lace and large beads (four red, two green, one yellow), three spoons, three forks, four cups, six blocks (three blue, three white), a small ball.
 - Lesson 13: Bumble's Hiding Hats (red, green), a star sticker, two pillows (blue, yellow), the toy key, the round and square boxes from Lesson 2, a button; two face flannels (spotty, plain) and a bean bag for the exit ticket.
-- Lesson 14: three identical surprised-Dot face cards and five event cards.
+- Lesson 14: three identical surprised-Dot face cards and six event cards (card (f), the trumpet, for the exit ticket).
 - Lesson 15: the two sorting mats and nine card pairs.
 - Lesson 16: a lidded picnic box, crayons, a small doll's hat, a basket, a drawer or box, a ball, the feely sock.
 - Quiz: a frog and a mole soft toy, a tambourine (or a rice tin), four pegs (two yellow, two blue), a leaf, the Lily Pond cards.
-- Test: a tortoise and a bee soft toy, a seaside bucket, a toy spade, a toy crab, paper rock pool and weed, four paper flags and play dough, a feather, the wave, turn, face, event and pair cards, the two mats.
+- Test: a tortoise and a bee soft toy, a seaside bucket, a toy spade, a toy crab, paper rock pool and weed, five paper flags on sticks (two red, three white) and play dough, the wave, turn, face, event and pair cards, the two mats.
 - Project: sticker sheets and one folded book blank per child.
 
 ## Printing

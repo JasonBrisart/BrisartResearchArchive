@@ -1,37 +1,61 @@
-# Lesson 31 Homework: Stable Predictions and Favorable Predictions - Integrate
+# Lesson 31 Homework — The Ormsby Street Book-Swap Box
 
-**06_Grade_05** · Quarter 4 · **Points: 5**
+**Grade 5** · Patterns Across Encounters · **Quarter 4** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+Final practice on a new case. The rules you need are printed below.
 
-## 1. Recall *(1 point)*
+**Outcome labels (classroom convention):**
+- **As expected:** the response is what the character said before.
+- **Not as expected:** the response is different from what the character said before.
+- **Can't tell:** (a) nothing was said before, or (b) the response is unknown, or (c) what was said before and the response cannot be compared (for example, a tie when the character named one winner, or 'lots' when the response is a number).
+- **For numbers,** as expected only if exactly the same number — no "close enough".
 
-Recall the distinction from memory: Does matching mean good? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+**Tally (classroom convention):** "__ out of __ known [weeks] were as expected (__ [weeks] can't tell)." Known = not labelled can't tell.
 
-## 2. The task *(2 points)*
+**Pattern sentence frame (classroom convention):** "In __ out of __ known [encounters] at [setting], from [first] to [last], [what happened] ([unknowns named])."
 
-Fill all four cells of a matched/mismatched by favorable/unfavorable grid. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
+**Pattern labels (classroom convention),** applied in this order to known encounters only:
+- **too few to tell** — fewer than 3 known encounters;
+- **one-off** — happened in exactly 1;
+- **repeated** — happened in 2 or more but not all;
+- **stable** — happened in every known encounter.
+- If it happened in none: "not seen in the record".
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+**Beyond-the-record checks (classroom convention):**
+- **time** — does it talk about times not recorded ("always", "never", "will")?
+- **setting** — does it talk about places or roles not recorded?
+- **person** — does it say what someone is like rather than what happened?
 
-## 3. Explain it *(1 point)*
+Mrs Dimmock looks after the book-swap box on Ormsby Street. At 8:00 each morning she writes how many books she thinks people will take that day. At 5:00 pm she counts how many were taken.
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+| Day | Monday | Tuesday | Wednesday | Thursday | Friday |
+|---|---|---|---|---|---|
+| She wrote at 8:00 | 4 | 4 | nothing (she was away until noon) | 5 | 5 |
+| Books taken by 5:00 pm | 4 | 6 | 3 | 5 | not counted (the box was knocked over) |
+| A child took a comic | yes | yes | yes | not written | yes |
 
-## 4. Carry forward *(1 point)*
+## Task 1 — Labels and tally (2 points)
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+| Day | Monday | Tuesday | Wednesday | Thursday | Friday |
+|---|---|---|---|---|---|
+| Label | | | | | |
 
-## How this is marked
+Tally: ____ out of ____ known days were as expected (____ days can't tell).
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+## Task 2 — The comics (2 points)
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+Write the pattern sentence for "a child took a comic". Then give its label.
 
+______________________________________________
+
+______________________________________________
+
+Label: ______________
+
+## Task 3 — A note on the box (1 point)
+
+A note on the box says: "Children will always take a comic from this box."
+
+Which check does it fail: time, setting or person? ______________

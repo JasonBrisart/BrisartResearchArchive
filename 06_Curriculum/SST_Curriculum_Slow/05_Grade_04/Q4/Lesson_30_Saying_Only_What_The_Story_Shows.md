@@ -31,7 +31,7 @@ All year students have met sentences that say more than the story shows. Today t
 
 A good rewrite keeps everything true in the overclaim. "Amara was hurt by the sticky notes" contains a real event — Amara read four notes and changed her words — and the rewrite keeps it.
 
-Some sentences carry two types. "Felix is always wrong about the photo wall" is both *always* and a *person label*. Students name the main one; the key for any paper accepts either type that is really present.
+Some sentences carry two types. "Luca is always wrong about the photo wall" is both *always* and a *person label*. Students name the main one; the key for any paper accepts either type that is really present.
 
 Teacher background. SST 5.1 says the theory "has not yet been validated through direct neural tracing studies" and that "the model remains theoretical until mapped via imaging, lesion, or stimulation methods". The manuscript itself marks where its claims stop. The lesson asks students to do the same for a story: say what the record shows and mark where it stops.
 
@@ -60,17 +60,17 @@ Show the newsletter and the evidence sheet (both on the printout).
 > 1. Amara was hurt by the sticky notes.
 > 2. Mr Lindqvist thinks Theo is a bad writer.
 > 3. Nobody liked the Issue 2 crossword on Monday.
-> 4. Felix is always wrong about the photo wall.
+> 4. Luca is always wrong about the photo wall.
 > 5. Mr Lindqvist made Theo cut his story.
-> 6. Juniper made the crossword harder because of one card.
+> 6. Gita made the crossword harder because of one card.
 
 > **What the story shows**
 > - Amara said, "I read the four by the door." Two of those four notes were about small words. In Issue 3 her words were 6 mm high; in Issue 2 they were 3 mm.
-> - Theo told Juniper, "He thinks my writing is bad." Mr Lindqvist later said, "The front page only fits 150 words; your story has 230."
+> - Theo told Gita, "He thinks my writing is bad." Mr Lindqvist later said, "The front page only fits 150 words; your story has 230."
 > - On Monday the puzzle box had 0 answers. The library was locked all day for a book delivery.
-> - Felix's photo wall: on the 7 Fridays that were recorded, his expectation matched 3 times. One Friday was not recorded.
-> - Theo cut his story from 230 to 148 words. He told Felix, "I cut the bit about the stapler collection because it didn't fit the box."
-> - One unsigned card said, "Too easy! Make it harder." Juniper's Issue 4 crossword had 12 clues and a hard bonus clue.
+> - Luca's photo wall: on the 7 Fridays that were recorded, his expectation matched 3 times. One Friday was not recorded.
+> - Theo cut his story from 230 to 148 words. He told Luca, "I cut the bit about the stapler collection because it didn't fit the box."
+> - One unsigned card said, "Too easy! Make it harder." Gita's Issue 4 crossword had 12 clues and a hard bonus clue.
 
 ### Worked example
 
@@ -94,7 +94,7 @@ Sentences 2 and 3 together. Support: the six type cards on the desk; the rewrite
 
 | Sentence | Type | Rewrite |
 |---|---|---|
-| 2. Mr Lindqvist thinks Theo is a bad writer. | taken meaning as fact (also a person label) | Theo told Juniper, "He thinks my writing is bad." That is how Theo took it. Mr Lindqvist said, "The front page only fits 150 words; your story has 230." |
+| 2. Mr Lindqvist thinks Theo is a bad writer. | taken meaning as fact (also a person label) | Theo told Gita, "He thinks my writing is bad." That is how Theo took it. Mr Lindqvist said, "The front page only fits 150 words; your story has 230." |
 | 3. Nobody liked the Issue 2 crossword on Monday. | silence as a no | Monday: 0 answers — nobody could respond (the library was locked all day for a book delivery). The zero says nothing about what readers thought. |
 
 ### Independent application (10 minutes)
@@ -103,23 +103,23 @@ Sentences 4, 5 and 6 alone. No frame on the desk this time; the rewrite frame is
 
 | Sentence | Type | Rewrite (one possible) |
 |---|---|---|
-| 4. Felix is always wrong about the photo wall. | always or never (also a person label) | On the 7 Fridays that were recorded, Felix's expectation matched 3 times. The records do not show any other Fridays. |
-| 5. Mr Lindqvist made Theo cut his story. | cause | After Mr Lindqvist's comments, Theo cut his story from 230 to 148 words. Theo told Felix he cut the stapler part "because it didn't fit the box". That is Theo's account. |
-| 6. Juniper made the crossword harder because of one card. | cause | One card said, "Too easy! Make it harder." Juniper's next crossword had 12 clues and a hard bonus clue. The story does not say why she changed it. |
+| 4. Luca is always wrong about the photo wall. | always or never (also a person label) | On the 7 Fridays that were recorded, Luca's expectation matched 3 times. The records do not show any other Fridays. |
+| 5. Mr Lindqvist made Theo cut his story. | cause | After Mr Lindqvist's comments, Theo cut his story from 230 to 148 words. Theo told Luca he cut the stapler part "because it didn't fit the box". That is Theo's account. |
+| 6. Gita made the crossword harder because of one card. | cause | One card said, "Too easy! Make it harder." Gita's next crossword had 12 clues and a hard bonus clue. The story does not say why she changed it. |
 
-Marking guide for the teacher: each sentence earns its type (1) and a rewrite that keeps the true part with a clue or number and adds no new claim (2). For sentence 4, "Felix matched 3 out of 7" without "recorded" is accepted; "Felix is bad at expecting" in the rewrite is not. For sentence 6, "harder" may not appear in the rewrite as Juniper's aim.
+Marking guide for the teacher: each sentence earns its type (1) and a rewrite that keeps the true part with a clue or number and adds no new claim (2). For sentence 4, "Luca matched 3 out of 7" without "recorded" is accepted; "Luca is bad at expecting" in the rewrite is not. For sentence 6, "harder" may not appear in the rewrite as Gita's aim.
 
 ## Discussion (6 minutes)
 
-1. "Sentence 4's rewrite has a number: 3 out of 7. Why is that still not the same as 'Felix is bad at expecting'?"
-   *Expected reasoning:* The number describes 7 recorded Fridays. "Bad at expecting" is a label about Felix as a person, and it goes beyond those Fridays. The count is a record; the label is a judgement.
+1. "Sentence 4's rewrite has a number: 3 out of 7. Why is that still not the same as 'Luca is bad at expecting'?"
+   *Expected reasoning:* The number describes 7 recorded Fridays. "Bad at expecting" is a label about Luca as a person, and it goes beyond those Fridays. The count is a record; the label is a judgement.
    *Common wrong answer:* "3 out of 7 is less than half, so he is bad at it."
-   *Response:* "Read your rewrite aloud. Does it mention what Felix is like? Keep it that way. Is 'bad' something a camera could catch?"
+   *Response:* "Read your rewrite aloud. Does it mention what Luca is like? Keep it that way. Is 'bad' something a camera could catch?"
 
 2. "Is ending with 'The story does not say …' a weak ending?"
    *Expected reasoning:* No. It tells the reader exactly where the record stops, so nobody fills the gap with a guess. That is what a careful report does.
    *Common wrong answer:* "Yes — it sounds like we don't know anything."
-   *Response:* "Compare the two endings for sentence 6. Which would let a reader think Juniper told us her reason? The 'does not say' sentence protects the reader."
+   *Response:* "Compare the two endings for sentence 6. Which would let a reader think Gita told us her reason? The 'does not say' sentence protects the reader."
 
 3. "In sentence 5, Theo's own words give the box as his reason. Can we just write 'The box made Theo cut his story'?"
    *Expected reasoning:* We can write that Theo *says* he cut it because it didn't fit the box. That is his account (Lesson 26). Writing "the box made him" turns his account into a fact the story's narrator never states.
@@ -130,15 +130,15 @@ Marking guide for the teacher: each sentence earns its type (1) and a rewrite th
 
 **Exit ticket**
 
-> "Ollie doesn't like the Post."
+> "Seb doesn't like the Post."
 
 1. Which type of overclaim is it?
-2. Rewrite it using what the record shows: at Issue 1, at 8:54, Rosa held out a copy to Ollie. He was carrying a box of recorders in both hands. He walked past without taking one. He said nothing.
+2. Rewrite it using what the record shows: at Issue 1, at 8:54, Yasmin held out a copy to Seb. He was carrying a box of recorders in both hands. He walked past without taking one. He said nothing.
 
 **Answers**
 
-1. Inside feeling (accept person label if explained: it turns one moment into what Ollie is like).
-2. e.g. "At Issue 1, Ollie walked past without taking a copy. He was carrying a box of recorders in both hands. The record does not show what he thinks of the Post."
+1. Inside feeling (accept person label if explained: it turns one moment into what Seb is like).
+2. e.g. "At Issue 1, Seb walked past without taking a copy. He was carrying a box of recorders in both hands. The record does not show what he thinks of the Post."
 
 Close: "The Quarter 4 Test comes next, in its own period. After that, the practice final."
 

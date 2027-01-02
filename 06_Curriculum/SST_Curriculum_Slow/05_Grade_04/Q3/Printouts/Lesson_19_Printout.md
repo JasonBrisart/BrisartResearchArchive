@@ -6,10 +6,10 @@ Name: ______  Date: ______
 
 ## Opening problem
 
-> Felix's card: "Four people will stop at the photo wall every half hour."
-> 11:00 to 11:30: not recorded. (Felix was carrying raffle tables.)
+> Luca's card: "Four people will stop at the photo wall every half hour."
+> 11:00 to 11:30: not recorded. (Luca was carrying raffle tables.)
 
-Did Felix's expectation come true from 11:00 to 11:30? ______________________
+Did Luca's expectation come true from 11:00 to 11:30? ______________________
 
 ## Key idea
 
@@ -25,7 +25,7 @@ Part of the time missing? Ask: could what happened in the missing time change th
 
 ## Worked example
 
-Felix's card: "Four people will stop at the photo wall every half hour." The Fair ran from 10:00 am to 1:00 pm.
+Luca's card: "Four people will stop at the photo wall every half hour." The Fair ran from 10:00 am to 1:00 pm.
 
 | Row | Half hour | Expected | Recorded | Label |
 |---|---|---|---|---|
@@ -39,17 +39,17 @@ Felix's card: "Four people will stop at the photo wall every half hour." The Fai
 
 | Row | Card | Expected | Recorded | Label | Reason |
 |---|---|---|---|---|---|
-| 4 | Felix, 11:30–12:00 | 4 | 4 | | |
-| 5 | Felix, 12:00–12:30 | 4 | 3 | | |
-| 6 | Felix, 12:30–1:00 | 4 | 4 | | |
-| 7 | Rosa: "We'll give out 30 copies at the fair." | 30 | 24 given out | | |
+| 4 | Luca, 11:30–12:00 | 4 | 4 | | |
+| 5 | Luca, 12:00–12:30 | 4 | 3 | | |
+| 6 | Luca, 12:30–1:00 | 4 | 4 | | |
+| 7 | Yasmin: "We'll give out 30 copies at the fair." | 30 | 24 given out | | |
 
 ## On your own
 
 | Row | Card | Record | Label | Reason |
 |---|---|---|---|---|
-| 8 | Juniper: "The puzzle will go well." | 15 answers in the Fair puzzle box | | |
-| Extra | Felix: "Four people will stop at the photo wall every half hour." | "The photo wall got 2 compliments." | | |
+| 8 | Gita: "The puzzle will go well." | 15 answers in the Fair puzzle box | | |
+| Extra | Luca: "Four people will stop at the photo wall every half hour." | "The photo wall got 2 compliments." | | |
 
 Count rows 1 to 8.
 
@@ -65,10 +65,10 @@ Label each row and give the reason.
 
 ______________________________________________
 
-2. Juniper's card: "We'll get 12 answers in the fair puzzle box." Record: "Juniper gave out 20 pencils."
+2. Gita's card: "We'll get 12 answers in the fair puzzle box." Record: "Gita gave out 20 pencils."
 
 ______________________________________________
 
-3. Rosa's card on Monday: "Ten letters to the editor will come in by Friday." Record: Rosa counted 6 letters on Wednesday. Then the letters box was moved, and nobody counted on Thursday or Friday.
+3. Yasmin's card on Monday: "Ten letters to the editor will come in by Friday." Record: Yasmin counted 6 letters on Wednesday. Then the letters box was moved, and nobody counted on Thursday or Friday.
 
 ______________________________________________

@@ -1,9 +1,9 @@
-# Grade 3 Final — A Weekend in Brookfield
+# Grade 3 Final
 **Grade 3** · Right Now · **Quarter 4** · **35 minutes** · **50 points**
 
 Name: ______  Date: ______
 
-Answer in short lines, using only what each card or story tells you; each section's rules are printed at its top.
+Use only what each item tells you; a few words is enough.
 
 ## Section A — 6 minutes — 8 points
 
@@ -11,176 +11,129 @@ Answer in short lines, using only what each card or story tells you; each sectio
 > **List test:** line 5 must say one combined thing. It fails if it is lines 2–4 joined by commas or "and". It also fails if it only repeats one of them.
 > **Feeling box:** low, medium or high. It goes beside the card. It is not used to build line 5. "calm" → low · "quite", "a bit" → medium · "very", "so", "really" → high.
 
-**Fergus at crazy golf.** On Sunday Fergus, who is 9, plays crazy golf with his friend Enid. Hole 7 is a big wooden clown. Its mouth opens and shuts slowly. The ball must roll in while the mouth is open.
+**1.** Fergus, 9, is at crazy golf. Hole 7's clown mouth opens and shuts. His card: 2 the mouth starting to shut · 3 last time, his ball bounced off it · 4 it will open again soon. Which line 5 passes the list test? Why? (a) "Shutting — wait, then putt!" (b) "The mouth is starting to shut." *(2 points)*
 
-**1.** Here are lines 1–4 of Fergus's card. Which line 5 passes the list test, (a) or (b)? Give the reason. *(2 points)*
+______________________________
 
-| Moment card | Fergus |
-|---|---|
-| 1 Who and when | Fergus, Sunday, at hole 7, as the clown's mouth starts to shut |
-| 2 Noticed | the clown's mouth starting to shut |
-| 3 Remembered | last time he putted while it was shutting, the ball bounced off the clown's chin |
-| 4 Expected | the mouth will open again soon |
-
-(a) "Shutting — wait till it opens, then putt!"  (b) "The clown's mouth is starting to shut."
-
-Passes: ____  Reason: ________________________________
-
-**2.** At hole 9 Fergus's ball stops halfway up a hill. "Rolling back — one more go!" he thinks. He knows a ball that stops on this hill rolls back to the start. He expects to putt again. Write the line number (2, 3, 4 or 5) for each phrase. *(4 points)*
+**2.** Hole 9: his ball stops halfway up a hill. Which line is each phrase? *(4 points)*
 
 | Phrase | Line |
 |---|---|
 | (i) he will putt again | |
 | (ii) "Rolling back — one more go!" | |
 | (iii) the ball stopping halfway up | |
-| (iv) a ball that stops on this hill rolls back to the start | |
+| (iv) he knows balls that stop there roll back | |
 
-**3.** At hole 9 Fergus feels a bit fed up. Phrases: (a) Enid writing his score · (b) a bit fed up · (c) his next putt will be harder. Which phrase goes in the feeling box, with what value? Why is it not in line 5? *(2 points)*
+**3.** He feels a bit fed up. What goes in his feeling box, and why not in line 5? *(2 points)*
 
-Phrase and value: ________  Why not in line 5: ________________________
+______________________________
 
 ## Section B — 8 minutes — 12 points
 
 > **Forward check:** read lines 2, 3 and 4 in order. Would they build line 5? If not, something is wrong. If one of lines 2–4 is ?, write "forward check: not complete — line n is ?".
 > **Question mark (?):** write ? when the story does not tell us that part. Never a guess.
-> **Does not fit:** if the noticing is a jumble (the story cannot say what was noticed), or the story says the character expected nothing, write "does not fit". If the story just does not mention a part, write "?" on that line instead.
+> **Does not fit:** if the noticing is a jumble (the story cannot say what was noticed), or the story says the character expected nothing, write "does not fit". If the story just does not mention a part, write ? on that line instead.
 
-**4.** Back at hole 7, Fergus putts from in front of the clown. Enid stands behind it, by the chute where balls come out. Here are their cards for the same instant. *(4 points)*
+**4.** Fergus putts from in front of the clown; his friend Enid is behind it, by the chute. *(4 points)*
 
-| Moment card | Fergus | Enid |
+| Line | Fergus | Enid |
 |---|---|---|
-| 2 Noticed | the mouth shut, his ball inside | the ball dropping out of the chute |
-| 3 Remembered | balls come out of the chute | balls come out of the chute |
-| 4 Expected | his ball will come out soon | the ball will roll into the hole |
-| 5 Right now | "Inside — come on, chute!" | "Here it comes — into the hole!" |
+| 2 | the mouth shut, his ball inside | the ball dropping out of the chute |
+| 3 | balls come out of the chute | balls come out of the chute |
+| 4 | his ball will come out soon | the ball will roll into the hole |
+| 5 | "Come on, chute!" | "Into the hole!" |
 
-(a) Reading down from line 2, which line differs first? What makes it differ? *(2)*
+(a) Reading down, which line differs first, and why?
 
-(b) Which later lines differ because of it? How does one of them follow from it? *(2)*
+(b) Which later lines differ because of it? Explain how.
 
-**Kofi at the aquarium.** On Saturday Kofi, who is 8, stands by the big tank. A shark swims straight at the glass in front of him. A sign says "Feeding time 12:00". Twice before, Kofi saw a shark swim at the glass and bump its nose. He expects this shark to bump the glass by his face.
+______________________________
 
-**5.** Kofi's right now is "Heading for the glass — step back!" Fill lines 2, 3 and 4 from the story. Write the forward check and its reason. *(5 points)*
+**5.** A shark swims at the aquarium glass in front of Kofi, 8. A sign says "Feeding 12:00". Twice before, he saw a shark bump the glass. He expects this one to bump it by his face. "Heading for the glass — step back!" Fill lines 2–4, then decide whether the forward check passes, and explain. *(5 points)*
 
-| Moment card | Kofi |
-|---|---|
-| 2 Noticed | |
-| 3 Remembered | |
-| 4 Expected | |
-| 5 Right now | "Heading for the glass — step back!" |
+______________________________
 
-Forward check and reason: ________________________________
+**6.** Classify each: fits, ? or does not fit? Explain. *(3 points)*
 
-**6.** Write fits, ? or does not fit, with the reason. *(3 points)*
+(i) At the water park a bell, a splash and shrieks come at once. Hester cannot tell what she noticed.
 
-> (i) At the water park, a bell clangs, a giant bucket tips and children shriek, all in the same second. The story says it was such a jumble that Hester could not tell what she noticed.
->
-> (ii) By the canal, Ines hears a loud "plunk". She remembers boys throwing stones there yesterday. She expects rings on the water. She is very startled. "A stone — look for rings!" she thinks.
->
-> (iii) Corin sees a fishing boat turn towards the harbour. He expects it to tie up by the steps. "Boat's in — down to the steps!" he thinks.
+(ii) Ines hears a "plunk" in the canal, remembers boys throwing stones and expects rings. She is very startled.
 
-| Moment | Fits, ? or does not fit | Reason from the story |
-|---|---|---|
-| (i) Hester | | |
-| (ii) Ines | | |
-| (iii) Corin | | |
+(iii) Corin sees a boat turn in. He expects it to tie up by the steps.
+
+______________________________
 
 ## Section C — 11 minutes — 18 points
 
 > **Support:** strong = the story says the line in its own words, or a record shows it. Weak = the story only hints, so we guess one step. ? = nothing to point at.
-> **Words-and-actions rule:** if what a character says and what the character does point to different expectations, write both in the support column and put "?" on the expected line, unless the story gives more.
+> **Words-and-actions rule:** if what a character says and what the character does point to different expectations, write both in the support column and put ? on the expected line, unless the story gives more.
 > **Tally rule:** write counts as "4 of 5 days". "Usually" needs more than half the days. "Always" needs every day. One day is never enough for "always" about that weekday (weak at most). A line the record goes against is "not supported".
 
-**Seren at the museum.** On Saturday Seren, who is 9, visits the Brookfield Museum. The ticket hall has two counters.
+> **Story A.** 9:59, Brookfield Museum. Seren, 9, sees a woman lift the "Closed" sign off counter 2 and switch on its lamp. Seren takes out her purse and moves to counter 2. "Lamp's on — purse out!" she thinks.
 
-> **Story A.** 9:59. Seren waits in the queue. She sees a woman lift the "Closed" sign off counter 2 and switch on its lamp. Seren takes out her purse and moves towards counter 2. "Lamp's on — purse out!" she thinks.
+**7.** Write lines 3 and 4. Underline line 4's support in Story A. Judge lines 2–5's support; write the forward check. *(6 points)*
 
-**7.** Write lines 3 and 4 of Seren's card. Underline the words in Story A that support line 4. Grade lines 2–5 strong, weak or ?. Write the forward check. *(6 points)*
-
-| Moment card | Seren's line | Strong, weak or ? |
+| Line | Seren | Grade |
 |---|---|---|
-| 1 Who and when | Seren, 9:59, when counter 2's lamp comes on | — |
 | 2 Noticed | the woman switching on counter 2's lamp | |
 | 3 Remembered | | |
 | 4 Expected | | |
 | 5 Right now | "Lamp's on — purse out!" | |
 
-Forward check: ________________________________
+Forward check: ______________________________
 
-> **Story B.** 10:04. Seren is at the front with a £5 note. Both lamps are on. She reads the sign: "Child ticket £2". She walks straight past counter 1 to counter 2. She hands over her note and holds her other hand out flat. Later she tells her grandad, "I thought counter 1 would be the one for me."
+> **Story B.** 10:04. Seren is at the front with £5. The sign says "Child ticket £2". She walks past counter 1 to counter 2, her other hand out flat. Later she says, "I thought counter 1 would be mine."
 
 **8.** Use only Story B. *(6 points)*
 
-(a) Grade the support for each line: strong, weak or ?. *(3)*
+(a) Judge: (i) Expected: change from £5 (ii) Remembered: counter 2 gave her a sticker (iii) Noticed: the ticket sign
 
-| Line | Strong, weak or ? |
-|---|---|
-| (i) Expected: she will get change back from her note | |
-| (ii) Remembered: last month counter 2 gave her a sticker | |
-| (iii) Noticed: the sign saying "Child ticket £2" | |
+(b) Apply the words-and-actions rule to which counter she expected.
 
-(b) Use the words-and-actions rule on Seren's expected line about which counter would serve her. *(3)*
+______________________________
 
-| Line | Seren's line | Support column |
-|---|---|---|
-| 4 Expected (which counter) | | |
-
-Expected line: ______  Her words point to: ______  Her action points to: ______
-
-**9.** The museum noted whether counter 2 was open at 10:00 last week. It is shut on Mondays. *(6 points)*
+**9.** Counter 2 at 10:00 last week (shut on Mondays): *(6 points)*
 
 | Day | Tue | Wed | Thu | Fri | Sat | Sun |
 |---|---|---|---|---|---|---|
-| Counter 2 open at 10:00? | yes | yes | no | yes | yes | yes |
+| Open? | yes | yes | no | yes | yes | yes |
 
-(a) Write the count of open days the class way. *(1)*
+(a) The count? (b) "Usually open": judge, with a reason.
 
-(b) Judge "Counter 2 is usually open at 10:00": strong, weak, not supported or ?. Give the reason. *(2)*
+(c) "Always open": judge, with a reason. (d) "Always open on Saturdays": judge.
 
-(c) Judge "Counter 2 is always open at 10:00". Give the reason. *(2)*
-
-(d) Judge "On Saturdays counter 2 is always open at 10:00". *(1)*
+______________________________
 
 ## Section D — 8 minutes — 12 points
 
 > **Did not match:** when what happened next is different from a line, mark that one line. The rest of the card is still a true record of that instant.
 > **What-if card:** change one line, copy the other lines word for word, and rewrite line 5 so it combines the new set.
-> **Two-accounts rule:** keep both accounts. Find the one line they disagree on. Put "?" on that line and write a settling clue: an observation that would show which account is right.
+> **Two-accounts rule:** keep both accounts. Find the one line they disagree on. Put ? on that line and write a settling clue: an observation that would show which account is right.
 
-**10.** Lorcan, who is 8, is at pottery class. Here is his base card with its support. *(6 points)*
+**10.** Lorcan, 8, at pottery class. Base card: 2 the teacher bringing in the mugs (strong) · 3 he scratched his name on his blue mug (strong) · 4 she will call out names (weak: he sits up and faces her) · 5 "Mugs are back — listen for my name!" (strong). She puts the tray down: "Come and find your own." *(6 points)*
 
-| Base card | Lorcan | Support |
-|---|---|---|
-| 1 Who and when | Lorcan, Wednesday 4:30, when the mugs come back | — |
-| 2 Noticed | the teacher carrying in a tray of mugs | told in the story — strong |
-| 3 Remembered | he scratched his name on his blue mug | told in the story — strong |
-| 4 Expected | the teacher will call out names | he sits up and faces the teacher — weak |
-| 5 Right now | "Mugs are back — listen for my name!" | his thought — strong |
+(a) Which line did not match? Which words show it?
 
-Next, the teacher puts the tray down and says, "Come and find your own."
+(b) Judge how sure that mismatch is, and explain.
 
-(a) Which line did not match? Write the words that show it. *(1)*
+(c) Change only line 3 to **he forgot to name his mug**. Which lines do you copy? New line 5?
 
-(b) Line 4 is backed only by a hint. Judge how sure the mismatch in (a) is, and why. *(1)*
+(d) Which line made line 5 different? How do you know?
 
-(c) Make a what-if card. Change only line 3 to: **he forgot to scratch his name on his blue mug**. Which lines do you copy? Write the new line 5. *(3)*
+______________________________
 
-(d) Which line made the new line 5 different? Explain how you can be sure. *(1)*
+**11.** Kofi at the octopus tank, 11:40: *(6 points)*
 
-**11.** At 11:40 Kofi is at the octopus tank. Two people tell what happened. *(6 points)*
-
-> **Mr Pike, the keeper:** "Kofi saw the octopus push an arm out through the gap at the corner of the lid. He said, 'It's up to something!'"
+> **Mr Pike, the keeper:** "Kofi saw the octopus push an arm out at the corner of the lid."
 >
-> **Bryn, Kofi's friend:** "Kofi saw the octopus wrap an arm round the feeding tube in the middle of the tank. He said, 'It's up to something!'"
+> **Bryn, Kofi's friend:** "Kofi saw it wrap an arm round the feeding tube."
 
-(a) Which line of Kofi's 11:40 card do the two accounts disagree on? *(1)*
+(a) Which line do they disagree on? (b) Write that line.
 
-(b) Write that line the way the two-accounts rule says. *(1)*
+(c) Write a settling clue.
 
-(c) Write a settling clue. *(2)*
+(d) Explain why "He's the keeper, so he's right" is not one.
 
-If ______, that fits Mr Pike's account. If ______, that fits Bryn's account.
+(e) A photo shows water dripping at the lid's corner. Strong or weak support for Mr Pike? Judge, and explain.
 
-(d) Someone says, "Mr Pike is the keeper, so he must be right." Why is that not a settling clue? *(1)*
-
-(e) A visitor's photo from 11:40 shows water dripping from the corner of the lid. Judge whether it is strong or weak support for Mr Pike's account, and say why. *(1)*
+______________________________

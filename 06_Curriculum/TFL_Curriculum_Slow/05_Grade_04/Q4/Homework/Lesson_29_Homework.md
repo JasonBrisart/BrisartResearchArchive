@@ -9,7 +9,7 @@ Three fictional pupils, Tobin, Ula and Vic, each wrote one sentence to sum up th
 - **Ula:** "Handed on, brought back, wrong, broken."
 - **Vic:** "Our traces prove that TFL is right about every mind."
 
-The labels: **list** — names parts but does not say how one moment connects to the next. **Overclaim** — says more than a trace of a story character can show ("proves", "everybody", "real brains", "always"). **Accurate** — says how one moment connects to the next, as TFL's idea, and claims no more than that.
+The labels: a **list** names parts but does not say how one moment connects to the next. An **overclaim** says more than a trace of a story character can show. Words like "proves", "everybody", "real brains" and "always" are warning signs. An **accurate** sentence says how one moment connects to the next, as TFL's idea. It claims no more than that.
 
 ## Task 1 (3 points)
 

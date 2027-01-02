@@ -6,8 +6,8 @@ Name: ______  Date: ______
 
 ## Opening problem
 
-> Friday 1: expected 5, recorded 2. Friday 2: expected 5, recorded 3. Friday 3: expected 5, not recorded (Felix was absent).
-> Theo says: "Felix's expectation matched 0 out of 3 Fridays."
+> Friday 1: expected 5, recorded 2. Friday 2: expected 5, recorded 3. Friday 3: expected 5, not recorded (Luca was absent).
+> Theo says: "Luca's expectation matched 0 out of 3 Fridays."
 
 Is 0 out of 3 fair? Why? ______________________________________________
 
@@ -21,18 +21,18 @@ Three steps: label every row → count each label → write matches **out of** c
 
 ## Worked example
 
-Felix runs the photo wall outside Room 4B on Fridays, 12:15–12:45. Each Thursday he writes a number. It is how many people he expects to stop and look.
+Luca runs the photo wall outside Room 4B on Fridays, 12:15–12:45. Each Thursday he writes a number. It is how many people he expects to stop and look.
 
 | Friday | Expected | Recorded | Label | Gap |
 |---|---|---|---|---|
 | 1 | 5 | 2 | mismatch | fewer than expected by 3 |
 | 2 | 5 | 3 | mismatch | fewer than expected by 2 |
-| 3 | 5 | not recorded (Felix was absent) | not enough information | no gap |
+| 3 | 5 | not recorded (Luca was absent) | not enough information | no gap |
 | 4 | 4 | 4 | match | no gap |
 
 After four Fridays: 1 match, 2 mismatch, 1 not enough information. Comparable rows: 3. **1 out of 3 comparable rows matched.**
 
-**Not right:** "Felix matched 1 out of 4 Fridays." Friday 3 is not comparable. And it was Felix's **expectation** that matched.
+**Not right:** "Luca matched 1 out of 4 Fridays." Friday 3 is not comparable. And it was Luca's **expectation** that matched.
 
 ## Practice
 
@@ -53,14 +53,14 @@ Frame: There were __ rows. __ were not enough information, so there are __ compa
 
 ## On your own
 
-Every Monday, Rosa writes a number. It is how many drafts she expects in the tray by the Tuesday meeting at 2:30 pm. Four of the team hand in drafts.
+Every Monday, Yasmin writes a number. It is how many drafts she expects in the tray by the Tuesday meeting at 2:30 pm. Four of the team hand in drafts.
 
 | Tuesday | Expected | Drafts in the tray | Label | Gap |
 |---|---|---|---|---|
 | 1 | 4 | 4 | | |
 | 2 | 4 | 2 | | |
 | 3 | 3 | 3 | | |
-| 4 | 3 | not recorded (Rosa was away; nobody counted the tray) | | |
+| 4 | 3 | not recorded (Yasmin was away; nobody counted the tray) | | |
 | 5 | 4 | 4 | | |
 | 6 | 4 | 4 | | |
 

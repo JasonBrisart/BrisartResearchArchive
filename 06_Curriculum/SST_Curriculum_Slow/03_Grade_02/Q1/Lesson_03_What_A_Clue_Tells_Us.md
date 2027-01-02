@@ -21,7 +21,7 @@ A **clue** is something a character sees, hears, smells or is told before guessi
 
 The checking question children use, card by card: "Could it be this, if the clue is true?" Yes → still possible (stays face up). No → ruled out (turned face down into the tray).
 
-Teacher background. SST describes incoming information being checked against what was expected: "These are decoded and assessed for congruence with the predicted outcome." (SST 2.2). Today's card-by-card test is the plain, object-level version of checking new information against what might be the case. Children are not told about SST.
+Teacher background. SST describes incoming information being checked against what was expected: "These are decoded and assessed for congruence with the predicted outcome." (SST 2.2). Today's card-by-card test is the plain, object-level version of checking new information against what might be the case.
 
 **Classroom convention, not from the manuscript (C2):** clue cards are blue.
 

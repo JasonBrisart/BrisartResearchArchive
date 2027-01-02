@@ -21,7 +21,7 @@ The rules assessed are classroom conventions, not rules from the manuscripts. No
 
 ## Marking rules
 
-- **Administration.** All items except the conference parts: private sheet behind a folder screen, every item read aloud twice, in the test's own 30-minute period after Lesson 16 (about 20 minutes of items; setting up 2 minutes). Items 2(b), 4(c) and the "why" parts of 8(b) and 8(c): conference, one-to-one at the conference table. Conference part: one assessing adult, 25 children — the four conference parts about 3½ minutes, about 1 minute changeover and about ½ minute for one reattempt, so about 5 minutes per child and about 125 adult minutes, in work time on the 4 school days after the test (about 31 assessing minutes a day, five children a day), finished before the next lesson; no project showing is booked on these days. Every illustrative response below is one child's answer.
+- **Administration.** All items except the conference parts: private sheet behind a folder screen, every item read aloud twice, in the test's own 30-minute period after Lesson 16 (about 26 minutes of items; setting up 2 minutes). Items 2(b), 4(c) and the "why" parts of 8(b) and 8(c): conference, one-to-one at the conference table. Conference part: one assessing adult, 25 children — the four conference parts about 3½ minutes, about 1 minute changeover and about ½ minute for one reattempt, so about 5 minutes per child and about 125 adult minutes, in work time on the 4 school days after the test (about 31 assessing minutes a day, five children a day), finished before the next lesson; no project showing is booked on these days. Words by script: on the paper part the adult reads about 750 words (about 19 a point; each item twice, about 11½ minutes of reading at about 130 words a minute); the child writes about 39 words (three things to point at, the honest claim, the shows / does-not-show pair, the two told boxes of Mrs Pike's story) and makes 34 circles, ticks or numbers. Item time is estimated at about 26 minutes (about 10–12 seconds per circle, tick or number and about 10 seconds per written word). At the conference the adult reads about 25 words. Every illustrative response below is one child's answer.
 - **One supported reattempt per item** (the same rule on every Grade 2 paper, the final included). At the conference table, after the first answer is recorded, the adult rereads the item once and may give one of these prompts: "Read the class rule for this item again", "Show me on the card or chart where your answer comes from", or "Look at the record again." The prompt never names, points at or narrows down the answer. Record both scores; the higher stands.
 - Answer modes are equal: a circle, a tick, a number, a written word or (at the conference table) spoken words scribed exactly earn the same marks. Ignore spelling and handwriting.
 - Score element by element using the tables below; partial credit comes only from the elements.
@@ -101,17 +101,17 @@ Common error: (a) as "someone else" because "the child was there" → 0; nobody 
 
 ### Item 6 (6 points)
 
-Answer: blind up **2 of 5** (mornings 1, 7); blind down **3 of 5** (mornings 3, 5, 8). **Does not support.** "The chart shows Ziggy was on his rock on 2 of 5 blind-up mornings and 3 of 5 blind-down mornings. It does not show that the blind being up makes Ziggy sit on his rock."
+Answer: blind up **1 of 5** (morning 4; the blind was up on mornings 1, 2, 4, 7, 9); blind down **2 of 5** (mornings 5, 10; down on mornings 3, 5, 6, 8, 10). **Does not support.** "The chart shows Ziggy was on his rock on 1 of 5 blind-up mornings and 2 of 5 blind-down mornings. It does not show that the blind being up makes Ziggy sit on his rock."
 
 | Element | Points |
 |---|---|
-| Blind up: 2 of 5 | 1 |
-| Blind down: 3 of 5 | 1 |
+| Blind up: 1 of 5 | 1 |
+| Blind down: 2 of 5 | 1 |
 | Circles "does not support" | 2 |
 | "Shows" half states the counts, or "fewer with the blind up than down" | 1 |
 | "Does not show" half names the claim that is given up (the blind being up makes him sit on his rock / he sits there when the blind is up) | 1 |
 
-Not accepted for the last element: an over-revision such as "Ziggy sits on his rock when the blind is down" or "Ziggy never sits on his rock" → 0. Three out of five is not enough for a new claim in the other direction; the pair gives up the old claim and goes no further.
+Not accepted for the last element: an over-revision such as "Ziggy sits on his rock when the blind is down" or "Ziggy never sits on his rock when the blind is up" → 0. Two out of five is not enough for a new claim in the other direction, and five mornings cannot show "never"; the pair gives up the old claim and goes no further.
 
 ### Item 7 (6 points)
 
@@ -124,11 +124,11 @@ Answer: Noticed — a big dog bowl by the front door. Remembered — **?**. Expe
 | Remembered: ? | 1 |
 | What happened: ? | 1 |
 
-Partial: Expected "a dog" → 1 (names the dog but not what she expected it to do). Not accepted: any invented Remembered ("she remembered the dog bit her") or What happened ("the dog barked") → 0 for that box.
+Partial: Expected "a dog" → 1 (names the dog but not what she expected it to do). Not accepted: any invented Remembered ("she remembered the dog bit her") or What happened ("the dog barked") → 0 for that box. "She lifted the flap" or "she took a deep breath" in What happened is what Mrs Pike did, not what happened to her expectation (Lesson 15 uses What happened for the outcome): the story stops before we find out whether the dog barked, so that box earns its point only with "?".
 
 ### Item 8 (9 points)
 
-Answer: (a) the tens — 5 tens in 52 and 2 tens in 27. (b) Point at the two times on the chart: 6 minutes on the radiator shelf and 20 minutes on the window sill; 6 minutes is less time, so it melted faster. (c) Circle card A; cross out card C — the grey sky does not tell us anything about the giant.
+Answer: (a) the tens — 5 tens in 52 and 2 tens in 27. (b) Point at the two times on the chart: 6 minutes on the radiator shelf and 20 minutes on the window sill; 6 minutes is less time, so it melted faster. (c) Circle card A; cross out card B or card C — sitting on a hill and a grey sky do not tell us the giant was hungry.
 
 | Element | Points |
 |---|---|
@@ -139,10 +139,10 @@ Answer: (a) the tens — 5 tens in 52 and 2 tens in 27. (b) Point at the two tim
 | b. names both times, 6 and 20 minutes | 1 |
 | b. Conference: says 6 minutes is less time, so it melted faster | 1 |
 | c. circles card A | 2 |
-| c. crosses out card C, and at the conference table says it is about the weather / sky, not the giant | 1 |
+| c. crosses out card B or card C (not A), and at the conference table says why it does not show hunger (the sky is about the weather; sitting down is not being hungry) | 1 |
 
-Acceptable alternatives: (b) writing 6 and 20, then saying at the conference table "the radiator one was gone in 6 and the window one took 20" earns all three b elements. (c) Circling A and B together → 1 for the circle (B does not show hunger).
-Common errors: (a) pointing at the ones ("7 ones is more than 2 ones, so 27 is more") → 0 for the first element; the tens counts can still score if written. (b) "the ice is wet" → 0.
+Acceptable alternatives: (a) "5 tens" and "2 tens" in the blanks. (b) writing 6 and 20, then saying at the conference table "the radiator one was gone in 6 and the window one took 20" earns all three b elements. (c) Circling A and B together → 1 for the circle (B does not show hunger).
+Common errors: (a) pointing at the ones ("7 ones is more than 2 ones, so 27 is more") → 0 for the first element, and 2 and 7 in the blanks (the ones) → 0 for both counts; a child who circles ones but writes 5 and 2 earns the two count points. (b) "the ice is wet" → 0. (c) crossing out card A (the evidence) → 0 for that element.
 
 ## Illustrative responses
 
@@ -157,10 +157,10 @@ Common errors: (a) pointing at the ones ("7 ones is more than 2 ones, so 27 is m
 
 **Item 6 (6 points)**
 
-- **Strong** — "Up: 2. Down: 3. Does not support. The chart shows he was on his rock 2 times with the blind up and 3 with it down. It does not show the blind up makes him go on his rock." 1 + 1 + 2 + 1 + 1 = **6/6**.
-- **Partial** — "Up: 2. Down: 4. Does not support. It shows he likes the blind down. It does not show the blind." Up 1, down 0, decision 2, shows-half 0 ("likes" is not on the chart), does-not-show half 0 ("the blind" names no claim) = **3/6**.
-- **Misconception** — "Up: 2. Supports, because he was on his rock on morning 1 and morning 7 when the blind was up." Up 1, down 0, decision 0, pair 0 = **1/6**. The child reads only the rows that agree (M4).
-- **Revised after feedback** — the misconception response; at the conference table the adult rereads item 6 and says only, "Look at the record again": the child counts the blind-down mornings too: "Down: 3. Not more with it up. Does not support. The chart shows 2 and 3. It does not show that the blind up makes him sit on his rock." 1 + 1 + 2 + 1 + 1 = **6/6** (the higher score stands).
+- **Strong** — "Up: 1. Down: 2. Does not support. The chart shows he was on his rock 1 time with the blind up and 2 with it down. It does not show the blind up makes him go on his rock." 1 + 1 + 2 + 1 + 1 = **6/6**.
+- **Partial** — "Up: 1. Down: 3. Does not support. It shows he likes the blind down. It does not show the blind." Up 1, down 0, decision 2, shows-half 0 ("likes" is not on the chart), does-not-show half 0 ("the blind" names no claim) = **3/6**.
+- **Misconception** — "Up: 1. Supports, because he was on his rock on morning 4 when the blind was up." Up 1, down 0, decision 0, pair 0 = **1/6**. The child reads only the row that agrees (M4).
+- **Revised after feedback** — the misconception response; at the conference table the adult rereads item 6 and says only, "Look at the record again": the child counts the blind-down mornings too: "Down: 2. Not more with it up. Does not support. The chart shows 1 and 2. It does not show that the blind up makes him sit on his rock." 1 + 1 + 2 + 1 + 1 = **6/6** (the higher score stands).
 
 ## Use of results
 

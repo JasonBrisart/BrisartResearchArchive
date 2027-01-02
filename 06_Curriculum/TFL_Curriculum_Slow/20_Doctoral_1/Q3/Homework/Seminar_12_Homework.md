@@ -1,79 +1,23 @@
-# Seminar 12 Homework — The Gaps That Matter
+# Seminar 12 Homework — The Kilverstone Application Claim
+**Doctoral Year 1** · Specification Audit · **Quarter 3** · **about 2 hours** · **10 points**
 
-**Doctoral Year 1** · Specification Audit · **Quarter 3**
-**Follows:** Seminar 12 — The Gaps That Matter · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The claim below comes from an invented popular summary of TFL, written for this course. Use Card 12 and Card 2 (on your Seminar 12 printout), the Consequence List (Seminar 10 printout) and both editions. Give sections for every manuscript claim you rely on.
 
-Name: ______________________   Date set: ________   Due: ________
+> **The Kilverstone claim.** 'TFL explains why a tune heard during a storm keeps returning on later stormy days.'
 
----
+## Task 1 (6 points)
 
-## 1. Recall *(1 point)*
+Write the derivation audit of the Kilverstone claim against the Core. Record:
+- the claim;
+- the declared premises the derivation uses;
+- any Core consequence it relies on, with what that consequence itself needs;
+- each bridge premise, with whether it adds an undeclared quantity;
+- the verdict.
 
-Write the sentence Seminar 12 ended on, from memory:
+## Task 2 (4 points)
 
-> "That is next year's critique paper."
+Now read the Exploratory Edition. Which of your bridge premises does that edition state (quote each with its section)? Which remain bridges in both editions? Finish with the Core's status for the claim, with a section.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Select and justify one gap, with a preliminary closure path.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every selection carries a preliminary closure path
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's seminar to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Seminar 13 is **Rehearsing The Defence**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+*Optional, not scored:* start the derivation audit of Exploratory 4.1 that your project asks for, clause by clause.

@@ -60,8 +60,10 @@ A guess can stick and not be right. A guess can stick and be right. Sticking doe
 
 ## Exit ticket
 
-1. Pip's kite guess: [ fist — stuck ] [ wiggle — faded ]
-2. What was in the parcel? [ kite bubble ] [ umbrella card ]
+New scene (a closed gift box): Dot, with the big heart, says "a toy tractor in there!" on three turns (tower of 3); the box holds a folded tissue.
+
+1. Dot's tractor guess: [ fist — stuck ] [ wiggle — faded ]
+2. What was in the box? (the child points to the tissue)
 
 ## Adult notes
 

@@ -23,10 +23,10 @@ The last quarter adds the place to everything the year has built. The same frien
 
 | Assessment | When (window) | Length and adult time | Points | Paper |
 |---|---|---|---|---|
-| Quiz | 4 school days after Lesson 28 | one-to-one, about 8 minutes per child; 128 adult minutes | 20 | [Q4_Quiz.md](Quiz/Q4_Quiz.md) · [key](Quiz/Q4_Quiz_KEY.md) |
-| Test | own period after Lesson 30, then 11 school days in all | two one-to-one sittings (about 8½ and 9½ minutes) on different days, plus project session 3 in the same window; about 370 adult minutes | 46 | [Q4_Test.md](Test/Q4_Test.md) · [key](Test/Q4_Test_KEY.md) |
+| Quiz | 4 school days after Lesson 28 | one-to-one, about 8½ minutes per child; 136 adult minutes | 20 | [Q4_Quiz.md](Quiz/Q4_Quiz.md) · [key](Quiz/Q4_Quiz_KEY.md) |
+| Test | own period after Lesson 30, then 11 school days in all | two one-to-one sittings (about 9 and 10 minutes) on different days, plus project session 3 in the same window; 384 adult minutes | 46 | [Q4_Test.md](Test/Q4_Test.md) · [key](Test/Q4_Test_KEY.md) |
 | Project — Tucker in Two Places | set Lesson 25; sessions after Lessons 25, 29, 30; due after Lesson 30 | three one-to-one sessions of about 5 minutes per child (80 adult minutes each; session 3 counted in the test window) | 25 | [Q4_Project.md](Project/Q4_Project.md) · [rubric](Project/Q4_Project_RUBRIC.md) |
-| Final | Lesson 32, then 12 school days in all | two one-to-one sittings of about 13½ minutes on different days: Sitting A (Station A) items 1–5, 26 points; Sitting B (Station B) items 6–10, 24 points; about 430 adult minutes | 50 | [Final_Exam.md](../Final/Final_Exam.md) · [key](../Final/Final_Exam_KEY.md) |
+| Final | Lesson 32, then 12 school days in all | two one-to-one sittings of about 14 minutes on different days: Sitting A (Station A) items 1–5, 26 points; Sitting B (Station B) items 6–10, 24 points; 448 adult minutes | 50 | [Final_Exam.md](../Final/Final_Exam.md) · [key](../Final/Final_Exam_KEY.md) |
 
 Every quiz, test and the Final is given one-to-one: one assessing adult with one child at a small table, each item's objects behind a low screen until the item starts, the other children at the play stations with the class teacher. Budgets assume a class of 16 and one assessing adult with about 30–40 assessing minutes a day; the next lesson follows when each window closes, and the lesson periods are not shortened. One recording grid per child; the 2/1/0 observation code (classroom convention) is printed on every paper. Lesson 31's practice is unscored and runs in small groups.
 
@@ -50,7 +50,7 @@ Teacher background only; the children never hear SST words or quotations.
 - Standing mats from earlier quarters: BEFORE/AFTER mat, try-again mat (three sun rows), Guess Jar, grey don't-know-yet cards, surprise stars, counters.
 - New this quarter: place cards (Lesson 25 onward); here/there mats (26); two-picture ending cards (27); cause cards and ear cards, a hand bell, Dot's flag, a toy bus (28); day strips and friend cards (30).
 - Screens: one low standing folder at the assessment table, to hide each item's tray until it starts (quiz, test, project sessions and the Final).
-- Assessment-only puppets and objects (kept away from lessons): Hana and Felix for the quiz; Zeke and Ada for the test; Tucker and Cal for the project; the Final's characters as listed in the Final paper.
+- Assessment-only puppets and objects (kept away from lessons): Hana and Felix for the quiz; Zeke and Alma for the test; Tucker and Cal for the project; the Final's characters as listed in the Final paper.
 
 ## Printing
 

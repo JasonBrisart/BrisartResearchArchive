@@ -10,7 +10,7 @@ This sheet is read aloud at the end of Lesson 31. Write your name and the date, 
 
 - Write your name and the date above now. When the final begins, write your name on the first page of the paper too.
 - You need a pen and a pencil. No notes, printouts or other papers.
-- The warmth scale, every table and every quotation you need are printed in the paper. Quotations are in a quotation box: choose the one that fits and copy it with its section.
+- The warmth scale, every table and every quotation you need are printed in the paper. Quotations are in a quotation box: choose the one that fits and copy the words that make your point, with the section.
 
 ## How the paper works
 

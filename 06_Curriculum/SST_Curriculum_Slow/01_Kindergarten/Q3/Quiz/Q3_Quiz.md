@@ -25,7 +25,7 @@ One adult gives every item to this child alone, reading every word; the child pl
 
 *Materials:* the two-row day strip; for Day 1, the guess picture "a sandcastle" with a cloud on it and the reveal picture "Rufus holding a shell" with an eye card on it (laid by the adult); for Day 2, three new-guess pictures in a row — a crab, a sandcastle, a shell — and the asking card.
 
-*Adult says:* "On Day 1 Opal said, 'I think Rufus wants to build a sandcastle.' Rufus said, 'I want to collect shells.' Put the same card or the different card in Day 1." (Wait.) "On Day 2, Opal guesses again. Put her new guess in Day 2 — a picture, or the asking card." (Wait.) "Why that one? Use our Lesson 17 frame: Opal's new guess is ___, because the story showed ___."
+*Adult says:* "On Day 1 Opal said, 'I think Rufus wants to build a sandcastle.' Rufus said, 'I want to collect shells.' Put the same card or the different card in Day 1." (Wait.) "On Day 2, Opal guesses again. Put her new guess in Day 2 — a picture, or the asking card." (Wait.) "Why that one? Say it with our new-guess words: Opal's new guess is ___, because the story showed ___."
 
 *Child does:* places a shape card, places a new-guess picture or the asking card with a cloud, and says why.
 

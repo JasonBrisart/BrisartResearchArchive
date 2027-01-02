@@ -38,14 +38,14 @@ For months, the milk bottles have been left on the front step every morning. On 
 
 | Card | | Cross out if after |
 |---|---|---|
-| A | For months, the milk was on the front step. | |
-| B | On Thursday, the milk was at the back door. | |
-| C | On Friday, the milk was on the front step. | |
+| A | On Friday, the milk was on the front step. | |
+| B | For months, the milk was on the front step. | |
+| C | On Thursday, the milk was at the back door. | |
 
-| Puppet | What it did | Card A or B? | Expects |
+| Puppet | What it did | Which card? | Expects |
 |---|---|---|---|
-| Mr Fennel | goes to the back door first | A / B | |
-| Bruno | opens the front door, looks at the step | A / B | |
+| Mr Fennel | goes to the back door first | A / B / C | |
+| Bruno | opens the front door, looks at the step | A / B / C | |
 
 ## On your own — the glue-stick pot
 
@@ -53,19 +53,19 @@ For weeks, the glue-stick pot stood on the art table. On Tuesday it was on the w
 
 | Card | | Cross out if after |
 |---|---|---|
-| A | For weeks, the pot was on the art table. | |
-| B | On Tuesday, the pot was on the windowsill. | |
-| C | On Wednesday, the pot was on the windowsill again. | |
+| A | On Tuesday, the pot was on the windowsill. | |
+| B | On Wednesday, the pot was on the windowsill again. | |
+| C | For weeks, the pot was on the art table. | |
 
 | Adult reads | Child does |
 |---|---|
 | Which card is not a Remember card for Wednesday? | Crosses out one card. |
-| Which card is Tess using? What is the clue? | Circles **A** / **B**; says the clue. |
-| Which card is Pip using? What is the clue? | Circles **A** / **B**; says the clue. |
-| Which card is Nia using? | Circles **A** / **B** / **no clue** |
+| Which card is Tess using? What did she do that shows it? | Circles **A** / **B** / **C**; circles one picture: [walks straight to the windowsill] · [sits down] · [looks all over the art table] |
+| Which card is Pip using? What did he do that shows it? | Circles **A** / **B** / **C**; circles one picture: [walks straight to the windowsill] · [sits down] · [looks all over the art table] |
+| Which card is Nia using? | Circles **A** / **B** / **C** / **no clue** |
 | Is Pip's because good? | Circles **good** / **not good** |
 
-Adult writes the child's words: ______________________________________
+For three or four children only (a different few each lesson), the adult writes Tess's clue as the child says it: ______________________________________
 
 ## Exit ticket
 

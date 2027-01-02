@@ -10,7 +10,7 @@
 | **Before** | [Lesson 10 — Which Clue Fits Which Meaning?](Lesson_10_Which_Clue_Fits_Which_Meaning.md) |
 | **After** | [Lesson 12 — When the Story Does Not Say](Lesson_12_When_The_Story_Does_Not_Say.md) |
 | **Student material** | [Printout](Printouts/Lesson_11_Printout.md) · [Homework](Homework/Lesson_11_Homework.md) |
-| **Materials** | Printout; five candidate-clue cards; a two-column "If A is right… / If B is right…" frame on the board; a sealed envelope holding Rosa's planning-sheet line (to open after the guided practice) |
+| **Materials** | Printout; five candidate-clue cards; a two-column "If A is right… / If B is right…" frame on the board; a sealed envelope holding Yasmin's planning-sheet line (to open after the guided practice) |
 | **Timing** | Opening Problem 5 · Mini-Lesson 9 · Workshop 17 · Discussion 6 · Exit and Close 3 = 40 minutes |
 
 ## The idea
@@ -20,11 +20,11 @@ Lesson 10 often ended with "both stay possible". That is honest, but it is not t
 **Deciding-clue test (classroom convention):** "Ask: If meaning A is right, what would this clue show? If meaning B is right, what would it show? If the two answers are different, the clue decides. If it could show the same thing either way, it does not decide."
 
 Three kinds of candidate fail the test, and students meet all three today:
-1. **A detail that could go either way under both meanings** — a blurry photo could be left out because Rosa didn't like it *or* because there was no room; a sharp photo too.
-2. **A detail about someone else's feelings** — how Felix feels tells us about Felix, not about why Rosa left the photo out.
-3. **A detail about other times** — whether Rosa has left photos out before says nothing about this time's reason.
+1. **A detail that could go either way under both meanings** — a blurry photo could be left out because Yasmin didn't like it *or* because there was no room; a sharp photo too.
+2. **A detail about someone else's feelings** — how Luca feels tells us about Luca, not about why Yasmin left the photo out.
+3. **A detail about other times** — whether Yasmin has left photos out before says nothing about this time's reason.
 
-A deciding clue is often a record made by the person whose reason we want: what Rosa wrote on her own planning sheet. When the story then shows it, we treat it as what it is: Rosa's own account, recorded. That is strong evidence for a meaning; it is still her account.
+A deciding clue is often a record made by the person whose reason we want: what Yasmin wrote on her own planning sheet. When the story then shows it, we treat it as what it is: Yasmin's own account, recorded. That is strong evidence for a meaning; it is still her account.
 
 Some candidates help only one way. "Did page 4 have any space left?" — if page 4 had space, "no room" cannot be the reason; if page 4 was full, both meanings could still be true. That clue can *rule out* one meaning but cannot *decide* on its own. This is a fine point for the Discussion, not a separate label for students to learn.
 
@@ -34,14 +34,14 @@ Teacher background. As in Lessons 9–10: the decoding step SST names (SST 2.2) 
 
 ## Opening Problem (5 minutes)
 
-> **Friday.** Issue 3 came out. Felix's photo of ducks on the pond was not in it. Felix had given the photo to Rosa on Monday.
+> **Friday.** Issue 3 came out. Luca's photo of ducks on the pond was not in it. Luca had given the photo to Yasmin on Monday.
 
-Ask: "Two possible meanings for Rosa leaving the photo out — each with a because." (Lesson 9 skill.)
+Ask: "Two possible meanings for Yasmin leaving the photo out — each with a because." (Lesson 9 skill.)
 
 Likely answers and what to do:
-- "Rosa didn't like the photo." — Ask for a because. The story gives none yet. Write it as **A** with "(no clue yet)".
+- "Yasmin didn't like the photo." — Ask for a because. The story gives none yet. Write it as **A** with "(no clue yet)".
 - "There was no room." — Same: write it as **B** with "(no clue yet)".
-- "Felix's photo was bad." — Reword it as a meaning about Rosa's reason: "Rosa thought the photo wasn't good enough" — that is A.
+- "Luca's photo was bad." — Reword it as a meaning about Yasmin's reason: "Yasmin thought the photo wasn't good enough" — that is A.
 
 Say: "Both are possible, and the story hasn't given us a clue for either. Today: what clue *would* decide?"
 
@@ -51,14 +51,14 @@ Script: "A deciding clue is one that would come out differently depending on whi
 
 The five candidate clues (cards and printout):
 1. Whether the photo is blurry.
-2. How Felix feels about it.
-3. What Rosa wrote on her planning sheet next to "Felix — pond photo". (Her sheet has a column headed "Where it goes and why".)
+2. How Luca feels about it.
+3. What Yasmin wrote on her planning sheet next to "Luca — pond photo". (Her sheet has a column headed "Where it goes and why".)
 4. Whether page 4 had any space left after the Winter Fair advert was added on Wednesday.
-5. Whether Rosa has left out a photo before.
+5. Whether Yasmin has left out a photo before.
 
 ### Worked example
 
-**Candidate 3 — Rosa's planning sheet.**
+**Candidate 3 — Yasmin's planning sheet.**
 
 | If A is right (she didn't like it) | If B is right (no room) |
 |---|---|
@@ -70,15 +70,15 @@ The answers are different → **candidate 3 decides.**
 
 | If A is right | If B is right |
 |---|---|
-| It might be blurry — or sharp; Rosa might dislike it for another reason. | It might be blurry or sharp; with no room, it would be left out either way. |
+| It might be blurry — or sharp; Yasmin might dislike it for another reason. | It might be blurry or sharp; with no room, it would be left out either way. |
 
 The same result could turn up under both → **candidate 1 does not decide.**
 
 ### Non-example
 
-> "Candidate 2 decides. If Felix is sad, Rosa didn't like the photo."
+> "Candidate 2 decides. If Luca is sad, Yasmin didn't like the photo."
 
-Felix's feelings are about Felix. Felix could be sad because his photo is missing whatever Rosa's reason was. Under A he might be sad; under B he might be sad. A clue about how another person feels cannot show what Rosa's reason was.
+Luca's feelings are about Luca. Luca could be sad because his photo is missing whatever Yasmin's reason was. Under A he might be sad; under B he might be sad. A clue about how another person feels cannot show what Yasmin's reason was.
 
 ## Workshop (17 minutes)
 
@@ -87,63 +87,63 @@ Felix's feelings are about Felix. Felix could be sad because his photo is missin
 Candidates 2, 4 and 5 with the two-column frame. Pairs fill one frame per candidate.
 
 Expected:
-- **2 (Felix's feelings):** could be the same under both → does not decide (see Non-example).
+- **2 (Luca's feelings):** could be the same under both → does not decide (see Non-example).
 - **4 (space on page 4):** If B is right, page 4 was full. If A is right, page 4 might be full or might have space. If page 4 had space, B is ruled out — but if it was full, both are still possible. → **does not decide on its own.** Accept "helps only one way" with that explanation.
 - **5 (photos left out before):** about other weeks, not this photo → does not decide.
 
 Then open the envelope and read it aloud:
 
-> Rosa's planning sheet, line 7: **Felix — pond photo → Issue 4 (no room)**
+> Yasmin's planning sheet, line 7: **Luca — pond photo → Issue 4 (no room)**
 
-Ask: "Which meaning does this support?" (B.) "Whose words are these?" (Rosa's.) "So the record shows Rosa's own reason, in her words: no room. That is much stronger than any guess."
+Ask: "Which meaning does this support?" (B.) "Whose words are these?" (Yasmin's.) "So the record shows Yasmin's own reason, in her words: no room. That is much stronger than any guess."
 
 ### Independent application (9 minutes)
 
 > **Issue 3.** All four pages of Issue 3 were printed together on Thursday, on the school printer. Amara had coloured her cartoon in. In Issue 3, the cartoon came out in black and white.
 
 Meaning A: the colour ink had run out.
-Meaning B: Rosa chose to print only the cartoon in black and white.
+Meaning B: Yasmin chose to print only the cartoon in black and white.
 
 Candidates:
 - (a) Whether Amara likes colour better than black and white.
 - (b) Whether the front page of Issue 3, printed at the same time, came out in colour.
 - (c) How many panels the cartoon has.
-- (d) What Amara said to Felix about it.
+- (d) What Amara said to Luca about it.
 
 Task: choose the deciding clue; write what it would show if A is right and if B is right; explain why one other candidate does not decide.
 
 Expected answer:
-- **(b) decides.** If A is right (ink ran out), the front page, printed at the same time, would also be black and white. If B is right (Rosa chose it for the cartoon only), the front page would be in colour.
-- Why another does not decide, any one of: (a) is about Amara's taste, not about the ink or Rosa's choice; (c) the number of panels is the same under both; (d) Amara's words are her view — they can't show what Rosa chose or whether the ink ran out.
+- **(b) decides.** If A is right (ink ran out), the front page, printed at the same time, would also be black and white. If B is right (Yasmin chose it for the cartoon only), the front page would be in colour.
+- Why another does not decide, any one of: (a) is about Amara's taste, not about the ink or Yasmin's choice; (c) the number of panels is the same under both; (d) Amara's words are her view — they can't show what Yasmin chose or whether the ink ran out.
 
 ## Discussion (6 minutes)
 
-1. "Juniper says candidate 4 decides, because if page 4 was full, there was no room. Is she right?"
-   *Expected reasoning:* A full page 4 fits B. But it fits A too — page 4 could be full *and* Rosa might not have liked the photo. Only "page 4 had space" would settle anything, and it would only rule B out. So candidate 4 helps one way but does not decide on its own.
+1. "Gita says candidate 4 decides, because if page 4 was full, there was no room. Is she right?"
+   *Expected reasoning:* A full page 4 fits B. But it fits A too — page 4 could be full *and* Yasmin might not have liked the photo. Only "page 4 had space" would settle anything, and it would only rule B out. So candidate 4 helps one way but does not decide on its own.
    *Common wrong answer:* "Yes — full page means no room means B."
    *Response:* "Fill the frame. If A is right, could page 4 still be full? Then 'full' turns up under both meanings."
 
-2. "Rosa's planning sheet says 'no room'. Does that prove what Rosa really thought?"
-   *Expected reasoning:* It shows Rosa's own written reason. That is the best clue in the story and it supports B. It is still her account; we write "Rosa's sheet says the reason was no room", not "we know what Rosa thought".
+2. "Yasmin's planning sheet says 'no room'. Does that prove what Yasmin really thought?"
+   *Expected reasoning:* It shows Yasmin's own written reason. That is the best clue in the story and it supports B. It is still her account; we write "Yasmin's sheet says the reason was no room", not "we know what Yasmin thought".
    *Common wrong answer:* "No, she might be lying." / "Yes, so we know everything."
    *Response:* "Nothing in the story suggests she wrote anything but her reason. So we say what the record shows: her sheet gives 'no room'. We don't add 'she was lying' or 'we know her mind' — both go past the record."
 
-3. "Why can't 'how Felix feels' ever decide why Rosa left the photo out?"
-   *Expected reasoning:* Felix's feelings are about Felix and could be the same whatever Rosa's reason was. To find Rosa's reason, the clue has to be about Rosa, the page, or the printing — something that would be different under A and B.
-   *Common wrong answer:* "If Felix knew, he'd be happy or sad, so it tells us."
-   *Response:* "Does the story say Felix knows Rosa's reason? If he doesn't, his feelings can't carry it. Even if he did, we'd want Rosa's own words."
+3. "Why can't 'how Luca feels' ever decide why Yasmin left the photo out?"
+   *Expected reasoning:* Luca's feelings are about Luca and could be the same whatever Yasmin's reason was. To find Yasmin's reason, the clue has to be about Yasmin, the page, or the printing — something that would be different under A and B.
+   *Common wrong answer:* "If Luca knew, he'd be happy or sad, so it tells us."
+   *Response:* "Does the story say Luca knows Yasmin's reason? If he doesn't, his feelings can't carry it. Even if he did, we'd want Yasmin's own words."
 
 ## Exit and Close (3 minutes)
 
 **Exit ticket**
 
-> Juniper wrote 11 clues for her Issue 3 crossword. Rosa cut one, so Issue 3 printed 10 clues.
+> Gita wrote 11 clues for her Issue 3 crossword. Yasmin cut one, so Issue 3 printed 10 clues.
 > Meaning A: the cut clue had a mistake. Meaning B: the cut clue's answer did not fit in the 8 × 8 grid.
 
 Which candidate decides? Circle one. Then write what it would show if B is right.
-1. Whether Juniper is upset.
+1. Whether Gita is upset.
 2. Whether the cut clue's answer fits in the 8 × 8 grid.
-3. The colour of Juniper's pen.
+3. The colour of Gita's pen.
 
 **Answers**
 
@@ -154,8 +154,8 @@ Close: "Sometimes the story gives us the deciding clue. Sometimes it never does.
 ## Support and extension
 
 - Support: give the two-column frame as a card with the sentence starters *If A is right, this would show … / If B is right, this would show …*. Students say "same" or "different" aloud before writing.
-- Support: sort the candidate cards first into "about Rosa or the page" and "about someone else or another time". Only the first pile can hold a decider.
-- Extension: "Write your own deciding clue for Amara's thumbs-up (Lesson 9: was it for Felix's photo, or an answer to Rosa?). Fill the two-column frame for it." Students must invent a clue that would truly come out differently — a harder task than choosing one.
+- Support: sort the candidate cards first into "about Yasmin or the page" and "about someone else or another time". Only the first pile can hold a decider.
+- Extension: "Write your own deciding clue for Amara's thumbs-up (Lesson 9: was it for Luca's photo, or an answer to Yasmin?). Fill the two-column frame for it." Students must invent a clue that would truly come out differently — a harder task than choosing one.
 
 ## Homework notes
 

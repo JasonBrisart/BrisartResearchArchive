@@ -32,8 +32,8 @@ Child: ______  Adult: ______
 
 ## Exit ticket (adult asks, child says or points)
 
-1. Pip reaches back to the low shelf without looking. What did Pip guess? What showed it?
-2. Dot looks down, sees the stepping-cloth, then steps on it. Did Dot need a guess?
+1. Bumble, still singing, slides one foot back into his slipper without looking down. What did Bumble guess? What showed it?
+2. Dot turns, looks at the shelf, sees her glove, then picks it up. Did Dot need a guess?
 
 ## Adult notes
 

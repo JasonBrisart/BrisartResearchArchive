@@ -1,79 +1,19 @@
-# Lesson 14 Homework — Where The Guess Comes From
+# Lesson 14 Home Play — Toy's Guess Walk
 
-**Kindergarten** · Noticing and Remembering · **Quarter 2**
-**Follows:** Lesson 14 — Where The Guess Comes From · **Points:** 5 · **Optional:** yes
+**Kindergarten** · Noticing and Remembering · **Quarter 2** · **5 minutes**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Optional. Not scored. Nothing to return.
 
-Name: ______________________   Date set: ________   Due: ________
+**For a grown-up at home.** You need one soft toy.
 
----
+1. Carry the toy to three places at home, such as the fridge, a window and the front door.
+2. At each place, make the toy say a pretend remembering, then stop and let the child finish the toy's guess:
+   - "Toy remembers the fridge is cold inside, so Toy guesses…" (the milk will be cold)
+   - "Toy remembers a bird sits on this window sill every morning, so Toy guesses…" (a bird will come)
+   - "Toy remembers the letterbox rattles when the post comes, so Toy guesses…" (there will be letters on the mat)
+3. A guess fits when it comes from what the toy remembers.
+4. Once, finish the sentence yourself with a guess that does not fit ("…so Toy guesses a dragon will come out!") and ask the child to fix it.
 
-## 1. Recall *(1 point)*
+The toy's rememberings are pretend ones that you say; there is no need to ask what the child remembers.
 
-Write the sentence Lesson 14 ended on, from memory:
-
-> "Guesses come out of remembering."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Every child completes the frame aloud about the school day.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** each child completes the frame with a connected pair
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 15 is **Same Room, Different Guesses**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+There is nothing to write down and nothing to send back to school.

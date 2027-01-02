@@ -1,23 +1,23 @@
 # Lesson 31 Printout — Practice Final
 
-**Grade 1** · Where Guesses Come From · **Quarter 4** · **25 minutes** · **practice paper: 7 items, about 2 minutes each, not recorded**
+**Grade 1** · Where Guesses Come From · **Quarter 4** · **25 minutes** · **practice paper: 8 items, about 2 minutes each, not recorded**
 
 Name: ______  Date: ______
 
-For the adult: this sheet is the practice paper. Read every item aloud twice, then wait. The child answers on this sheet behind a folder screen: tick, circle, draw a line, draw or write a word. Nobody says answers aloud. Wilbur the walrus (he) and Hester the heron (she) are at the Seaside Ferry.
+For the adult: this sheet is the practice paper. Read the words in quotation marks aloud twice, pointing to the pictures, then wait. The child answers on this sheet behind a folder screen: tick, circle, cross out, draw a line, draw, or write a letter or a word. Nobody says answers aloud. Wilbur the walrus (he) and Hester the heron (she) are at the Seaside Ferry. Pictures are described in square brackets.
 
 ## Opening problem — practice item 1
 
 | Adult reads | Child does |
 |---|---|
-| "Wilbur says four things. For each one, tick one box: notice, remember, expect or wish." (a) "Last time, the ferry bell rang before the ferry left." (b) "I hope I see a seal." (c) "The ferry will rock when the waves come." (d) "I can see the ferry man untying the rope." | Ticks one box in each row. Then ticks each answer that matches when the adult reads the answers. |
+| "Wilbur says four things. Tick one box for each: notice, remember, expect or wish. a: 'Last time, the ferry bell rang before we left.' b: 'I hope I see a seal.' c: 'The ferry will rock in the waves.' d: 'I can see the ferryman untying the rope.'" | Ticks one box in each row. Then rings each answer that matches when the adult reads the answers. |
 
-| Wilbur says | Notice | Remember | Expect | Wish |
+| Wilbur says | [eye] Notice | [thought cloud] Remember | [arrow] Expect | [heart] Wish |
 |---|---|---|---|---|
-| (a) | ☐ | ☐ | ☐ | ☐ |
-| (b) | ☐ | ☐ | ☐ | ☐ |
-| (c) | ☐ | ☐ | ☐ | ☐ |
-| (d) | ☐ | ☐ | ☐ | ☐ |
+| a [the ferry bell] | ☐ | ☐ | ☐ | ☐ |
+| b [the sea] | ☐ | ☐ | ☐ | ☐ |
+| c [the ferry on waves] | ☐ | ☐ | ☐ | ☐ |
+| d [the ferryman and a rope] | ☐ | ☐ | ☐ | ☐ |
 
 ## Key idea — how the final works
 
@@ -25,31 +25,41 @@ For the adult: this sheet is the practice paper. Read every item aloud twice, th
 |---|---|
 | Your own paper, behind your screen. | You and the adult at the conference table. |
 | The adult reads every question twice. | The adult reads every question twice. |
-| You tick, circle, draw a line, draw or write a word. | You say your thinking. The adult writes your words exactly. |
-| Nobody says answers out loud. | You can ask to hear it again. |
+| You tick, circle, cross out, draw a line, draw, or write a letter or a word. | You say your thinking. The adult writes your words exactly. |
+| Nobody says answers out loud. After item 5, everyone stands and stretches. | You can ask to hear it again. |
 
-## Worked example — practice item 2 (the teacher shows how)
+## Worked examples — practice items 2 and 8 (the teacher shows how)
 
-Every morning the ferry leaves at 9 o'clock. Wilbur remembers this. This morning Hester read a note on the ferry hut: "Ferry at 10 today." Wilbur did not see the note.
+**2.** "The ferry always has a red flag. Wilbur remembers this. This morning Hester watched the ferryman put up a blue flag. Wilbur was asleep. For each picture, circle: would Wilbur be surprised? Would Hester? The ferry comes in with a blue flag. Wilbur stares. Circle what he expected."
 
-| Possible result | Would Wilbur be surprised? | Would Hester be surprised? |
+| Possible result | [walrus] Would Wilbur be surprised? | [heron] Would Hester be surprised? |
 |---|---|---|
-| The ferry leaves at 9 o'clock | no | **yes** |
-| The ferry leaves at 10 o'clock | **yes** | no |
+| [the ferry with a red flag] | no | **yes** |
+| [the ferry with a blue flag] | **yes** | no |
 
-The ferry leaves at 10. **Wilbur expected the ferry at 9 o'clock. Then it left at 10.**
+Wilbur expected: **[the ferry with a red flag]** · [the ferry with a blue flag].
 
 Not this: "no" in every box. The grid is about what each one expected, not what is nice.
+
+**8.** "For weeks, the ferry left from the north jetty. Yesterday it left from the south jetty. Today Hester flies straight to the south jetty. Wilbur waddles to the north jetty. A: today, the south jetty again. B: for weeks, the north jetty. C: yesterday, the south jetty. Cross out the card from after. Circle the walrus under Wilbur's card and the heron under Hester's. Is each because good?"
+
+| ~~A [the ferry at the south jetty; a calendar page marked today]~~ (after) | B [the ferry at the north jetty; a calendar with many pages] | C [the ferry at the south jetty; a calendar page marked yesterday] |
+|---|---|---|
+| [walrus] [heron] | **[walrus]** [heron] | [walrus] **[heron]** |
+
+Wilbur's because: **good** · Hester's because: **good**
 
 ## Practice (together) — practice item 3
 
 | Adult reads | Child does |
 |---|---|
-| "Wilbur expects to get splashed on the ferry. **A.** Wilbur sees big waves by the jetty. **B.** On the last windy trip, the spray splashed the whole bench. **C.** Wilbur got splashed on the way across. **D.** Wilbur's hat is red. (i) Cross out the card from after. (ii) Circle the card that is not a source. (iii) Write the letters of the Remember card and the Notice card, and draw the back-arrows." | Crosses out one card; circles one card; writes two letters; draws two arrows. Then ticks each answer that matches. |
+| "Wilbur expects to get splashed on the ferry. A: on the last windy trip, the spray splashed the whole bench. B: Wilbur sees big waves by the jetty. C: Wilbur's hat is red. D: later, Wilbur got splashed on the way across. Cross out the card from after. Circle the card that is not a source. Write his Notice and Remember letters, and draw the back-arrows." | Crosses out one card; circles one card; writes two letters; draws the arrows. Then rings each answer that matches. |
+
+Cards: A [spray over a ferry bench on a windy day] · B [big waves by the jetty] · C [a red hat] · D [Wilbur dripping on the ferry, mid-sea]
 
 | Notice | | Remember | | Expect |
 |---|---|---|---|---|
-| | | | | Wilbur will get splashed. |
+| | | | | [spray and an arrow] Wilbur will get splashed. |
 
 ## On your own — practice items 4 to 7
 
@@ -57,48 +67,50 @@ Not this: "no" in every box. The grid is about what each one expected, not what 
 
 | Adult reads | Child does |
 |---|---|
-| "Wilbur sees a sign on the jetty: 'Ice-cream boat today.' He expects the ice-cream boat. It does not come. Wilbur never thinks about it again." Then: "Hester expects to catch a fish, 'because my beak is big'. She catches a fish. She never thinks about it again." | Circles in the table. |
+| "Wilbur expects the ice-cream boat, 'because my tusks are white'. It comes. Wilbur never thinks of it again. Hester saw fish jumping by the jetty, so she expects to catch one. She catches none, and keeps peering into the water all afternoon. For each, circle: came true? Because good? Sticks or fades?" | Circles one answer in each box. |
 
 | | Came true? | Because good? | Sticks or fades? |
 |---|---|---|---|
-| Wilbur: the ice-cream boat | yes / no | good / not good | sticks / fades |
-| Hester: a fish | yes / no | good / not good | sticks / fades |
+| [walrus] Wilbur: the ice-cream boat | yes / no | good / not good | sticks / fades |
+| [heron] Hester: a fish | yes / no | good / not good | sticks / fades |
 
 **5.**
 
 | Adult reads | Child does |
 |---|---|
-| "On Monday Wilbur expects two things: a boat race on Saturday, and a new life jacket on Thursday. On Tuesday he does not think about either. On Wednesday he notices **A** an orange jacket hanging on a hook, **B** a crab on the sand, **C** a toy sailing boat in a shop window. When he sees the toy boat, he says, 'The boat race is on Saturday!' Draw a line from each thing to the old expectation it is like, or to 'neither'. Then circle the thing that brought an expectation back." | Draws three lines; circles one letter. |
+| "On Monday Wilbur expects a boat race on Saturday and a new life jacket on Thursday. Then he stops thinking about both. On Wednesday he sees A, a crab; B, a toy sailing boat; C, an orange jacket on a hook. Line each one to the expectation it is like, or to 'neither'. That evening the life jacket comes back to him. Circle what brought it back." | Draws three lines; circles one letter. |
 
-| Wednesday | | |
+| Wednesday | | Wilbur's old expectations |
 |---|---|---|
-| A — orange jacket | | neither |
-| B — crab | | boat race |
-| C — toy sailing boat | | new life jacket |
+| A [a crab] | | [thought cloud: boats racing] boat race |
+| B [a toy sailing boat] | | [thought cloud: a new life jacket] new life jacket |
+| C [an orange jacket on a hook] | | neither |
 
 **6.**
 
 | Adult reads | Child does |
 |---|---|
-| "Wilbur ties the ferry rope three times. Walk the wool. For each join, circle holds or broken. Then write or draw the card that mends the broken join." | Circles one word for each join; writes or draws the mending card. |
+| "Wilbur ties the ferry rope three times. Try 1 finds out: the knot slips. Try 2 remembers: this try, the double knot holds. Try 2 finds out: the double knot holds. Try 3 remembers: last try, the double knot held tight. Circle holds or broken for each join. Cross out the Remember card from after. Write or draw the card that should be there." | Circles one word for each join; crosses out one card; writes or draws one card. |
 
 | | Notice | Remember | Expect | Find out |
 |---|---|---|---|---|
-| Try 1 | The rope is wet. | A dry rope knot held last week. | The knot will hold. | The knot slips. |
-| Try 2 | Wilbur ties a double knot. | Last try, the knot slipped. | The double knot will hold. | The double knot holds. |
-| Try 3 | Wilbur ties a double knot again. | A dry rope knot held last week. | It will hold. | It holds. |
+| Try 1 | [a wet rope] | [thought cloud: a dry knot holding] | [a knot holding] | [a knot slipping] The knot slips. |
+| Try 2 | [Wilbur tying a double knot] | [thought cloud: a double knot holding] This try, the double knot holds. | [a double knot holding] | [a double knot holding] The double knot holds. |
+| Try 3 | [a double knot again] | [thought cloud: a double knot held tight] Last try, the double knot held tight. | [a knot holding] | [a knot holding] It holds. |
 
 Try 1 to try 2: **holds** / **broken** · Try 2 to try 3: **holds** / **broken**
 
-Mending card: ______________________________
+The card that should be in try 2's Remember box: ______________________________
 
 **7.**
 
 | Adult reads | Child does |
 |---|---|
-| "Every trip, Wilbur finds a cushion on the ferry bench. Does Wilbur expect the cushion? **A.** Take the cushion away. **B.** Take the cushion away and paint the bench blue. **C.** Leave the cushion. Circle the change that would show it. Put a cross on the change that could not show it." | Circles one letter; crosses one letter. |
+| "Every trip, Wilbur finds a cushion on the ferry bench. Does he expect it? A: leave the cushion. B: take the cushion away and paint the bench blue. C: take the cushion away. D: put a new sign on the jetty. Circle the change that would show it. Cross the change that changes two things. Circle what his surprise would show." | Circles one letter; crosses one letter; circles one picture. |
 
-A · B · C
+A [the cushion on the bench] · B [no cushion; a blue bench] · C [no cushion] · D [a new sign on the jetty]
+
+His surprise would show he expected: [a cushion on the bench] · [a blue bench] · [a new sign]
 
 ## Exit ticket
 

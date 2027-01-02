@@ -23,7 +23,7 @@ A clue that leaves the guess the same has still done work: it was checked, and i
 
 **Classroom conventions, not from the manuscript:** C10 change marks — *→ means the guess changed. = means the guess stayed the same.* With C1 (the Keep-it rule), each clue goes on the ladder, then its mark, then the guess written again even when it is the same word.
 
-Teacher background. The second paragraph of SST 2.5 names two outcomes of a check: "When social feedback confirms predicted emotional outcomes, the simulation is reinforced. When it contradicts expectations, the system adapts." Confirming information is a different outcome from contradicting information, not "nothing". The object-level version for Grade 2: a clue can leave a guess the same (=) or rule it out (→), and both go on the record. Children are not told about SST.
+Teacher background. The second paragraph of SST 2.5 names two outcomes of a check: "When social feedback confirms predicted emotional outcomes, the simulation is reinforced. When it contradicts expectations, the system adapts." Confirming information is a different outcome from contradicting information, not "nothing". The object-level version for Grade 2: a clue can leave a guess the same (=) or rule it out (→), and both go on the record.
 
 **The misunderstanding this lesson prevents (M8):** *A clue has to change the guess; if the guess stayed the same, the clue did nothing.* A second error is also targeted: choosing a next guess from the newest clue alone.
 

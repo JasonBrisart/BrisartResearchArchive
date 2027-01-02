@@ -1,79 +1,53 @@
-# Seminar 8 Homework — The Redundancy Charge
+# Seminar 8 Homework — The Fernacre Alarm Specification
+**Doctoral Year 1** · Specification Audit · **Quarter 2** · **about 2 hours** · **10 points**
 
-**Doctoral Year 1** · Specification Audit · **Quarter 2**
-**Follows:** Seminar 8 — The Redundancy Charge · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Work alone. This specification is invented for this course and is **not** TFL: it is a transfer case for the dependency rule (Card 8).
 
-Name: ______________________   Date set: ________   Due: ________
+## The Fernacre alarm specification
 
----
+An alarm watches a reading r(t) between 0 and 1, taken at checks t = 1, 2, 3, ...
 
-## 1. Recall *(1 point)*
+- An alarm that is off **switches on** at a check when r(t) ≥ 0.7.
+- At every check the control room sets an **urgency** value u(t) ≥ 0.
+- An alarm that is on **stays on** into the next check 'depending on urgency'.
+- A **reset** switches the alarm off 'when readings contradict the alarm'. A reset overrides urgency.
 
-Write the sentence Seminar 8 ended on, from memory:
+The specification leaves three points open. For each, a background setting and an alternative:
 
-> "This charge is the one most likely to end the framework."
+| Point | Background setting | Alternative setting |
+|---|---|---|
+| U: staying on | current urgency: stays on iff u(t) ≥ 3 | accumulated urgency: stays on iff the sum of u over the alarm's current run ≥ 6 |
+| R: reset | one contradicting reading (r(t) < 0.3) switches it off | only two contradicting readings in a row switch it off |
+| W: switching on again | an alarm that has been on before needs r(t) ≥ 0.7 again | an alarm that has been on before needs only r(t) ≥ 0.6 |
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Consequence list:
 
-____________________________________________________________
+- **A1** 'Higher urgency keeps the alarm on longer.'
+- **A2** 'A single contradicting reading shortens the alarm.'
+- **A3** 'An alarm that has been on before switches on again more readily.'
+- **A4** 'An alarm never stays on through a reading below 0.3.'
 
-____________________________________________________________
+An invented reviewer's draft marks these five cells: **U × A1**, **R × A2**, **W × A2**, **R × A4**, **W × A3**.
 
-## 2. The task *(2 points)*
+## Task 1 (5 points)
 
-Produce one differential prediction against a field-standard account.
+Verify each of the five supplied cells (1 point each). For each, give a short case (the readings and urgency values, with the one point changed), the status of the consequence under the background and under the alternative, and your verdict: mark or no mark. Two of the supplied marks are wrong.
 
-Use material nobody chose for you. Not the example worked through in class.
+## Task 2 (3 points)
 
-**Your teacher is looking for:** every participant has a genuine differential prediction
+Complete the matrix for all twelve cells (three points × four consequences). Give each point's dependency count, the ranking, and the statement of what the ranking is relative to. Name any idle point.
 
-____________________________________________________________
+## Task 3 (2 points)
 
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's seminar to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Seminar 9 is **Both Directions Of Evidence**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
+Give one change, either to the background or to the consequence list, that changes a count. Show the change: which cell gains or loses its mark, and why.
 
 ---
 
-## How this is marked
+**Optional, not scored.** Which of your Q2 project points would you expect to carry the most marks against the Consequence List, and on which items?
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+**Printed for reference.**
 
-You may revise and resubmit this once.
+- **Card 8 · Dependency rule.** Fix a background rendering and a consequence list. Mark point P and consequence C when changing only P's setting (to another admissible setting) changes C's status (holds, fails, vacuous). P's dependency count is its number of marks. Rank points by count. Equal counts share a rank, and any further ordering is a labelled judgement. A count of zero makes the point idle for that list and background. State the background and the list with every ranking. Classroom convention: the manuscripts give no such rule.
+- **Statuses and the directional check.** In a specification, a consequence holds, fails, or is vacuous (its condition cannot occur). A directional consequence holds when the stated quantity moves in the stated direction for some change of the stated condition and never in the opposite direction; otherwise it fails. Check case by case. Classroom convention: the manuscripts give no such rule.

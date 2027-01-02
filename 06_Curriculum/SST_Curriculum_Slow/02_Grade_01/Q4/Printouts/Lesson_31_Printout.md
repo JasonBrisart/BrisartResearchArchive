@@ -16,20 +16,23 @@ The adult shows three picture cards. Draw your answer on your whiteboard and hol
 
 ## Key idea
 
-The rules box, with the same pictures as the Final's rules box:
+The rules box, with the same lines and pictures as the Final's rules box (the last two rows are for this practice paper only):
 
 | Picture | Means |
 |---|---|
-| [a card in a bin] | not a guess on our record: it was not on the Guess Board before anyone found out |
-| [two socks the same] · [two different socks] · [closed box] | match · not a match · can't tell yet. Close is not the same. Every part of the guess must happen. |
-| [two different guess cards with an arrow] · [two same guess cards with an arrow] | changed · stayed. Keep both: we never rub out a guess. |
-| [camera and microphone] · [thought cloud] · [sealed envelope with a question mark] | saw or heard · thinks it means · no answer yet |
-| [party hat] · [bare puppet head] · [closed book] | in the game · outside the game · the story doesn't say |
-| [open book] · [an apron on a hook] | after the game: right · not right now |
+| the Guess Board | A guess goes on the Guess Board before anyone finds out. If a guess names a time, we check it at that time. |
+| [two socks the same] · [two different socks] · [closed box] | match · not a match · can't tell yet. Every part of the guess must happen. Close is not the same. |
+| [two different guess cards with an arrow] · [two same guess cards with an arrow] | changed · stayed. We keep every card. |
+| [a guess card with a swirl arrow] · [a swirl arrow on what happened] | the card changed · what happened changed |
+| tally | One mark for each day; the rows add up to the number of days. First half and last half: count the matches in each. |
+| [a ball, a cup and a hat together] · [a puppet with an arrow curving back to it] | a guess about a thing · a guess about someone |
+| [the job's hat with a thumbs-up] · [the job's hat with a thumbs-down] | fits the job · does not fit. Fitting never decides the mark. |
+| [camera and microphone] · [thought cloud] | saw or heard · thinks it means |
+| [nodding puppet] · [head-shaking puppet] · [sealed envelope with a question mark] | yes · no · no answer yet |
 | [open book] · [a pencil adding a squiggle] · [closed box] | told · made up · can't tell |
-| [a picture frame] · [a name badge] | describe · judge |
-| Job table | In the ___ game, ___ is the ___. |
-| First half and last half | Count the matches in each half. The story does not tell us about next time. |
+| [open book] · [an apron on a hook] | after a game: right · not right now |
+| Job table (practice only) | In the ___ game, ___ is the ___. |
+| Careful sentence (practice only) | The story does not tell us about next time. |
 
 ## Worked example
 
@@ -41,7 +44,7 @@ Sample row (not about Lighthouse Island): "Which is a hat?" [Picture: a hat] [Pi
 
 **1.** The tide *(2 points)*
 
-Adult reads (two times): "In the morning, two cards go on the Guess Board. Gull's card: 'The tide will cover the flat rock by lunch.' Barnacle's card: 'The tide will cover the tall rock by lunch.' At lunch, the flat rock is under the water. The tall rock, right next to it, is dry. Circle a mark under each card."
+Adult reads (two times): "Two cards go on the Guess Board in the morning. Gull's: 'The tide will cover the flat rock by lunch.' Barnacle's: 'The tide will cover the tall rock by lunch.' At lunch the flat rock is under water; the tall rock right next to it is dry. Circle a mark under each card."
 
 | Card | At lunch | Circle the mark |
 |---|---|---|
@@ -60,7 +63,7 @@ Mark: [two socks the same] [two different socks] [closed box]
 
 **3.** Two games *(2 points)*
 
-Adult reads (two times): "In the Lighthouse game, Barnacle turns the big lamp and Gull knocks on the door to visit. In the Boat game, Gull steers the boat and Barnacle pulls the ropes. Draw a line from each job picture to its box."
+Adult reads (two times): "In the Lighthouse game, Barnacle turns the big lamp and Gull knocks on the door to visit. In the Boat game, Gull steers the boat and Barnacle pulls the ropes. Draw lines to put each job picture in the right box."
 
 | Game | Barnacle's job | Gull's job |
 |---|---|---|
@@ -71,7 +74,7 @@ Job pictures, in this order: [a rope — sailor] [a lamp — keeper] [a captain'
 
 **4.** The flag *(3 points)*
 
-Adult reads (two times): "Six times, Gull guesses which way the wind will blow the lighthouse flag. Here are her marks. Write how many matched in the first three tries and in the last three. Then circle the number of the careful sentence. One: 'Gull will always be right now.' Two: 'In the last three tries, more matched. The story does not tell us about tomorrow.'"
+Adult reads (two times): "Six times, Gull guesses which way the wind will blow the lighthouse flag. Here are her marks. Write the matches in the first three tries and in the last three. Then circle the careful sentence. One: 'Gull will always be right now.' Two: 'In the last three tries, more matched. The story does not tell us about tomorrow.'"
 
 | Try | 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|---|---|

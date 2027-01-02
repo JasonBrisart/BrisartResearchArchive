@@ -3,6 +3,8 @@
 
 Teacher only.
 
+**Administration.** The short period after Lesson 28; 15 minutes; individual; calculators, no notes. Reading 451 words (22.6 a point; limit 40); the model answers below total about 179 words and numbers (8.9 a point; limit 10), with item 3's repair the longest. No marks for length.
+
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) or classroom convention | What it assesses |
@@ -24,7 +26,7 @@ Teacher only.
 
 ### Item 1 (6 points)
 
-Answer: (a) ratios 1.5 ÷ 5 = 0.3; −1.2 ÷ −4 = 0.3; 0.8 ÷ 2 = 0.4. (b) α = 0.3: residuals 0, 0, 0.2; SSE = 0.04. α = 0.5: residuals −1.0, 0.8, −0.2; SSE = 1 + 0.64 + 0.04 = 1.68. (c) α = 0.3 fits better. The estimate describes this invented three-round record under the declared conventions (scale, f(S) = S, one α, a two-value grid), not a property of Ines and not evidence about affect.
+**Model answer.** (a) 0.3, 0.3, 0.4. (b) α = 0.3: residuals 0, 0, 0.2; SSE 0.04. α = 0.5: residuals −1.0, 0.8, −0.2; SSE 1.68. (c) 0.3. It describes this invented record under the declared conventions, not Ines.
 
 | Element | Points |
 |---|---|
@@ -34,13 +36,15 @@ Answer: (a) ratios 1.5 ÷ 5 = 0.3; −1.2 ÷ −4 = 0.3; 0.8 ÷ 2 = 0.4. (b) α 
 | Residuals and SSE for α = 0.5 = 1.68 | 2 |
 | Choice of 0.3 with a sentence that limits the estimate to the record and conventions | 1 |
 
+Why: the ratios are 1.5 ÷ 5, −1.2 ÷ −4 and 0.8 ÷ 2; the α = 0.5 SSE is 1 + 0.64 + 0.04. The estimate depends on the scale, f(S) = S, one α and a two-value grid; it is not a property of Ines and not evidence about affect.
+
 Acceptable alternatives: SSE computed from predicted and recorded states rather than ΔS (identical values). Residuals written as α·ε − ΔS (signs flipped; squares unchanged). For (c), any accurate limit: "depends on the scale and f", "only this record", "not a trait".
 
 Common errors: adding residuals without squaring (α = 0.5 gives −0.4, which looks small); squaring ε instead of the residual; choosing α = 0.4 from round 3's ratio alone; writing "Ines's sensitivity is 0.3" (loses the last element).
 
 ### Item 2 (5 points)
 
-Answer: (a) misreading (C.3 names no groups and no selection; its hypothesis predicts that emotional sensitivity will correlate with α across participants; a high/low group comparison is the C.4 design, not C.3's). (b) proposal (accurate paraphrase of the second half of C.3's hypothesis: higher α "leading to faster and more volatile simulation updates", SST Appendix C.3). (c) result (a grid-search fit actually carried out on an invented classroom record, and only about that record and its three-value grid; it says nothing about C.3, whose design has not been run). (d) misreading (C.3's measures are self-evaluation scores and a fitted model; no neural measure is named, and SST 5.1 says the model "has not yet been validated through direct neural tracing studies"). (e) A single α per participant applies the same weight to every round, so the fit cannot show whether intense rounds received more weight than mild rounds within a person; that would need intensity coded per round and a rule with separate weights (tension 8: one α in SST Appendix B.2 against the weighting in SST 3.2).
+**Model answer.** (a) Misreading: C.3 names no groups. (b) Proposal. (c) Result, about that invented record only. (d) Misreading: C.3 names no brain measure. (e) One α per person weights every round alike, so intense and mild rounds within a person are never compared.
 
 | Element | Points |
 |---|---|
@@ -50,13 +54,15 @@ Answer: (a) misreading (C.3 names no groups and no selection; its hypothesis pre
 | (d) misreading | 1 |
 | (e) one α weights every round alike, so intense and mild rounds within a person are not compared | 1 |
 
+Why: (a) C.3's hypothesis predicts a correlation between a sensitivity measure and α across participants; it describes no selection of high and low groups. (b) accurately paraphrases the ending of the hypothesis, higher α "leading to faster and more volatile simulation updates" (SST Appendix C.3). (c) reports a grid search actually carried out on an invented classroom record; it says nothing about C.3, whose design has not been run. (d) C.3's measures are self-evaluation scores and a fitted model; SST 5.1 says the model "has not yet been validated through direct neural tracing studies". (e) Separate weights for intense and mild rounds would need intensity coded per round and a rule with two weights (tension 8: one α in SST Appendix B.2 against the weighting in SST 3.2).
+
 Acceptable alternatives: for (c), *result, but not a C.3 result* is ideal; *result* alone earns the point. For (a), *misreading* with any accurate reason (no groups in the design; the hypothesis is a correlation). For (e), "C.3 does not vary or code the intensity of each round, so there is nothing to compare α against" earns the point; so does "different people having different α is a claim about people, not about intense versus mild feedback". For (d), a student who writes *misreading* and cites the absence of any C.3 data rather than the absence of a neural measure earns the point.
 
 Common errors: classifying (a) as proposal because the hypothesis mentions emotional sensitivity; classifying (b) as a result because it describes an outcome (it is stated as a prediction); classifying (c) as misreading because it is not about C.3 (the category is about what the statement reports, not its topic); answering (e) with "because C.3 has not been run" (true, but it does not answer why the design could not test the claim).
 
 ### Item 3 (5 points)
 
-Answer: (a) Salience is defined by the recalibration it is supposed to explain; every feedback event that produced recalibration counts as salient by definition, so "salient feedback produces more recalibration" is guaranteed by the coding rule and cannot fail. (b) An indicator recorded from the feedback itself, before and blind to the update: for example, a coder who has not seen ΔS rates the delivery (raised voice, who spoke, public or private) from notes made at the time. (c) Under the repaired coding, salient (H) rounds show update ratios no larger than other rounds.
+**Model answer.** (a) Salience is defined by the recalibration it is meant to explain, so the comparison is true by definition and cannot fail. (b) A coder who has not seen the updates rates the coach's delivery (raised voice, who spoke, public or private) from notes made at the time. (c) Salient rounds show update ratios no larger than other rounds.
 
 | Element | Points |
 |---|---|
@@ -66,13 +72,15 @@ Answer: (a) Salience is defined by the recalibration it is supposed to explain; 
 | States who records it and that it is recorded or coded without seeing the update | 1 |
 | A result that would count against 3.2, stated with ratios (or equal errors) | 1 |
 
+Why: every feedback event that produced recalibration counts as salient by the coding rule, so "salient feedback produces more recalibration" is guaranteed before any data are seen (Lesson 27).
+
 Acceptable alternatives: any independent delivery-based or design-based indicator (for example, feedback deliberately delivered in two intensities by the design). For (c), "H and L rounds with the same error produce the same change" earns the point.
 
 Common errors: repairing with another response-based indicator (*the rower looked shaken*); saying the proposal is wrong "because salience is hard to measure" without naming the circularity; (c) stated with ΔS sizes only.
 
 ### Item 4 (4 points)
 
-Answer: (a) Agreement 3 of 5 = 0.6 (events 2 and 3 differ). (b) Ratios 0.7, 0.1, 0.7, 0.1, 0.1. Coder A: α_H = 0.7, α_L = 0.1. Coder B: α_H = (0.7 + 0.1) ÷ 2 = 0.4; α_L = (0.7 + 0.1 + 0.1) ÷ 3 = 0.3. (c) The weighting contrast is 0.6 under A but only 0.1 under B, so what the record says about SST 3.2 depends on who coded intensity.
+**Model answer.** (a) 3 of 5 = 0.6. (b) A: α_H 0.7, α_L 0.1. B: α_H 0.4, α_L 0.3. (c) The contrast is 0.6 under A but 0.1 under B, so what the record says about SST 3.2 depends on who coded intensity.
 
 | Element | Points |
 |---|---|
@@ -80,6 +88,8 @@ Answer: (a) Agreement 3 of 5 = 0.6 (events 2 and 3 differ). (b) Ratios 0.7, 0.1,
 | Coder A's α_H and α_L | 1 |
 | Coder B's α_H and α_L | 1 |
 | Consequence stated: the conclusion depends on the coder | 1 |
+
+Why: the ratios are 0.7, 0.1, 0.7, 0.1, 0.1; events 2 and 3 differ; B's α_H = (0.7 + 0.1) ÷ 2 and α_L = (0.7 + 0.1 + 0.1) ÷ 3.
 
 Acceptable alternatives: contrast given as a ratio (7 to 1 against about 1.3 to 1). Any accurate consequence that does not pick a coder by the result.
 

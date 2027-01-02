@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Question** | Before the reveal, is anyone's guess what happened? After, is the matching guesser better? |
-| **By the end** | Before a reveal, a child places a question card beside every guess and says "we don't know yet"; after the reveal, the child says whose guess was the same and answers "___ is a bad guesser" with "It was a guess; nobody knew before." |
+| **By the end** | Before a reveal, a child places a question card beside every guess and says "we don't know yet"; after the reveal, the child says whose guess was the same and answers "___ is a bad guesser" with "It was a guess; nobody knew before." — and, when the same two guesses are checked again and the match swaps, points from one round to the other to show that matching was about the guess, not the guesser. |
 | **Source** | Teacher background: SST 5.3 Ambiguity in Subjective Valence |
 | **Before** | [Lesson 10 — Whose Guess Is It?](Lesson_10_Whose_Guess_Is_It.md) |
 | **After** | [Lesson 12 — Did the Story Say Why?](Lesson_12_Did_The_Story_Say_Why.md) |
@@ -23,7 +23,7 @@ The lesson runs the same pair of guesses twice. At the Big Puddle, Tavi's guess 
 
 **Classroom convention (story cards):** "Cloud card: someone's guess. Eye card: the story showed it. Question card: we don't know yet — the story has not told us or shown us." Before a reveal, the question card goes beside each cloud.
 
-The misunderstanding this lesson exists to prevent (misconception M4): "The one whose guess matched is clever; the other is silly." Matching feels like winning, and children move quickly from a guess to the person. Pre-Kindergarten met this as "a different result is not a bad guess"; Kindergarten adds the before-reveal question cards and the swapped second round. Gus is never laughed at; the adult says *Gus mixed it up; let's help.*
+The misunderstanding this lesson exists to prevent (misconception M4): "The one whose guess matched is clever; the other is silly." Matching feels like winning, and children move quickly from a guess to the person. Pre-Kindergarten met two guesses before one reveal and "a surprise is not a bad guess"; Kindergarten adds the careful sentence about the guess, not the guesser, and the swapped second round — the same two guesses checked again, with the match changing sides — as the evidence for it. Gus is never laughed at; the adult says *Gus mixed it up; let's help.*
 
 Teacher background. SST describes expectations being checked against what follows; it does not rank the people who hold them. The manuscript is also explicit that it "does not predict the valence or intensity of emotional responses in a universal way" (SST 5.3). The classroom point is narrower: in a story, one match or one miss tells us about one guess on one day. What this activity shows: a child can keep *this guess matched* apart from *this character is good at guessing*. It does not show anything about SST being right, or about any real person.
 
@@ -108,4 +108,4 @@ Close: "Before the show, nobody knows. After the show, we talk about the guess, 
 
 ## Homework notes
 
-Home play (optional, about 5 minutes, not scored, nothing to return): Sock Puppet Sam and Spoon each guess which cup hides a button; before the lift, everyone says "nobody knows yet". After the lift, the family says whose guess was the same and practises the line "It was a guess — nobody knew before." Play a second round so the other puppet's guess matches.
+Home play (optional, about 5 minutes, not scored, nothing to return): a grown-up hides a button in one closed hand; Sock Puppet Sam guesses the left hand and Spoon the right; before the hands open, everyone says "nobody knows yet". After the reveal, the family says whose guess was the same and turns Sam's grumble ("Spoon is a better guesser than me!") into "It was a guess — nobody knew before." A second round with the very same guesses hides the button in the other hand, so the match swaps: the guessers did not change, the hand did.

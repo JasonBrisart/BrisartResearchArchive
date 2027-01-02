@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Question** | Where does the find-out go next? |
-| **By the end** | Children lay out two rounds of a puppet game and move round 1's find-out into round 2's Remember box; they reject a round 2 that starts fresh with an old memory. |
+| **By the end** | Children lay out two rounds of a puppet game and move round 1's find-out into round 2's Remember box, choosing it from cards that compete with it (round 1's old Remember card and round 1's expectation); they reject a round 2 that starts fresh with an old memory. |
 | **Source** | Teacher background: Core 2.2 Loop Structure; Core 3.4 Variable Closure and Boundary Conditions (Temporal cycle row) |
 | **Before** | [Lesson 25 — Finding Out](Lesson_25_Finding_Out.md) |
 | **After** | [Lesson 27 — Three Rounds](Lesson_27_Three_Rounds.md) |
@@ -15,9 +15,11 @@
 
 ## The idea
 
-A story does not stop at one find-out. Lulu plays again, and when she plays again she has something new to remember: what she found out last time. A **round** is *one go of notice, remember, expect, find out*. The find-out of one round goes into the Remember box of the next round. The pebble makes that move visible: it sits on round 1's white box and is carried by hand into round 2's blue box. Rounds and the pebble move are classroom tools, not part of the manuscripts.
+A story does not stop at one find-out. Lulu plays again, and when she plays again she has something new to remember: what she found out last time. A **round** is *one go of notice, remember, expect, find out*. The find-out of one round goes into the Remember box of the next round. When it moves, it becomes something remembered, so it is said as a remembering ("last round, the bead was under purple", "yesterday…", or any telling in the past) or drawn inside a thought cloud or with an arrow back to the round it came from. From today every Remember card in a chain is checked for both things: it comes from the find-out of the round just before, and it is shown as something from before (the keys call this the Remember-card rule). The pebble makes that move visible: it sits on round 1's white box and is carried by hand into round 2's blue box. Rounds, the Remember-card rule and the pebble move are classroom tools, not part of the manuscripts.
 
 Teacher background. The Core says that at the end of each cycle "The resulting state is then propagated forward as a prior that conditions subsequent simulation and updating" (Core 2.2), and its first structural requirement is that "Processing unfolds in repeatable bounded cycles" (Core 3.4, Temporal cycle row). Two honest simplifications: in the Core it is the whole integrated state that is carried forward, not one remembered card; and a "round" in these games is one turn of a game or one day in a story. It is not a TFL window. Neither edition gives a window length, and none is used this year. Children are never told a round has a size in time.
+
+How this starts from Kindergarten. Kindergarten Lesson 30 ("Around Again") walked the same four stops twice, the second lap starting from the check. Children arrive knowing that the circle goes round; today they must choose, from the start, which card carries over, because three true-sounding cards compete for round 2's Remember box.
 
 How this differs from Lesson 19. In Lesson 19 a puppet had two Remember cards after a surprise, and children read from what it did which card it was using. Today's question is about structure, and it holds for every round whether or not there was a surprise: each round has all four boxes, and the find-out of one round is the card that goes into the next round's Remember box. Children lay out whole rounds on strips and move the find-out themselves.
 
@@ -56,14 +58,14 @@ Every card is a real card, and the Remember card is from before. But round 2 has
 
 ### Guided practice
 
-Pip's marble ramp. Pip lets the marble go at the top of the card ramp; it stops at the tape bump halfway down. Fill round 2's Remember box together.
+Pip's marble ramp. Pip lets the marble go at the top of the card ramp; it stops at the tape bump halfway down. Fill round 2's Remember box together, choosing from three cards laid beside the strip: (a) "Marbles roll all the way down ramps." (round 1's old Remember card); (b) "Last round, the marble stopped at the bump." (round 1's find-out); (c) "The marble will roll to the bottom." (round 1's expectation). Children point to one card each, privately, on the count of three.
 
 | | Notice | Remember | Expect | Find out |
 |---|---|---|---|---|
 | Round 1 | The marble is at the top of the ramp. | Marbles roll all the way down ramps. | The marble will roll to the bottom. | It stops halfway, at the bump! |
 | Round 2 | The marble is at the top again. | ? | ? | |
 
-Adult: "Where does the pebble go?" (Round 2's Remember.) "So what does Pip remember?" Frame: "Last round, the marble ___." (Last round, the marble stopped at the bump.) "So what might Pip expect now?" Accept "it will stop at the bump again" or "it might stop halfway", each with the remembering as the because. Then quietly peel off the tape and let the marble go: it rolls to the bottom. Write it in round 2's white box. Ask: "If Pip plays a third time, what goes in his Remember box?" (Last round, the marble rolled to the bottom.)
+Adult: "Where does the pebble go?" (Round 2's Remember.) "Which card goes there?" (b: it is what round 1 found out. Card a is true but is the old card; card c says what will happen, so it is not a Remember card.) Frame: "Last round, the marble ___." (Last round, the marble stopped at the bump.) "So what might Pip expect now?" Accept "it will stop at the bump again" or "it might stop halfway", each with the remembering as the because. Then quietly peel off the tape and let the marble go: it rolls to the bottom. Write it in round 2's white box. Ask: "If Pip plays a third time, what goes in his Remember box?" (Last round, the marble rolled to the bottom.)
 
 ### Independent application
 

@@ -8,33 +8,32 @@ Teacher only.
 
 | Item | Lesson(s) | Source | What it assesses |
 |---|---|---|---|
-| 1 | 17, 3, 4 | Teacher background Core 2.1 (Retrieved memory content; second table, Predictive simulation row); surprise grid and break test are classroom conventions | Filling a surprise grid from two sources; rejecting "the calm character expected nothing" |
-| 2 | 18, 15, 16 | Teacher background Core 2.1 (Predictive simulation); because check is a classroom convention | Choosing the good because among an after-card and a made-up card, separately from came true |
-| 3 | 19, 16 | Teacher background Core 2.1 (second table, Predictive simulation row); Core 3.4 (Contradiction handling row); Core 4.1 | Turning away the after-card; reading which Remember card each character uses from an action that fits one card only; judging the older card's because |
-| 4 | 20 | Teacher background Core 2.3; Core 2.1 (second table, Affective state row); Core 4.1 (Persistence); sticks/fades rule is a classroom convention | Three expectations across days; the clue placed on the right expectation; a look-alike line rejected; came true ignored |
-| 5 | 21, 18, 20 | Teacher background Core 2.3; Core 4.1; Core 2.1 (second table) | Three separate questions on two expectations; rejecting 'it stuck, so it was right' |
-| 6 | 22 | Teacher background Core 3.2; Core 4.3 | Matching three cues to two old expectations (or neither); naming the reminder; brand-new versus coming back |
-| 7 | 23 | Teacher background Core 3.3; Core 5.2; change-that-shows rule is a classroom convention | Choosing the one-thing change and saying what it would show |
+| 1 | 17, 3, 4 | Teacher background Core 2.1 (Retrieved memory content; second table, Predictive simulation row); surprise grid and break test are classroom conventions | Filling a surprise grid from two sources; saying the calm character still expected something |
+| 2 | 18, 16 | Teacher background Core 2.1 (Predictive simulation); because check is a classroom convention | Choosing the because that passes all four checks, naming a check the after-card fails, and keeping "came true" separate |
+| 3 | 19, 16, 18 | Teacher background Core 2.1 (second table, Predictive simulation row); Core 3.4 (Contradiction handling row) | Turning away the card from after; reading which card each character uses from an action that fits one card only; judging the older card's because |
+| 4 | 20 | Teacher background Core 2.3; Core 2.1 (second table, Affective state row); Core 4.1 (Persistence); sticks/fades rule is a classroom convention | Three expectations across days, decided by clues only: one that mattered a lot fades, one came true and fades, a look-alike line is turned away |
+| 5 | 21, 18, 20 | Teacher background Core 2.3; Core 4.1; Core 2.1 (second table) | Three separate questions on two expectations |
+| 6 | 22 | Teacher background Core 3.2; Core 4.3 | Matching three cues to two quiet expectations (or neither) by likeness, and finding the reminder for a named expectation when the story does not say which thing did it |
+| 7 | 23 | Teacher background Core 3.3; Core 5.2; change-that-shows rule is a classroom convention | Choosing the one-thing change, naming the two-thing change, and saying what the surprise would show |
 | 8 | 24, 10 | Teacher background Core 2.1 (Retrieved memory content); Core 5.3 | Two expectations from two reactions; the calm character's source |
-| 9 | 3, 17, 18 | as items 1 and 2 | Explaining with the break test; naming the check each failed because fails |
-| 10 | 23, 21 | as items 5 and 7 | Explaining why a two-thing change cannot show an expectation, and why sticking does not mean right |
-| 11 | 10, 24, 20 | as items 4 and 8 | Repairing "just knew"; explaining why a look-alike line is not a clue |
+| 9 | 18, 21 | as items 2 and 5 | Explaining why a wrong expectation can have a good because and a right one a bad because |
+| 10 | 23, 10, 24 | as items 7 and 8 | Explaining why a two-thing change cannot show an expectation; repairing "just knew" with the real source |
 
 ## Marking rules
 
-- **Administration.** Items 1–8: private sheet behind a folder screen, every item read aloud twice, in the test's own 25-minute period (about 20 minutes of items per child). Items 9–11: conference, one-to-one at the conference table, about 3 minutes per child, in work time on the three days after the test. Every illustrative response below is one child's answer.
-- One supported reattempt per item, at the conference table: the adult rereads the item once and may ask one question that points back to the lesson, without giving the answer. Record both scores; the higher stands.
-- Answer modes are equal: a circle, cross, line, drawing, written word or (at the conference table) spoken words scribed exactly earn the same marks. Spelling and drawing quality earn nothing and lose nothing.
+- **Administration.** Items 1–8: private sheet behind a folder screen, in the test's own 25-minute period; every item read aloud twice; about 2 minutes per item, reading included (16 minutes of items, a 1-minute stretch after item 4, 2 minutes' setting up, 2 minutes' collecting, 4 minutes spare). Read-aloud words for items 1–8, counted by script: 489 (about 980 spoken, read twice); there is no shared story; children read nothing themselves and write at most a letter per answer. Items 9–10: conference, one-to-one with one adult, about 6 minutes per child (two items of about 2 minutes including any reattempt, about 1 minute for one paper-item reattempt, and 1 minute to change over); 25 × 6 = 150 adult minutes over the five work-time days after the test, five children a day, about 30 minutes a day. Conference words read aloud: 64, read twice. Every illustrative response below is one child's answer.
+- One supported reattempt per item: the adult rereads the item once and may ask one question that points back to the lesson, without giving the answer. Record both scores; the higher stands. A conference item's reattempt is given in the same turn; one paper item the child missed may be reattempted during the child's conference turn (about 1 minute, inside the turn's time).
+- Answer modes are equal: a circle, cross, line, drawing, written letter or (at the conference table) spoken words scribed exactly earn the same marks. Spelling and drawing quality earn nothing and lose nothing.
 - Partial credit is given element by element, using the tables below.
-- Error carried forward: in item 3, if the child leaves card C in but circles a card for Flick with an action that fits it, the action is marked on its own merits; in item 7, if the child circles C or D, part (ii) can still earn its point if it names the gate opening.
-- The rules are applied exactly as taught and printed on the paper: break test (Lesson 3), because check (Lesson 18), before rule (Lesson 16), sticks/fades (Lesson 20, never decided by coming true), reminder (Lesson 22), a change that shows (Lesson 23).
+- Error carried forward: in item 3, if the child leaves card B in but circles a frog and a pony under cards that fit what each character does, those elements are marked on their own merits; in item 7, if the child circles A, B or D, the last element can still be earned if the child circles the gate opening.
+- The rules are applied exactly as taught and printed on the paper: break test (Lesson 3), because check (Lesson 18), before rule (Lesson 16), old and new cards (Lesson 19), sticks/fades (Lesson 20, never decided by coming true or by mattering), reminder (Lesson 22), a change that shows (Lesson 23).
 - No point depends on whether Flick's or Pim's expectations came true, and agreeing with anyone earns nothing. A child who argues a different answer that meets every element (see the alternatives) earns full marks.
 
 ## Item-by-item key
 
 ### Item 1 (5 points)
 
-Answer: platform 1 — Flick no, Pim yes; platform 3 — Flick yes, Pim no. Flick's claim: not right.
+Answer: platform 1 — Flick no, Pim yes; platform 3 — Flick yes, Pim no. Did Pim expect something? Yes.
 
 | Element | Points |
 |---|---|
@@ -42,161 +41,156 @@ Answer: platform 1 — Flick no, Pim yes; platform 3 — Flick yes, Pim no. Flic
 | Platform 1 / Pim: yes | 1 |
 | Platform 3 / Flick: yes | 1 |
 | Platform 3 / Pim: no | 1 |
-| Circles "not right" | 1 |
+| Pim expected something: yes | 1 |
 
-Common errors: "right, she was just calm" (M1); the platform-1 row "no, no" because "platform 1 is normal" (2 of 4 cells).
+Common errors: "no" to the last question ("she was just calm", M1); the platform-1 row "no, no" because "platform 1 is normal" (2 of 4 cells).
 
-### Item 2 (3 points)
+### Item 2 (4 points)
 
-Answer: (i) B. (ii) No.
-
-| Element | Points |
-|---|---|
-| (i) Circles B | 2 |
-| (ii) Came true: no | 1 |
-
-Common errors: circles A "because that's where the train went" (M7); "no" to (ii) taken as a reason to reject B (M3).
-
-### Item 3 (6 points)
-
-Answer: (i) C crossed out (Tuesday's train leaving is found out at 4 o'clock, after the expectation). (ii) Flick uses B. (iii) "hops straight over the bridge to platform 3" — it fits B and not A; buying a ticket and waiting fit either card. (iv) Pim uses A (weeks of platform 1). (v) Pim's because is good: she remembers weeks of platform 1, the story gives it, it came before, it connects.
+Answer: circle C. Because B fails the left arrow (it came after: the train leaving from platform 3 is what happened at 4 o'clock) and the chain link (it does not lead to expecting platform 1); either card is accepted. Came true: no.
 
 | Element | Points |
 |---|---|
-| (i) Crosses out C | 1 |
-| (ii) Flick: B | 2 |
-| (iii) Circles the hopping line | 1 |
-| (iv) Pim: A | 1 |
-| (v) Pim's because: good | 1 |
+| Circles C | 2 |
+| Circles the left arrow or the chain link for B | 1 |
+| Came true: no | 1 |
 
-Common errors: (iii) "waits for the train" (fits both cards, so it is no clue, Lesson 19); (v) "not good, she should have remembered Monday" (0: the older card is still a good because).
+Common errors: circling B "because that's where the train went" (M7); "yes" to came true because C is good (M3 the other way round: a good because does not make it come true).
 
-### Item 4 (5 points)
+### Item 3 (5 points)
 
-Answer: (i) sticks. (ii) "she asks the guard, 'Is the steam train ready for Saturday?'" (iii) fades. (iv) fades. (v) No.
+Answer: cross out B (Tuesday's train is found out at 4 o'clock on Tuesday, after the expectation). Frog under A (Flick hops straight to platform 3: he is using Monday's card). Pony under C (Pim walks to platform 1: she is using the weeks of platform 1). The clue: hopping over the bridge to platform 3 (it fits card A and not card C; buying a ticket and sitting on a bench fit either card). Pim's because: good.
 
 | Element | Points |
 |---|---|
-| (i) Steam train: sticks | 1 |
-| (ii) Circles the asking line | 1 |
-| (iii) Carrot cake: fades | 1 |
-| (iv) Kittens: fade | 1 |
-| (v) Station clock: no | 1 |
+| B crossed out | 1 |
+| Frog under A | 1 |
+| Pony under C | 1 |
+| Circles Flick hopping to platform 3 | 1 |
+| Pim's because: good | 1 |
 
-Common errors: carrot cake "sticks, because it came true" (coming true does not decide sticking); (ii) circling the station clock (she is thinking about home time).
+Common errors: the clue "buying a ticket" (fits both cards, so it is no clue, Lesson 19); Pim "not good, she should have remembered Monday" (0: the older card is still a good because); keeping B ("it's true": true, but from after).
 
-### Item 5 (7 points)
+### Item 4 (4 points)
 
-Answer: Flick — no, good, sticks. Pim — yes, not good, fades. The guard is not right.
+Answer: steam-train ride sticks; cake fades; kittens fade. The clue for the steam train: Pim asking the guard.
+
+| Element | Points |
+|---|---|
+| Steam-train ride: sticks | 1 |
+| Cake: fades (the story says it mattered a lot, but it never comes back) | 1 |
+| Kittens: fades | 1 |
+| Circles Pim asking the guard | 1 |
+
+Common errors: cake "sticks, because it mattered a lot" (mattering can make sticking more likely, but only the story's clues decide, Lesson 20); cake "sticks, because it came true"; circling the clock picture (she is checking the time, not thinking about the steam train).
+
+### Item 5 (6 points)
+
+Answer: Flick — no · good · fades. Pim — yes · not good · sticks.
 
 | Element | Points |
 |---|---|
 | Flick: came true — no | 1 |
-| Flick: because — good (every time before) | 1 |
-| Flick: sticks (talks about pies, asks twice) | 1 |
+| Flick: because — good (pies every time before: remembered, in the story, before, connects) | 1 |
+| Flick: fades (shrugs, never thinks of pies again) | 1 |
 | Pim: came true — yes | 1 |
-| Pim: because — not good ("I am a pony" is not noticed or remembered / does not connect) | 1 |
-| Pim: fades (never thinks about it again) | 1 |
-| Guard's claim: not right | 1 |
+| Pim: because — not good ("I am a pony" is not something she noticed or remembered about seats, and does not connect) | 1 |
+| Pim: sticks (talks about her seat all the way) | 1 |
 
-Each cell is marked on its own; an error in one cell does not affect another. Common errors: Pim's because "good, because she got the seat" (M3 reversed); Flick "fades, because it was wrong" (M6).
+Each cell is marked on its own; an error in one cell does not affect another.
+Common errors: Flick "not good, because there were no pies" (M3); Pim "good, because she got the seat" (coming true does not mend a because); Flick "sticks" because he wanted pies (wanting is not a clue).
 
-### Item 6 (5 points)
+### Item 6 (4 points)
 
-Answer: A (toy boat) → boat trip; B (bird calling "cuckoo") → new clock; C (ticket) → neither. The reminder in the story: B. The puddle line is brand-new.
-
-| Element | Points |
-|---|---|
-| A → boat trip | 1 |
-| B → new clock | 1 |
-| C → neither | 1 |
-| Reminder in the story: B | 1 |
-| Puddle: brand-new | 1 |
-
-Common errors: C → new clock "because tickets are for trains" (0 for that line: a ticket is not like the cuckoo clock from Monday); the puddle "comes back, because he said it" (0).
-
-### Item 7 (3 points)
-
-Answer: (i) A. (ii) "…she expected the gate to open (when she showed her ticket)."
+Answer: A (lost glove) → neither; B (goldfish in a bowl) → aquarium trip; C (bird calling "cuckoo") → new clock. What brought the aquarium trip back: B.
 
 | Element | Points |
 |---|---|
-| (i) Circles A | 2 |
-| (ii) The gate opening | 1 |
+| A → neither | 1 |
+| B → aquarium trip | 1 |
+| C → new clock | 1 |
+| Circles B | 1 |
 
-Common errors: circles C "because it's the biggest surprise" (0 for (i); (ii) can still earn its point); circles B (as usual, no surprise).
+Common errors: A → either expectation by a made-up link ("you wear gloves on a trip"): a link by topic, not likeness, since a glove does not look or sound like fish or a cuckoo clock; circling C because it is exciting (it is like the other expectation, which the story does not bring back).
+
+### Item 7 (4 points)
+
+Answer: circle C. Cross D (two things change: the gate stays shut and a whistle blows). Circle the gate opening.
+
+| Element | Points |
+|---|---|
+| Circles C | 2 |
+| Crosses D | 1 |
+| Circles the gate opening | 1 |
+
+Common errors: circling D "because it's the biggest surprise" (Lesson 23); circling A (as usual, no surprise, so nothing shows); circling the whistle picture.
 
 ### Item 8 (4 points)
 
-Answer: (i) Flick expected the café to be open / the door to open. (ii) Pim expected it to be shut / the owner back at 4. (iii) "she saw the 'Back at 4' card at 2 o'clock".
+Answer: Flick expected the café open; Pim expected it shut; Pim's expectation came from the "Back at 4" card she saw at 2 o'clock.
 
 | Element | Points |
 |---|---|
-| (i) Flick: the door opens / the café is open | 1 |
-| (ii) Pim: the café is shut / locked until 4 | 1 |
-| (iii) Circles the card line | 2 |
+| Flick: the café open | 1 |
+| Pim: the café shut | 1 |
+| Circles the "Back at 4" card at 2 o'clock | 2 |
 
-Common errors: (iii) "the door was locked at 3 o'clock" (what happened after, M7); "Pim likes cafés" (not a source).
+Common errors: circling the locked door (what happened at 3, after she expected, M7); "I like cafés" (not something she noticed or remembered about the door).
 
-### Item 9 (3 points) — conference
+### Item 9 (5 points) — conference
 
-Answer: (i) If the train had left from platform 1 (the opposite), Pim would have been surprised, so she did expect something: platform 3, from the sign. (ii) A fails "came before" (it is what happened at 4 o'clock) and "connects"; C fails "the story gives it" (the story never says the guard told him).
+Answer: (i) Yes, still good: Flick remembered weeks of the train leaving from platform 1; that is in the story, it came before, and it connects. Being wrong is a separate question: wrong, but well traced. (ii) Not good: "I am a pony" is not something Pim noticed or remembered about seats, and it does not connect to a window seat. Getting the seat does not make the because good.
 
 | Element | Points |
 |---|---|
-| (i) Break test: if it had left from platform 1, Pim would have been surprised / she expected platform 3 | 1 |
-| (ii) A: came after / it is what happened / does not connect | 1 |
-| (ii) C: not in the story / made up | 1 |
+| (i) Good | 1 |
+| (i) Reason: he remembered weeks of platform 1 (in the story / before / connects) | 1 |
+| (i) Being wrong does not make a because bad / came true is a different question | 1 |
+| (ii) Not good | 1 |
+| (ii) Reason: not something she noticed or remembered / does not connect; coming true does not make it good | 1 |
 
-Acceptable alternatives: "C, we don't know that, it's a question mark" (1).
+Acceptable alternatives: (i) "Yes, it went from 1 for weeks, he didn't see the sign" (first two elements; the third needs the idea that being wrong is separate, which "he didn't see the sign" shows: accept it). (ii) "Being a pony isn't about seats" (both (ii) elements).
+Common errors: (i) "No, he was wrong" (0 for all of (i), M3); (ii) "Yes, she got the seat" (0 for both, coming true taken for a good because).
 
-### Item 10 (3 points) — conference
+### Item 10 (5 points) — conference
 
-Answer: (i) C changes two things at once (the gate stays shut and a loud whistle blows), so if Pim jumps we cannot tell whether it was the gate or the whistle. (ii) Flick's expectation stuck and there was no buffet car; sticking does not tell us whether it came true.
+Answer: (i) Change D changes two things at once (the gate stays shut and a whistle blows), so if Pim jumps we cannot tell whether it was the gate or the whistle. (ii) "Just knew" is not a because: it hides where her expectation came from. She saw the "Back at 4" card at 2 o'clock, before she expected the café to be shut.
 
 | Element | Points |
 |---|---|
 | (i) Two things change | 1 |
 | (i) She might be jumping at the whistle / we cannot tell which one | 1 |
-| (ii) It stuck but there were no pies / sticking does not mean right | 1 |
+| (ii) "Just knew" is not a because / it does not say where it came from | 1 |
+| (ii) Her source: the "Back at 4" card | 1 |
+| (ii) She saw it before (at 2 o'clock) | 1 |
 
-Acceptable alternatives: "The whistle is loud, so we don't know what made her jump" (both (i) elements). "C is too big" alone (1).
-
-### Item 11 (2 points) — conference
-
-Answer: (i) "Just knew" is not a because: it hides the real source, the "Back at 4" card she saw at 2 o'clock. (ii) She is looking for home time, not thinking about the steam train, the carrot cake or the kittens.
-
-| Element | Points |
-|---|---|
-| (i) "Just knew" is not a because / she saw the card | 1 |
-| (ii) She is thinking about home time, not any of the three | 1 |
-
-Common errors: (i) "Pim is cleverer" (0); (ii) "it is a clue, she wants the train" (0).
+Acceptable alternatives: (i) "The whistle is loud, so we don't know what made her jump" (both (i) elements); "D is too big" alone (1). (ii) "She didn't just know, she saw the card at 2" (all three (ii) elements).
+Common errors: (i) "Because D is noisy" with nothing about the gate (1 at most); (ii) "Pim is cleverer" (0).
 
 ## Illustrative responses
 
 *Illustrative, not real student work.*
 
-**Item 5 (7 points)**
+**Item 9 (5 points)**
 
-- **Strong.** Flick: no · good · sticks. Pim: yes · not good · fades. Guard: not right. 1 · 1 · 1 · 1 · 1 · 1 · 1 = **7/7**.
-- **Partial.** Flick: no · good · sticks. Pim: yes · good · fades. Guard: not right. 1 · 1 · 1 · 1 · Pim's because 0 · 1 · 1 = **6/7**.
-- **Misconception.** Flick: no · not good · fades. Pim: yes · good · sticks. Guard: right. 1 · 0 · 0 · 1 · 0 · 0 · 0 = **2/7**. Every judgement follows "came true", which is the M3/M6 pattern from Lessons 18 and 21.
-- **Revised after feedback.** At the conference table the adult rereads Flick's line and asks, "What did Flick do all the way to the train?" Child: "Talked about pies. So it stuck. And his because was good, it always had pies. Pim's 'I'm a pony' isn't a real because, and she forgot about her seat. The guard's wrong." 1 · 1 · 1 · 1 · 1 · 1 · 1 = **7/7**; the higher score stands.
+- **Strong.** "(i) Yes, it's good. The train went from 1 for weeks and he remembered. He was wrong but that's different. (ii) No. Being a pony isn't about seats, even if she got one." 1 · 1 · 1 · 1 · 1 = **5/5**.
+- **Partial.** "(i) Yes, it's good. (ii) No, it's silly." Good 1 · no reason 0 · 0 · not good 1 · "silly" names no check 0 = **2/5**.
+- **Misconception.** "(i) No, because there wasn't a train at 1. (ii) Yes, she got her seat." 0 · 0 · 0 · 0 · 0 = **0/5**. Every judgement follows "came true", the M3 pattern from Lessons 18 and 21.
+- **Revised after feedback.** At the conference table the adult rereads (i) and asks, "Where did Flick's expectation come from?" Child: "From the weeks at platform 1! That's a good because. He just didn't see the sign, so he was wrong. And the pony one isn't a real because, getting the seat doesn't fix it." 1 · 1 · 1 · 1 · 1 = **5/5**; the higher score stands.
 
-**Item 3 (6 points)**
+**Item 10 (5 points)**
 
-- **Strong.** Crosses out C. Flick B; circles the hopping line. Pim A. Good. 1 · 2 · 1 · 1 · 1 = **6/6**.
-- **Partial.** Crosses out C. Flick B; circles "waits for the train". Pim B. Good. 1 · 2 · fits both cards 0 · 0 · 1 = **4/6**.
-- **Misconception.** Crosses out B. Flick A; circles "buys a ticket". Pim A. Not good. 0 · 0 · 0 · 1 · 0 = **1/6**. This child is reading the cards as right or wrong rather than as before or after.
-- **Revised after feedback.** At the conference table the adult rereads the three cards and asks, "Which card did they only find out at 4 o'clock on Tuesday?" Child: "C! Cross that. Flick went straight to 3, so he's using B. Pim went to 1, that's A, and A is a good because, it was weeks." 1 · 2 · 1 · 1 · 1 = **6/6**; the higher score stands.
+- **Strong.** "(i) The gate's shut and there's a whistle, so you don't know which one made her jump. (ii) She didn't just know, she saw the card that said back at 4, at 2 o'clock." 1 · 1 · 1 · 1 · 1 = **5/5**.
+- **Partial.** "(i) Because of the whistle. (ii) She saw a card." Whistle named, two things not said 0 · she might jump at the whistle 1 · "just knew" not addressed 0 · the card 1 · no time 0 = **2/5**.
+- **Misconception.** "(i) It's the best one because it's the biggest. (ii) Nothing's wrong, Pim is clever." 0 · 0 · 0 · 0 · 0 = **0/5**. The child thinks a bigger surprise shows more and that cleverness is a source.
+- **Revised after feedback.** The adult rereads (i) and asks, "How many things change in D?" Child: "Two! The gate and the whistle. So she might jump at the whistle. And for the pigeon: she saw the card at 2, that's before, so she didn't just know." 1 · 1 · 1 · 1 · 1 = **5/5**; the higher score stands.
 
 ## Use of results
 
-- Item 1 grid filled by what is "normal", or "Pim didn't expect anything" (items 1, 9): Lesson 17 (surprise grid) and Lesson 4; Student_Activities Reteaching routine M1 ("Wobbly Stool").
-- Items 2, 3 or 9 choosing or keeping the after-card: Lesson 16 (before line), Lesson 19's worked example; Reteaching routine M7 ("Before Line").
-- Items 2, 3 or 5 judging a because by whether it came true: Lesson 18's because check; Reteaching routine M3 ("Good Reason, Wrong Day").
-- Items 4, 5, 10 or 11 deciding sticking by coming true, or using a look-alike clue: Lessons 20–21; Reteaching routine M6 ("Four Boxes").
+- Item 1 grid filled by what is "normal", or "no" to "did Pim expect something?": Lesson 17 (surprise grid) and Lesson 4; Student_Activities Reteaching routine M1 ("Wobbly Stool").
+- Items 2, 3 or 8 choosing or keeping the after-card: Lesson 16 (before line), Lesson 19's worked example; Reteaching routine M7 ("Before Line").
+- Items 2, 5 or 9 judging a because by whether it came true: Lesson 18's because check; Reteaching routine M3 ("Good Reason, Wrong Day").
+- Item 4 deciding sticking by mattering or by coming true, or using the clock line: Lesson 20 (decided by clues only); Reteaching routine M6 ("Four Boxes").
 - Item 6 matching by topic rather than likeness: Lesson 22's alike / not alike support.
 - Items 7 or 10 choosing the two-thing change: Lesson 23's counter support.
-- Items 8 or 11 "just knew" accepted, or no expectation for Pim: Lesson 10 and Lesson 24; Reteaching routines M2 ("Knew From What?") and M4.
+- Items 8 or 10 "just knew" accepted, or no expectation for Pim: Lesson 10 and Lesson 24; Reteaching routines M2 ("Knew From What?") and M4.

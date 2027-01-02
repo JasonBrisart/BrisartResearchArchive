@@ -1,83 +1,94 @@
-# Lesson 3 Student Printout: State the Prediction - Compare
+# Lesson 3 Printout — One Response, Two Meanings
 
-**06_Grade_05** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Grade 5** · Patterns Across Encounters · **Quarter 1** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What was expected before the outcome?
+## Opening problem
 
-## What I think before the lesson
+> **Market Week 3, 10:15.** A man in a yellow raincoat stopped at Page Corner. He picked up a red bookmark, looked at it, and said, "Hmm, maybe later." He put it down and walked towards the bread stall.
 
-Ari expects acknowledgment of a club suggestion but is unsure whether it will be adopted. Acknowledgment and adoption are different predicted outcomes.
-My first answer, before explanation: __________________________________
+What did he mean? ______________________________________________
 
-## Words I need today
+## Key idea
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+**Encounter card (classroom convention):** three boxes in this order — Said before (what the character said or wrote that they expected, and when; "nothing said" if the story gives none) · Response (what the story shows happened) · Unknown (one thing this story does not tell us).
 
-## Follow-along notes
+- **Possible meaning:** one way of reading what a response says. One response can have more than one possible meaning.
+- **Deciding clue:** a later piece of information that would come out differently for two possible meanings (or two reasons), so it could tell them apart.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Meanings never go in the Response box. Write two meanings under the card.
 
-## Worked example : we do this together
+Test a clue: *If A, the clue shows ___. If B, the clue shows ___.* Same answer twice? It does **not** decide.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+If the story does not give the deciding clue, put it in the **Unknown** box.
 
-## Guided practice
+## Worked example
 
+| Said before | Response | Unknown |
+|---|---|---|
+| nothing said | 10:15: picked up a red bookmark, said "Hmm, maybe later," put it down, walked towards the bread stall. | Whether he came back before 1:00. |
 
+*Meaning A:* he plans to come back and buy it later.
+*Meaning B:* it is a polite way of saying no.
 
-### Example one
+| Clue | If A, the clue shows… | If B, the clue shows… | Decides? |
+|---|---|---|---|
+| Did he come back and buy before 1:00? | he comes back and buys | he does not come back | yes |
+| He walked towards the bread stall. | he walks away | he walks away | no |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+The story does not say if he came back. We cannot choose A or B.
 
-### Example two : this one is different
+**Not right:** "Meaning B is right, because he walked away." Both meanings predict walking away.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## Practice
 
-## My own work
+> **Thursday after Market Week 3.** On Thursdays from 3:30 to 4:15, Marisol reads to the under-7s at the Copper Bridge Library story club. This Thursday Marisol read a story about a bear, using a big growly voice. When the club ended at 4:15, the club leader said to her, "Well, that was certainly lively!" The children clapped.
 
-Write two predictions for a fictional game proposal and specify the response that would match each. Explain why a later claim of prior certainty is inadequate. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+Response box: ______________________________________________
 
-### My work is complete when
+*Meaning A:* ______________________________
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+*Meaning B:* ______________________________
 
-## Compare with a partner
+| Clue | If A, the clue shows… | If B, the clue shows… | Decides? |
+|---|---|---|---|
+| 1. What the club leader asks Marisol to do next Thursday | | | |
+| 2. She said it at 4:15, when the club ended | | | |
+| 3. The children clapped | | | |
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+Does the story give clue 1? ______
 
-## What my work showed
+## On your own
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+> **Tuesday after Market Week 3.** Cormac plays for the Copper Bridge Otters netball team. At Tuesday practice he shot one-handed from the very edge of the shooting circle. The ball went in. Coach Dunmore was standing by the post. She said straight away, "Interesting shot."
 
-## Check myself
+Response box: ______________________________________________
 
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+*Meaning A:* ______________________________
+
+*Meaning B:* ______________________________
+
+A deciding clue: ______________________________
+
+If A, it shows ______________. If B, it shows ______________.
+
+Does the story give this clue? ______ If not, where does it go on the card? ______________
+
+A clue from the story that does **not** decide, and why:
+
+______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+> **Market Week 3, 12:30.** A girl looked at Marisol's blue bookmarks and said, "My brother has loads of these."
 
-## Carry forward
+1. Two possible meanings:
 
-“We can now distinguish ____. Next we need to know ____.”
+A. ______________________________
 
-## After this lesson, I can
+B. ______________________________
 
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+2. Circle the deciding clue.
+
+(A) whether she was holding a shopping bag  (B) whether she said it loudly  (C) whether she buys a blue bookmark for her brother

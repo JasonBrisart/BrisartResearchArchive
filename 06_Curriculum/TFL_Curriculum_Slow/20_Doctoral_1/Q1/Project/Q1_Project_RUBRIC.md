@@ -1,19 +1,60 @@
-# Scoring Guide — Quarter 1 Project
+# Quarter 1 Project Rubric — Specification Audit of One Cluster
+**Doctoral Year 1** · Specification Audit · **Quarter 1** · **25 points**
 
-> **Teacher only.**
+Teacher only.
 
-**Target outcome:** Produce an audit document with textual locations for every finding
+## Task summary
 
-| Element | Points | Full credit |
-|---|---|---|
-| Uses material from this quarter | 5 | From this quarter, not a class example |
-| Demonstrates the target outcome | 10 | Performed, not described |
-| Reasoning shown | 5 | A reader can follow how they got there |
-| Records made during the work | 3 | Dated; reconstruction scores 1 |
-| Names what the work does not show | 2 | A specific excluded conclusion |
-| **Total** | **25** | |
+Each student audits one cluster of the Core (A affect and persistence, B the belief prior, C contradiction and resolution), with its Exploratory counterparts, against Core 1.0's structural problem. The audit (2,500–3,000 words plus tables) contains a purpose statement; 12–16 edition-indexed entries in Card 1's format; a closure table with derivations; one admissible rendering of the cluster's mechanism, traced for four cycles with every number labelled as a rendering convention; and two computed witnesses for underdetermined points not already worked in Seminars 1–4 or their homework. The choice of cluster is never scored, and no criterion rewards agreement with TFL or a verdict that the Core is strong or weak. Any finding not listed in the reference register below earns full credit when the status test, the closure classes, admissibility or the witness format is applied correctly.
 
-## Commonest shortfall
+## Criteria
 
-Reusing a class example. Caps row one at one point. Say so when you set it, not
-when you mark it.
+| Criterion | Points | Full | Partial | Substantive error | Missing |
+|---|---|---|---|---|---|
+| Purpose statement; entries located, verbatim and edition-indexed | 5 | 5: Core 1.0's problem quoted with its section and tied to the sub-questions the cluster bears on; 12–16 entries cover every listed passage, each with its section, exact words of at most 25 as anchor, and an Exploratory status wherever that edition bears on the point | 3–4: purpose quoted but not tied to the cluster's sub-questions, or one to three entries with a paraphrased anchor, a wrong section number or a missing Exploratory status | 1–2: the Exploratory Abstract's problem used as the purpose of a Core audit, or four or more anchors paraphrased or mislocated, or Exploratory sentences filed as Core claims | 0: no purpose statement and fewer than six usable entries |
+| Statuses assigned by the test, readings stated where two exist | 6 | 6: every status follows Card 1 in order — exclusions cite the passage that places the point outside, open points cite Core 2.5's unvalued dimensions or Core 4.6's list, underdetermined points say what the Core needs and that no passage leaves it free; two-reading passages classified under both with the adopted reading named; every consequence line names a sub-question or says 'none for this purpose' | 3–5: one to three statuses misassigned (usually open against underdetermined), or a second reading named but not classified, or several consequence lines not tied to the purpose | 1–2: statuses by impression — unfixed points all called underdetermined, exclusions called gaps, or the Exploratory's declaration recorded as the Core's status | 0: no statuses, or statuses with no reasons |
+| Closure table with derivations | 4 | 4: every quantity the cluster's passages use is listed and classed by Card 2; each derived quantity has a rule on the default scales; observational terms and parameters are kept apart from undeclared quantities; edition differences in class are recorded (for example simulation strength under RR4 against Exploratory 5.0) | 2–3: one or two quantities missing or misclassed, or rules missing for one or two derived quantities | 1: unlisted words called undeclared with no rule attempted, or behaviour words called declared variables | 0: no closure table |
+| Admissible rendering, traced, conventions labelled (source tension 2) | 4 | 4: all eight format lines; a line-by-line K1–K9 check that the rendering passes under RR1 and RR4; four cycles traced without error; every number labelled a rendering convention, with a sentence on why the Core supplies none (Core 2.5's unvalued parameters or its notational-summary sentence) | 2–3: admissible, but with one or two arithmetic slips, a missing format line, or labels without the reason | 1: an inadmissible rule (E(t) in F(t), a prior recomputed within a cycle, a threshold against RR1), or a number presented as the Core's value | 0: no rendering, or a rendering with no trace |
+| Two witnesses, admissible, one point varied, consequence computed | 6 | 6 (3 per witness): each for an underdetermined point not worked in Seminars 1–4 or their homework; both renderings admissible and differing in that point only; both traces right; the consequence computed and tied to a sub-question; the statements both satisfy listed | per witness 2: one part missing — the consequence named but not computed, the statements not listed, or an arithmetic slip that leaves the difference standing | per witness 1: the renderings differ in more than one rule, or the point is open (a parameter value) rather than underdetermined, or one rendering is inadmissible | 0: no witness, witness ideas in words only, or witnesses only on points already worked in the seminars or homework |
+
+Points within a band are set by how many of the band's defects occur; each criterion is marked separately, with no criterion capping another.
+
+## Reference values
+
+**Points worked in the seminars and homework (entries only; no witness credit):** confirmation closing a simulation (Seminar 4, Haskerton); how a carried and a newly formed simulation combine (Seminar 4, Ilsworth); the belief prior changing between episodes (Seminar 4, Jarrowfield); regime boundaries (Seminar 1); the belief prior entering the revision threshold (Seminar 4 homework, Yarrowdene).
+
+**Reference register, Cluster A (affect and persistence).**
+- *Declared:* E(t) is not an integration input (Core 2.1 first table; Core 2.5 "Affective state is deliberately absent from this relation."); E(t) is exclusively a persistence condition (Core 2.3); persistence depends on E(t) (Core 2.5); the direction (RR1; Core 3.4 table).
+- *Open:* the threshold value and the fading rate (Core 2.5; Core 4.6 parameter values); E(t)'s measurement channel (Core 4.6 "equivalent measurement channels").
+- *Excluded:* Core 5.4, "the full richness of emotional experience" and "Affective intensity is modeled here only in the minimal form required for persistence and reentry, not as a full theory of emotion or phenomenology."
+- *Underdetermined:* what sets E(t); whether affective support is attached to the cycle (Core 2.1, "the felt intensity attached to the current cycle") or to the simulation (Core 4.1, "affective support attached to an active simulation"; Core 3.2, "attached to the earlier simulation"); whether fading applies only "when the loop is not reinforced" (Core 2.5); where an inactive simulation's intensity is kept for reentry (Core 3.2).
+- *Closure:* simulation strength — derived description in the Core (RR4, Core 5.1); underdetermined in the Exploratory (5.0).
+
+**Reference register, Cluster B (the belief prior).**
+- *Declared:* a cross-cycle constraint, not a momentary variable (Core 2.1); constrains retrieval and generation under ambiguity and is not an independent stage (Core 2.4).
+- *Open:* the degree of the belief-based constraint (Core 2.5; Core 4.6 parameter values); retrieval functions (Core 4.6).
+- *Underdetermined:* gated versus graded engagement with ambiguity (an Orrell entry in Seminar 1, with no computed witness there — witness credit available); how several priors with different leanings combine (witness credit available); the prior's change between episodes and its entry into the revision threshold (entries only).
+- *A wording difference with no consequence:* Core 3.4 "belief-constrained interpretation under ambiguity" against Core 4.6 "belief-constrained retrieval" — settled by Core 2.4, which names both retrieval and generation; recorded as declared, not underdetermined.
+
+**Reference register, Cluster C (contradiction and resolution).**
+- *Declared:* mismatch can trigger revision or release, with the direction "As contradiction intensifies, the active simulation becomes more likely to be revised or let go." (Core 3.4); the three regimes as possibilities (Core 3.1).
+- *Open:* how strongly contradiction redirects (Core 2.5 conditions of revision; Core 3.3 names the same dimension); the mismatch measure (Core 4.6 "feature mappings").
+- *Underdetermined:* what decides revision versus release (witness credit available); what the revised content becomes — the input, the integrated state or something else (witness credit available; Seminar 3's exit ticket checked only that one such rule is admissible); confirmation closure and regime boundaries (entries only).
+
+**Reference witnesses** (teacher checks; every number a rendering convention; weights 0.5/0.3/0.2 throughout).
+
+*A — does fading apply only when the loop is not reinforced?* A simulation anticipating X at 0.8 is formed at t = 1 with support 6; Input 0.6, 0.8, 0.8, 0.6, 0.6; carried iff support ≥ 4; a confirming match (m(t) ≤ 0.1) counts as reinforcement; no new stakes arrive. F-a: support falls by 1 after every carried cycle — 6, 5, 4, 3 — released after cycle 4: run 4. F-b: support falls by 1 only after a cycle without reinforcement — 6, 5, 5, 5, 4 — still carried after cycle 5: run of at least 5. Both keep K5, K6, K3 and RR1. *Reading note:* a student who reads Core 2.5's clause as confining fading to unreinforced cycles makes F-a inadmissible and records the point as declared under that reading; full credit if the reading is stated and the witness is replaced by another point.
+
+*B — gated versus graded engagement.* Belief value 0.7 favouring X; F(t−1) = 0.5; one cycle with Input 0.35, so a(t) = 0.7. Gated (acts fully when a(t) ≥ 0.6): Minfo 0.7; new simulation (0.5 + 0.7) ÷ 2 = 0.6; F = 0.175 + 0.21 + 0.12 = 0.505 (X). Graded (pull proportional to a(t)): Minfo 0.5 + 0.7 × 0.2 = 0.64; new simulation 0.5 + 0.7 × 0.1 = 0.57; F = 0.175 + 0.192 + 0.114 = 0.481 (not-X). The call flips on a moderately ambiguous cycle (at Input 0.45, a(t) = 0.9, both call X: 0.555 and 0.547).
+
+*C — what decides revision versus release.* Belief value 0.3 (leaning to not-X); a simulation at 0.9 (anticipating X, against the belief) formed at t = 1; stake 6 at every cycle; carried iff E(t) ≥ 4; Input 0.8, 0.3, 0.3; contradiction when m(t) ≥ 0.5. Rv-E: on contradiction, revise (content becomes Input(t)) if E(t) ≥ 4, otherwise release. Rv-B: on contradiction at an ambiguous cycle, revise if the simulation is on the belief's side, otherwise release; at a clear cycle, release. Cycle 1: m 0.1, F 0.73 under both. Cycle 2: Input 0.3, a(t) = 0.6, m = 0.6, F = 0.15 + 0.09 + 0.18 = 0.42 under both; then Rv-E revises to 0.3 and Rv-B releases. Cycle 3: Rv-E carries the revised simulation, F = 0.15 + 0.09 + 0.06 = 0.30; Rv-B forms a new one, (0.42 + 0.3) ÷ 2 = 0.36, rounded to 0.4, F = 0.15 + 0.09 + 0.08 = 0.32. Consequence: the contradicted simulation continues in revised form under Rv-E and disappears under Rv-B — the difference Core 4.1's third bullet marks as "simulation revision rather than simple disappearance". Both satisfy K8, K3 (in Rv-E, E(t) decides only whether content stays active), K4 (in Rv-B, the prior acts only at an ambiguous cycle) and RR1.
+
+**Rendering (criterion 4).** Any admissible rendering is accepted. Check the arithmetic cycle by cycle (F(t) to two decimals; a newly formed simulation rounded where the student's rule says so). Common inadmissible choices: a salience term in F(t); a belief value recomputed within a cycle; persistence decided by F(t); a threshold with persistence falling as support rises.
+
+## Use of results
+
+- Criterion 1 or 2 weak (anchors paraphrased, statuses by impression): Seminar 1's guided practice; Student_Activities Reteaching (Ashwater entries, misconception 1). Return one entry for a resubmission with the test applied aloud.
+- Criterion 3 weak (undeclared by default; no rules): Seminar 2's non-example and guided derivations.
+- Criterion 4 weak (inadmissible rule, or numbers presented as the Core's): Seminar 3's Renderings B–D; Student_Activities Reteaching (Crowcombe renderings pair, misconception 2).
+- Criterion 5 weak (open points used for witnesses; more than one rule varied): Seminar 4's threshold-pair non-example and discussion prompt 3.
+- Strong audits: the Q1 extension in Student_Activities (Norbreck: a rendering with as few conventions as possible); the project's entries feed the Q2 project, which asks what the Exploratory Edition settles.

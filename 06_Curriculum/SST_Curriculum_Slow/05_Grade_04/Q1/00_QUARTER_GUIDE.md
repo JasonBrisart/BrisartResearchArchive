@@ -4,7 +4,7 @@
 
 ## What this quarter teaches
 
-Students learn to write down a response exactly as it was shown, before anyone decides what it means. Lessons 1–4 build the record: exact words and fair retellings (1), the five channels — words, voice, face, actions, timing (2), observation kept apart from interpretation with the camera-and-microphone test (3), and the five-column response record with *Who* and *To what* (4). Lessons 5–8 handle the hard cases: a zero or a gap read with two questions (5), responses that were there but not noticed (6), two records of one moment that do not quite agree (7), and a muddled record audited and repaired, with a correct row left alone (8). Lesson 1 opens with the entry check on what Grade 3 secured. All lesson cases come from *The Pebble Bay Post*, Room 4B's invented class newspaper (Rosa, Theo, Amara, Felix, Juniper and Mr Lindqvist, with readers Lena, Sami, Ollie, Mr Pike and Ms Varga), from Issue 1 to Issue 2. Interpreting what a response might mean waits for Quarter 2.
+Students learn to write down a response exactly as it was shown, before anyone decides what it means. Lessons 1–4 build the record: exact words and fair retellings (1), the five channels — words, voice, face, actions, timing (2), observation kept apart from interpretation with the camera-and-microphone test (3), and the five-column response record with *Who* and *To what* (4). Lessons 5–8 handle the hard cases: a zero or a gap read with two questions (5), responses that were there but not noticed (6), two records of one moment that do not quite agree (7), and a muddled record audited and repaired, with a correct row left alone (8). Lesson 1 opens with the entry check on what Grade 3 secured. All lesson cases come from *The Pebble Bay Post*, Room 4B's invented class newspaper (Yasmin, Theo, Amara, Luca, Gita and Mr Lindqvist, with readers Lena, Umar, Seb, Mr Pike and Ms Varga), from Issue 1 to Issue 2. Interpreting what a response might mean waits for Quarter 2.
 
 ## Lessons
 
@@ -41,15 +41,15 @@ Every rule students use this quarter — the exact-words rule, five channels, ca
 
 ## Materials to prepare
 
-- A board heading for the year: *The Pebble Bay Post — Room 4B's class newspaper*, with the team's names and jobs (Rosa, editor; Theo, reporter; Amara, cartoonist; Felix, photographer; Juniper, puzzle writer; Mr Lindqvist, teacher adviser). Keep it up all year.
+- A board heading for the year: *The Pebble Bay Post — Room 4B's class newspaper*, with the team's names and jobs (Yasmin, editor; Theo, reporter; Amara, cartoonist; Luca, photographer; Gita, puzzle writer; Mr Lindqvist, teacher adviser). Keep it up all year.
 - Lesson 1: retelling strips for the board; three coloured pencils per student; copies of the Q1 Project sheet.
 - Lesson 2: a large five-row channel table; a clock with a second hand; five channel cards per pair.
-- Lesson 3: Felix's eight Photo Day sentences on strips; Observation / Interpretation mats; a paper camera and microphone per pair.
+- Lesson 3: Luca's eight Photo Day sentences on strips; Observation / Interpretation mats; a paper camera and microphone per pair.
 - Lesson 4: the Issue 1 hand-out passage enlarged with line numbers; a large blank five-column record; highlighters.
 - Lesson 5: a shoebox "puzzle box" with a slot and a "Library closed" card; the two questions on two large cards; four label cards per pair.
 - Lesson 6: nine sticky notes on a board "feedback wall" in two rows, with a drawn door by the bottom row.
-- Lesson 7: Theo's and Felix's records on two large sheets; two highlighter colours per student.
-- Lesson 8: the Issue 2 script and Rosa's record enlarged side by side; the record checklist poster; two colours of sticky notes; red pencils.
+- Lesson 7: Theo's and Luca's records on two large sheets; two highlighter colours per student.
+- Lesson 8: the Issue 2 script and Yasmin's record enlarged side by side; the record checklist poster; two colours of sticky notes; red pencils.
 
 ## Printing
 

@@ -9,7 +9,7 @@
 | **Before** | [Lesson 12 — Update Rate Is Not Duration](Lesson_12_Update_Rate_Is_Not_Duration.md) |
 | **After** | [Lesson 14 — F Becomes The Prior](Lesson_14_F_Becomes_The_Prior.md) |
 | **Student material** | [Printout](Printouts/Lesson_13_Printout.md) · [Homework](Homework/Lesson_13_Homework.md) |
-| **Materials** | Printout (Core 2.2 passage; three five-card sets printed in shuffled order — Bram, Kofi, Ines — plus Bram's flawed set B; a seven-box loop summary strip); one set of Bram's cards cut out per pair |
+| **Materials** | Printout (Core 2.2 passage; three five-card sets printed in shuffled order — Zennor, Kofi, Pascoe — plus Zennor's flawed set B; a seven-box loop summary strip); one set of Zennor's cards cut out per pair |
 | **Timing** | Opening Problem 6 · Mini-Lesson 10 · Workshop 18 · Discussion 7 · Exit and Close 4 = 45 minutes |
 
 ## The idea
@@ -33,20 +33,20 @@ Matching the two is our reading, not something the Core spells out: encode fits 
 
 ## Opening Problem (6 minutes)
 
-Pairs receive Bram's five cards, cut out and shuffled. The moment: the final penalty, the window in which the striker plants her foot.
+Pairs receive Zennor's five cards, cut out and shuffled. The moment: the Harbourtown School dodgeball final, the window in which the thrower swings her arm back.
 
-- **Card P.** Bram's E(t): high (classroom convention, not a manuscript value).
-- **Card Q.** Bram's Sim(t): the ball will go to my left.
-- **Card R.** Bram's Input(t): the striker's hips open to the left as she plants her foot.
-- **Card S.** Bram's F(t): hips open left, she has shot left twice, ball expected left — set to dive left.
-- **Card T.** Bram's Minfo(t): she shot to the left in both earlier penalties.
+- **Card P.** Zennor's E(t): high (classroom convention, not a manuscript value).
+- **Card Q.** Zennor's Sim(t): the ball will come to my right.
+- **Card R.** Zennor's Input(t): the thrower swings her arm back to the right.
+- **Card S.** Zennor's F(t): arm back to the right, she threw right both times before, ball expected right — step left to dodge.
+- **Card T.** Zennor's Minfo(t): this thrower threw to the right both earlier times.
 
 Task: ‘Put the cards in the order you think things happen inside this one window.’ Two minutes, no reading of the Core yet.
 
 Likely answers and responses:
 - **R, T, Q, S, with P placed anywhere.** Common: students know E matters but not where. Keep the position of P in question; the Core will settle it.
-- **P first** (‘he felt the pressure first’). Ask: ‘Which card tells us what he was taking in?’ Sampling evidence has to start the window.
-- **Q before T** (‘he expected left, then remembered why’). Ask what the expectation was built from; the memory has to be there first.
+- **P first** (‘she felt the pressure first’). Ask: ‘Which card tells us what she was taking in?’ Sampling evidence has to start the window.
+- **Q before T** (‘she expected right, then remembered why’). Ask what the expectation was built from; the memory has to be there first.
 
 ## Mini-Lesson (10 minutes)
 
@@ -58,25 +58,25 @@ Write the definition of **loop summary**. Fill the seven-box summary strip with 
 
 ### Worked example
 
-Bram's cards in Core 2.2 order:
+Zennor's cards in Core 2.2 order:
 
 | Step (Core 2.2) | Card | Variable |
 |---|---|---|
-| sensory evidence is sampled | R — hips open to the left | `Input(t)` |
-| relevant memory is brought forward | T — shot left in both earlier penalties | `Minfo(t)` |
+| sensory evidence is sampled | R — arm swung back to the right | `Input(t)` |
+| relevant memory is brought forward | T — threw right both earlier times | `Minfo(t)` |
 | affective intensity is registered | P — high | `E(t)` |
-| a predictive simulation is formed | Q — the ball will go to my left | `Sim(t)` |
-| these elements are integrated into the current state | S — set to dive left | `F(t)` |
+| a predictive simulation is formed | Q — the ball will come to my right | `Sim(t)` |
+| these elements are integrated into the current state | S — step left to dodge | `F(t)` |
 
 Stated answer: R, T, P, Q, S. Card P is the one registered but not integrated: card S is built from R, T and Q only (Core 2.5).
 
 ### Non-example
 
-Bram's card set B, identical except for card S, which reads:
+Zennor's card set B, identical except for card S, which reads:
 
-**Card S (set B).** Bram's F(t): hips open left, shot left twice, ball expected left, and very tense — so set to dive left.
+**Card S (set B).** Zennor's F(t): arm back to the right, threw right twice, ball expected right, and very tense — so step left to dodge.
 
-The order is the same, so it looks correct. It is wrong because ‘very tense’ is E(t) inside F(t), and "so" makes the tension a reason for the outcome. Core 2.5: "Affective state is deliberately absent from this relation." Fix: delete ‘and very tense’ and "so". E(t) stays on its own card and answers a different question: whether ‘ball to my left’ carries into the next window.
+The order is the same, so it looks correct. It is wrong because ‘very tense’ is E(t) inside F(t), and "so" makes the tension a reason for the outcome. Core 2.5: "Affective state is deliberately absent from this relation." Fix: delete ‘and very tense’ and "so". E(t) stays on its own card and answers a different question: whether ‘ball to my right’ carries into the next window.
 
 ## Workshop (18 minutes)
 
@@ -98,23 +98,23 @@ Ask: ‘Which loop-summary word goes with the Minfo card?’ (retrieve). ‘Whic
 
 ### Independent application
 
-**Ines at the Corner Loaf**, the window when the oven timer beeps. Cards (printed shuffled, labelled only with letters — students must identify the variable too):
+**Pascoe at the Harbourtown beach café**, the window when the first pancake of the morning starts to bubble. Cards (printed shuffled, labelled only with letters — students must identify the variable too):
 
-- **V.** The timer beeps at 31 minutes and the crust looks golden-brown.
+- **V.** The pancake's edges lift, and bubbles start to pop on top.
 - **W.** Intensity: low (classroom convention, not a manuscript value).
-- **X.** The loaf will be ready at 33 minutes, not before.
-- **Y.** Last Tuesday's batch burned at 35 minutes; the recipe card says 32–34 minutes.
-- **Z.** Golden crust, 31 minutes, card says 32–34, ready at 33 — leave it in two more minutes.
+- **X.** The pancake will be ready to flip in about ten seconds, not before.
+- **Y.** Last Sunday a pancake he flipped too early tore in half; the café's rule is to flip when the bubbles pop.
+- **Z.** Edges lifting, bubbles popping, early flips tear, ready in about ten seconds — hold the spatula ready.
 
 Tasks:
 1. Label each card with its variable and put them in Core 2.2 order.
 2. Mark the card that is registered but not integrated, and give the section.
-3. A classmate's version of card Z says: *Leave it in two more minutes because Ines felt calm.* Rewrite it correctly.
+3. A classmate's version of card Z says: *Hold the spatula ready because Pascoe felt calm.* Rewrite it correctly.
 
 Expected answers:
 1. V `Input(t)`, Y `Minfo(t)`, W `E(t)`, X `Sim(t)`, Z `F(t)`; order **V, Y, W, X, Z**.
 2. W, because Core 2.5 leaves affective state out of `F(t) = Integration[Input(t), Minfo(t), Sim(t)]` (accept Core 2.3).
-3. *Golden crust, 31 minutes, card says 32–34, ready at 33 — leave it in two more minutes.* Any version that removes the feeling as a reason. Common error: moving ‘calm’ to a different place in the card rather than deleting it.
+3. *Edges lifting, bubbles popping, early flips tear, ready in about ten seconds — hold the spatula ready.* Any version that keeps something from V, Y and X and removes the feeling as a reason. Common error: moving ‘calm’ to a different place in the card rather than deleting it.
 
 ## Discussion (7 minutes)
 

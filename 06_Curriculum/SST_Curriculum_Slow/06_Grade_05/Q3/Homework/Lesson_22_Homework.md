@@ -1,37 +1,37 @@
-# Lesson 22 Homework: Carrying a Revised Expectation Forward - Repair
+# Lesson 22 Homework — The Hartwood Allotment Open Days
 
-**06_Grade_05** · Quarter 3 · **Points: 5**
+**Grade 5** · Patterns Across Encounters · **Quarter 3** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Carried forward (classroom convention):** "kept" if the changed expectation is said again at the next encounter, "dropped" if a different one is said; give the number of weeks kept. The week of the change is not counted as kept.
 
-## 1. Recall *(1 point)*
+Mr Pascoe shows visitors round the Hartwood allotments on open days. Before each open day, he says which bed visitors will stop at first: the bean bed or the pumpkin bed.
 
-Recall the distinction from memory: What persists into the next encounter? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+| Open day | Mr Pascoe said | Visitors stopped first at |
+|---|---|---|
+| 1 | beans | pumpkins |
+| 2 | pumpkins | pumpkins |
+| 3 | pumpkins | beans |
+| 4 | pumpkins | pumpkins |
+| 5 | beans | beans |
 
-## 2. The task *(2 points)*
+Mr Pascoe changed to "pumpkins" on open day 2.
 
-Specify immediate, delayed same-context, and delayed different-context measurement occasions. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
+## Task 1 — Kept or dropped? (3 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
-
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Open day | Kept or dropped? |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| 3 | |
+| 4 | |
+| 5 | |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Task 2 — Count (1 point)
 
+For how many open days was "pumpkins" kept? ______
+
+## Task 3 — Check a claim (1 point)
+
+On open day 3 the visitors stopped at the beans first. A visitor says, "So Mr Pascoe dropped pumpkins that day." Is she right? Why?
+
+______________________________________________

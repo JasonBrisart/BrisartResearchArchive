@@ -14,6 +14,7 @@ Teacher only.
 
 ## Marking rules
 
+- **Administration.** One sitting of 15 minutes after Lesson 20, no notes; 20 points, 0.75 minutes a point. Word counts: about 300 words to read (about 15 a point; the warmth-scale line is not counted); the model answers below (the **Answer** lines) come to about 85 words, about 4.3 a point (numbers and signs not counted).
 - Mark each element separately; partial credit is given element by element as in the tables.
 - **Error carried forward:** in item 4, a wrong coolness score in (a) followed by a correct subtraction of the student's own scores in (b) earns the (b) mark.
 - A nonzero difference written without its sign is wrong for that row (items 3 and 4).
@@ -25,9 +26,7 @@ Teacher only.
 
 ### Item 1 (6 points)
 
-(a) **Same.** Both are about the front children's shouting "Behind you!" when the wolf appears — same people, same kind of response, same moment.
-(b) **Different.** The expectation is a count of filled seats; the observation is a warmth score. A warmth 4 says nothing about how many seats were filled.
-(c) **Different.** The expectation is about the helper's face (a smile); the observation is about the helper's hands (clapping). The record does not say whether the helper smiled.
+**Answer:** (a) Same: both are the front children shouting *Behind you!* when the wolf appears. (b) Different: a count of filled seats against a warmth score. (c) Different: a smile (expression) against a clap (behaviour).
 
 | Element | Points |
 |---|---|
@@ -38,12 +37,13 @@ Teacher only.
 | (c) decision: different | 1 |
 | (c) reason: smile (expression) vs clap (behaviour); record silent on smiling | 1 |
 
+**Why:** (a) Same people, same kind of response, same moment. (b) A warmth 4 says nothing about how many seats were filled. (c) The record does not say whether the helper smiled.
 **Acceptable alternatives:** for (a), a student who says "same dimension, and in words it fits" earns both marks; for (c), "different channel" is a sufficient reason if it names the two responses.
 **Common errors:** (c) "same, because both are friendly" — compares interpretations, not observations (Lesson 17 guided practice). (b) "different, because 15 is not 4" — right decision, wrong reason: the reason must be about what each is *about*; award 1 of 2.
 
 ### Item 2 (4 points)
 
-Row 1 **match** (3 = 3). Row 2 **cannot tell** (observation missing). Row 3 **mismatch** (2 vs 4). Row 4 **match** (5 = 5).
+**Answer:** Row 1 match; row 2 cannot tell (missing); row 3 mismatch; row 4 match.
 
 | Element | Points |
 |---|---|
@@ -52,12 +52,13 @@ Row 1 **match** (3 = 3). Row 2 **cannot tell** (observation missing). Row 3 **mi
 | Row 3 mismatch | 1 |
 | Row 4 match | 1 |
 
+**Why:** Row 1: 3 = 3; row 3: 2 against 4; row 4: 5 = 5. Row 2 has no observation, so it cannot be compared.
 **Acceptable alternatives:** "cannot tell — missing" or "not comparable" for row 2.
 **Common errors:** row 2 as "mismatch" (treating a gap as a result) or row 2 scored as 1; row 3 as "match, close enough" (there is no tolerance band).
 
 ### Item 3 (4 points)
 
-Row 1: 4 − 2 = **+2**. Row 2: 4 − 4 = **0**. Row 3: 1 − 3 = **−2**. Row 4: 3 − 5 = **−2**.
+**Answer:** +2, 0, −2, −2 (4 − 2, 4 − 4, 1 − 3, 3 − 5).
 
 | Element | Points |
 |---|---|
@@ -71,9 +72,7 @@ Row 1: 4 − 2 = **+2**. Row 2: 4 − 4 = **0**. Row 3: 1 − 3 = **−2**. Row 
 
 ### Item 4 (6 points)
 
-(a) Row A: coolness expected 6 − 2 = **4**, observed 6 − 4 = **2**. Row B: expected 6 − 5 = **1**, observed 6 − 3 = **3**.
-(b) Row A: 2 − 4 = **−2**. Row B: 3 − 1 = **+2**.
-(c) The coolness scale runs the other way (its 1 is the warmest anchor), so every difference keeps its size and flips its sign; the event is the same. Row A's coolness −2 means the visitors were two steps *less cool* — warmer — than expected: they smiled and chatted briefly (warmth 4) when "stops, looks, no words" (warmth 2) was expected.
+**Answer:** (a) A: 4 and 2; B: 1 and 3. (b) A: −2; B: +2. (c) The coolness scale runs the other way, so the sign flips but the event is the same; row A's −2 means the visitors were warmer than expected (smiled and chatted, not just stopped and looked).
 
 | Element | Points |
 |---|---|
@@ -84,6 +83,7 @@ Row 1: 4 − 2 = **+2**. Row 2: 4 − 4 = **0**. Row 3: 1 − 3 = **−2**. Row 
 | (c) sign flips because the scale direction is reversed, the event unchanged | 1 |
 | (c) row A's −2 read correctly as warmer / less cool than expected | 1 |
 
+**Why:** Coolness = 6 − warmth: row A 6 − 2 = 4 and 6 − 4 = 2; row B 6 − 5 = 1 and 6 − 3 = 3. Every difference keeps its size and flips its sign, because the coolness scale's 1 is the warmest anchor.
 **Acceptable alternatives:** (c) may use anchor words instead of "warmer"; "the scale is upside down" is enough for the first (c) mark if it says the visitors' behaviour did not change.
 **Common errors:** reading coolness −2 as "the visitors were colder / unfriendly" (M5); converting with 5 − score instead of 6 − score (gives 3 and 1 for row A: error carried forward applies in (b)).
 

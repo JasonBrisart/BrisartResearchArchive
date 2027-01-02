@@ -17,8 +17,8 @@ Label each proposed counter-result and give a reason.
 
 | Proposed counter-result | Label | Reason |
 |---|---|---|
-| (a) The long-running row rate is the same as or lower than the short-lived row rate. | | |
-| (b) The cards turn out disappointing for Iris. | | |
+| (a) The two rows come out roughly level, give or take a bit. | | |
+| (b) The long-running row rate is the same as or lower than the short-lived row rate. | | |
 | (c) A card turns out both accurate and inaccurate. | | |
 
 ## Task 2 (2 points)

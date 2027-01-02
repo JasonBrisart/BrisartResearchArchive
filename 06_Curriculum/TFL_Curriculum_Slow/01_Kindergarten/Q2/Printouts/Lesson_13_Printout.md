@@ -1,210 +1,84 @@
-# Lesson 13 Student Printout — Different Memories
+# Lesson 13 Printout — Different Bits Remembered
 
-**Kindergarten** · Noticing and Remembering · **Quarter 2**
+**Kindergarten** · Noticing and Remembering · **Quarter 2** · **20 minutes**
 
-Name: ______________________________    Date: ______________________
+Child: ______  Adult: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## For the adult
 
----
+1. Cut out two copies of each picnic card and each painting card: one copy goes in the story row (laid face up as each bit happens, then covered with a cloth), the other is laid beside a puppet as a "remembered" card.
+2. For each trio, cut out one set of the five washing-day cards. Cut out the three morning-walk cards for the exit ticket.
+3. The story row is our record of what happened (classroom convention). To check a remembered bit, hold its card against the row: there = remembered right; not there = not remembered right.
+4. Children never read. You tell each story; children lay, point and show thumbs.
 
-## Today's question
+## Opening problem (Gather)
 
-**Different Memories: children discover people remember different things about the same event?**
+"Pip and Molly both watch the same show. Will they remember the same things?"
 
-## What I think before the lesson
+## Key idea (say it)
 
-Answer this **before** your teacher explains anything.
+Two puppets can remember different bits of the same thing, and both can be right. We find out by looking at what happened. A bit that was never there is not remembered right.
 
-My first answer to today's question:
+## Worked example (Show): Hoppy's Picnic on Bramble Hill
 
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**notice** — what I see, hear, or feel right now.
-
-My own example: ____________________________________________________________
-
-**remember** — what comes back from before.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "You did not decide to remember that. It arrived."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: One child recalls the story, the other the snack.
-
-| Step | What I write |
+| Card | What happens (tell and act with Hoppy) |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| 1 | Hoppy spreads a yellow blanket on the grass. |
+| 2 | He opens his basket: three plums. |
+| 3 | A bee buzzes round the basket. |
+| 4 | The wind blows Hoppy's hat off. |
+| 5 | It starts to drizzle. |
 
-Why this is a valid example:
+| Puppet | Remembers | In the row? |
+|---|---|---|
+| Pip | the plums (2), the bee (3) | yes, yes |
+| Molly | the hat (4), the drizzle (5) | yes, yes |
+| Non-example — Molly | "Hoppy fell in the pond" | no — never in the show |
 
-____________________________________________________________
+## Practice (Play, whole group): Hoppy Paints a Picture
 
-## Guided practice
+| Card | What happens |
+|---|---|
+| 1 | Hoppy paints a blue sky. |
+| 2 | He paints a yellow sun. |
+| 3 | He knocks over the water pot. |
+| 4 | A fly lands on the wet paint. |
+| 5 | He hangs the picture up to dry. |
 
-### Example one
+Pip remembers the yellow sun (2) and the fly (4). Molly remembers the water pot (3) and hanging it up (5).
 
-The case: One child recalls being nervous, the other recalls the door.
+Frame: "Pip remembers ___. Molly remembers ___. Both were in the story."
 
-What was there before: ____________________________________________________________
+## On your own (Play, trios): Hoppy's Windy Washing Day
 
-What happened: ____________________________________________________________
+| Card | What happens |
+|---|---|
+| 1 | Hoppy pegs out a spotty towel. |
+| 2 | A blue shirt flaps in the wind. |
+| 3 | The wind blows the towel into the hedge. |
+| 4 | A cat sits under the washing line. |
+| 5 | Hoppy takes the washing in. |
 
-How they relate: ____________________________________________________________
+Say once: Pip: "I remember the blue shirt flapping." Molly: "I remember the cat under the line." Pip: "And a red umbrella blew away!"
 
-### Example two — this one is different
+| Remembered bit | Expected |
+|---|---|
+| blue shirt | thumbs up (card 2) |
+| cat | thumbs up (card 4) |
+| red umbrella | thumbs down (not in the story) |
 
-The case: Two children producing identical accounts.
+## Exit ticket (adult asks; every child shows a thumb at the same moment)
 
-Is this an example of today's idea?    YES  /  NO
+"Hoppy's Morning Walk" (three cards): Hoppy sees a rainbow · a dog barks · Hoppy finds a red leaf.
 
-What is missing:
+1. Pip remembers the rainbow; Molly remembers the red leaf. Both right? (Thumbs up.)
+2. Pip: "Hoppy saw a camel!" (Thumbs down.)
 
-____________________________________________________________
+## Adult notes
 
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Compare recollections of one shared event in pairs. Mark one difference.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
-
-## Exit ticket
-
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Noticing means anything I can think of" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Same day. Different memories."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name something noticed right now and something remembered
-- [ ] Complete 'I remember ___ so I guess ___' with a connected pair
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Kindergarten | Lesson 13 | Student Printout
+| Child or trio | Task | Pointed to / thumbs shown / said |
+|---|---|---|
+| | | |
+| | | |
+| | | |
+| | | |

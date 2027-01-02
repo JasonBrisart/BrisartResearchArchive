@@ -15,7 +15,7 @@
 
 ## The idea
 
-The final (Lesson 32) runs one fresh invented case through the whole year in seven items, and most items join ideas from more than one quarter: auditing expectation cards, turning an observer's notes into ledger entries, classifying and summarising rows, comparing two ledgers fairly, the next card and what it can show about SST's loop, a short run of matches with a rival explanation, and the manuscript's evidence status. As in the Q4 Test, the quotations students need are printed in a quotation box, and choosing the one that fits is part of the work. Today is a shorter rehearsal on a different case, and then the most useful part: each student checks their own practice paper and asks of every lost mark *which idea failed?* rather than only *what was the right answer?*
+The final (Lesson 32) runs one fresh invented case through the whole year in seven items, and most items join ideas from more than one quarter: auditing expectation cards, turning an observer's notes into ledger entries, classifying and summarising rows, comparing two ledgers fairly, the next card and what it can show about SST's loop, a short run of matches with a rival explanation, and the manuscript's evidence status. As in the Q4 Test, the quotations students need are printed in a quotation box, and choosing the one that fits is part of the work. Today is a shorter rehearsal on a different case, with a small quotation box of its own before item 6, and then the most useful part: each student checks their own practice paper and asks of every lost mark *which idea failed?* rather than only *what was the right answer?*
 
 The practice paper (items 1–6, 21 practice points, unscored) runs at the final's pace: 18 minutes of writing for 21 points, about a minute a point (the final is 50 points in 45 minutes). Item 1 (4 points) is the Opening Problem: 2 minutes together on 1(a), 3 minutes alone on 1(b)–(d). Items 2–6 (17 points) take 13 minutes alone in the Workshop. That leaves 4 minutes for students to mark their own papers in the Workshop and 4 minutes in the Discussion to diagnose two lost marks. The evidence-status item (SST 5.0 beside SST 5.1, Lesson 29) is on the homework, so it is still practised before the final.
 
@@ -46,7 +46,7 @@ The practice paper starts here: Item 1 on the printout (four of Kit's cards, wit
 
 ## Mini-Lesson (10 minutes)
 
-*Script (3 minutes).* ‘The final has one case, seven items, 50 points, 45 minutes. Most items join ideas from two or more parts of the year, so before writing, ask: which lessons does this item need? When an item wants the manuscript's words, choose them from the quotation box and copy them with the section. Show the working, because the key gives marks for each step. Today you also practise what to do *after* a paper: for each lost mark, find it, name the lesson, say the idea, fix the answer.’ Write the four steps on the board.
+*Script (3 minutes).* ‘The final has one case, seven items, 50 points, 45 minutes. Most items join ideas from two or more parts of the year, so before writing, ask: which lessons does this item need? When an item wants the manuscript's words, choose them from the quotation box and copy the words that make your point, with the section. Show the working, because the key gives marks for each step. Today you also practise what to do *after* a paper: for each lost mark, find it, name the lesson, say the idea, fix the answer.’ Write the four steps on the board.
 
 ### Worked example
 
@@ -86,7 +86,7 @@ Kit runs a puppet booth at the invented Spring Fair. Shows start every half hour
 
 ### Guided practice
 
-Read the case and Kit's ledger aloud together (1 minute). Point to the two blanks in the observed row that Item 2 fills, and to the extra 3:00 pm show in Item 2. Then start the timer.
+Read the case and Kit's ledger aloud together (1 minute). Point to the two blanks in the observed row that Item 2 fills, to the extra 3:00 pm show in Item 2, and to the quotation box before Item 6. Then start the timer.
 
 ### Independent application
 
@@ -98,24 +98,24 @@ Read the case and Kit's ledger aloud together (1 minute). Point to the two blank
 
 | Item | Answer | Points | Lesson |
 |---|---|---|---|
-| 1(a) | usable before-record: written 9:50, before the 10:00 show; who, what, when and what counts are all there | 1 | 2, 3 |
-| 1(b) | hope: it says what Kit wants | 1 | 1 |
-| 1(c) | hindsight version: written 10:50, after show 2 ended (10:30 start + 15 minutes = 10:45) | 1 | 3 |
+| 1(a) | usable before-record: written 9:50, before the 10:00 show; all four parts | 1 | 2, 3 |
+| 1(b) | hope (*I hope*) | 1 | 1 |
+| 1(c) | hindsight version: written 10:50, after show 2 ended at 10:45 | 1 | 3 |
 | 1(d) | not checkable: no who, no when, nothing that would count | 1 | 2 |
 | 2, show 1 | 4 | 1 | 13 |
 | 2, show 1 | anchor ‘smiles and chats briefly’ | 1 | 13 |
 | 2, show 2 | 2, anchor ‘stops, looks, no words’ | 1 | 14 |
-| 2, extra show | ‘not recorded’ — nobody watched, so no score (not 1) | 1 | 11 |
-| 3 | +1, −2, 0, 0, +1, 0, 0, +1 (½ each; with your own item 2 scores, error carried forward) | 4 | 19 |
+| 2, extra show | not recorded — nobody watched (not 1) | 1 | 11 |
+| 3 | +1, −2, 0, 0, +1, 0, 0, +1 (½ each; use your own item 2 scores) | 4 | 19 |
 | 4 | matches: 4 out of 8 (shows 3, 4, 6, 7) | 1 | 18 |
 | 4 | total size: 1 + 2 + 0 + 0 + 1 + 0 + 0 + 1 = 5 | 1 | 22 |
 | 4 | average size: 5 ÷ 8 = 0.625 (accept 0.63, 0.6 or 5/8 with the working) | 1 | 22 |
-| 5 | −2: the observed score was 2 steps lower than expected on the warmth scale | 1 | 20 |
-| 5 | it does not mean bad or mean: on the coolness scale the same row is +2 | 1 | 20 |
+| 5 | −2: observed 2 steps lower than expected on the warmth scale | 1 | 20 |
+| 5 | not bad or mean: on the coolness scale the same row is +2 | 1 | 20 |
 | 6(a) | SST 2.3 Prediction Error Detection | 1 | 25 |
-| 6(a) | the column is our subtraction; it does not show a signal "encoded in physiological and emotional responses" (SST 2.3) | 1 | 23 |
-| 6(b) | flaw: the 4 matches are not even an unbroken run, and B.3's "over successive iterations" (printed in the item) cannot be shown by 8 rows (or: a rival explanation is not ruled out) | 1 | 27, 28 |
-| 6(b) | bounded: *Kit's cards matched in 4 of 8 shows; the record does not show synchronization or what happens at later fairs* | 1 | 27 |
+| 6(a) | our subtraction, not a signal "encoded in physiological and emotional responses" (SST 2.3) | 1 | 23 |
+| 6(b) | flaw: 8 rows cannot show "over successive iterations" (SST Appendix B.3), and the 4 matches are not even a run (or: a rival is not ruled out) | 1 | 27, 28 |
+| 6(b) | bounded: *Kit's cards matched in 4 of 8 shows; this does not show synchronization or later fairs* | 1 | 27 |
 
 ## Discussion (7 minutes)
 

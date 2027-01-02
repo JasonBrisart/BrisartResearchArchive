@@ -9,15 +9,16 @@ Answer all seven items. Every rule, convention and passage you need is printed w
 
 **The Kestrel Common kite-launch vignettes (items 1, 2, 4 and 7).** 12 video clips of kites being launched on a windy common. Each clip freezes as the kite leaves the flyer's hands. On 4 of the 12 clips the last second is cut so that the kite could go either way, and viewers press an "up" or a "down" key to say what happens next.
 
-**1.** The Kestrel Common Kite Society proposes this study: *viewers watch all 12 clips, pressing "up" or "down" on the 4 cut clips; after the last clip, each viewer rates "how gripped were you?" from 1 to 10. A high mean rating will show that dramatic launches create strong simulations.* *(5 points)*
+**1.** The Kestrel Common Kite Society proposes a second study, using full, uncut versions of the 12 launches, 6 filmed on a calm day and 6 in a gale: *each clip plays to the end, so the viewer sees the kite climb or crash. Straight after each clip, the viewer rates "how tense was that launch?" from 1 to 7. Thirty and sixty seconds later a tone sounds, and the viewer writes down whatever they are thinking about. If gale launches are written about at more tones, that will show that intensity strengthens simulations; if calm launches are written about as often, that will show that even calm launches create strong simulations.* *(5 points)*
 
 The six Core 4.4 items: **T1** the strengthening of affective support · **T2** the biasing force of prior interpretation · **T3** the role of contradiction in redirecting an active simulation · **K1** recurrence of content · **K2** ambiguity-sensitive response · **K3** shifts in affective intensity.
 
 Core 3.3: "some way of tracing active simulation, ambiguity-sensitive response, and affective intensity must remain available in principle."
 
-(a) For each of the six items, say whether the proposal makes it visible, partly visible or not visible, naming the operation where there is one. (3 points)
+(a) For each of the six items, say whether the proposal makes it visible, partly visible or not visible, naming the operation where there is one. (2 points)
 (b) For each of the three things in the Core 3.3 sentence, say whether the design could trace it, even in principle. (1 point)
-(c) Which gap matters most? Give your reason. (1 point)
+(c) Which gap matters most for the Society's claim? Give your reason. (1 point)
+(d) Rewrite the Society's decision rule so that a result stated in advance would count against the prediction as tested. (1 point)
 
 ---
 
@@ -99,9 +100,9 @@ Bins: **A** Report can help (a sealed, coded report of content is the main evide
 |---|---|---|
 | (a) | When a follow-up clip shows the kite's line snapping, viewers who were most stirred at launch go on reporting the climb they expected at more probes than viewers who were least stirred. | |
 | (b) | Watching launches every weekend for a season turns viewers into people who think of themselves as kite flyers. | |
-| (c) | When a gust hides the kite in the last frame, viewers who sealed "it climbs" press "up" faster than they press "down". | |
-| (d) | The recursive loop is what makes a kite's swoop feel exhilarating rather than merely seen. | |
+| (c) | Viewers who sealed "the kite climbs" call a later blurred photograph of a gull high over the common "a kite" more often than viewers who sealed "the kite crashes" do. | |
+| (d) | A viewer is conscious of the kite only while a loop about the kite is running; once the loop stops, the kite is still seen but no longer experienced. | |
 
 For (a)–(d), give the bin and a reason naming the strand the hypothesis cannot do without (or the Core 5.4 words that place it outside): 1 point each, bin and reason both needed.
 
-(e) Which Core 5.4 words put hypothesis (d) beyond TFL's account? Copy them, then explain in one sentence why the following Exploratory sentence does not bring (d) back within reach of a study: "TFL treats this recursive integration as the generative substrate of felt experience itself." (Exploratory Abstract). (1 point)
+(e) Explain in one or two sentences why the following Exploratory sentence does not bring (d) back within reach of a study: "TFL treats this recursive integration as the generative substrate of felt experience itself." (Exploratory Abstract). (1 point)

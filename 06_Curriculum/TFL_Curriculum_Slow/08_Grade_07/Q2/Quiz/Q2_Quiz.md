@@ -30,14 +30,14 @@ Answer every item about the invented records of Hugo Lam, the baker on Gull Isla
 | N2 | 08:20 | the school order would be collected at 08:00 | 08:00 |
 | N3 | 09:00 | the lights will flicker when the second oven goes on | 09:00 |
 
-**3.** A customer says: 'Hugo's expectation that the ferry café would order 40 rolls stayed active for 8 windows, so it must have been right.' The outcome page for that entry has not been read yet. Explain what is wrong with the customer's reasoning, using the Core sentences in the box, and write what can honestly be said instead. *(5 points)*
+**3.** A customer says: 'Hugo's expectation that the pier kiosk would order 40 rolls stayed active for 8 windows, so it must have been right.' The outcome page for that entry has not been read yet. Explain what is wrong with the customer's reasoning, using the Core sentences in the box, and write what can honestly be said instead. *(5 points)*
 
 **4.** Place each prospective, judged card in the four-box table by writing its number in the correct box. *(6 points)*
 
 | Card | `Sim(t)` | Run | Accuracy |
 |---|---|---|---|
 | K1 | the sourdough will have risen by 05:00 | 5 | accurate |
-| K2 | the café will send back the seeded loaves | 2 | inaccurate |
+| K2 | the pier kiosk will send back the seeded loaves | 2 | inaccurate |
 | K3 | the harbour crew will buy all the pasties by 11:00 | 4 | inaccurate |
 | K4 | the jam tarts will cool in under twenty minutes | 3 | accurate |
 | K5 | the wedding-cake order will be confirmed by phone | 7 | accurate |

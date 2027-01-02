@@ -3,13 +3,13 @@
 
 Name: ______  Date: ______
 
-Kit, a pupil in another class, made a card about Hilda the window cleaner and marked two hidden gaps. Repair them.
+Kit, a pupil in another class, made this card about Hilda. Kit marked two hidden gaps. Repair them.
 
-> At 10:00 on Wednesday Hilda, the window cleaner, is soaping the big front window of Brookfield Library. A drop of rain lands on her arm, then another. "Rain always streaks a fresh-washed window," she remembers. She puts the lid on her bucket. "Rain's here — stop now, come back tomorrow," she thinks.
+> It is 10:00 on Wednesday. Hilda cleans windows. She is soaping the big front window of Brookfield Library. A drop of rain lands on her arm, then another. "Rain always streaks a fresh-washed window," she remembers. She puts the lid on her bucket. "Rain's here — stop now, come back tomorrow," she thinks.
 
 | Moment card | Kit's line | Kit's support |
 |---|---|---|
-| 1 Who and when | Hilda, Wednesday 10:00, at the library window, when the rain starts | "At 10:00 on Wednesday Hilda, the window cleaner, is soaping the big front window" |
+| 1 Who and when | Hilda, Wednesday 10:00, at the library window, when the rain starts | "It is 10:00 on Wednesday." "She is soaping the big front window of Brookfield Library." |
 | 2 Noticed | drops of rain on her arm | "A drop of rain lands on her arm, then another." |
 | 3 Remembered | rain streaks a fresh-washed window | (empty) **hidden gap** |
 | 4 Expected | the rain will last all day | (empty) **hidden gap** |

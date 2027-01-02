@@ -70,14 +70,14 @@ This gives the whole card one label from one part. It loses the laughing, which 
 
 ### Guided practice (8 minutes)
 
-Mr Lindqvist's card (F7): "The hall will be busy by eleven and Rosa will run out of copies." Record: no headcount was taken in the hall; at 1:00, 16 copies were left.
+Mr Lindqvist's card (F7): "The hall will be busy by eleven and Yasmin will run out of copies." Record: no headcount was taken in the hall; at 1:00, 16 copies were left.
 
 Pairs cut the strip, then fill the table with the teacher. Frame: "Part __ expected ______. The record shows ______. Label: ______, because ______."
 
 | Part | Expected | Evidence | Label |
 |---|---|---|---|
 | F7 part 1 | The hall will be busy by eleven. | no headcount | **not enough information** — too vague ("busy" has no number) and not recorded |
-| F7 part 2 | Rosa will run out of copies. | 16 copies left at 1:00 | **mismatch** — she did not run out |
+| F7 part 2 | Yasmin will run out of copies. | 16 copies left at 1:00 | **mismatch** — she did not run out |
 
 Push on part 2: "Was it recorded for the whole time?" (Yes. The count at 1:00 covers the whole Fair. If 16 were left at the end, the copies never ran out.)
 
@@ -99,7 +99,7 @@ Expected answers:
    *Common wrong answer:* "Both should be not enough information because the record has a gap."
    *Response:* "Imagine the missing hour. Could anything in it make part 1 wrong? Could anything in it make part 2 different?"
 
-2. "Someone says Mr Lindqvist's card is a mismatch because 'Rosa didn't run out'. Is that fair to the whole card?"
+2. "Someone says Mr Lindqvist's card is a mismatch because 'Yasmin didn't run out'. Is that fair to the whole card?"
    *Expected reasoning:* Only part 2 is a mismatch. Part 1 is not enough information, because "busy" is vague and no one counted. Calling the whole card a mismatch claims the record shows something about the hall, and it does not.
    *Common wrong answer:* "One part's wrong, so the whole card is wrong."
    *Response:* "Point to the evidence about the hall. If there isn't any, can the hall part be a mismatch?"
@@ -113,7 +113,7 @@ Expected answers:
 
 **Exit ticket**
 
-Rosa's card: "Mr Pike will come to the stall and take two copies." Record: Mr Pike came to the stall at 11:40 and took one copy.
+Yasmin's card: "Mr Pike will come to the stall and take two copies." Record: Mr Pike came to the stall at 11:40 and took one copy.
 1. Split the card.
 2. Label each part. If a part is a mismatch with numbers, give its gap.
 
@@ -128,7 +128,7 @@ Close: "Some of today's parts were mismatches. Next lesson: which way did each m
 
 - Support: students physically cut each card at "and" and glue the two halves into separate rows before they look at the record.
 - Support: for the "part of the time" check, students shade the recorded time on the 10:00–1:00 timeline, then put a finger on the unshaded part and ask the checking question aloud.
-- Extension: "Write a two-part card for Felix's photo wall that would get *match* for one part and *mismatch* for the other, using the Fair record (10:00 4 · 10:30 6 · 11:00 not recorded · 11:30 4 · 12:00 3 · 12:30 4)." (e.g. "Four people will stop from 10:00 to 10:30 and four will stop from 10:30 to 11:00.") Then: "Write one that would get *not enough information* for a part." (Any part about 11:00–11:30.)
+- Extension: "Write a two-part card for Luca's photo wall that would get *match* for one part and *mismatch* for the other, using the Fair record (10:00 4 · 10:30 6 · 11:00 not recorded · 11:30 4 · 12:00 3 · 12:30 4)." (e.g. "Four people will stop from 10:00 to 10:30 and four will stop from 10:30 to 11:00.") Then: "Write one that would get *not enough information* for a part." (Any part about 11:00–11:30.)
 
 ## Homework notes
 

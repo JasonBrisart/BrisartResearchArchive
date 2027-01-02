@@ -27,8 +27,8 @@ Before this quarter: [Lesson 16 — Help Gus Fix His Mat](../Q2/Lesson_16_Help_G
 
 | Assessment | When (window) | Length and adult time | Points | Paper | Key or rubric |
 |---|---|---|---|---|---|
-| Quiz — Birdie and Boris at the Ice-Cream Van | 4 school days after Lesson 20 | one-to-one, about 9 minutes per child (4 items); 144 adult minutes | 20 | [Q3 Quiz](Quiz/Q3_Quiz.md) | [Key](Quiz/Q3_Quiz_KEY.md) |
-| Test — Rajah and Vera at the Toy-Train Station | test period after Lesson 24, then 9 school days in all | two one-to-one sittings (about 10 and 9½ minutes, 8 items) on different days; about 310 adult minutes | 46 | [Q3 Test](Test/Q3_Test.md) | [Key](Test/Q3_Test_KEY.md) |
+| Quiz — Birdie and Boris at the Ice-Cream Van | 4 school days after Lesson 20 | one-to-one, about 9½ minutes per child (4 items); 152 adult minutes | 20 | [Q3 Quiz](Quiz/Q3_Quiz.md) | [Key](Quiz/Q3_Quiz_KEY.md) |
+| Test — Rajah and Vera at the Toy-Train Station | test period after Lesson 24, then 10 school days in all | two one-to-one sittings (about 10½ and 11 minutes, 8 items) on different days; 344 adult minutes | 46 | [Q3 Test](Test/Q3_Test.md) | [Key](Test/Q3_Test_KEY.md) |
 | Project — The Pretend Post Office | set Lesson 17; sessions after Lessons 18, 21, 23; due after Lesson 24 | three one-to-one sessions of about 5 minutes per child (80 adult minutes each) | 25 | [Q3 Project](Project/Q3_Project.md) | [Rubric](Project/Q3_Project_RUBRIC.md) |
 
 This quarter's papers ask for more than Quarter 2's: most items link two or three steps (prop → job → guess → what happened) and then ask "How do you know?" or ask the child to put a puppet's muddle right.

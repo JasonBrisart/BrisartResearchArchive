@@ -1,210 +1,82 @@
-# Lesson 18 Student Printout — Drawing It Before
+# Lesson 18 Printout — Match Or No Match
 
-**Kindergarten** · Noticing and Remembering · **Quarter 3**
+**Kindergarten** · Noticing and Remembering · **Quarter 3** · **20 minutes**
 
-Name: ______________________________    Date: ______________________
+Child: ______  Adult: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## For the adult
 
----
+Every card and token for Lesson 18 is on this page. The adult reads every guess aloud and opens every bag; children hold up or place tokens and point. No child reads or writes.
 
-## Today's question
+The match rule, said the same way every time (classroom convention): **"Same as the guess: match. Different from the guess: no match."** A colour, size or kind counts only if the guess said it. Close is not the same.
 
-**Drawing It Before: children record a guess before finding out?**
+**Match tokens** (cut out one large pair for the adult and one small pair per child; colour them in):
 
-## What I think before the lesson
-
-Answer this **before** your teacher explains anything.
-
-My first answer to today's question:
-
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**notice** — what I see, hear, or feel right now.
-
-My own example: ____________________________________________________________
-
-**remember** — what comes back from before.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "A guess only counts if you say it before."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A child draws a ball and the box contains a cup.
-
-| Step | What I write |
+| Match | No match |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| a green circle | an orange triangle |
 
-Why this is a valid example:
+## Opening problem
 
-____________________________________________________________
+Pip holds one card face down. Adult: "Is it time to look yet?" Children say the rule from Lesson 17: "Guesses go first. Looking goes second."
 
-## Guided practice
+## Key idea
 
-### Example one
+Adult says: "After we look, we ask: is it the same as Pip's guess? Same — green circle, match. Different — orange triangle, no match. We only check what Pip's guess said."
 
-The case: Drawings collected before the box is opened.
+## Worked example — Pip's gift bags
 
-What was there before: ____________________________________________________________
+**Pip's guess cards** (a picture in a thought bubble; the adult says the words):
 
-What happened: ____________________________________________________________
+| Card | Picture |
+|---|---|
+| a ball | a plain ball with no colour filled in |
+| a blue ball | a ball coloured blue |
+| an apple | an apple |
+| a spoon | a plain spoon outline |
+| a metal spoon | a shiny grey spoon |
+| a sock | a sock |
 
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A child who adjusts their drawing once the box is open.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Four hidden-object rounds, each guess drawn before the reveal.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Bag | Pip's card | In the bag | Token |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | a ball | a green ball | green circle |
+| 2 | an apple | a toy tomato | orange triangle |
+| 1 again | a blue ball | the same green ball | orange triangle |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+## Practice — three more checks
 
-____________________________________________________________
+| Check | Pip's card | In the bag |
+|---|---|---|
+| 1 | a spoon | a wooden spoon |
+| 2 | a metal spoon | the same wooden spoon |
+| 3 | a sock | a woolly mitten |
 
-____________________________________________________________
+Frame the adult starts and children finish: "Pip guessed ___. It is ___. That is a ___."
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+## On your own — six picture-card pairs (one set per group of three)
 
-____________________________________________________________
+Cut each row into a pair: the guess bubble on the left, what came out of the bag on the right. Hand the pairs out in the order 5, 1, 4, 3, 6, 2, with three circles and three triangles in a mixed pile.
 
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Pair | Guess bubble (adult says the words) | What came out of the bag |
+|---|---|---|
+| 1 | a hat | a stripy hat |
+| 2 | a big dog | a small dog |
+| 3 | a bucket | a yellow bucket |
+| 4 | a pear | a green apple |
+| 5 | a blue cup | a red cup |
+| 6 | a fish | a goldfish |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+The adult says each item once; each child holds up a token.
 
-____________________________________________________________
+1. Pip guessed "a car". The bag has a yellow car.
+2. Pip guessed "a blue car". The bag has the same yellow car.
 
-2. Give one example of your own.
+## Adult notes
 
-____________________________________________________________
-
-3. Somebody says: "Noticing means anything I can think of" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Drawing it first means nobody can change it after."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name something noticed right now and something remembered
-- [ ] Complete 'I remember ___ so I guess ___' with a connected pair
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Kindergarten | Lesson 18 | Student Printout
+| What to note | Notes |
+|---|---|
+| Pairs placed as "no match" because the guess left something out (pairs 1, 3, 6) | |
+| Pair 4 (pear and green apple) placed as a match | |
+| Children who answered by token only | |

@@ -21,15 +21,15 @@ Grade 1 kept a game job apart from who the character is. Quarter 4 starts from t
 
 ## Assessments
 
-Every paper follows one model. **Part A** is the child's own sheet behind a standing folder screen: the adult reads every item aloud twice and waits, and children answer only on the sheet (circle, tick, write a number or a word); nobody answers aloud. **Part B** items need an explanation and are taken one-to-one at a conference table, out of earshot, in the work-time window named on the paper; the adult may say "Tell me again" once and writes the child's words exactly.
+Every paper follows one model. **Part A** is the child's own sheet behind a standing folder screen: the adult reads every item aloud twice and waits, and children answer only on the sheet (circle, tick, write a number or a word); nobody answers aloud. **Part B** items need an explanation and are taken one-to-one at a conference table, out of earshot, in the work-time window named on the paper; the adult may say "Tell me again" once and writes the child's words exactly. **One assessing adult** runs every conference and project talk for a class of 25: about 2 minutes per Part B item plus 1 minute per child to change over — about 75 adult minutes for a quiz (two days of about 38 minutes) and about 125 for a test (four days of about 31 minutes); each project names its own talk minutes. No two one-to-one windows share a day; if lessons come closer together than these windows, move the later window back.
 
 | Assessment | When | Length | Points | Paper | Key / rubric |
 |---|---|---|---|---|---|
-| Quiz — The Hilltop Field Games | after Lesson 28, own short period | Part A 15 minutes (items 1–4, 16 points); Part B conference item 5 (4 points), about 1 minute per child, on the day of the quiz and the next school day | 20 | [Q4_Quiz](Quiz/Q4_Quiz.md) | [Q4_Quiz_KEY](Quiz/Q4_Quiz_KEY.md) |
-| Test — The Class Pretend Bakery | after Lesson 30, own period (before Lesson 31) | Part A 30 minutes (items 1–9, 36 points); Part B conference items 10–11 (10 points), about 2 minutes per child, on the two school days after the test | 46 | [Q4_Test](Test/Q4_Test.md) | [Q4_Test_KEY](Test/Q4_Test_KEY.md) |
-| Project — Poppy's Garden Stall Ending | set in Lesson 25; three 10-minute sessions with an adult after Lessons 26, 29 and 30; due after Lesson 30 | three 10-minute sessions, one child at a time | 25 | [Q4_Project](Project/Q4_Project.md) | [Q4_Project_RUBRIC](Project/Q4_Project_RUBRIC.md) |
+| Quiz — The Hilltop Field Games | after Lesson 28, own short period | Part A 15 minutes (items 1–4, 16 points); Part B conference item 5 (4 points), about 3 minutes a child with changeover (about 75 adult minutes) on the day of the quiz and the next school day | 20 | [Q4_Quiz](Quiz/Q4_Quiz.md) | [Q4_Quiz_KEY](Quiz/Q4_Quiz_KEY.md) |
+| Test — The Class Pretend Bakery | after Lesson 30, own period (before Lesson 31) | Part A 30 minutes (items 1–9, 36 points); Part B conference items 10–11 (10 points), about 5 minutes a child with changeover (about 125 adult minutes) on the four school days after the test | 46 | [Q4_Test](Test/Q4_Test.md) | [Q4_Test_KEY](Test/Q4_Test_KEY.md) |
+| Project — Poppy's Garden Stall Ending | set in Lesson 25; three 10-minute class sessions after Lessons 26, 29 and 30; project talk on the three school days after session 2; due after Lesson 30 | three 10-minute class sessions at own places; one-to-one talk about 3½ minutes a child (about 90 adult minutes, three days) | 25 | [Q4_Project](Project/Q4_Project.md) | [Q4_Project_RUBRIC](Project/Q4_Project_RUBRIC.md) |
 | Practice Final — The Beach Day | Lesson 31 | 10 minutes of the lesson, 12 points, not recorded | — | [Lesson 31 printout](Printouts/Lesson_31_Printout.md) | answers in [Lesson 31](Lesson_31_Practice_Final_The_Beach_Day.md) |
-| Final — The Harbour Fair | Part A in Lesson 32 (the whole period); Part B across the final week | Part A 30 minutes (items 1–9, 36 points); Part B conference items 10–12 (14 points), about 5 minutes per child | 50 | [Final](../Final/Final_Exam.md) | [Final key](../Final/Final_Exam_KEY.md) |
+| Final — The Harbour Fair | Part A in Lesson 32 (the whole period); Part B across the final week | Part A 30 minutes (items 1–9, 36 points); Part B conference items 10–12 (14 points), about 7½ minutes a child with changeover (about 190 adult minutes) on the day of Lesson 32 and the next four school days | 50 | [Final](../Final/Final_Exam.md) | [Final key](../Final/Final_Exam_KEY.md) |
 | Homework | after each lesson | about 10 minutes; an adult reads and may scribe | 5 each | in [Homework](Homework/Lesson_25_Homework.md) (one file per lesson) | answers in each lesson's Homework notes |
 
 No item depends on a child's own games, family or experience.
@@ -56,7 +56,7 @@ Classroom conventions used this quarter (class rules, not from the manuscript): 
 - Lesson 29: a toy jug and paper cups; paper boats in a water tray; a seed-tray picture with day cards; counters for adding.
 - Lesson 30: picture books and a toy stamp; a sand tray and a tide card; paper planes and a rug picture; the five problem cards.
 - Lessons 31–32: one standing folder screen and a pencil per child; the conference table set apart; the item 5 flaps for the final (Lesson 32 printout), taped on before Lesson 32.
-- For the quiz and the test: folder screens, pencils and the conference table; every picture an item needs is printed on the paper.
+- For the quiz, the test and the project sessions: folder screens, pencils and the conference table; every picture an item needs is printed on the paper. For the project, the six expectation cards and five problem cards per child, cut out.
 
 ## Printing
 

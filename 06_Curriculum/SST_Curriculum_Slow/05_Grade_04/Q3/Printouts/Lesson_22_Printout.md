@@ -29,16 +29,16 @@ The cards were written on Thursday at 3:00 pm. Issue 5 went out at the Room 4B d
 | Card | Record | Kind | Gap |
 |---|---|---|---|
 | Amara: "Three people will laugh at the new cartoon at the door." | 9 people laughed | **more than expected** | more than expected by 6 |
-| Rosa: "We'll hand out all 40 copies before the bell." | 31 handed out by the bell | **fewer than expected** | fewer than expected by 9 |
+| Yasmin: "We'll hand out all 40 copies before the bell." | 31 handed out by the bell | **fewer than expected** | fewer than expected by 9 |
 
-**Not right:** "Rosa got a bad response." The record does not say "bad". Fair: "Before the bell, 31 copies were handed out — fewer than Rosa expected by 9."
+**Not right:** "Yasmin got a bad response." The record does not say "bad". Fair: "Before the bell, 31 copies were handed out — fewer than Yasmin expected by 9."
 
 ## Practice
 
 | Card | Record | Kind | Gap |
 |---|---|---|---|
-| Juniper: "Readers will say the word search is fun." | A reader asked, "Can you make one about space?" | | |
-| Felix: "Mr Pike will ask for a photo of the new bike shed." | Mr Pike asked for two photos of the bike shed | | |
+| Gita: "Readers will say the word search is fun." | A reader asked, "Can you make one about space?" | | |
+| Luca: "Mr Pike will ask for a photo of the new bike shed." | Mr Pike asked for two photos of the bike shed | | |
 
 ## On your own
 
@@ -49,7 +49,7 @@ The cards were written on Thursday at 3:00 pm. Issue 5 went out at the Room 4B d
 
 Rewrite each sentence. Say only the kind, and the gap for numbers.
 
-(a) "Juniper failed."
+(a) "Gita failed."
 
 ______________________________________________
 

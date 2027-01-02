@@ -1,6 +1,6 @@
 # Final — Tilda and Mungo's Busy Week
 
-**Pre-Kindergarten** · Before and After · **Quarter 4** · **Two one-to-one sittings of about 13 minutes** · **50 points**
+**Pre-Kindergarten** · Before and After · **Quarter 4** · **Two one-to-one sittings of about 14 minutes** · **50 points**
 
 Child: ______  Adult: ______  Sitting A date: ______  Sitting B date: ______
 
@@ -10,7 +10,7 @@ One adult plays ten short puppet scenes with one child and writes down what the 
 
 - **One child, one adult.** Every item is given by one recording adult to one child at a small table. Each item's objects and cards wait on their own numbered tray behind a low screen (a standing folder) and come out only when the item starts. The rest of the class plays at the play stations with the class teacher; a child waiting for a turn plays at the puzzle basket, out of sight and hearing of the table. Nothing is scored from answers given in a group or in turn.
 - **Two sittings on different days.** Sitting A is Station A: items 1–5, 26 points, on Quarters 1 and 2. Sitting B is Station B: items 6–10, 24 points, on Quarters 3 and 4. Each child has Sitting A first and Sitting B on a later day.
-- **Window and adult time (one assessing adult, class of 16).** Day 1 is Lesson 32 and the play-time blocks after it; the window then runs in play-time blocks for 12 school days in all. Every child has Sitting A first and Sitting B on a later day, never both on the same day; the order of children is on the Lesson 32 rota. Per child: Sitting A about 13½ minutes (1 minute to settle and change over; item 1 about 2½, item 2 about 2, item 3 about 3, item 4 about 2, item 5 about 3) and Sitting B about 13½ minutes (1 minute; item 6 about 3, items 7, 8 and 9 about 2½ each, item 10 about 2), each with a one-minute stretch after the third item. Total: 16 children × 27 minutes ≈ 430 adult minutes, which is 12 school days at about 36 assessing minutes a day (two or three sittings a day). Every adult reads this script word for word.
+- **Window and adult time (one assessing adult, class of 16).** Day 1 is Lesson 32 and the play-time blocks after it; the window then runs in play-time blocks for 12 school days in all. Every child has Sitting A first and Sitting B on a later day, never both on the same day; the order of children is on the Lesson 32 rota. Per child: Sitting A about 14 minutes (1 minute to settle and change over; item 1 about 2½, item 2 about 2, item 3 about 3, item 4 about 2, item 5 about 3; a half-minute stretch after item 3) and Sitting B about 14 minutes (1 minute; item 6 about 3, items 7, 8 and 9 about 2½ each, item 10 about 2; a half-minute stretch after item 8). Total: 16 children × 28 minutes = 448 adult minutes, which is 12 school days: eight days of three sittings (about 42 assessing minutes) and four days of two (about 28), about 37 minutes a day on average. Every adult reads this script word for word.
 - **Pace.** Never hurry or shorten an item. A child who tires stops after the current item and finishes the sitting, with the same script, the next day.
 - **One grid per child.** The adult writes 2, 1 or 0 for each element on that child's own grid (at the end of this paper) with a short note of exactly what the child did or said.
 
@@ -59,37 +59,37 @@ Lay out before the child arrives: the child's own BEFORE/AFTER mat with the peek
 
 *Materials (tray 2):* a cardboard shed door (a folded card that opens), stood up beside Mungo.
 
-*Adult says and does:* Tilda knocks: "Knock, knock." Mungo opens the shed door, nods two times and says, "Hello, Tilda!" "Show me exactly what Mungo did." Record 2a. "Now Bertie tells it." Bertie says, "Mungo opened the door, nodded two times, said 'Hello, Tilda!' and hopped," and makes Mungo hop once. "Show me the part that didn't happen." Record 2b.
+*Adult says and does:* Tilda knocks: "Knock, knock." Mungo opens the shed door, touches his toes two times and says, "Hello, Tilda!" "Show me exactly what Mungo did." Record 2a. "Now Bertie tells it." Bertie says, "Mungo opened the door, touched his toes two times, said 'Hello, Tilda!' and hopped," and makes Mungo hop once. "Show me the part that didn't happen." Record 2b.
 
 *Child does:* copies Mungo with their own body and voice; then spots the extra part in Bertie's retelling and shows that it did not happen (a head shake, a point or a word).
 
-*Elements:* 2a copies exactly: opens a pretend door, two nods, "Hello, Tilda!", in that order, with nothing added · 2b shows that the hop did not happen.
+*Elements:* 2a copies exactly: opens a pretend door, touches their toes two times, "Hello, Tilda!", in that order, with nothing added · 2b shows that the hop did not happen.
 
-*Two-choice prompts:* 2a the adult acts two versions, equally, "Was it like this, or like this?" (door, three nods, "Hello, Tilda!"; then door, two nods, "Hello, Tilda!"), and the child copies the one chosen · 2b "Which part didn't happen: the hop, or 'Hello, Tilda'?"
+*Two-choice prompts:* 2a the adult acts two versions, equally, "Was it like this, or like this?" (door, three toe touches, "Hello, Tilda!"; then door, two toe touches, "Hello, Tilda!"), and the child copies the one chosen · 2b "Which part didn't happen: the hop, or 'Hello, Tilda'?"
 
-**3.** Two guesses at Mungo's gate. *(6 points)*
+**3.** Two guesses at Mungo's tree house. *(6 points)*
 
-*Materials (tray 3):* a cardboard garden gate, shut, with a sign hanging on it: a yellow sun; a cardboard house front with a window, behind the gate; the surprise star; Tilda's cloud (Mungo opening the gate) and Bertie's cloud (Mungo waving from his window); two frame cards, in this order: Mungo waving from his window · Mungo opening the gate; the grey card.
+*Materials (tray 3):* a cardboard tree house on a box, with a string rope ladder hanging down from it; a cardboard house front with a door, beside the tree; the surprise star; Tilda's cloud (Mungo climbing down the rope ladder) and Bertie's cloud (Mungo coming out of his front door); two frame cards, in this order: Mungo climbing down the rope ladder · Mungo coming out of his front door; the grey card.
 
-*Adult says and does:* "Look at the sign on Mungo's gate. The sun sign means Mungo is out in his garden." Tilda looks at the sign and whispers into the Guess Jar, "Mungo will open the gate." Bertie whispers, "Mungo will wave from his window." Put both clouds in BEFORE: "Here are Tilda's guess and Bertie's guess. The gate is still shut. Put a card in AFTER." Lay the two frame cards and the grey card in a row (window frame, grey card, gate frame). Record 3a. "Let's find out." Mungo comes along the garden path and opens the gate. Put the "Mungo opening the gate" frame in AFTER (take away whatever the child put there). "What helped Tilda choose her guess? Point to it." Record 3b. Hold out the star: "Put the star where it goes." Then: "Was Bertie's guess a bad guess?" Record 3c.
+*Adult says and does:* "Look at Mungo's rope ladder. It is hanging down. When Mungo is up in his tree house, his ladder hangs down." Tilda looks at the ladder and whispers into the Guess Jar, "Mungo will climb down the ladder." Bertie whispers, "Mungo will come out of his front door." Put both clouds in BEFORE: "Here are Tilda's guess and Bertie's guess. Nobody has come out yet. Put a card in AFTER." Lay the two frame cards and the grey card in a row (ladder frame, front-door frame, grey card). Record 3a. "Let's find out." Mungo climbs down the rope ladder. Put the "Mungo climbing down the rope ladder" frame in AFTER (take away whatever the child put there). "What helped Tilda choose her guess? Point to it." Record 3b. Hold out the star: "Put the star where it goes." Then: "Was Bertie's guess a bad guess?" Record 3c.
 
-*Child does:* decides whether either picture of Mungo can go in AFTER while the gate is still shut; points to what Tilda saw before she guessed; places the star; says whether Bertie's guess was bad.
+*Child does:* decides whether either picture of Mungo can go in AFTER before anyone has come out; points to what Tilda saw before she guessed; places the star; says whether Bertie's guess was bad.
 
-*Elements:* 3a the grey card in AFTER while the gate is shut (not a frame card) · 3b points to the sun sign, not to the picture of Mungo opening the gate · 3c the star on Bertie's cloud and nowhere else, and says or shows that his guess was not bad ("It was a guess. Now we know.", "no", a head shake).
+*Elements:* 3a the grey card in AFTER before Mungo comes down (not a frame card) · 3b points to the hanging rope ladder, not to the picture of Mungo climbing down · 3c the star on Bertie's cloud and nowhere else, and says or shows that his guess was not bad ("It was a guess. Now we know.", "no", a head shake).
 
-*Two-choice prompts:* 3a "This card or this card?" (the gate frame, the grey card) · 3b "This, or this?" (the sun sign, the gate frame) · 3c "On Tilda's guess or on Bertie's guess?"; then "Bad guess, or just a guess?"
+*Two-choice prompts:* 3a "This card or this card?" (the grey card, the ladder frame) · 3b "This, or this?" (the ladder frame, the hanging ladder) · 3c "On Tilda's guess or on Bertie's guess?"; then "Bad guess, or just a guess?"
 
-**4.** Mungo is busy with the flowerpots. *(4 points)*
+**4.** Mungo in his headphones. *(4 points)*
 
-*Materials (tray 4):* three toy flowerpots; the yes card, the no card and the grey card, in that order; the four way cards in this order: tap, wave, call, ring a bell; a small hand bell.
+*Materials (tray 4):* a pair of toy headphones for Mungo (a pipe cleaner with a button at each end will do) and a small stool; the yes card, the no card and the grey card, in that order; the four way cards in this order: call, tap, ring a bell, wave; a small hand bell.
 
-*Adult says and does:* Put Mungo at the far end of the table with his back to Tilda, stacking flowerpots. Tilda waves at him without a word. Mungo keeps stacking. Lay the wave card beside the mat. Bertie says, "Mungo said no!" "Put the card for Mungo's reply in AFTER." Record 4a. "Tilda will try a different way. Mungo is far away and his back is turned. Put down a way Mungo could notice." Record 4b. If the child's way could reach Mungo, act it: Mungo turns round and waves.
+*Adult says and does:* Sit Mungo on the stool at the far end of the table, facing Tilda, with his headphones on, tapping one foot to his music. "Mungo has his headphones on. He can't hear us." Tilda calls, "Mungo! Mungo!" Mungo keeps tapping his foot, looking this way. Lay the call card beside the mat. Bertie says, "Mungo said no!" "Put the card for Mungo's reply in AFTER." Record 4a. "Tilda will try a different way. Mungo is far away. He is looking this way, and his headphones are on. Put down a way Mungo could notice." Record 4b. If the child's way could reach Mungo, act it: Mungo sees it, smiles and waves back.
 
 *Child does:* places a reply card in AFTER; chooses a way Mungo could notice from where he is, and may explain why.
 
-*Elements:* 4a the grey card in AFTER (not the no card) · 4b a way Mungo could notice from far away with his back turned: call or ring a bell.
+*Elements:* 4a the grey card in AFTER (not the no card) · 4b a way Mungo could notice from far away with his headphones on: wave (he can see Tilda).
 
-*Two-choice prompts:* 4a "The not-yet card or the no card?" · 4b "Wave again, or call?"
+*Two-choice prompts:* 4a "The not-yet card or the no card?" · 4b "Call again, or wave?"
 
 **5.** Three days at Mungo's vegetable patch. *(6 points)*
 
@@ -111,9 +111,9 @@ Lay out before the child arrives: the game-circle mat, the three-space mat (BEFO
 
 **6.** The Pretend Pet Clinic. *(6 points)*
 
-*Materials (tray 6):* a toy stethoscope (the vet's prop); a pet basket with the toy kitten in it (the pet owner's prop); a low box as the clinic table; a coat hook or peg; two clouds with Bertie's face, in this order: Tilda listening to the kitten's heart · Mungo listening to the kitten's heart; a picture card: Tilda sitting at the clinic table eating an acorn, the stethoscope hanging on the hook.
+*Materials (tray 6):* a toy stethoscope (the vet's prop); a pet basket with the toy kitten in it (the pet owner's prop); a low box as the clinic table; a coat hook or peg; two clouds with Bertie's face, in this order: Tilda listening to the kitten's heart · Mungo listening to the kitten's heart; a picture card: Tilda sitting at the clinic table eating a cherry, the stethoscope hanging on the hook.
 
-*Adult says and does:* "We are playing the Pretend Pet Clinic." Mungo puts on the stethoscope and stands behind the clinic table; Tilda comes in carrying the pet basket. "Point to the thing that tells us Mungo's job." Record 6a. "Watch: they swap." Mungo gives Tilda the stethoscope; Tilda gives Mungo the pet basket. Nobody moves: Mungo stays behind the clinic table, now holding the pet basket, and Tilda stays in front of it, now wearing the stethoscope. Mungo lifts the kitten onto the table. "Bertie is going to guess who will listen to the kitten's heart. Put the guess that fits the job in BEFORE." Record 6b. Tilda leans over and listens to the kitten's heart. "The pet clinic game is over." Hang the stethoscope on the hook. Tilda sits down at the clinic table and eats an acorn. Bertie says, "Tilda is the vet! She'll listen to my teddy's heart!" "Put Tilda's picture where it goes on the game-circle mat." Record 6c.
+*Adult says and does:* "We are playing the Pretend Pet Clinic." Mungo puts on the stethoscope and stands behind the clinic table; Tilda comes in carrying the pet basket. "Point to the thing that tells us Mungo's job." Record 6a. "Watch: they swap." Mungo gives Tilda the stethoscope; Tilda gives Mungo the pet basket. Nobody moves: Mungo stays behind the clinic table, now holding the pet basket, and Tilda stays in front of it, now wearing the stethoscope. Mungo lifts the kitten onto the table. "Bertie is going to guess who will listen to the kitten's heart. Put the guess that fits the job in BEFORE." Record 6b. Tilda leans over and listens to the kitten's heart. "The pet clinic game is over." Hang the stethoscope on the hook. Tilda sits down at the clinic table and eats a cherry. Bertie says, "Tilda is the vet! She'll listen to my teddy's heart!" "Put Tilda's picture where it goes on the game-circle mat." Record 6c.
 
 *Child does:* points to the prop that tells the job; follows the prop after the swap; decides whether Tilda is still the vet once the game is over.
 
@@ -145,17 +145,17 @@ Lay out before the child arrives: the game-circle mat, the three-space mat (BEFO
 
 *Two-choice prompts:* 8a for a counter in the wrong cup, act that hen once more and ask "Which cup?"; then "This cup or this cup?" with the cup the child used: the right cup first for hens 1–3, second for hens 4–6 · 8b "This card or this card?" (all, most)
 
-**9.** The music room and the sandpit. *(4 points)*
+**9.** The music room and the meadow. *(4 points)*
 
-*Materials (tray 9):* two place cards: the music room (a shelf with a triangle and a tambourine) and the sandpit (yellow sand with a bucket); three counters; a frame card of Mungo playing his triangle ("ting!" lines); the grey card.
+*Materials (tray 9):* two place cards: the music room (a shelf with a triangle and a tambourine) and the meadow (long grass with daisies); three counters; a frame card of Mungo playing his triangle ("ting!" lines); the grey card.
 
-*Adult says and does:* "On Monday, in the music room, Tilda says, 'Good morning, Mungo!' Mungo plays the triangle: ting!" The child puts a counter on the music room. Repeat for Tuesday and Wednesday: three tings, three counters. "On Thursday, Tilda and Mungo go to the sandpit. Nothing has happened there yet." Lay a triangle card and the grey card side by side (triangle card first). "Put on the sandpit the card that tells what we know about what Mungo will do there." Record 9a. "Let's find out." Tilda says "Good morning, Mungo!" the same way. Mungo takes the triangle from his pocket and plays it: ting! "Put on the sandpit what happened." Bertie slides the three counters onto the sandpit: "He plays it everywhere, so these go here!" "Put the counters where they belong." Record 9b.
+*Adult says and does:* "On Monday, in the music room, Tilda says, 'Good morning, Mungo!' Mungo plays the triangle: ting!" The child puts a counter on the music room. Repeat for Tuesday and Wednesday: three tings, three counters. "On Thursday, Tilda and Mungo go to the meadow. Nothing has happened there yet." Lay a triangle card and the grey card side by side (triangle card first). "Put on the meadow the card that tells what we know about what Mungo will do there." Record 9a. "Let's find out." Tilda says "Good morning, Mungo!" the same way. Mungo takes the triangle from his pocket and plays it: ting! "Put on the meadow what happened." Bertie slides the three counters onto the meadow: "He plays it everywhere, so these go here!" "Put the counters where they belong." Record 9b.
 
-*Child does:* keeps the sandpit as "don't know yet" before anything is seen there; after the reveal places what happened and decides whether Bertie's counters belong on the sandpit.
+*Child does:* keeps the meadow as "don't know yet" before anything is seen there; after the reveal places what happened and decides whether Bertie's counters belong on the meadow.
 
-*Elements:* 9a before the reveal, the grey card on the sandpit (not the triangle card), with the three counters still on the music room · 9b after the reveal, the triangle frame on the sandpit and all three counters back on the music room.
+*Elements:* 9a before the reveal, the grey card on the meadow (not the triangle card), with the three counters still on the music room · 9b after the reveal, the triangle frame on the meadow and all three counters back on the music room.
 
-*Two-choice prompts:* 9a "This card or this card?" (triangle card, grey card) · 9b "Do the counters go on the music room or on the sandpit?"
+*Two-choice prompts:* 9a "This card or this card?" (triangle card, grey card) · 9b "Do the counters go on the music room or on the meadow?"
 
 **10.** The fourth morning at Mungo's window. *(6 points)*
 
@@ -179,13 +179,13 @@ Lay out before the child arrives: the game-circle mat, the three-space mat (BEFO
 | 1a key cloud BEFORE, marbles frame AFTER | | |
 | 1b Bertie's card on the peek tray | | |
 | 1c Bertie looked first | | |
-| 2a exact copy: door, two nods, "Hello, Tilda!" | | |
+| 2a exact copy: door, two toe touches, "Hello, Tilda!" | | |
 | 2b the hop didn't happen | | |
-| 3a grey card in AFTER before the gate opens | | |
-| 3b the sun sign helped Tilda | | |
+| 3a grey card in AFTER before Mungo comes down | | |
+| 3b the hanging ladder helped Tilda | | |
 | 3c star on Bertie's cloud only; not a bad guess | | |
 | 4a grey not-yet card, not the no card | | |
-| 4b call or ring a bell | | |
+| 4b wave (he can see, not hear) | | |
 | 5a Day 2 turnip cloud; Day 1 frame helped | | |
 | 5b Day 3 turnip cloud; Day 2 turnip helped | | |
 | 5c first guess kept | | |
@@ -198,8 +198,8 @@ Lay out before the child arrives: the game-circle mat, the three-space mat (BEFO
 | 7b grey card on the ending | | |
 | 8a flap 3, nod 2, grey 1 | | |
 | 8b not all flapped | | |
-| 9a grey card on the sandpit before the reveal | | |
-| 9b triangle frame on the sandpit; counters back | | |
+| 9a grey card on the meadow before the reveal | | |
+| 9b triangle frame on the meadow; counters back | | |
 | 10a three times, not always | | |
 | 10b don't know yet this morning | | |
 | 10c nothing added | | |

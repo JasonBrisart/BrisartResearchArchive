@@ -28,7 +28,7 @@ The Core 4.1 predictions, with their conditions:
 
 A counter-observation must keep the condition. If affective support differs *and* ambiguity differs, any difference in persistence could come from ambiguity; such a result does not bear on the persistence prediction at all. That is the error this lesson exists to prevent: **treating any surprising observation as a counter-observation, without checking that the prediction's conditions held.**
 
-The third prediction has an *unless* clause. A simulation that keeps going under strong contradiction does not count against it if belief and affective support were high, because then revision is what the Core expects. A counter-observation for it must specify low support.
+The third prediction has an *unless* clause. A simulation that keeps going under strong contradiction does not count against it if belief and affective support were high, because then revision is what the Core expects. So a counter-observation for its main claim (continuity reduced) must specify low support. The *unless* clause makes a second claim of its own, about what happens when support is high; today's work is on the main claim.
 
 Two framing points:
 - Core 6.1 calls TFL "a constrained, falsifiable component within a broader cognitive framework", but neither edition lists the observations that would falsify it. Writing counter-observations for single predictions is the first step; a full list of falsification conditions is Grade 12 work.

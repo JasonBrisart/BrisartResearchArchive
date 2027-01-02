@@ -9,9 +9,10 @@ Adult-administered play task for one child at a time; the adult acts each scene 
 ## How this quiz is given
 
 - **One child at a time.** Every item is given by one adult to one child at a small table. Each item's cards and objects wait behind a low screen (a standing folder) and come out only when the item starts. No other child is at the table or within earshot, so every answer is the child's own; the other children are at play stations with a second adult. Nothing is scored from answers spoken in a group or in turn.
-- **Window.** The four play-time blocks after Lesson 4, one a day. Lessons go on as usual; no lesson period is shortened.
-- **Time per child.** About 5 minutes: hello and meet Fern ½ minute · items 1–4, about a minute each, including laying out and putting away each item's cards · goodbye ½ minute. A repeat or the supported reattempt adds up to a minute. With a minute to reset, one adult gives about eight sittings in a 45-minute play-time block.
-- If another child hears an item, write "heard" beside it, do not score that answer, and give the item again later in the window.
+- **Time per child (each item at its real length, including laying out and putting away its cards).** About 5 minutes: hello and meet Fern ½ minute · item 1 (Fern says it, lid on) 1 · item 2 (the swap and the peek) 1 · item 3 (the rattle) 1 · item 4 (three day cards, then the shut tin) 1 · goodbye ½ minute. A repeat or the supported reattempt adds up to a minute.
+- **Adult-minute budget (class of 16, one assessing adult, about 35 assessing minutes in each day's play-time block).** Each child takes 5 minutes plus 1 minute to change over: 16 × 6 = 96 adult minutes, given on days 1–3, with day 4 spare for absences, "heard" items and reattempts. Total: 96 of 140 available adult minutes, over 4 days.
+- **Window.** The play-time blocks of the four days after Lesson 4, one block a day. Lessons go on as usual; no lesson period is shortened. The quarter project's second turn waits until this window has closed. For every five children over 16, add one day; never count on a second assessing adult.
+- If another child hears an item, write "heard" beside it, do not score that answer, and give the item again later in the window; a re-given item keeps its supported reattempt.
 
 ## Before you start (adult)
 
@@ -28,7 +29,7 @@ Adult-administered play task for one child at a time; the adult acts each scene 
 
 **2.** While Fern "looks away", swap the pebble for the button. Fern turns round, lifts the lid, looks inside for a long moment, puts the lid back, and *then* says, "A button!" Ask: "Was that Fern's guess, or did she peek? How do you know?" Cards: thought-bubble card (guess) · peek card (peeked). For the reason, the child may point to the peek card's eye or mime lifting the lid. *(4 points)*
 
-**3.** Out of sight, swap the button back for the pebble and shut the tin. Shake the tin so it rattles: *clack-clack-clack*. Fern listens. Lay out two cards: a pebble · a feather. Ask: "Which one does Fern guess is in her tin? What helped her?" For the reason, the child may point to the ear card or shake a hand like the tin. *(6 points)*
+**3.** Out of sight, swap the button back for the pebble and shut the tin. Shake the tin so it rattles: *clack-clack-clack*. Fern listens. Lay out the two cards, a pebble · a feather, and put the ear card just above them. Ask: "Which one does Fern guess is in her tin? What helped her?" For the reason, the child may point to the ear card or shake a hand like the tin. *(6 points)*
 
 **4.** Lay out Fern's three day cards in a row and name them: "Monday — Fern opened her tin and there was a button. Tuesday — a button. Wednesday — a button." Then hold up the shut tin (do not shake it): "Today the tin is shut. Fern can't see in, and it makes no sound." Lay out two cards: a leaf · a button. Ask: "Which one does Fern guess? Why?" For the reason, the child may run a finger along the day cards. *(6 points)*
 

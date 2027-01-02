@@ -21,17 +21,15 @@ Quarter 1 gave children three story cards (cloud, eye, question) for one guesser
 
 ## Assessments
 
-Every quiz and test item is given by one adult to one child at a small table, with the item's pictures behind a low screen until the item starts; the other children are at play stations with a second adult. Nothing is scored from answers given in a group or in turn. The lesson periods are not shortened.
+Every quiz, test and project sitting is given by one assessing adult to one child at a small table, with the item's objects behind a low screen until the item starts; the other children are at play stations with a second adult, who never assesses. Nothing is scored from answers given in a group or in turn. Each paper names its window, in play-time blocks; the lesson periods are not shortened. Budgets assume a class of 16 and one assessing adult with about 30–40 assessing minutes a day, each item at its real length plus about 1 minute per child to change over.
 
-| Assessment | When (window) | Length | Points | Paper |
-|---|---|---|---|---|
-| Quiz — Lumi and Parsnip at the Hilltop Sledding Slope | play-time blocks of the four days after Lesson 12 | 4 items, about 5 minutes per child, one-to-one | 20 | [Quiz](Quiz/Q2_Quiz.md) · [Key](Quiz/Q2_Quiz_KEY.md) |
-| Test — Ember and Bruno in the Cherry Tree Library Corner | play-time blocks of the week after Lesson 16 | two one-to-one sittings on different days (items 1–4, 5–8), about 5 minutes each | 46 | [Test](Test/Q2_Test.md) · [Key](Test/Q2_Test_KEY.md) |
-| Project — A Puppet Conversation | set in Lesson 9; small-group play sessions after Lessons 13 and 15 (not scored); one-to-one sitting in the week after Lesson 16 (scored) | about 5 minutes per child scored | 25 | [Project](Project/Q2_Project.md) · [Rubric](Project/Q2_Project_RUBRIC.md) |
+| Assessment | When (window) | Per child | Adult minutes and days | Points | Paper |
+|---|---|---|---|---|---|
+| Quiz — Lumi and Parsnip at the Hilltop Sledding Slope | play-time blocks of the four school days after Lesson 12, before Lesson 13 | 4 items of about 2 minutes + 1 minute changeover = about 9 minutes, one-to-one | about 144 · 4 days (4 children a day, about 36 minutes) | 20 | [Quiz](Quiz/Q2_Quiz.md) · [Key](Quiz/Q2_Quiz_KEY.md) |
+| Test — Ember and Bruno in the Cherry Tree Library Corner | play-time blocks of the eight school days after Lesson 16 (Lesson 17 is taught as usual if it falls inside) | two one-to-one sittings on different days: Sitting A items 1–4 (Days 1–4), Sitting B items 5–8 (Days 5–8); each 4 items of about 2 minutes + 1 minute changeover = about 9 minutes | about 288 · 8 days (4 sittings a day, about 36 minutes) | 46 | [Test](Test/Q2_Test.md) · [Key](Test/Q2_Test_KEY.md) |
+| Project — A Puppet Conversation | set in Lesson 9; small-group play sessions after Lessons 13 and 15 (not scored); scored one-to-one sitting on Days 9–12 after Lesson 16 | about 7 minutes + 1 minute changeover | about 128 · 4 days (4 children a day, about 32 minutes) | 25 | [Project](Project/Q2_Project.md) · [Rubric](Project/Q2_Project_RUBRIC.md) |
 
-Time budget: about 1 minute per item per child; one adult sees about five children in a 25-minute play-time block (a class of 20: four blocks for the quiz, four for each test sitting; half that with two adults at two tables).
-
-Home play after every lesson is optional, about 5 minutes, never scored, and nothing comes back to school.
+Home play after every lesson is optional, about 5 minutes, never scored, with nothing to return.
 
 ## Reading
 
@@ -74,5 +72,5 @@ Teacher background only; nothing is read to or by children.
 | 14 | [Printout](Printouts/Lesson_14_Printout.md) — ear-card template, sorting mat and the word cards; [Home play](Homework/Lesson_14_Homework.md) |
 | 15 | [Printout](Printouts/Lesson_15_Printout.md) — the bench, water, bucket and exit pictures; [Home play](Homework/Lesson_15_Homework.md) |
 | 16 | [Printout](Printouts/Lesson_16_Printout.md) — the swing, helper, kite and exit conversation cards; [Home play](Homework/Lesson_16_Homework.md) |
-| Quiz and test | One paper per child (it is the child's record grid); one set of each paper's pictures per station |
+| Quiz and test | One paper per child (it is the child's record grid); one set of each paper's pictures at the assessing table |
 | Project | The project cards once per group; one rubric per adult |

@@ -16,7 +16,8 @@ Teacher only.
 
 ## Marking rules
 
-- **Administration.** Part A (items 1–4) is a private written response: each child answers on his or her own sheet behind a folder screen, in the 15-minute quiz period, every item read aloud twice; score only what is on the sheet. Part B (item 5) is a one-to-one conference at the conference table during work time on the day of the quiz and the next school day, about 1 minute per child; score only the adult's word-for-word record.
+- **Administration.** Part A (items 1–4) is a private written response: each child answers on his or her own sheet behind a folder screen, in the 15-minute quiz period, every item read aloud twice; score only what is on the sheet. Part B (item 5) is a one-to-one conference with one assessing adult at the conference table, in work time on the day of the quiz and the next school day: about 2 minutes for the item plus 1 minute to change over, so 3 minutes a child and about 75 adult minutes for 25 children, over two days of about 38 minutes; score only the adult's word-for-word record.
+- **Words by script (counted).** Part A: the adult reads 291 words of items (their stories included) twice and 91 words of class rules — about 670 words, about 5½ minutes of reading at 120 words a minute inside the 15-minute period. Children read nothing unaided and write only ticks and circles. Part B: a 56-word prompt read twice; the model answer is about 70 words, said by the child and written by the adult.
 - **One reattempt, without hints.** In Part B the adult may say "Tell me again" once and nothing else; score the better answer. Part A has no reattempt during the quiz.
 - **Partial credit** is by the element tables; each element is scored on its own.
 - **Reasons in the child's words** earn an element when they give what it requires about this story. Spelling and handwriting are never scored.
@@ -51,20 +52,20 @@ Teacher only.
 
 ### Item 3 (4 points)
 
-**Answer:** A — page 1, match. B — page 2, not a match (he dug a moat by himself).
+**Answer:** A — page 1, not a match (he said no). B — page 2, match (he built a castle with Pepper).
 
 | Element | Points |
 |---|---|
 | A: page 1 | 1 |
-| A: match | 1 |
+| A: not a match | 1 |
 | B: page 2 | 1 |
-| B: not a match | 1 |
+| B: match | 1 |
 
-**Acceptable alternatives:** none needed. **Common errors:** B page 1, match "because he said good idea" (M5: the response checks only what was said); B can't tell yet — page 2 shows something different, so we can tell.
+**Acceptable alternatives:** none needed. **Common errors:** B page 1, not a match "because he said no" (the response checks only what was said; page 2 shows the doing); A match "because he built it in the end" (card A is about what Sol would say, and he said no).
 
 ### Item 4 (6 points)
 
-**Answer:** (a) try 1 not a match; try 2 not a match; try 3 match. (b) the try. (c) "I'm filling my moat with it" (try 3 offers to fill the moat). (d) once, at the top.
+**Answer:** (a) try 1 not a match; try 2 not a match; try 3 match. (b) the try. (c) "I'm filling my moat with it." — try 1's response; try 3 offers to fill the moat. (d) once, at the top.
 
 | Element | Points |
 |---|---|
@@ -72,10 +73,10 @@ Teacher only.
 | (a) try 2: not a match | 1 |
 | (a) try 3: match | 1 |
 | (b) the try | 1 |
-| (c) circles "filling my moat" (or the whole response) | 1 |
+| (c) circles "I'm filling my moat with it." | 1 |
 | (d) once, at the top | 1 |
 
-**Acceptable alternatives:** (c) a circle round "my moat". **Common errors:** (a) try 1 match because Pepper asked politely; (b) the expectation (Pepper still expected the bucket every time).
+**Acceptable alternatives:** (c) a circle round part of that response, such as "my moat". **Common errors:** (a) try 1 match because Pepper asked politely; (b) the expectation (Pepper still expected the bucket every time); (c) "Can I have your bucket?" — Pepper's own try, not a response; (c) "My spade is fine." — try 3 does not answer it.
 
 ### Item 5 (4 points)
 
@@ -103,7 +104,7 @@ Teacher only.
 
 **Item 4 (6 points)**
 
-- **Strong** — (a) not a match, not a match, match; (b) the try; (c) circles "filling my moat"; (d) once. **6/6.**
+- **Strong** — (a) not a match, not a match, match; (b) the try; (c) circles "I'm filling my moat with it."; (d) once. **6/6.**
 - **Partial** — (a) not a match, not a match, match; (b) the expectation; (c) circles "My spade is fine" (try 2's response, not try 1's); (d) once. 1, 1, 1, 0, 0, 1. **4/6.**
 - **Misconception** — (a) match, not a match, match; (b) the try; (c) nothing circled; (d) again in every row. 0, 1, 1, 1, 0, 0. **3/6.**
 - **Revised after feedback** — the misconception child, after the marked quiz is returned, works through Lesson 20's non-example (a record with a new expectation in row 2) with the adult and then re-marks try 1 on a copy: "He kept it — not a match." This is learning after the quiz, not a reattempt: the quiz score stays **3/6**.

@@ -15,6 +15,7 @@ Teacher only.
 
 ## Marking rules
 
+- **Administration.** One sitting of 15 minutes after Lesson 4, no notes; 20 points, 0.75 minutes a point. Word counts: about 330 words to read (about 17 a point); the model answers below (the Answer lines) come to about 115 words, about 5.8 a point (numbers and signs not counted).
 - Mark the reasoning and the record, never whether any card came true. No points are given or taken away because Pia's or Tomas's expectation was right or wrong.
 - Partial credit is by element, as in each table. A correct mark with a reason that contradicts it earns the mark's point only where the table says so.
 - Item 2: accept any rewrite that keeps Omar's idea (the seeds doing well → sprouting) and names all four parts; the number in "what counts" is the student's choice but must be stated. The *what counts* point is earned only when the line is drawn on an observable *what*: a line on something no record could show ("at least 20 will do well") cannot settle anything, so it earns 0 even though a number is given. The same rule applies in the Q1 Test, item 2.
@@ -26,7 +27,7 @@ Teacher only.
 
 ### Item 1 (4 points)
 
-Answer: a expect · b hope · c wish · d neither (a fact about the past).
+Answer: a expect · b hope · c wish · d neither.
 
 | Element | Points |
 |---|---|
@@ -35,12 +36,13 @@ Answer: a expect · b hope · c wish · d neither (a fact about the past).
 | c wish | 1 |
 | d neither | 1 |
 
+Why: d is a fact about the past, not a statement about what will happen.
 Acceptable alternatives: for c, "hope" is not accepted — "I wish … were" wants something to be different now and makes no claim about the future. For d, "neither — past fact" or "not an expectation" both earn the point.
 Common errors: marking a as "hope" because it sounds positive; marking d as "expect" because it is a confident statement.
 
 ### Item 2 (4 points)
 
-Model answer: **"At the 3:00 pm count on 16 May (when), at least 16 of the 24 bean seeds (who) will have sprouted (what) — it counts if 16 or more are up (what counts)."** Any number is acceptable if stated.
+Answer: At the 3:00 pm count on 16 May (when), at least 16 of the 24 bean seeds (who) will have sprouted (what); 16 or more up counts (what counts).
 
 | Element | Points |
 |---|---|
@@ -49,12 +51,13 @@ Model answer: **"At the 3:00 pm count on 16 May (when), at least 16 of the 24 be
 | When — the 3:00 pm count on 16 May, or another fixed time | 1 |
 | What counts — a stated line (a number or a clear rule) on an observable *what*; a line on an unobservable *what* ("at least 20 will do well") earns 0 | 1 |
 
+Why: Any stated number is acceptable; the line must be drawn on an observable *what* (see the marking rules).
 Acceptable alternatives: "at least two thirds of the 24 seeds"; "fewer than 5 seeds will fail to sprout by the 16 May count". A rewrite about plant height on a fixed date is acceptable if all parts are present.
 Common errors: keeping "do well" as the *what*; giving a number with no time ("18 seeds will sprout").
 
 ### Item 3 (3 points)
 
-Answer: (a) Card A. (b) Card B is missing **when** ("soon" is no fixed time) and **what counts** ("lots" is no line).
+Answer: (a) Card A. (b) When; what counts.
 
 | Element | Points |
 |---|---|
@@ -62,12 +65,13 @@ Answer: (a) Card A. (b) Card B is missing **when** ("soon" is no fixed time) and
 | (b) when | 1 |
 | (b) what counts | 1 |
 
+Why: *Soon* is no fixed time, and *lots* is no line.
 Acceptable alternatives: "how many" for what counts; "a date or time" for when. "Who" is not accepted as missing: "the seeds" names the seeds, though a student who adds "which seeds?" alongside both correct parts loses nothing.
 Common errors: choosing B because "lots" sounds more likely to come true.
 
 ### Item 4 (5 points)
 
-Answer: a before-record (9:10 am, before the 3:00 pm count; trays covered) · b before-record (2:45 pm is still before the 3:00 pm count; trays covered) · c hindsight version (3:20 pm, after the count) · d hindsight version (the card was changed at 4:00 pm, after the count; Pia's original "18" written at 9:10 am remains the before-record).
+Answer: a before-record · b before-record · c hindsight version · d hindsight version. Entry b: written 2:45 pm; the outcome was known at the 3:00 pm count, so it came before.
 
 | Element | Points |
 |---|---|
@@ -77,15 +81,13 @@ Answer: a before-record (9:10 am, before the 3:00 pm count; trays covered) · b 
 | d hindsight version | 1 |
 | Justification uses both times correctly for the chosen entry | 1 |
 
+Why: a (9:10 am) and b (2:45 pm) were both written before the 3:00 pm count, with the trays covered; c was written at 3:20 pm, after the count; d was changed at 4:00 pm, after the count, and Pia's original 18, written at 9:10 am, remains the before-record.
 Acceptable alternatives: for d, "the original 18 is a before-record; the change to 16 is hindsight" earns the point. For b, "cannot tell" is **not** accepted, because the trays were covered until the count; a student who writes "before-record, though it is close to 3:00" earns the point.
 Common errors: marking b as hindsight because it is "on the same afternoon"; marking c as a before-record because it says "expected".
 
 ### Item 5 (4 points)
 
-Answer — two reasons, each doing different work:
-
-1. **Sure is not right.** Pia's card was "sure" and did not come true (16 is fewer than 18); Tomas's card was "unsure" and did come true (16 is at least 12). Being sure did not make her expectation correct — and one card each cannot show whose labels are trustworthy.
-2. **A better record is a complete record, not a sure or correct one.** Both cards are checkable, were written before the count with a time, and carry a confidence label. As records they are equally good; the label records how firmly each was held.
+Answer: Reason 1: being sure does not make a card right — Pia was sure and 16 is fewer than 18, while unsure Tomas's card came true. Reason 2: a better record is a complete one — both cards are checkable, written before the count and labelled, so both are equally good records.
 
 | Element | Points |
 |---|---|
@@ -94,6 +96,7 @@ Answer — two reasons, each doing different work:
 | Reason 2 says record quality depends on completeness (checkable, timed before, labelled), not on the label or the outcome | 1 |
 | Reason 2 applies it to both cards (both are complete records) | 1 |
 
+Why: One card each cannot show whose labels are trustworthy; a label records how firmly a card was held, not whether it is right.
 Acceptable alternatives: "one card each is far too few to say anything about whose sureness to trust" may replace the data element of reason 1 if the student also states that Pia's card did not come true.
 Common errors: arguing that Tomas's card was better *because it came true* — this repeats Omar's mistake with the outcome instead of the label (0 for reason 2).
 

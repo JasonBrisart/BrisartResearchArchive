@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Question** | Is this what Bruno expects, what he wishes, what he notices or what he remembers? |
-| **By the end** | Children sort a puppet's eight bubbles onto a four-part mat (Notice · Remember · Expect · Wish), naming the word that decides each ("want", "hope", "will", "was", "I see / I hear"), and explain why a wish that comes true was still a wish. |
+| **By the end** | Children sort a puppet's bubbles onto a four-part mat (Notice · Remember · Expect · Wish), naming the word that decides each ("want", "hope", "will", "was", "I see / I hear"); split a bubble that holds two kinds and sort each half; say which of two puppets talking about the same thing tells what will happen next; and explain why a wish that comes true was still a wish. |
 | **Source** | Teacher background: Core 2.1 Core Variables |
 | **Before** | [Lesson 6 — Expectations In A Story](Lesson_06_Expectations_In_A_Story.md) |
 | **After** | [Lesson 8 — Fixing A Mixed-Up Strip](Lesson_08_Fixing_A_Mixed_Up_Strip.md) |
@@ -22,6 +22,8 @@ Children sort with the **expectation boundary rule** (a classroom tool, not part
 - "I want…", "I hope…" = wish.
 - A question ("Will it rain?") is not an expectation.
 - A statement about now = notice; about before = remember.
+
+What is new beyond Kindergarten, where children sorted guesses from wishes one card at a time: four kinds at once, with a rule for each; bubbles that hold two kinds, split at the word where they change ("…, but…", "…, so…"); and two puppets who talk about the same plums, only one of whom says what will happen next.
 
 Teacher background. The Core's predictive simulation is "the internally generated expectation of what may happen next", "the working anticipation the system produces from current input, memory, and prior state" (Core 2.1). It is built from what is taken in and remembered, not from wanting. The manuscripts do not discuss wishes; the distinction is taught so that children do not take every future-facing sentence for an expectation.
 
@@ -69,14 +71,16 @@ Starter: "It goes on ___ because I heard ___."
 
 ### Independent application
 
-Each child sorts the last two cards on their own printout mat (draw a line to the picture).
+Bruno and Lulu talk about the plums at the stall. Each says one bubble with two halves; the adult reads each half on its own, with a pause at the split, and each child draws a line from each half to a picture on their own printout mat (about 4 minutes). Then each child circles whose words tell what will happen next.
 
-| Card | Bruno says | Expected answer |
-|---|---|---|
-| 6 | "I hear the stall bell." | Notice ("I hear", now). Ring the hand bell as you read it. |
-| 7 | "I had plums last week." | Remember ("last week") |
+| Card | Said by | First half | Second half |
+|---|---|---|---|
+| 6 | Bruno | "I hope there are plums today, …" | "… but the plums will be gone by 10." |
+| 7 | Lulu | "Last week the plums were gone by 10, …" | "… so I want to go early." |
 
-Full sort of all eight: Expect — 1, 5; Wish — 2, and the non-example "I hope it doesn't rain"; Notice — 3, 6; Remember — 4, 7.
+Expected answer: 6, first half — Wish ("hope"); 6, second half — Expect ("will be gone"); 7, first half — Remember ("last week", "were"); 7, second half — Wish ("want"). Whose words tell what will happen next: Bruno's (the second half of card 6). Lulu talks about the same plums, but her bubble holds a remembering and a wish, not an expectation. A child who says "Lulu expects to go early" is asked: "Does she say what *will* happen, or what she *wants*?" While the class works, the adult asks three or four children (a different few each lesson) which word decided Bruno's second half, and writes their words down.
+
+Full sort of the lesson's bubbles: Expect — 1, 5, 6 (second half); Wish — 2, the non-example "I hope it doesn't rain", 6 (first half), 7 (second half); Notice — 3; Remember — 4, 7 (first half).
 
 ## Discussion (4 minutes)
 

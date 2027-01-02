@@ -13,9 +13,9 @@ Every case is an invented character in the invented town of Fernmouth. Lessons a
 
 ## Scope and sources
 
-TFL is a proposed framework that has not been validated. The lessons use it to practise careful reasoning about invented records; they illustrate ideas and do not show how any real mind works. No student is graded on agreeing with TFL or on predicting correctly: marks go to reasoning, no point is given for a table coming out one way, and a well-argued disagreement can earn full marks. Every record this year is invented (no published dataset is used, and none is needed); no student data are collected at all, and no lesson, homework, project or assessment asks about students' own expectations, feelings or experiences. "Accuracy" is a classroom term: the manuscripts do not use it.
+TFL is a proposed framework that has not been validated. The lessons use it to practise careful reasoning about invented records; they illustrate ideas and do not show how any real mind works. No student is graded on agreeing with TFL or on predicting correctly: marks go to reasoning, no point is given for a table coming out one way, and a well-argued disagreement can earn full marks. Every record used this year is invented, and the same methods apply unchanged to published records; no student data are collected at all, and no lesson, homework, project or assessment asks about students' own expectations, feelings or experiences. "Accuracy" is a classroom term: the manuscripts do not use it.
 
-**Manuscripts.** The Core Edition (*The Temporal Feedback Loop*, Core Edition v1, September 2026, Brisart Research Archive) is the authority all year. The Exploratory Edition appears in three places only, always as "the Exploratory Edition says…": Lesson 6 (Exploratory 2.3, "carrying the same informational payload"), Lesson 15 (Exploratory 3.4, closure "when it is externally confirmed through matched sensory input or an affectively recognized equivalent event") and the Quarter 3 extension (Exploratory 3.4 again). No SST material is used.
+**Manuscripts.** The Core Edition (*The Temporal Feedback Loop*, Core Edition v1, September 2026, Brisart Research Archive) is the authority all year. The Exploratory Edition is always labelled as "the Exploratory Edition says…" and never merged into a Core claim. It appears in Lesson 6 and its printout (Exploratory 2.3, "carrying the same informational payload"); in Lesson 15, its printout and its homework (Exploratory 3.4, closure "when it is externally confirmed through matched sensory input or an affectively recognized equivalent event"); in the Quarter 2 test (source S5, item 7 and its key, the same Exploratory 3.4 claim); and in the Quarter 3 extension (Exploratory 3.4 again). No SST material is used.
 
 | Quarter | Sections used | What they supply |
 |---|---|---|
@@ -26,7 +26,7 @@ TFL is a proposed framework that has not been validated. The lessons use it to p
 
 **Source tensions taught this year.**
 - *Affect in the Core 2.1 tables* (taught in Grade 6): recalled in Lesson 1, where the second table's Integrated current state row is set beside Core 2.5's "Affective state is deliberately absent from this relation."; the course follows Core 2.3 and 2.5. Assessed in Quarter 1 Test item 2.
-- *No numbers:* Core 2.5 names "A persistence threshold" and "Conditions of fading" but gives no values, and calls its compact relation "offered only as a notational summary" (Core 2.5). Taught in Lessons 2 and 4, and in Lesson 27 (what sets the threshold is open; some results are convention-dependent). Assessed in Quarter 1 Quiz item 3, Quarter 1 Test item 3, Quarter 4 Test item 3 and Final item 10.
+- *No numbers:* Core 2.5 names "A persistence threshold" and "Conditions of fading" but gives no values, and calls its compact relation "offered only as a notational summary" (Core 2.5). Taught in Lessons 2 and 4, and in Lesson 27 (what sets the threshold is open; some results are convention-dependent). Assessed in Quarter 1 Quiz item 3, Quarter 1 Test item 3, Quarter 4 Test item 3 and Final items 1(e) and 2(f).
 - The other TFL tensions (edition scope, Exploratory anatomy, felt experience) belong to later grades.
 
 **Classroom conventions** (each labelled "classroom convention, not a manuscript value" where it is used):
@@ -89,13 +89,13 @@ Each lesson has a printout (in its quarter's Printouts folder) and a homework (i
 | 23 | Q3 | [Claims The Distinction Cannot Carry](Q3/Lesson_23_Claims_The_Distinction_Cannot_Carry.md) | Can this year's idea be used to judge real people's thoughts? | scope limit |
 | 24 | Q3 | [Auditing A Study Report](Q3/Lesson_24_Auditing_A_Study_Report.md) | What is wrong with this report, and what should it have said? | — |
 | 25 | Q4 | [Building The Argument](Q4/Lesson_25_Building_The_Argument.md) | How do we put source reasoning and record evidence into one honest argument? | argument outline |
-| 26 | Q4 | [Which Challenges Land](Q4/Lesson_26_Which_Challenges_Land.md) | Which objections to our argument actually hit, and what do we change? | landing challenge |
-| 27 | Q4 | [Same Deck, Different Convention](Q4/Lesson_27_Same_Deck_Different_Convention.md) | Would our table say the same thing under a different threshold or cut-off — and what sets the threshold anyway? | convention-dependent |
+| 26 | Q4 | [Which Challenges Land](Q4/Lesson_26_Which_Challenges_Land.md) | Which objections to an argument actually hit, and what do we change? | landing challenge |
+| 27 | Q4 | [Same Deck, Different Convention](Q4/Lesson_27_Same_Deck_Different_Convention.md) | Would a four-box table say the same thing under a different threshold or cut-off — and what sets the threshold anyway? | convention-dependent |
 | 28 | Q4 | [Persistence And Accuracy Elsewhere](Q4/Lesson_28_Persistence_And_Accuracy_Elsewhere.md) | Does "how long it stays" tell us "whether it is true" outside TFL? | — |
 | 29 | Q4 | [Explaining The Distinction](Q4/Lesson_29_Explaining_The_Distinction.md) | Can you correct a wrong explanation and write a right one for a younger reader? | — |
 | 30 | Q4 | [The Whole Case](Q4/Lesson_30_The_Whole_Case.md) | Can we carry the whole method through a new deck with little support? | — |
-| 31 | Q4 | [Practice Final](Q4/Lesson_31_Practice_Final.md) | Where are the gaps, by item type, before the final? | — |
-| 32 | Q4 | [Final Assessment](Q4/Lesson_32_Final_Assessment.md) | What can each student do, on new cases, with the year's runs, accuracy judgements, tables and argument? | — |
+| 31 | Q4 | [Practice Final](Q4/Lesson_31_Practice_Final.md) | Which kind of error is costing each student points, and what will each one do about it before the final? | — |
+| 32 | Q4 | [Final Assessment](Q4/Lesson_32_Final_Assessment.md) | Can each student, alone and on records never seen before, carry the year's method from a single run to an argument that survives challenge? | — |
 
 ## Assessments
 
@@ -113,8 +113,8 @@ Each lesson has a printout (in its quarter's Printouts folder) and a homework (i
 | 4 | Quiz — The Rope Walk | own short period after Lesson 28 | 15 minutes | 20 | [Q4 Quiz](Q4/Quiz/Q4_Quiz.md) | [Key](Q4/Quiz/Q4_Quiz_KEY.md) |
 | 4 | Project — One Argument, Three Challenges | set Lesson 25; due after Lesson 30, before the test | across the quarter | 25 | [Brief](Q4/Project/Q4_Project.md) | [Rubric](Q4/Project/Q4_Project_RUBRIC.md) |
 | 4 | Test — The Rope Walk Deck | own period after Lesson 30 | 45 minutes | 46 | [Q4 Test](Q4/Test/Q4_Test.md) | [Key](Q4/Test/Q4_Test_KEY.md) |
-| 4 | Practice final (unscored, nothing recorded) | Lesson 31 Workshop; items 1 and 3 self-marked in the Discussion, items 2 and 4 marked by the teacher; the final is set up in Exit and Close | 18 minutes inside the lesson | 18 (not recorded) | in the [Lesson 31 printout](Q4/Printouts/Lesson_31_Printout.md) | element tables in [Lesson 31](Q4/Lesson_31_Practice_Final.md) |
-| 4 | Final Exam | Lesson 32, the whole period, with checkpoints at minutes 6, 16, 34 and 41 | 45 minutes | 50 | [Final Exam](Final/Final_Exam.md) | [Key](Final/Final_Exam_KEY.md) |
+| 4 | Practice final (unscored, nothing recorded) | Lesson 31 Workshop, built like the final and sat at its pace; items 1 and 3 self-marked in the Discussion, items 2 and 4 marked by the teacher; the final is set up in Exit and Close | 18 minutes inside the lesson | 20 (not recorded) | in the [Lesson 31 printout](Q4/Printouts/Lesson_31_Printout.md) | element tables in [Lesson 31](Q4/Lesson_31_Practice_Final.md) |
+| 4 | Final Exam | Lesson 32, the whole period: four timed sections with calls at minutes 6, 15 and 30; the ice-house slip is handed out once item 3 is written | 45 minutes | 50 | [Final Exam](Final/Final_Exam.md) | [Key](Final/Final_Exam_KEY.md) |
 
 Quarter 4 runs in this order: Lessons 25–28 → Quarter 4 quiz → Lessons 29–30 → project due → Quarter 4 test → Lesson 31 Practice Final → Lesson 32 Final Assessment.
 

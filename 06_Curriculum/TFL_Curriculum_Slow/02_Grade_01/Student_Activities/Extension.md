@@ -22,15 +22,15 @@ For the adult: one deeper task per quarter for a child who already handles the q
 
 ## Quarter 2 — Two becauses for Mr Fennel
 
-**Material.** Mr Fennel the badger expects the flour van to arrive at Fennel's Bakery this morning. Two cards:
+**Material.** It is a Monday, a little before 7 o'clock, and Mr Fennel the badger expects the flour van to arrive at Fennel's Bakery. Two cards:
 - **A** (yellow): Mr Fennel hears a big engine stop outside the shop.
-- **B** (blue, thought cloud): the flour van has come every Wednesday morning since the bakery opened — and today is Wednesday.
+- **B** (blue, thought cloud): the flour van has come at 7 o'clock every Monday since the bakery opened — and today is Monday.
 
 | Adult reads | Child does |
 |---|---|
 | "Say Mr Fennel's expectation with *because* twice: once with card A, once with card B. Now do the take-away test. Cover A and say the expectation. Cover B and say it. Which card does Mr Fennel need more for 'the flour van is here now'? Can both cards be sources?" | Says two because sentences; covers each card and says what changes; chooses and explains. |
 
-**For the adult — strong answers.** "Mr Fennel expects the flour van because he hears a big engine stop outside." "…because the van comes every Wednesday, and it is Wednesday." Covering A: he still expects the van today, but not that it is here *now*. Covering B: an engine stopping could be any van, so he would not know it is the flour van. Both cards change the expectation when covered, so both are sources. Either answer to "which one more" is fine if the child's reason comes from covering (for "here now", A; for "the flour van", B). The deeper point: one expectation can have two sources that do different jobs.
+**For the adult — strong answers.** "Mr Fennel expects the flour van because he hears a big engine stop outside." "…because the van comes at 7 every Monday, and it is Monday." Covering A: he still expects the van today, but not that it is here *now*. Covering B: an engine stopping could be any van, so he would not know it is the flour van. Both cards change the expectation when covered, so both are sources. Either answer to "which one more" is fine if the child's reason comes from covering (for "here now", A; for "the flour van", B). The deeper point: one expectation can have two sources that do different jobs.
 
 ## Quarter 3 — Three puppets, three results
 

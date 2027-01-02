@@ -15,7 +15,7 @@ Name: ______  Date: ______
 ## Part A — Key idea: our class rules
 
 - **Keep-it rule:** We never rub out a guess. Each new guess goes below the clue that came just before it. **Change marks:** → changed; = stayed the same. A next guess must fit every clue so far.
-- **Three bins:** Shown — the story tells it. Guessed — a character or reader thinks it (cards with I think, I bet, maybe). Not told — the story does not tell us.
+- **Three bins:** Shown — the story tells it. Guessed — a character or reader thinks it. Not told — the story does not tell us. A card goes in Guessed only when it is a character's guess, with the guess words (I think, I bet, maybe); a plain sentence goes in Shown if the story tells it and Not told if it does not.
 - **Who-saw-it rule:** A character knows something only if the story shows that character seeing it or hearing it.
 - **Too-big word check:** Circle always, never, everyone, everybody, nobody, every, forever and best ever. Ask: did the story show that?
 - **Careful ending:** This matched: ___. This did not match: ___. We still don't know: ___.

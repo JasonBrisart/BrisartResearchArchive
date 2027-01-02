@@ -12,7 +12,7 @@ At 1:45 Mrs Honey said: **"When Mr Thistle reaches my sunflower at 2:00, he will
 
 ## Task 1 — Same thing or different thing? (4 points)
 
-Underline the action in Mrs Honey's card. Then write **same thing** or **different thing** for each record line (1 point each).
+Underline the action in her card. Then write **same thing** or **different thing** for each line (1 point each).
 
 | Record line | Same thing or different thing? |
 |---|---|
@@ -23,6 +23,6 @@ Underline the action in Mrs Honey's card. Then write **same thing** or **differe
 
 ## Task 2 — Explain one (1 point)
 
-Line 1 says Mr Thistle did **not** measure the sunflower. Is it still about the same thing as Mrs Honey's card? Say why.
+Line 1 says he did **not** measure it. Is it still about the same thing as her card? Say why.
 
 ____________________________________________________________________

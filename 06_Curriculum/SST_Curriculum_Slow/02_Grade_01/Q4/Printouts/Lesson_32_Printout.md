@@ -4,7 +4,7 @@
 
 Name: ______  Date: ______
 
-For the adult: this cover sheet goes on top of the Final answer sheet. It has nothing about The Balloon Meadow on it. Read it aloud before the story so far.
+For the adult: this cover sheet goes on top of the Final answer sheet. It has nothing about The Domino Club on it. Read it aloud before the story so far.
 
 ## Opening problem
 
@@ -30,7 +30,7 @@ None today. The Final answer sheet follows.
 
 ## On your own
 
-The Final, paper part: items 1 to 10, "The Balloon Meadow". The conference part (items 11 to 13) comes on your day at the conference table.
+The Final, paper part: items 1 to 8, "The Domino Club". The conference part (items 9 to 11) comes on your day at the conference table, in the next five days.
 
 ## Exit ticket
 

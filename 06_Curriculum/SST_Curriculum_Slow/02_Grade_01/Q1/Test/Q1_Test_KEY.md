@@ -4,7 +4,7 @@
 
 Teacher only.
 
-**Administration.** Items 1–7 are a private written response: each child circles, draws lines or writes a number on their own sheet behind a folder screen while the adult reads each item two times (about 2 minutes per item, about 17 minutes in all, inside the test period). Items 8–9 are conference items: one child at a time at the conference table, about 3 minutes per child for both, in the test period for early finishers and in work time on the three school days after the test. Every score is one child's own sheet or words.
+**Administration.** Items 1–7 are a private written response: each child circles, draws lines or writes a number on their own sheet behind a folder screen while the adult reads each item two times (about 2 minutes per item, about 17 minutes in all, inside the test period). Items 8–9 are conference items: one child at a time at the conference table, about 4 minutes per child for both (about 2 minutes each), in the test period for early finishers and in work time on the four school days after the test. **Adult time:** one assessing adult, class of 25: (4 minutes + 1 minute changeover) × 25 = 125 adult minutes, over the four school days after the test (about 30 minutes a day; one child can start in the test period); no project session runs on those days. **Words read aloud, counted by script:** rules box 133 (read once); items 1–7: 75, 62, 62, 69, 68, 71, 67 (each read two times, about 8 minutes of reading); items 8–9: 45, 54. Every score is one child's own sheet or words.
 
 ## Alignment and source
 
@@ -13,7 +13,7 @@ Teacher only.
 | 1 | 1, 7 | Teacher background SST 2.1; Guess Board (Convention 1); three marks (Convention 2) | Marking two board cards, then deciding whose "I knew it" is on the record |
 | 2 | 1, 2 | Teacher background SST 2.1; three marks (Convention 2) | Counting each guesser's matches from a four-round record that includes can't tell yet; same guess |
 | 3 | 3, 4 | Teacher background SST 2.2; describing frame (Convention 5) | Close is not the same, then choosing the describing sentence over "nearly a match" and a judging one |
-| 4 | 5 | Teacher background SST 2.2; checking at the named time (Convention 14) | Marking time-named guesses at the right time, including a time the story never reaches |
+| 4 | 5, 2 | Teacher background SST 2.2; checking at the named time (Convention 14) | Marking time-named guesses at the time they name, including a "before" time that the story reaches, and keeping same guess apart from the mark |
 | 5 | 6 | Teacher background SST 2.1 | Linking a guess to the clue the story gives, and seeing when the story gives none |
 | 6 | 8 (with 1, 5) | Teacher background SST 2.1; three marks (Convention 2) | Building two story strips from a read-aloud, one ending in can't tell yet |
 | 7 | 4 | Teacher background SST 2.1 | Repairing a judging sentence; finding the judging part of a mixed sentence |
@@ -70,16 +70,16 @@ Teacher only.
 
 ### Item 4 (4 points)
 
-**Answer:** Gumdrop match; Oats not a match; Mrs Brindle can't tell yet; we check Gumdrop's card at lunch.
+**Answer:** Gumdrop and Oats made the same guess; Gumdrop not a match; Oats not a match; Mrs Brindle match.
 
 | Element | Points |
 |---|---|
-| Gumdrop ("ready at lunch"; ready at lunch): match | 1 |
-| Oats ("ready at snack time"; not ready at snack time): not a match | 1 |
-| Mrs Brindle ("all sold by tomorrow"; the story ends that evening): can't tell yet | 1 |
-| Gumdrop's card is checked at lunch | 1 |
+| Gumdrop and Oats: same guess (both "ready at snack time") | 1 |
+| Gumdrop ("ready at snack time"; not ready at snack time): not a match | 1 |
+| Oats (the same card): not a match | 1 |
+| Mrs Brindle ("ready before home time"; ready at lunch, which is before home time): match | 1 |
 
-**Acceptable alternatives:** none needed. **Common errors:** Oats "match" because "the bread was ready later" (it was not ready at the time his card named); Gumdrop "not a match" because "at snack time it wasn't ready" (checked at the wrong time); Mrs Brindle "not a match" because nothing was sold out in the story (M3).
+**Acceptable alternatives:** none needed. **Common errors:** Gumdrop or Oats "match" because "the bread was ready later" (it was not ready at the time their cards named); "different guess" because two friends said it (the two cards say the same thing); Mrs Brindle "can't tell yet" (the story reaches lunch, which is before home time, and the bread was ready then).
 
 ### Item 5 (4 points)
 
@@ -171,6 +171,6 @@ Teacher only.
 - Item 2 can't-tell-yet round counted as a match, or rounds counted instead of matches → Lesson 2 worked example (counting each row) and Reteaching M3 "The closed box".
 - Item 3 "match" or sentence 2 → Lesson 3 side-by-side support; sentence 1 or item 7 sentence 2 or 3 → Lesson 4 and Reteaching M1 "Describe it".
 - Item 4 or item 9 marked at the wrong time → Lesson 5 time-picture support (put the card's time picture on the timeline and check only there).
-- Item 5 d joined to a clue → Lesson 6 Discussion prompt on "the story doesn't tell"; item 8 "a clue makes it a match" → Lesson 6 non-example.
+- Item 5 d joined to a clue → Lesson 6 Discussion prompt on "the story doesn't tell"; item 8 "a clue makes it a match" → Lesson 6 Discussion prompts 1 and 3 (a real clue, still not a match; one clue, two guesses, two marks).
 - Item 6 Gumdrop's boat marked from what the child expects → Lesson 8 strip routine (box 2 only from the story) and Reteaching M8 "Stop at the last page".
 - A child with 28 or fewer points (a suggested point for extra small-group practice; an instructional convention, not a pass mark) works through the Quarter 1 practice set again with an adult in the first week of Quarter 2.

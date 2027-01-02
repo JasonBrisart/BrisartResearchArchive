@@ -27,7 +27,9 @@ Teacher only.
 
 ### Item 1 (6 points)
 
-Answer: Run A: windows 1–4, "the ball will come down in front of me". Window 3, "it's dropping short, in front of me", belongs to it: the same outcome (the ball landing in front of Quinn) makes both true. Run B: windows 5–7, "the ball will carry over my head". Run A: 4 windows = 0.8 s; Run B: 3 windows = 0.6 s (at least 3: the trace ends at window 7), under the 200 ms classroom convention. The belief prior printed above the trace does not change where the runs are: runs are read from the Sim(t) row.
+Model answer: "(a) 1–4; 5–7. (b) Yes: same outcome, the ball dropping in front of him. (c) 4 windows, 0.8 s; 3 windows, 0.6 s (200 ms classroom convention)."
+
+Reasoning: Run A: windows 1–4, "the ball will come down in front of me". Window 3, "it's dropping short, in front of me", belongs to it: the same outcome (the ball landing in front of Quinn) makes both true. Run B: windows 5–7, "the ball will carry over my head". Run A: 4 windows = 0.8 s; Run B: 3 windows = 0.6 s (at least 3: the trace ends at window 7), under the 200 ms classroom convention. The belief prior printed above the trace does not change where the runs are: runs are read from the Sim(t) row.
 
 | Element | Points |
 |---|---|
@@ -42,15 +44,15 @@ Acceptable alternatives: covered times (0.0–0.8 s; 0.8–1.4 s) in place of du
 
 ### Item 2 (10 points)
 
-Answer:
+Model answer (short phrases earn full marks):
 
 Belief prior: a black cloud over the lighthouse always brings rain within minutes.
 
 | Window | Input(t) | Minfo(t) | Sim(t) | F(t) | E(t) (persistence only) |
 |---|---|---|---|---|---|
-| 1 | dark cloud over the lighthouse; rain cloud or shadow, hard to tell | not given | rain will fall on my stall within minutes | dark cloud over the lighthouse, unclear, read as rain on the stall within minutes: reach for the sheet | low |
-| 2 | first fat drop lands on the awning | last Saturday the rain blew in under the awning onto the tulips | rain will fall on my stall within minutes | first drop on the awning, rain blew onto the tulips last Saturday, rain on the stall within minutes: unfold the sheet | medium |
-| 3 | drops thicken; a gust from the sea | not given | the rain will blow in under the awning onto the tulips | thick drops, sea gust, rain blowing in under the awning onto the tulips: sheet over the tulips | high |
+| 1 | dark cloud over lighthouse, unclear | not given | rain on my stall within minutes | cloud over lighthouse, rain on stall soon | low |
+| 2 | first drop on awning | last Saturday rain blew in onto the tulips | rain on my stall within minutes | drop on awning, rain blew in last Saturday, rain on stall soon | medium |
+| 3 | drops thicken, sea gust | not given | rain will blow in onto the tulips | thick drops, gust, rain onto tulips | high |
 
 | Element | Points |
 |---|---|
@@ -63,11 +65,13 @@ Belief prior: a black cloud over the lighthouse always brings rain within minute
 | no F(t) or Sim(t) cell contains or cites a feeling | 1 |
 | E(t) levels read from the narration's words: "a little uneasy" low, "a moderate level" medium, "at his most uneasy" high | 1 |
 
-For the 2-point elements: 1 point if one window is wrong, 0 if two or more. Acceptable alternatives: Input(1) without "hard to tell"; F(1) that says "rain cloud or shadow" instead of "unclear". Common errors: the belief prior as a Minfo(1) entry; Minfo(1) filled with the last-Saturday memory (it appears only in window 2); Minfo(3) copied down from window 2; "uneasy" in Sim(t); E(t) levels that do not follow the narration (for example medium in window 3, where he is "at his most uneasy"). The printed table fixes the column order, so column order is not marked here.
+For the 2-point elements: 1 point if one window is wrong, 0 if two or more. Acceptable alternatives: F(t) cells with or without Wilf's action (reach for the sheet, unfold it, drape it over the tulips); Input(1) without "hard to tell"; F(1) that says "rain cloud or shadow" instead of "unclear". Common errors: the belief prior as a Minfo(1) entry; Minfo(1) filled with the last-Saturday memory (it appears only in window 2); Minfo(3) copied down from window 2; "uneasy" in Sim(t); E(t) levels that do not follow the narration (for example medium in window 3, where he is "at his most uneasy"). The printed table fixes the column order, so column order is not marked here.
 
 ### Item 3 (6 points)
 
-Answer: (a) The Sim(t) "the loose shed door will bang open before this gust dies down" is expected to stay active across more successive windows (a longer persistence run). (b) What Sim(t) says must not change because of E(t): Core 2.3, affective intensity "does not contribute representational content" (Core 2.5 also accepted). (c) Core 4.1's prediction holds "while ambiguity is held constant"; if the creak were clearer or fainter in one version, a difference in the run could come from the input instead of E(t). (d) Yes: in windows where the simulation is still active in version 2 but has faded in version 1, F(t) is integrated from a different set of things, so it can differ; E(t) acts through which Sim(t) is active, not by being combined into F(t).
+Model answer: "(a) The same Sim(t) stays active for more windows. (b) What Sim(t) says (Core 2.3). (c) Then only E(t) differs. (d) Yes: where only version 2 still has the door Sim(t), F(t) is built from a different Sim(t), not from E(t)."
+
+Reasoning: (a) The Sim(t) "the loose shed door will bang open before this gust dies down" is expected to stay active across more successive windows (a longer persistence run). (b) What Sim(t) says must not change because of E(t): Core 2.3, affective intensity "does not contribute representational content" (Core 2.5 also accepted). (c) Core 4.1's prediction holds "while ambiguity is held constant"; if the creak were clearer or fainter in one version, a difference in the run could come from the input instead of E(t). (d) Yes: in windows where the simulation is still active in version 2 but has faded in version 1, F(t) is integrated from a different set of things, so it can differ; E(t) acts through which Sim(t) is active, not by being combined into F(t).
 
 | Element | Points |
 |---|---|
@@ -81,7 +85,9 @@ For (a), 1 of 2 for "the simulation is stronger" without saying more windows. Co
 
 ### Item 4 (6 points)
 
-Answer:
+Model answer: "F(2): a feeling in F(t) (Core 2.5); ewe staring at the dog, bolt coming: crouch low. Minfo(3): an expectation as memory (Core 2.1); last spring a ewe bolted toward the edge here. Belief column: not momentary (Core 2.1 table); move its window 1 entry above the table."
+
+The three faults in full:
 
 | Fault | Where | Definition broken | Repair |
 |---|---|---|---|
@@ -96,13 +102,15 @@ Answer:
 | Minfo(3) fault named with its definition | 1 |
 | Minfo(3) repaired from the narration | 1 |
 | Belief column fault named with its definition | 1 |
-| repair: column removed and one belief-prior line written above | 1 |
+| repair: column removed and one belief-prior line written above the table (the window 1 entry copied there, or moved there) | 1 |
 
 There are exactly three faults. Every other cell is correct, and in particular F(3) is not a fault: it already holds the input (dog down), the memory (one bolted here last spring) and the expectation (bolt toward the edge), so once Minfo(3) is repaired the row passes the F test (Lesson 7). F(1) passes the same test. A student who lists F(3) or F(1) as a fourth fault earns no point for it and loses none; give feedback that the F test is met. Acceptable alternatives: a section reference by number alone (e.g. "Core 2.5") counts for the definition if the fault is described correctly; the F(2) repair may keep the memory out, because Minfo(2) is "not given". Common errors: calling Minfo(2) "not given" a fault; keeping the Belief column but making every entry the same; repairing Minfo(3) with "not given" (accept for the repair point only if the student notes that the narration's window 3 memory was missed; otherwise 0).
 
 ### Item 5 (6 points)
 
-Model answer: "In this trace of an invented case, the Sim(t) 'I will enter the water feet first' is active in windows 2–7, a run of 6 windows. Under our 200 ms classroom convention that is 1.2 s; at 250 ms it would be 1.5 s. The trace does not show how long anything lasted for a real person: the Core gives no window length, and the trace is one illustrative rendering (Core 4.6), not a measurement."
+Model answer: "In this invented trace, 'feet first' is active in windows 2–7: 6 windows, 1.2 s only under our 200 ms classroom convention. It shows nothing about how long a real dive lasted: the Core gives no window length (Core 2.1)."
+
+A fuller version may add that at 250 ms the same run would be 1.5 s, and that the trace is one illustrative rendering (Core 4.6), not a measurement; neither is required.
 
 | Element | Points |
 |---|---|
@@ -117,7 +125,9 @@ Common errors: "probably lasted about 1.2 seconds" (hedging, loses the fourth el
 
 ### Item 6 (4 points)
 
-Answer: (B) and (D). (B) cannot be supported because a report given afterwards cannot settle Sim(t) on its own: Core 5.2, introspective report "cannot bear the full interpretive weight of the model on its own". (D) cannot be supported because a trace is "one illustrative expression of the framework rather than as the framework itself" (Core 4.6), and one invented case cannot stand for every circus performer.
+Model answer: "(B): a later report cannot settle Sim(t) on its own (Core 5.2). (D): a trace is one illustrative expression, not TFL in every performer (Core 4.6)."
+
+Reasoning: (B) and (D). (B) cannot be supported because a report given afterwards cannot settle Sim(t) on its own: Core 5.2, introspective report "cannot bear the full interpretive weight of the model on its own". (D) cannot be supported because a trace is "one illustrative expression of the framework rather than as the framework itself" (Core 4.6), and one invented case cannot stand for every circus performer.
 
 | Element | Points |
 |---|---|
@@ -130,7 +140,9 @@ Choosing (A) or (C) earns nothing for that choice; the reason point for a wrongl
 
 ### Item 7 (8 points)
 
-Answer: (a) Sentence (i) is wrong: E(t) does not decide what Sim(t) says; it affects whether Sim(t) carries into the next window (Core 2.3: "Affective intensity functions exclusively as a persistence condition."; or Core 2.5). Sentence (iii) is wrong: a persistence run counts the consecutive windows in which the same identifiable Sim(t) stays active, and it is read from the Sim(t) column, not the E(t) column (Lesson 26); E(t) is the condition that affects whether a simulation carries on, not a record of which content is active, and high E(t) can sit beside changed content (Core 5.1: simulation strength "is described only through the persistence of identifiable content across windows"; Core 2.3 also accepted). Sentence (ii) is correct (Core 2.2, the state is "propagated forward as a prior"). (b) "Odile's anxiety is her E(t). It does not decide that she expects the 9:15 to leave late (that comes from the long queue and what she knows); it affects whether that expectation carries into the next window."
+Model answer: "(a) (i): E(t) affects whether Sim(t) carries on, not what it says (Core 2.3). (iii): a run counts windows of the same Sim(t), not of high E(t) (Core 5.1). (b) Odile's anxiety is E(t): the queue gives her expectation; the anxiety only affects whether it carries on."
+
+Reasoning: (a) Sentence (i) is wrong: E(t) does not decide what Sim(t) says; it affects whether Sim(t) carries into the next window (Core 2.3: "Affective intensity functions exclusively as a persistence condition."; or Core 2.5). Sentence (iii) is wrong: a persistence run counts the consecutive windows in which the same identifiable Sim(t) stays active, and it is read from the Sim(t) column, not the E(t) column (Lesson 26); E(t) is the condition that affects whether a simulation carries on, not a record of which content is active, and high E(t) can sit beside changed content (Core 5.1: simulation strength "is described only through the persistence of identifiable content across windows"; Core 2.3 also accepted). Sentence (ii) is correct (Core 2.2, the state is "propagated forward as a prior"). (b) "Odile's anxiety is her E(t). It does not decide that she expects the 9:15 to leave late (that comes from the long queue and what she knows); it affects whether that expectation carries into the next window."
 
 | Element | Points |
 |---|---|

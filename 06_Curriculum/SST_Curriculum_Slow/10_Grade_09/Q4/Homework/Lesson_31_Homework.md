@@ -17,18 +17,18 @@ Three items appear in your notes: α = 0.5; the −3 to +3 scale; ε_t = F_t −
 
 ## Task 3 — Same numbers, different story (2 points)
 
-Here is the B.2 table for Orrin's first three evenings of the autumn season. Before evening 1 he told the stage manager he expected a fairly warm audience, coded +1, so S_1 = 1. Conventions as above.
+Here is the B.2 table for Orrin's first three evenings of the autumn season. Before evening 1 he told the stage manager he expected a mildly cool audience, coded −1, so S_1 = −1. Conventions as above.
 
 | t | S_t | F̂_t | F_t | ε_t | ΔS_t | S_{t+1} |
 |---|---|---|---|---|---|---|
-| 1 | 1 | 1 | 3 | 2 | 1 | 2 |
-| 2 | 2 | 2 | 3 | 1 | 0.5 | 2.5 |
-| 3 | 2.5 | 2.5 | 1 | −1.5 | −0.75 | 1.75 |
+| 1 | −1 | −1 | 2 | 3 | 1.5 | 0.5 |
+| 2 | 0.5 | 0.5 | 2 | 1.5 | 0.75 | 1.25 |
+| 3 | 1.25 | 1.25 | 0 | −1.25 | −0.625 | 0.625 |
 
-The same table is now relabelled, unchanged, as a village shop's forecast of how many loaves to stock, adjusted each day by the same rule. You do not need to recompute it.
+The same table is now relabelled, unchanged, as a railway app's forecast of how many minutes late the 8:10 train will be (a negative number means early), adjusted each day by the same rule. You do not need to recompute it.
 
 (a) What does the fit of the rule to Orrin's record show?
-(b) What does it not show, and why does the shop example make this clear?
+(b) What does it not show, and why does the train example make this clear?
 
 ## Task 4 — Status ladder (1 point)
 

@@ -3,84 +3,97 @@
 
 Teacher only.
 
+**Administration.** Own 15-minute period after Lesson 20; 20 points, about three quarters of a minute a point. Words to read: 318 outside the rule box (15.9 a point). Expected writing: about 52 words (2.6 a point), counted from the model answers below. Item 1 is answered by underlining in the story, so it needs no copying.
+
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) or classroom convention | What it assesses |
 |---|---|---|---|
-| 1 | 17 | Classroom convention (support column); teacher background Core 3.3 | Copying the exact words that say a line |
+| 1 | 17 | Classroom convention (support column); teacher background Core 3.3 | Pointing to the exact words that say a line |
 | 2 | 18 | Classroom convention (strong / weak / ?) | Grading support, including a line with nothing behind it |
-| 3 | 19 | Classroom convention (words-and-actions rule); teacher background Core 5.2 | Applying the rule when a character's words and actions point to different expectations |
+| 3 | 19 | Classroom convention (words-and-actions rule); teacher background Core 5.2 | Applying the rule when a character's words and actions point to different expectations, and saying why neither is chosen |
 | 4 | 20 | Classroom convention (two-accounts rule, settling clue); teacher background Core 5.2, 4.4 | Finding the disagreeing line, marking it "?", writing a clue that splits the accounts |
 | 5 | 18 | Classroom convention (weak support) | Explaining why a look is only a hint for an expectation |
 
-All cases (Maya, Mr Price, Bea Lin) are new to this quiz.
+All cases (Maya and her yellow hat, Mr Price, Bea Lin) are used only on this quiz.
 
 ## Marking rules
 
 - Mark each element in the tables below separately; partial credit is the sum of elements earned.
-- Copied support (items 1, 3a): accept the words with or without quotation marks and with small copying slips, as long as the words can be found in the story and say the line. A shorter piece that still says the line is accepted.
+- Underlined support (item 1): the underline must cover words that say the line and carry the right label; a few extra words around them are fine. An underline on words that do not say the line earns 0, whatever its label.
 - Grades (item 2): a grade earns its point only if it matches the key; no reason is required in item 2.
-- Error carried forward: there are no calculations on this quiz. In item 3, part (a) is marked on its own; parts (c) and (d) earn their points only if they apply the rule, so a pupil who answers "same" in (b) will usually lose (c) and (d) as well.
-- No marks are given or taken away for agreeing or disagreeing with any framework, or for guessing what "really" happened to Maya's mitten. A pupil who argues, with reasons from the story, that an action is a stronger clue than the words still writes "?" under the class rule; a well-argued note beside the "?" can earn full marks.
+- There are no calculations on this quiz. In item 3 each part is marked on its own; a pupil who writes "same" in (c) can still earn (a) and (b).
+- No marks are given or taken away for agreeing or disagreeing with any framework, or for guessing what "really" happened to Maya's hat. A pupil who argues, with reasons from the story, that the action is a stronger clue than the words still writes "?" under the class rule; a well-argued note beside the "?" can earn full marks.
+- Spelling is not marked; short phrases are enough.
 
 ## Item-by-item key
 
 ### Item 1 (3 points)
 
-(a) "She looks through the box and sees odd socks, a lunchbox and a green scarf, but no red mitten." (b) "Things left on the field get put in here by Friday," she remembers. (c) "Not here yet — I'll look again on Friday," she thinks.
+**Model answer.** a · b · c (three labelled underlines)
+
+(a) "but no yellow hat" (or the whole sentence "In the lost-property box she sees socks and a green scarf, but no yellow hat."). (b) "Things left on the field go in here by Friday," she remembers. (c) "Not here yet — I'll look again on Friday," she thinks.
 
 | Element | Points |
 |---|---|
-| (a) words that say no red mitten was in the box (accept "but no red mitten") | 1 |
-| (b) the remembered sentence | 1 |
-| (c) her thought | 1 |
+| (a) underlines words that say no yellow hat was in the box, labelled a | 1 |
+| (b) underlines the remembered sentence, labelled b | 1 |
+| (c) underlines her thought, labelled c | 1 |
 
-Acceptable alternatives: (a) "no red mitten" alone. Common errors: (a) "her red mitten has been missing since lunch" (says it is missing, not that it is not in the box: 0); (c) "She puts the lid back on" (an action that does not say the line: 0).
+Acceptable alternatives: (a) "no yellow hat" alone. Common errors: (a) "her yellow hat went missing at lunch" (says it is missing, not that it is not in the box: 0); (c) "Maya looks worried" (a look that does not say the line: 0).
 
 ### Item 2 (4 points)
+
+**Model answer.** strong · weak · ? · strong
 
 (a) strong. (b) weak. (c) ?. (d) strong.
 
 | Element | Points |
 |---|---|
-| (a) strong: "sees odd socks, a lunchbox and a green scarf" | 1 |
+| (a) strong: "she sees socks and a green scarf" | 1 |
 | (b) weak: only her plan to look again on Friday hints at it | 1 |
 | (c) ?: nothing in the story mentions a glove or last winter | 1 |
-| (d) strong: "Her left hand is cold" | 1 |
+| (d) strong: "Maya, 8, has cold ears" | 1 |
 
-Acceptable alternatives: none for (a), (c), (d). For (b), "strong" is not accepted: no sentence says she expects the mitten to turn up. Common errors: (c) "weak" because "it sounds like something that happens" (likely is not support).
+Acceptable alternatives: none for (a), (c), (d). For (b), "strong" is not accepted: no sentence says she expects the hat to turn up. Common errors: (c) "weak" because "it sounds like something that happens" (likely is not support).
 
 ### Item 3 (5 points)
 
-(a) Words: "I thought my mitten was lost for good." Actions: she "walked straight from the dinner hall to the lost-property box and lifted the lid". (b) Different. (c) ? (d) Her words say she expected the mitten was lost for good; her actions say she expected to find it in the lost-property box; so we write ? on the expected line.
+**Model answer.** lost for good · finding it in the box · different · ? · the story gives no more
+
+(a) Her words ("I thought my hat was lost for good") point to the hat being lost for good. (b) Her actions (walking straight to the lost-property box and lifting the lid) point to finding it in the box. (c) Different. (d) ?. (e) The rule keeps both and chooses neither, because the story gives nothing more to choose with.
 
 | Element | Points |
 |---|---|
-| (a) words column: her words to Bea Lin | 1 |
-| (a) actions column: walking straight to the box and/or lifting the lid | 1 |
-| (b) different | 1 |
-| (c) expected line is ? | 1 |
-| (d) sentence names both expectations and ends with ? | 1 |
+| (a) words: the hat is lost for good | 1 |
+| (b) actions: she expects to find it in the box | 1 |
+| (c) different | 1 |
+| (d) expected line is ? | 1 |
+| (e) the story gives no more (so the rule keeps both and puts ?) | 1 |
 
-Acceptable alternatives: (d) "her actions say she thought it might be in the box" or "she expected to find it". Common errors: (c) "lost for good" because "she said so" (M7); (c) "she will find it" because "actions speak louder" (also 0: the rule does not choose).
+Acceptable alternatives: (b) "it might be in the box", "she'll look in the box". (e) "the rule says ? unless the story tells us more", "we can't tell which is true". Common errors: (d) "lost for good" because "she said so" (M7); (d) "she will find it" because "actions speak louder" (also 0: the rule does not choose); (e) "because she lied" (0: the rule judges the evidence, not the person).
 
 ### Item 4 (5 points)
 
-(a) Line 2, noticed. (b) ? (c) For example: "If, when Maya reached the window, the mitten was in Mr Price's hand, that fits Mr Price's account. If it was lying on the windowsill, that fits Bea Lin's account." (d) Line 3, remembered: Mr Price brings in things from the field on Thursdays; or line 5, right now: "My mitten!"; or line 1 (Maya, Thursday 3:10, at the office window).
+**Model answer.** 2 · ? · in his hand · on the sill · "My hat!"
+
+(a) Line 2, noticed. (b) ? (c) For example: "If the hat was in Mr Price's hand when Maya got to the window, that fits Mr Price's account. If it was lying on the sill, that fits Bea Lin's account." (d) Line 5, right now: "My hat!"; or line 1 (Maya, Thursday 3:10, at the office window).
 
 | Element | Points |
 |---|---|
 | (a) line 2 / noticed | 1 |
 | (b) ? | 1 |
 | (c) clue is something someone could check | 1 |
-| (c) clue splits the accounts (the If… If… halves fit different tellers) | 1 |
-| (d) a line both agree on, with what it says | 1 |
+| (c) clue splits the accounts (the If… halves fit different tellers) | 1 |
+| (d) a line both tell the same way, with what it says | 1 |
 
-Acceptable alternatives for (c): "Did anyone else at the office see where the mitten was at 3:10?" only if the pupil says what that person would need to have seen (hand or windowsill). Not accepted: "Believe Mr Price because he's the caretaker" (not checkable: 0 for both points); "Check whether Mr Price brings things in on Thursdays" (checkable, but both accounts agree: 1 + 0).
+Acceptable alternatives for (c): "Did anyone else at the office see where the hat was at 3:10?" only if the pupil says what that person would need to have seen (hand or sill). Not accepted: "Believe Mr Price because he's the caretaker" (not checkable: 0 for both points); "Check whether Maya shouted 'My hat!'" (checkable, but both accounts agree: 1 + 0).
 
 ### Item 5 (3 points)
 
-"Maya looks worried" is a look, not words that say what she expected. To get from a worried look to "she thinks the mitten is gone for good" we have to guess a step. She could look worried for another reason (her cold hand, or not finding it yet), and her own thought, "I'll look again on Friday", points the other way.
+**Model answer.** A look doesn't say what she expects; we'd guess a step; she may just have cold ears.
+
+"Maya looks worried" is a look, not words that say what she expected. To get from a worried look to "she thinks the hat is gone for good" we have to guess a step. She could look worried for another reason (cold ears, or not finding it yet), and her own thought, "I'll look again on Friday", points the other way.
 
 | Element | Points |
 |---|---|
@@ -96,21 +109,21 @@ Common errors: "Because she is not worried" (0: the story says she is); "Because
 
 ### Item 3
 
-- **Strong (5/5).** (a) Words: "I thought my mitten was lost for good." Actions: "walked straight … to the lost-property box and lifted the lid". (b) different. (c) ? (d) "Her words say she thought it was lost for good; her actions say she thought it might be in the box; so we write ? on the expected line." Words 1, actions 1, different 1, ? 1, sentence 1.
-- **Partial (3/5).** (a) Words: "I thought my mitten was lost for good." Actions: "went to the dinner hall". (b) different. (c) ? (d) left blank. Words 1; actions 0 (going to the dinner hall is not what she does at 12:30; she leaves it); different 1; ? 1; sentence 0.
-- **Misconception (2/5).** (a) both columns correct. (b) "same". (c) "lost for good, because she said so." (d) "Her words say lost; her actions say she looked; so we write lost." Words 1, actions 1, different 0, ? 0, sentence 0. This is M7: the pupil let the words settle it.
-- **Revised after feedback (5/5).** After the teacher asks "What did her feet do at 12:30, and what would that mean she expected?", the pupil changes (b) to "different", (c) to "?" and writes the full sentence. All five elements earned.
+- **Strong (5/5).** (a) "lost for good" (b) "she'll find it in the box" (c) different (d) ? (e) "The story doesn't tell us which, so the rule puts ?." Words 1, actions 1, different 1, ? 1, no more 1.
+- **Partial (3/5).** (a) "lost for good" (b) "going to lunch" (c) different (d) ? (e) blank. Words 1; actions 0 (she is leaving the dinner hall, not going to lunch; the action is walking to the box); different 1; ? 1; no more 0.
+- **Misconception (1/5).** (a) "lost for good" (b) "looking" (c) same (d) "lost for good, because she said so" (e) "Her words tell us." Words 1, actions 0 ("looking" does not say what she expects to find), different 0, ? 0, no more 0. This is M7: the pupil let the words settle it.
+- **Revised after feedback (5/5).** After the teacher asks "What did her feet do at 12:30, and what would that mean she expected?", the pupil writes (b) "she'd find it in the box", (c) different, (d) ?, (e) "nothing else in the story picks one". All five elements earned.
 
 ### Item 4
 
-- **Strong (5/5).** (a) line 2. (b) ? (c) "If the mitten was in Mr Price's hand when Maya got to the window, that fits Mr Price. If it was on the windowsill with nobody holding it, that fits Bea Lin." (d) "Line 3: she remembered Mr Price brings things in from the field on Thursdays." 1 + 1 + 1 + 1 + 1.
+- **Strong (5/5).** (a) line 2. (b) ? (c) "If the hat was in Mr Price's hand when Maya got to the window, that fits Mr Price. If it was on the sill with nobody holding it, that fits Bea Lin." (d) "Line 5: 'My hat!'" 1 + 1 + 1 + 1 + 1.
 - **Partial (3/5).** (a) line 2. (b) ? (c) "If Mr Price is telling the truth, that fits Mr Price. If Bea Lin is, that fits Bea Lin." (d) blank. Line 1; ? 1; checkable 0 (truthfulness is not an observation); splits 1 (the halves do fit different tellers); agree 0.
-- **Misconception (1/5).** (a) "Mr Price is right because he is the caretaker." (b) "her mitten in Mr Price's hand." (c) blank. (d) "line 5, 'My mitten!'" Line 0, ? 0, clue 0 + 0, agree 1. The pupil chose a teller instead of keeping both.
-- **Revised after feedback (5/5).** Told "Keep both accounts; find the one line they disagree on", the pupil writes (a) line 2, (b) ?, and a clue: "Was the mitten on the windowsill or in a hand at 3:10?" with both If… halves; (d) line 5. All five elements earned.
+- **Misconception (1/5).** (a) "Mr Price is right because he is the caretaker." (b) "her hat in Mr Price's hand." (c) blank. (d) "line 5, 'My hat!'" Line 0, ? 0, clue 0 + 0, agree 1. The pupil chose a teller instead of keeping both.
+- **Revised after feedback (5/5).** Told "Keep both accounts; find the one line they disagree on", the pupil writes (a) line 2, (b) ?, and a clue: "If the hat was in a hand at 3:10, Mr Price; if it was on the sill, Bea Lin"; (d) line 5. All five elements earned.
 
 ## Use of results
 
-- Items 1 or 2 weak (copying nearby words, or grading a likely-sounding line as weak or strong): reteach from Lesson 17's finger test and Lesson 18's "say the step" routine; use Reteaching routine M5 ("Point or question mark", Oscar's lost glove).
-- Item 3 (b)–(d) lost by choosing the words or choosing the actions: Lesson 19's two-column table; Reteaching routine M7 ("Words and actions", Cyrus).
-- Item 4 (a)–(b) lost by picking a teller; or (c) lost by a clue both accounts agree on: Lesson 20's non-example sort of three clues, then the community-garden independent task.
+- Items 1 or 2 weak (underlining nearby words, or grading a likely-sounding line as weak or strong): reteach from Lesson 17's finger test and Lesson 18's "say the step" routine; use Reteaching routine M5 ("Point or question mark").
+- Item 3 (c)–(e) lost by choosing the words or choosing the actions: Lesson 19's two-column table; Reteaching routine M7 ("Words and actions").
+- Item 4 (a)–(b) lost by picking a teller; or (c) lost by a clue both accounts agree on: Lesson 20's non-example sort of three clues, then its independent task.
 - Item 5 lost by saying "looks don't count": revisit Lesson 18's Discussion prompt 3 (actions can be support, usually weak for expected lines).

@@ -9,30 +9,32 @@
 | **Before** | [Lesson 31 — Practice Final](Lesson_31_Practice_Final.md) |
 | **After** | End of the Grade 6 year |
 | **Student material** | [Printout](Printouts/Lesson_32_Printout.md) (cover sheet, read in Lesson 31 and placed on desks) · [Homework](Homework/Lesson_32_Homework.md) (optional, not scored) · the paper: [Final Exam](../Final/Final_Exam.md) |
-| **Materials** | One Final Exam paper per student, with Sections A–D printed on separate pages, and lined answer sheets (the paper prints cases, tables and rules but no answer lines); the separately printed model trace for item 7 (handed out only after Section C begins, see below); the Lesson 32 cover sheets collected at the end of Lesson 31, placed on desks before students arrive; a large visible clock; the section times written on the board; spare pens; access-arrangement materials prepared in advance |
+| **Materials** | One Final Exam paper per student, with Sections A–D printed on separate pages, and lined answer sheets (the paper prints cases, tables and rules but no answer lines); the Lesson 32 cover sheets collected at the end of Lesson 31, placed on desks before students arrive; a large visible clock; the section times written on the board; spare pens; access-arrangement materials prepared in advance |
 | **Timing** | Opening Problem 6 · Mini-Lesson 10 · Workshop 18 · Discussion 7 · Exit and Close 4 = 45 minutes |
 
 ## The idea
 
 This file is the plan for running the Grade 6 final; the paper and its key sit in the Final folder.
 
-The final samples the whole year with fresh cases (Bea, a Harbourtown bus driver approaching a stop in rain, runs through it). It is the most demanding paper of the year: nine items, and every one but item 7 asks students to hold two or more of the year's ideas at once, with no answer frames printed. It is sat in four sections whose times match the lesson segments, so students meet the paper in the rhythm they have used all year:
+The final samples the whole year with fresh cases (Bea, a Harbourtown bus driver at a stop in the rain, runs through it). It is the most demanding paper of the year because of what each item asks students to hold together, not because of its length: seven items, every one joining two or more of the year's ideas, with fewer sub-parts than the quarter tests and no answer frames. Its load per point is below the Quarter 4 Test's: about 1,100 words to read (22 a point, against the test's 24.6) and about 335 words and numbers in a full-credit answer written in short phrases (6.7 a point, against 6.8); the key gives the counts.
 
-| Segment | Minutes | Section | Items | Points | What it samples |
-|---|---|---|---|---|---|
-| Opening Problem | 6 | A | 1–2 | 8 | settling a two-map dispute with the account's words (a memory versus the belief prior; Sim(t) versus F(t)) and arguing the Core 2.1 table tension (Lessons 2–5, 8) |
-| Mini-Lesson | 10 | B | 3–4 | 12 | a stretch measured with the edge rule under two conventions, update rate versus content duration, and Core 2.2's order with the belief prior's status (Lessons 5, 10–13) |
-| Workshop | 18 | C | 5–7 | 20 | building a five-column trace, the identifiability rule with sharpening, persistence runs and E(t)'s role (Lessons 6–7, 17–18, 25–27) |
-| Discussion | 7 | D | 8–9 | 10 | a two-part source check of a window claim, and a bounded conclusion that weighs a later report (Lessons 9–11, 15, 20, 29) |
-| Exit and Close | 4 | — | — | — | checking and collection |
+It is sat in four sections whose times match the lesson segments, so students meet the paper in the rhythm they have used all year. Each section's time was set from its load, at about 140 words a minute for reading and 13 words a minute for writing, with time left for thinking and working:
 
-Total: 8 + 12 + 20 + 10 = 50 points.
+| Segment | Minutes | Section | Items | Points | Reading and writing in the section | What it samples |
+|---|---|---|---|---|---|---|
+| Opening Problem | 6 | A | 1 | 5 | about 200 words to read, about 30 to write | settling a two-map dispute with the account's words: a memory versus the belief prior; Sim(t) versus F(t) (Lessons 2–5, 8) |
+| Mini-Lesson | 10 | B | 2–3 | 15 | about 215 to read, about 80 to write, mostly numbers | Core 2.2's order with the belief prior's status; a stretch measured with the edge rule under two conventions, with update rate kept apart from content duration (Lessons 5, 10–13) |
+| Workshop | 18 | C | 4–6 | 21 | about 470 to read, about 165 to write | a three-window trace with window times; the identifiability rule with sharpening; a persistence run read past a reworded entry and past E(t), with Core 4.1 (Lessons 6–7, 11, 17–18, 25–27) |
+| Discussion | 7 | D | 7 | 9 | about 115 to read, about 65 to write | one bounded conclusion that puts right an invented window length, a later report and an overclaim about TFL (Lessons 9–10, 15, 20, 29) |
+| Exit and Close | 4 | — | — | — | — | going back to any section; checking and collection |
 
-All setup happens at the end of Lesson 31 (Exit and Close): students have already read the cover sheet, the section times, the sample item and its non-example, and the rule for the item 7 model trace. Bea's paper starts at minute 0 and ends at minute 45; nothing else is taught or asked.
+Total: 5 + 15 + 21 + 9 = 50 points.
+
+All setup happens at the end of Lesson 31 (Exit and Close): students have already read the cover sheet, the section times, the sample item and its non-example. Bea's paper starts at minute 0 and ends at minute 45; nothing else is taught or asked.
 
 Two design points the teacher should know before the day:
-- **Item 7 uses a model trace, not the student's own item 5.** It is printed on a separate sheet and handed out once students have reached item 7, so an error in item 5 cannot carry into item 7.
-- **Item 8 contains an invented two-part claim with a single window length** ("The Core sets each window at 100 milliseconds, so every 6-second event is exactly 60 windows long in anyone's mind"). Students must split it, check each part and write a corrected card. Do not explain or comment on the claim during the paper.
+- **Item 6 prints its own trace rows.** Students read the run from the Sim(t) and E(t) rows printed in item 6, not from their own item 4, so an error in item 4 cannot carry into item 6.
+- **Item 7 contains an invented window length** ("The Core sets each window at 100 milliseconds"), a later report and an overclaim, in one paragraph. Students put all three right in one bounded conclusion. Do not explain or comment on the paragraph during the paper.
 
 **The misunderstanding this lesson prevents.** "The final is about remembering answers from the year." Every item is on a new case; what earns points is the reasoning the element tables name (in particular, labelling conventions and keeping E(t) out of content), which the Lesson 31 error labels have prepared students to check for.
 
@@ -49,50 +51,49 @@ Printed beside the sample: "4 windows = 0.8 s, because TFL windows are 200 ms." 
 
 ## Opening Problem (6 minutes)
 
-**Section A** (items 1–2, 8 points), minutes 0–6. Students find the cover sheet and the paper face down on their desks. At minute 0 say only: "Section A. Begin." Item 1: two fictional maps of Bea's moment at the Quay Street stop disagree in two places; students locate each disagreement, decide which entry the account supports and give the account's words that decide it. Item 2: a classmate uses the second Core 2.1 table to put E(t) inside F(t); students say what the course does with that row and why, with sections, and what E(t) does instead.
+**Section A** (item 1, 5 points), minutes 0–6. Students find the cover sheet and the paper face down on their desks. At minute 0 say only: "Section A. Begin." Item 1: two fictional maps of Bea's moment at the Quay Street stop differ in the belief-prior line, Minfo(t) and Sim(t); students decide whose entry the account supports for each difference, underline the deciding words in the account and give a reason. The section's load is light (about 200 words to read and 30 to write), so students who finish early check their underlining against their reasons.
 
 Call "Section A ends; turn to Section B" at 6 minutes.
 
 ## Mini-Lesson (10 minutes)
 
-**Section B** (items 3–4, 12 points), minutes 6–16. Item 3: an 8-second stop at Quay Street with a Sim(t) active from 1.4 s until 4.2 s: window counts under both conventions, the first and last window by the printed edge rule, the inclusive count and seconds, and a correction that uses the update rate to keep content duration apart. Item 4: a classmate's six-step list for one of Bea's windows with two faults (the tension step out of Core 2.2's order; the belief prior written as a step of the cycle) to find, explain with sections and put right.
+**Section B** (items 2–3, 15 points), minutes 6–16. Item 2: a classmate's six-step list for one of Bea's windows with two faults (the tension step out of Core 2.2's order; the belief prior written as a step of the cycle) to find, explain with sections and put in order. Item 3: an 8-second stop at Quay Street with a Sim(t) active from 1.8 s until 6.0 s: window counts under both conventions, the first and last window by the printed edge rule, the inclusive count and seconds, and a correction that uses the update rate and the windows' worth at 250 ms to keep content duration apart.
 
 The teacher walks the room and gives no content help. Call "Section B ends; turn to Section C" at 16 minutes.
 
 ## Workshop (18 minutes)
 
-**Section C** (items 5–7, 20 points).
+**Section C** (items 4–6, 21 points).
 
 ### Guided practice
 
 What the teacher does during Section C (no content help is given):
-- At the start of Section C, read aloud the instructions printed in item 5: the belief-prior line goes above the table, "not given" is written wherever the narration is silent, and window times are given under the 200 ms convention. (Reading them aloud helps students who struggle with reading and adds nothing beyond the printed words.)
-- Walk the room. When a student turns to item 7, hand them the separately printed model trace. Say: "Use this trace for item 7, not your own."
-- At 30 minutes, say: "Four minutes left in Section C."
+- At the start of Section C, read aloud the instructions printed in item 4: the belief-prior line goes above the table, "not given" is written wherever the narration is silent, and window times are given under the 200 ms convention. (Reading them aloud helps students who struggle with reading and adds nothing beyond the printed words.)
+- Walk the room. At 28 minutes, say: "Six minutes left in Section C."
 
 ### Independent application
 
 What students do alone:
-- Item 5 (10 points): a four-window five-column trace from a new narration of Bea approaching a stop in rain, with Minfo(t) not given in two windows and the window times to be labelled.
-- Item 6 (6 points): three Sim(t) entries judged with the identifiability rule (a classroom test for Core 3.4's "Simulation coding" requirement); the one the account supports is sharpened under the printed sharpening rule; one is marked "not given".
-- Item 7 (4 points): from the model trace, the persistence run, and what would and would not change if E(t) were lower.
+- Item 4 (10 points): a three-window five-column trace from a new narration of Bea approaching a stop in rain, with Minfo(t) not given in one window and the window times to be labelled.
+- Item 5 (6 points): three Sim(t) entries judged with the identifiability rule (a classroom test for Core 3.4's "Simulation coding" requirement); the one her note supports is sharpened under the printed sharpening rule; one is marked "not given".
+- Item 6 (5 points): from printed Sim(t) and E(t) rows, the persistence run past a reworded entry and past a steady E(t), and what would and would not change if E(t) were lower.
 
 Call "Section C ends; turn to Section D" at 34 minutes.
 
 ## Discussion (7 minutes)
 
-**Section D** (items 8–9, 10 points), minutes 34–41, written, in silence. Item 8: a two-part card ("the Core sets each window at 100 milliseconds, so every 6-second event is exactly 60 windows long in anyone's mind") split, checked against the sources and corrected. Item 9: Bea's later report and a classmate's overclaim about her trace, answered with a bounded conclusion that cites a Core section for each limit.
+**Section D** (item 7, 9 points), minutes 34–41, written, in silence. Item 7: Bea's later report and a classmate's paragraph ("The Core sets each window at 100 milliseconds… her own words prove… the trace proves TFL is right…"), answered with one bounded conclusion of two or three sentences that cites a Core section for each limit.
 
-There is no class discussion during the final. For the teacher, what the two items reward (use when marking with the key):
+There is no class discussion during the final. For the teacher, what two of the items reward (use when marking with the key):
 
-1. Item 8.
-   *Expected reasoning:* a strong answer splits the card into its two claims; says neither Core 2.1 nor any other section gives a length (Core 2.1: "bounded cycles of updating"; Core 3.4: "Processing unfolds in repeatable bounded cycles."), so 100 ms could only be a classroom convention; shows that 60 comes from the chosen length (30 at 200 ms, 24 at 250 ms) and says nothing about any mind; and writes a corrected card with every number labelled.
-   *Common wrong answer:* "The Core says 200 ms, not 100 ms, so it is 30 windows": one invented value and its count replaced with the class convention's.
-   *Response (when marking and returning the paper):* award the "no window length" element only if the student also says the Core gives no number; write beside the answer "Whose number is 200 ms?" and send the student to the "Find the sentence" routine.
-2. Item 9.
-   *Expected reasoning:* a strong answer keeps what the trace shows (two runs of two windows, from the narration), sets Bea's later report against what the narration says she expected and did in windows 3–4, says the report cannot settle her Sim(t) on its own (Core 5.2), and removes the claim about TFL and about real drivers (Core 4.6; the case is invented).
-   *Common wrong answer:* "Her own words prove it, so the trace should say 'stay in the shelter' throughout" or a softened overclaim ("probably shows TFL is right").
-   *Response (when marking and returning the paper):* mark against the Lesson 20 can/cannot frame and the Lesson 29 non-example; a softened overclaim keeps the overclaim, so it earns no "cannot show" element. Write "What can her words not settle, and what can this invented trace not show?" beside it and send the student to the "Claim ladder" routine.
+1. Item 7.
+   *Expected reasoning:* a strong answer keeps what the narration shows ("step into the road" in windows 2–3); says no Core section gives a window length (Core 2.1: "bounded cycles of updating"; Core 3.4: "Processing unfolds in repeatable bounded cycles."), so any window length is a classroom convention and the 0.2 s belongs to the chosen length, not to Bea's mind (0.4 s at 200 ms); sets her later report against the narration and says it cannot settle her Sim(t) on its own (Core 5.2); and removes the claims about TFL and about real drivers (Core 4.6; the case is invented).
+   *Common wrong answer:* "The Core says 200 ms, not 100 ms, so it lasted 0.4 seconds" (one invented value replaced with the class convention's), or "her own words prove it, so the trace should say 'stay in the shelter'", or a softened overclaim ("probably shows TFL is right").
+   *Response (when marking and returning the paper):* award the window-length element only if the student says the Core gives no length; a softened overclaim keeps the overclaim, so it earns no "cannot show" element. Write "Whose number is 200 ms? What can her words not settle?" beside the answer and send the student to the "Find the sentence" and "Claim ladder" routines.
+2. Item 3.
+   *Expected reasoning:* 40 and 32 windows, both labelled; window 10 (1.8 s is an edge, so the window that starts there) and window 30 (a stretch that runs until 6.0 s ends in the window that finishes there); 21 windows = 4.2 s; the duration stays 4.2 s under either convention, which is 16.8 windows' worth at 250 ms, because only the update rate changes.
+   *Common wrong answer:* window 9 and window 31 (the edge rule read backwards at both ends), or "Anya is right: 16.8 is fewer than 21".
+   *Response (when marking and returning the paper):* give the (c) points by error carried forward where the count and seconds fit the student's own windows; write "How often, or how long?" beside (d) and send the student to the "Frames and scenes" routine.
 
 Call "Section D ends" at 41 minutes.
 
@@ -100,7 +101,7 @@ Call "Section D ends" at 41 minutes.
 
 Minutes 41–44: students check their answers in any section. Remind them of the two checks they read on the cover sheet: every number that is a convention is labelled; no Sim(t) or F(t) cell gives a feeling as a reason.
 
-Minute 44–45: collect the papers and the item 7 model traces. The period ends.
+Minute 44–45: collect the papers and answer sheets. The period ends.
 
 **Exit ticket**
 None today: all 45 minutes belong to the paper. Nothing is asked of students after the papers are collected. Instead, the teacher keeps a timing record by observation: at each section call, note roughly how many students are still writing in the section just closed. This record, not anything students say about the paper, is used to plan next year's practice final.
@@ -112,8 +113,8 @@ Close: thank the class as they leave. The final is marked with the key in the Fi
 
 ## Support and extension
 
-- **Access arrangements.** Students with extra time sit the sections in the same order, each lengthened in the same proportion (for 25% extra time: A 7.5, B 12.5, C 22.5, D 8.75 minutes, then 5 minutes of checking), in a separate room if possible so section calls do not disturb others. A reader reads every item, every narration and the item 7 model trace aloud; readers read the text as printed and do not paraphrase "not given" or the convention labels. Students with a scribe dictate trace cells cell by cell; the scribe writes exactly what is said, including any missing labels. Large-print papers keep tables on one page.
-- **Extension.** Not applicable during the final. Early finishers check every Sim(t) entry in item 5 against the identifiability rule and every number against the convention label.
+- **Access arrangements.** Students with extra time sit the sections in the same order, each lengthened in the same proportion (for 25% extra time: A 7.5, B 12.5, C 22.5, D 8.75 minutes, then 5 minutes of checking), in a separate room if possible so section calls do not disturb others. A reader reads every item, every narration and the printed trace rows of item 6 aloud; readers read the text as printed and do not paraphrase "not given" or the convention labels. Students with a scribe dictate trace cells cell by cell; the scribe writes exactly what is said, including any missing labels. Large-print papers keep tables on one page.
+- **Extension.** Not applicable during the final. Early finishers check every Sim(t) entry in item 4 against the identifiability rule and every number against the convention label.
 
 ## Homework notes
 

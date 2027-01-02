@@ -1,6 +1,6 @@
 # Quarter 2 Quiz — Fern at Lily Pond
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 2** · **About 5 minutes per child** · **20 points**
+**Pre-Kindergarten** · Guessing Games · **Quarter 2** · **About 6 minutes per child** · **20 points**
 
 Child: ______  Adult: ______  Date: ______
 
@@ -8,11 +8,13 @@ Adult: with one child at a time, act each item with the objects and cards, let t
 
 ## Before you start (adult only)
 
-**One child at a time.** Every item is given by one adult to one child at a small table. Each item's cards, pegs and tambourine wait behind a low screen (a standing folder) and come out only when the item starts. No other child is at the table or within earshot, so every answer is the child's own; the other children are at play stations with a second adult. Nothing is scored from answers spoken in a group or in turn. If another child hears an item, write "heard" beside it, do not score that answer, and give the item again later in the window.
+**One child at a time.** Every item is given by one adult to one child at a small table. Each item's cards, pegs and tambourine wait behind a low screen (a standing folder) and come out only when the item starts. No other child is at the table or within earshot, so every answer is the child's own; the other children are at play stations with a second adult. Nothing is scored from answers spoken in a group or in turn. If another child hears an item, write "heard" beside it, do not score that answer, and give the item again later in the window; a re-given item keeps its supported reattempt.
 
-**Window.** The four play-time blocks after Lesson 12, one a day. Lessons go on as usual; no lesson period is shortened.
+**Time per child (each item at its real length, including laying out and putting away its cards and pegs).** About 6 minutes: hello and meet Fern and Max ½ minute · item 1 (three cards, then the guess) 1 · item 2 (the rock card and the surprise) 1 · item 3 (the tambourine pattern three times, then the stop) 1½ · item 4 (the peg row, the guess, then the leaf) 1½ · goodbye ½ minute. A repeat or the supported reattempt adds up to a minute.
 
-**Time per child.** About 5 minutes: hello and meet Fern and Max ½ minute · items 1–4, about a minute each, including laying out and putting away each item's cards and pegs · goodbye ½ minute. A repeat or the supported reattempt adds up to a minute. With a minute to reset, one adult gives about eight sittings in a 45-minute play-time block.
+**Adult-minute budget (class of 16, one assessing adult, about 35 assessing minutes in each day's play-time block).** Each child takes 6 minutes plus 1 minute to change over: 16 × 7 = 112 adult minutes, given on days 1–4, with day 5 spare for absences, "heard" items and reattempts. Total: 112 of 175 available adult minutes, over 5 days.
+
+**Window.** The play-time blocks of the five days after Lesson 12, one block a day. Lessons go on as usual; no lesson period is shortened. For every five children over 16, add one day; never count on a second assessing adult.
 
 **Quarter 2 support.** Lay each item's two choices out with the question, as in Quarter 1, but do not show the child where a reason is: ask "Why?" and wait. (In Quarter 1 the adult named the thing to point to for each reason; that support is now faded.)
 

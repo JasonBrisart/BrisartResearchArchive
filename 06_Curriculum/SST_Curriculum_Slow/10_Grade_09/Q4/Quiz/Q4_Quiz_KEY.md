@@ -3,13 +3,15 @@
 
 Teacher only.
 
+**Administration.** Own short period after Lesson 28 · 15 minutes · 20 points (about a minute a point). Counted by script: about 435 words to read on the paper (21.8 a point; budget 40) and about 130 words of writing in a compact full-mark answer (6.5 a point; budget 10).
+
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) or classroom convention | What it assesses |
 |---|---|---|---|
 | 1 | 25 | SST 2.2, 3.5, Appendix B.2; α = 0.5 and f(S) = S are classroom conventions | Computing paired updates to test a prose claim against B.2; history-blindness |
 | 2 | 26 | SST Appendix B.3; the congruent run is a classroom convention | Applying a labelled threshold to finite records; why B.3 cannot be shown (tension 10) |
-| 3 | 27 | SST 4.4, 5.5, Appendix C.4 | Rewriting a person-applied sentence as a claim about the text with status (tension 9) |
+| 3 | 27 (with 2) | SST 2.1, Appendix C (closing sentence) | Rewriting a person-applied sentence about a Quarter 1 section as a claim about the text, with its status located in Appendix C (tension 9) |
 | 4 | 28 | SST Appendix B.1, B.2; scale, f(S) = S and α are classroom conventions | A short loop run with declared conventions |
 
 ## Marking rules
@@ -18,7 +20,7 @@ Teacher only.
 - Error carried forward: on items 1 and 4, if an earlier value is wrong, later values computed correctly from it earn their points. A wrong α used consistently (for example, the whole error added, which is α = 1) is one error: it costs the element(s) where it first appears, and later values computed correctly with the student's own α earn their points.
 - Exact decimals are expected (0.5, 1.25); equivalent fractions (1/2, 5/4) are accepted.
 - Nothing is awarded for agreeing with SST. An answer that argues SST's prose is unconvincing earns full marks if the required elements are present and accurate.
-- On item 3, any answer that applies the claim to a real person, or attaches a clinical label to anyone, loses the ‘no person’ element even if the rest is correct.
+- On item 3, any answer that applies the claim to a real person, or states it as a fact about people, loses the ‘no person’ element even if the rest is correct.
 - Quotations must be word for word; a close paraphrase inside quotation marks loses the quotation element but may still earn a ‘states what it proposes’ element if one exists.
 
 ## Item-by-item key
@@ -63,18 +65,18 @@ Common errors: excluding −0.5 in (a) because it is negative, or because ‘≤
 
 ### Item 3 (4 points)
 
-Model answer: *SST 4.4 proposes that dissociation "arises when internal simulations become uncoupled from real-time feedback due to overload, trauma, or conflicting roles". The manuscript reports no result for this claim: Appendix C.4 proposes a design only, and SST 5.5 says the model "has not yet been formally tested under conditions of identity disruption". It may not be applied to anyone because it is an untested proposal about a clinical condition, and we never use SST to diagnose or explain any real person.*
+Model answer: *SST 2.1 proposes that "The individual generates a forward-facing simulation of expected emotional outcomes based on context". The manuscript reports no result for this claim: Appendix C proposes designs only, with no results. It may not be applied to anyone, because it is an untested proposal and we never use SST to explain any real person.*
 
 | Element | Points |
 |---|---|
-| (a) SST 4.4 named and what it proposes stated (quoted or accurately paraphrased) | 1 |
-| (a) No person or group of people is described; the post's ‘some people’ is dropped | 1 |
-| (b) Status with its source: no result reported, located in Appendix C.4 (a proposed design only) or SST 5.5 (untested "under conditions of identity disruption") | 1 |
+| (a) SST 2.1 named and what it proposes stated (quoted or accurately paraphrased) | 1 |
+| (a) No person or group of people is described; the post's ‘everyone’ and ‘proves’ are dropped | 1 |
+| (b) Status with its source: no result reported, located in Appendix C (designs only, no results; its closing sentence or any one named design) | 1 |
 | (c) One valid reason it may not be applied | 1 |
 
-Acceptable alternatives for (c): the manuscript reports no test; a theory's interpretation is not a diagnosis; no record could show a clinical condition; the class rule forbids applying SST to people. For (b): SST 5.1 ("has not yet been validated through direct neural tracing studies") may be added as general context about the whole model, but on its own it does not earn the status point: 5.1 is about neural tracing, not about 4.4.
+Acceptable alternatives for (a): the Appendix A wording for the engine ("generating internal simulations of expected emotional feedback in social contexts") with the section named. For (c): the manuscript reports no test; a proposal about a mechanism is not a description of anyone; no record could show what happens inside a person's head before they speak; the class rule forbids applying SST to people. For (b): SST 5.1 ("has not yet been validated through direct neural tracing studies") may be added as general context about the whole model, but on its own it does not earn the status point: 5.1 is about the whole model, not about 2.1 (Lesson 27).
 
-Common errors: keeping ‘some people’ in the rewrite; writing ‘SST shows’ or ‘SST proves’; using "feedback decoupling" as an explanation of a behaviour rather than as the manuscript's term.
+Common errors: keeping ‘everyone’ in the rewrite; writing ‘SST shows’ or ‘SST proves’; turning 2.1's "forward-facing simulation" into ‘people plan what to say’ (a behaviour, not what 2.1 proposes); citing a design as if it had results.
 
 ### Item 4 (5 points)
 
@@ -123,5 +125,5 @@ Common errors: using F̂_2 = 1 (the original stated expectation) instead of S_2 
 | Item 1 or 4: full error added, no α declared | Lesson 13 worked example; Reteaching routine ‘Find the source’ (M5) |
 | Item 2: −0.5 excluded, or ‘yes’ rows counted rather than consecutive | Lesson 26 worked example and non-example; the three-row window strip |
 | Item 2 (c): ‘five more steps would show it’ | Lesson 26 Discussion prompt 1 |
-| Item 3: a person kept in the rewrite, or ‘proves/shows’ left in | Lesson 27 worked example and non-example; Reteaching routine ‘Status ladder’ (M8) |
+| Item 3: a person kept in the rewrite, or ‘proves/shows’ left in; 5.1 given as the only status source | Lesson 27 worked example, non-example and ‘where status is found’; Reteaching routine ‘Status ladder’ (M8) |
 | Item 4: F̂_2 taken from the stated expectation instead of S_2 | Lesson 12 (f(S) = S) and Lesson 28 Opening Problem |

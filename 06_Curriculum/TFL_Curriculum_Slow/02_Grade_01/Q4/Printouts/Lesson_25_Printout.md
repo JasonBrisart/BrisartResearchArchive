@@ -44,13 +44,15 @@ Frame: "Tess notices ___. She remembers ___. She expects ___. She finds out ___.
 
 | Adult reads | Child does |
 |---|---|
-| Card A: "Bruno expects it will fly far." · Card B: "Bruno has folded sharp, pointy wings." · Card C: "Bruno's paper plane with pointy wings flew far last week." · Card D: "The plane hits the wall." | Cuts and glues the cards into the four boxes, or writes A, B, C, D in the boxes. |
+| Card A: "Bruno expects it will fly far." · Card B: "Bruno has folded sharp, pointy wings." · Card C: "Last week, Bruno's pointy-winged plane flew far." · Card D: "This time, the plane hits the wall." · Card E: "Last week, a floppy paper plane hit the wall." | Cuts and glues four cards into the four boxes (or writes their letters) and puts one card in the "not this strip" space. |
 
-All four cards are printed on plain white card, so the colour never gives the box away. Card A: a plane zooming across a long room. Card B: Bruno's paws folding a plane with pointy wings. Card C: a plane flying far, with "last week" written above it. Card D: a plane crumpled against a wall.
+All five cards are printed on plain white card, so the colour never gives the box away. Card A: a plane zooming across a long room. Card B: Bruno's paws folding a plane with pointy wings. Card C: a pointy plane flying far, with a calendar page for last week. Card D: Bruno's pointy plane crumpled against a wall. Card E: a floppy plane crumpled against a wall, with a calendar page for last week.
 
 | Notice | Remember | Expect | Find out |
 |---|---|---|---|
 | | | | |
+
+Not this strip: ________
 
 | Adult reads | Child does |
 |---|---|

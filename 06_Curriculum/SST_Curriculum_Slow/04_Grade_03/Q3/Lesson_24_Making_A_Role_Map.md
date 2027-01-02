@@ -53,14 +53,14 @@ Read "Marisol's Week" aloud:
 > 2. Mr Finch said, "Altos, sing softly when I raise my hand."
 > 3. At 6:20, Mr Finch raised his hand. Marisol sang softly.
 > 4. The choir finished at 7:00.
-> 5. Friday, 8:15 am, Kettle Square School gate: Marisol stood next to Mrs Oakes, the crossing guard, holding the Stop sign.
+> 5. Friday, 8:15 am, at the school gate: Marisol stood next to Mrs Oakes, the crossing guard. She held the Stop sign.
 > 6. Mrs Oakes said, "I expect my helper to hold the sign up until every child is across."
 > 7. Marisol held the sign up until the last duckling reached the gate at 8:44.
-> 8. Saturday, 9:00 am, Saturday Market: Marisol rang the market bell loudly.
+> 8. Saturday, 9:00 am, at the market: Marisol rang the bell loudly.
 > 9. At 12:00, she rang it again.
 > 10. Old Fennick said, "Thank you, Marisol — they heard that at the far end."
 > 11. Notice on the library door: "From next Wednesday, Marisol will help Mr Lark at Story Hour."
-> 12. On Sunday, Marisol walked past the Kestrels practice in Kettle Square Park.
+> 12. On Sunday, Marisol walked past the Kestrels in the park.
 
 ### Worked example
 
@@ -116,11 +116,11 @@ Marking points: each row cites a line; the market's last column is "not told"; t
 
 ## Exit and Close (3 minutes)
 
-**Exit ticket**: One more line: "13. Thursday, 4:00 pm, Kettle Square Hall: Ms Quill said, 'Marisol, please ring the hand bell to start drum class.' Marisol rang it."
+**Exit ticket**: One more line: "13. Thursday, 4:00 pm, drum class: Ms Quill said, 'Marisol, please ring the hand bell to start.' Marisol rang it."
 1. Write the role map row.
 2. Is Ms Quill's line in the last column an expectation or a response? Why?
 
-**Answers**: 1 Thursday Drum Class · Thursday 4:00 pm · bell-ringer for drum class (accept "class bell-ringer") · line 13 · Ms Quill: "Marisol, please ring the hand bell to start drum class." 2 An expectation (a request said before Marisol rang it) — it tells what Ms Quill wants her to do there. Accept "it's a request, said before" as the reason.
+**Answers**: 1 Thursday Drum Class · Thursday 4:00 pm · bell-ringer for drum class (accept "class bell-ringer") · line 13 · Ms Quill: "Marisol, please ring the hand bell to start." 2 An expectation (a request said before Marisol rang it) — it tells what Ms Quill wants her to do there. Accept "it's a request, said before" as the reason.
 
 Close: "Every role in its row, every row with its line. This quarter's project — Pepper's role map — is due now. Next quarter we ask a new question about responses: what else could explain them?"
 

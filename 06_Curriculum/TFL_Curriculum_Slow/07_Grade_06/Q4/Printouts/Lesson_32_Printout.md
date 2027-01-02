@@ -11,14 +11,14 @@ The final has four sections. Each has its own time. When the teacher calls the e
 
 | Section | Minutes | Items | Points |
 |---|---|---|---|
-| A | 6 | 1–2 | 8 |
-| B | 10 | 3–4 | 12 |
-| C | 18 | 5–7 | 20 |
-| D | 7 | 8–9 | 10 |
+| A | 6 | 1 | 5 |
+| B | 10 | 2–3 | 15 |
+| C | 18 | 4–6 | 21 |
+| D | 7 | 7 | 9 |
 | Checking and collection | 4 | — | — |
-| Total | 45 | 9 items | 50 |
+| Total | 45 | 7 items | 50 |
 
-You write your answers on answer sheets: the paper prints the cases, the tables you complete and any rule an item needs, but no answer lines. For item 7 you will be given a separate model trace. Use that trace, not your own answer to item 5.
+You write your answers on answer sheets: the paper prints the cases, the tables you complete and any rule an item needs, but no answer lines. Short phrases are enough in trace cells. Item 6 prints its own trace rows: use those, not your own answer to item 4.
 
 ## Key idea — two checks before you hand in
 

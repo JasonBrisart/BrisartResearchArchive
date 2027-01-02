@@ -8,20 +8,20 @@ The mark cards are the class set from Lessons 2 and 5: two socks the same (match
 
 ---
 
-## M1 — "Describe it" (Gus the Goldfish)
+## M1 — "Describe it" (Sequin the Goldfish)
 
 **Misconception:** "A guess that does not match means the character is silly or bad." **Taught in:** Lesson 4 (also Lessons 16, 17, 23).
 
-**You need:** a picture of Gus the Goldfish in his bowl; three picture pairs (guess / what happened); the describing frame card "___ guessed ___. What happened was ___."
+**You need:** a picture of Sequin the Goldfish in his bowl; three picture pairs (guess / what happened); the describing frame card "___ guessed ___. What happened was ___."
 
 | Step | Adult says | Child does |
 |---|---|---|
-| 1 | "Gus made three guesses. Gus guessed the food would be red flakes. What happened was green flakes. Gus guessed a snail would come into his bowl. What happened was a little shrimp. Gus guessed his castle would be painted blue. What happened was yellow." Lay out the three pairs. | Listens; points to each guess and its what-happened picture. |
-| 2 | "Two sentences. Which one describes? 'Gus is a silly fish.' Or: 'Gus guessed red flakes. What happened was green flakes.'" | Points to or says the second sentence. |
-| 3 | "Why not the first one?" | Says, e.g., "It calls Gus silly. It doesn't say what he guessed." |
+| 1 | "Sequin made three guesses. Sequin guessed the food would be red flakes. What happened was green flakes. Sequin guessed a snail would come into his bowl. What happened was a little shrimp. Sequin guessed his castle would be painted blue. What happened was yellow." Lay out the three pairs. | Listens; points to each guess and its what-happened picture. |
+| 2 | "Two sentences. Which one describes? 'Sequin is a silly fish.' Or: 'Sequin guessed red flakes. What happened was green flakes.'" | Points to or says the second sentence. |
+| 3 | "Why not the first one?" | Says, e.g., "It calls Sequin silly. It doesn't say what he guessed." |
 | 4 | "Now you say it for the snail, then the castle. Use our frame." Point to each slot as the child speaks. | Says the frame twice. |
 
-**Expected answer:** step 2 — the second sentence; step 4 — "Gus guessed a snail. What happened was a shrimp." and "Gus guessed blue. What happened was yellow." If the child adds "…so he's silly", cover the frame's end with a hand and say, "Our frame stops at what happened."
+**Expected answer:** step 2 — the second sentence; step 4 — "Sequin guessed a snail. What happened was a shrimp." and "Sequin guessed blue. What happened was yellow." If the child adds "…so he's silly", cover the frame's end with a hand and say, "Our frame stops at what happened."
 
 **Back to:** Lesson 4 Workshop (the frame card), then Lesson 16's describing sentence if the slip was about a tally.
 

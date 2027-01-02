@@ -1,37 +1,48 @@
-# Lesson 27 Homework: Repeated Congruence and Proposed Stabilization - Compare
+# Lesson 27 Homework — The Greystone Castle Tour
 
-**06_Grade_05** · Quarter 4 · **Points: 5**
+**Grade 5** · Patterns Across Encounters · **Quarter 4** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Pattern labels (classroom convention),** applied in this order to known encounters only:
+- **too few to tell** — fewer than 3 known encounters;
+- **one-off** — happened in exactly 1;
+- **repeated** — happened in 2 or more but not all;
+- **stable** — happened in every known encounter.
+- If it happened in none: "not seen in the record".
 
-## 1. Recall *(1 point)*
+**Wanted (classroom convention):**
+- **A response counts as wanted** only if the story says the character wanted it.
+- **If the story does not say,** write "story doesn't say".
 
-Recall the distinction from memory: When might a pattern count as stable? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Aled is a guide at Greystone Castle. He gives the 11:00 tour every Sunday. Here are his notes for six tours.
 
-## 2. The task *(2 points)*
+| Tour | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| A visitor asked where the secret tunnel is | yes | yes | yes | yes | yes | yes |
+| It rained on the castle walls | no | yes | no | no | yes | no |
+| The tour ended after 12:00 | yes | yes | yes | yes | yes | yes |
 
-Propose a stability measure and a separate identity indicator. Explain why agreement alone is insufficient. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
+After tour 5, Aled said, "I'd rather it stayed dry up there."
+After tour 6, Aled said, "I love the tunnel question — it's my favourite bit."
+Aled said nothing about when the tour ended.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 1 — Label and wanted (3 points)
 
-## 3. Explain it *(1 point)*
+| Row | Label | Wanted, not wanted or story doesn't say? |
+|---|---|---|
+| Secret tunnel question | | |
+| Rain on the castle walls | | |
+| Tour ended after 12:00 | | |
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+## Task 2 — A visitor's note (2 points)
 
-## 4. Carry forward *(1 point)*
+A visitor wrote in the castle book: "The tunnel question comes up on every tour, so Aled must love it."
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+(a) Is the visitor's **reason** right? Why or why not?
 
-## How this is marked
+______________________________________________
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+(b) What in the story really shows how Aled feels about the tunnel question?
 
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+______________________________________________

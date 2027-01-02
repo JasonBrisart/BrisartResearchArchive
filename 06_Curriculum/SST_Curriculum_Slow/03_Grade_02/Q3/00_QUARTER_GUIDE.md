@@ -21,13 +21,13 @@ The guess now concerns another character's response. Children find the expect li
 
 ## Assessments
 
-Every paper follows one model. **Part A** is the child's own sheet behind a standing folder screen: the adult reads every item aloud twice and waits, and children answer only on the sheet (circle, tick, write a number); nobody answers aloud. **Part B** items need an explanation and are taken one-to-one at a conference table, out of earshot, in the work-time window named on the paper; the adult may say "Tell me again" once and writes the child's words exactly.
+Every paper follows one model. **Part A** is the child's own sheet behind a standing folder screen: the adult reads every item aloud twice and waits, and children answer only on the sheet (circle, tick, write a number); nobody answers aloud. **Part B** items need an explanation and are taken one-to-one at a conference table, out of earshot, in the work-time window named on the paper; the adult may say "Tell me again" once and writes the child's words exactly. **One assessing adult** runs every conference and project talk for a class of 25: about 2 minutes per Part B item plus 1 minute per child to change over — about 75 adult minutes for a quiz (two days of about 38 minutes) and about 125 for a test (four days of about 31 minutes); each project names its own talk minutes. No two one-to-one windows share a day; if lessons come closer together than these windows, move the later window back.
 
 | Assessment | When | Length | Points | Paper | Key / rubric |
 |---|---|---|---|---|---|
-| Quiz — Pepper and Sol at the Sandpit | after Lesson 20, own short period | Part A 15 minutes (items 1–4, 16 points); Part B conference item 5 (4 points), about 1 minute per child, on the day of the quiz and the next school day | 20 | [Q3_Quiz](Quiz/Q3_Quiz.md) | [Q3_Quiz_KEY](Quiz/Q3_Quiz_KEY.md) |
-| Test — Kiki and Beans in the Music Room | after Lesson 24, own period | Part A 30 minutes (items 1–9, 36 points); Part B conference items 10–11 (10 points), about 2 minutes per child, on the two school days after the test | 46 | [Q3_Test](Test/Q3_Test.md) | [Q3_Test_KEY](Test/Q3_Test_KEY.md) |
-| Project — Rosa's Tree-House Club Story Map | set in Lesson 17; three 10-minute sessions with an adult after Lessons 20, 22 and 24 (each uses only what has been taught by then); due after Lesson 24 | three 10-minute sessions, one child at a time | 25 | [Q3_Project](Project/Q3_Project.md) | [Q3_Project_RUBRIC](Project/Q3_Project_RUBRIC.md) |
+| Quiz — Pepper and Sol at the Sandpit | after Lesson 20, own short period | Part A 15 minutes (items 1–4, 16 points); Part B conference item 5 (4 points), about 3 minutes a child with changeover (about 75 adult minutes) on the day of the quiz and the next school day | 20 | [Q3_Quiz](Quiz/Q3_Quiz.md) | [Q3_Quiz_KEY](Quiz/Q3_Quiz_KEY.md) |
+| Test — Kiki and Beans in the Music Room | after Lesson 24, own period | Part A 30 minutes (items 1–9, 36 points); Part B conference items 10–11 (10 points), about 5 minutes a child with changeover (about 125 adult minutes) on the four school days after the test | 46 | [Q3_Test](Test/Q3_Test.md) | [Q3_Test_KEY](Test/Q3_Test_KEY.md) |
+| Project — Rosa's Tree-House Club Story Map | set in Lesson 17; three 10-minute class sessions after Lessons 20, 22 and 24 (each uses only what has been taught by then); project talk on the two school days after session 2; due after Lesson 24 | three 10-minute class sessions at own places; one-to-one talk about 3 minutes a child (about 75 adult minutes, two days) | 25 | [Q3_Project](Project/Q3_Project.md) | [Q3_Project_RUBRIC](Project/Q3_Project_RUBRIC.md) |
 | Homework | after each lesson | about 10 minutes; an adult reads and may scribe | 5 each | in [Homework](Homework/Lesson_17_Homework.md) (one file per lesson) | answers in each lesson's Homework notes |
 
 No item depends on a child's own guess, friends or experience.
@@ -61,7 +61,7 @@ The class rules used this quarter — card colours, the check words (with "can't
 - Lesson 22: library, playground, hall and park-path setting boards; a soft ball; a toy bicycle bell.
 - Lesson 23: a rocket drawing; washable paint on Moss's flippers; a sink picture.
 - Lesson 24: paint pots including green; a hard ball and a soft ball; blank story-map sheets; the broken-map poster.
-- For the quiz and the test: one standing folder screen per child, a pencil each, and a conference table set apart from the work tables. For the project, cut the five story cards in advance.
+- For the quiz, the test and the project sessions: one standing folder screen per child, a pencil each, and a conference table set apart from the work tables. For the project, cut the seven story cards and the four end cards for each child in advance.
 
 ## Printing
 

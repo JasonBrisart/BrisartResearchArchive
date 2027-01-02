@@ -1,83 +1,89 @@
-# Lesson 27 Student Printout: Repeated Congruence and Proposed Stabilization - Compare
+# Lesson 27 Printout — Stable Is Not the Same as Wanted
 
-**06_Grade_05** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Grade 5** · Patterns Across Encounters · **Quarter 4** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-When might a pattern count as stable?
+## Opening problem
 
-## What I think before the lesson
+In Lesson 25 we wrote: *In 4 out of 6 known Saturdays at Page Corner, from Market Week 17 to Market Week 22, a green bookmark sold first (no weeks unknown).*
 
-Four invented encounters have matching predicted and observed acknowledgment ratings but no identity measure.
-My first answer, before explanation: __________________________________
+At 1:00 in Week 22, Marisol said to Mrs Odum, "I'd like the red ones to go first."
 
-## Words I need today
+Does the pattern tell us Marisol wanted green to sell first? Circle one: **yes / no / can't tell**
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+The words that decide it: ______________________________
 
-## Follow-along notes
+## Key idea
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Two questions, two places.
+1. **How often?** That is the label: stable, repeated, one-off, too few to tell.
+2. **Wanted?** That needs a person's own words.
 
-## Worked example : we do this together
+**Wanted (classroom convention):**
+- **A response counts as wanted** only if the story says the character wanted it.
+- **If the story does not say,** write "story doesn't say". A pattern works the same way.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+- Words like *I want*, *I'd like*, *I love*, *I hope for* can show **wanted**.
+- Words like *I wish they'd stop* or *I'd rather* can show **not wanted**.
+- The label never decides. A guess never decides.
+- Always write **whose** words.
 
-## Guided practice
+## Worked example
 
+> In every week from Market Week 17 to Market Week 22, wasps were at the honey on stall 3 by 11:00. In Week 22 Mrs Odum said, "I wish they'd stay away."
 
+| How often? | Label | Whose words? | Wanted? |
+|---|---|---|---|
+| 6 out of 6 | stable | Mrs Odum: "I wish they'd stay away." | not wanted (Mrs Odum) |
 
-### Example one
+**Not right:** *The closing bell rang after 1:05 every week, so Mr Yarrow must want the market to run late.* Nobody in the story says anything about the bell. The wanted entry is **story doesn't say**.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## Practice
 
-### Example two : this one is different
+> At the noon notices Cormac reads out the lost-property list. In every week from 17 to 22, someone asked him to read it again. In Week 20 Cormac said, "I like it when they ask — it means they're listening."
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| How often? | Label | Whose words? | Wanted? |
+|---|---|---|---|
+| | | | |
 
-## My own work
+Now place this one with the frame:
 
-Propose a stability measure and a separate identity indicator. Explain why agreement alone is insufficient. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+> A green bookmark sold first in 4 out of 6 weeks. Marisol: "I'd like the red ones to go first."
 
-### My work is complete when
+The label is ________ because ______________. The story gives ________'s words: "______________". So the wanted column says ______________.
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+**The class table**
 
-## Compare with a partner
+| | wanted | not wanted | story doesn't say |
+|---|---|---|---|
+| **stable** | | | |
+| **repeated** | | | |
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+## On your own
 
-## What my work showed
+Mr Yarrow's notebook (the page for Week 18 is missing):
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+| Market Week | 17 | 18 | 19 | 20 | 21 | 22 |
+|---|---|---|---|---|---|---|
+| A delivery van blocked the east gate at 7:45 | yes | page missing | yes | yes | yes | yes |
+| The bus stopped at the east gate at 9:15 | yes | page missing | yes | yes | yes | yes |
+| More than 100 shoppers came in before 10:00 | yes | page missing | no | yes | no | no |
 
-## Check myself
+Mr Yarrow said in Week 21: "I don't want that van at my gate."
+He said in Week 22: "Over 100 shoppers before ten — that's what I hope for every week."
+He said nothing about the bus.
 
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Row | Count | Label | Wanted? | Whose words? |
+|---|---|---|---|---|
+| Van blocked the east gate | | | | |
+| Bus stopped at 9:15 | | | | |
+| More than 100 shoppers before 10:00 | | | | |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+> Mrs Odum's lavender honey sold out before noon in 3 out of 5 known Saturdays, Market Weeks 17–22 (Week 20 unknown). In Week 22 she said, "I wish the lavender lasted longer."
 
-## Carry forward
+1. Label the pattern. ______________
 
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+2. Wanted entry and whose words: ______________________________

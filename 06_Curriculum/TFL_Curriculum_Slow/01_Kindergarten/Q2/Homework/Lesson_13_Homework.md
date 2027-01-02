@@ -1,79 +1,14 @@
-# Lesson 13 Homework — Different Memories
+# Lesson 13 Home Play — The Toy Show
 
-**Kindergarten** · Noticing and Remembering · **Quarter 2**
-**Follows:** Lesson 13 — Different Memories · **Points:** 5 · **Optional:** yes
+**Kindergarten** · Noticing and Remembering · **Quarter 2** · **5 minutes**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Optional. Not scored. Nothing to return.
 
-Name: ______________________   Date set: ________   Due: ________
+**For a grown-up at home.** You need three soft toys, a strip of paper and a pencil.
 
----
+1. Act a tiny show with one toy, in four steps, for example: it puts on a hat, drinks from a cup, sneezes, then hides under a cushion. As each step happens, draw a quick picture of it on the paper strip.
+2. Fold the strip over so the pictures are hidden. Make the second toy say, "I remember the hat!" and the third toy say, "I remember the sneeze!"
+3. Unfold the strip together. Ask: "Is the hat in the show? Is the sneeze? So are both toys right?" (Yes — they remembered different bits.)
+4. Make one toy say, "And it fell in the bath!" Ask the child to look along the strip. (No bath — that bit was not in the show.)
 
-## 1. Recall *(1 point)*
-
-Write the sentence Lesson 13 ended on, from memory:
-
-> "Same day. Different memories."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Compare recollections of one shared event in pairs. Mark one difference.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every pair finds one difference
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 14 is **Where The Guess Comes From**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+There is nothing to write for school and nothing to send back.

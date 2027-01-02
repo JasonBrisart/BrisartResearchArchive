@@ -1,79 +1,50 @@
-# Seminar 4 Homework — Ranking By What Rests On Them
+# Seminar 4 Homework — Yarrowdene Candidates
+**Doctoral Year 1** · Specification Audit · **Quarter 1** · **about 2 hours** · **10 points**
 
-**Doctoral Year 1** · Specification Audit · **Quarter 1**
-**Follows:** Seminar 4 — Ranking By What Rests On Them · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Use Cards 1, 3 and 4 and the reading register (your Seminar 4 printout). Show your working for every value you compute.
 
-Name: ______________________   Date set: ________   Due: ________
+**The Yarrowdene frost watch** (invented; not a summary of any published model). At each reading a grower checks the thermometer and the sky and calls whether X = 'frost forms before the next reading'. Cycles are numbered only. An audit of a Yarrowdene rendering lists three candidate points:
 
----
+- (a) The belief prior operates across cycles rather than within a single one.
+- (b) How strongly contradiction redirects the active simulation.
+- (c) Whether the belief prior raises the revision threshold for belief-congruent simulations under ambiguity.
 
-## 1. Recall *(1 point)*
+**Rendering Y-1** (every number a rendering convention)
 
-Write the sentence Seminar 4 ended on, from memory:
-
-> "A gap in the load-bearing parameter differs from a peripheral one."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Rank the gaps by dependency and justify the top-ranked one.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every ranking is justified with a dependency
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's seminar to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Seminar 5 is **The Audit Document**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
+| Format line | Rendering Y-1 |
 |---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+| Integration rule | F(t) = 0.5·Input(t) + 0.3·Minfo(t) + 0.2·Sim(t) |
+| How a simulation is formed | a new simulation is formed at every cycle — under ambiguity (a(t) ≥ 0.6), (F(t−1) + 0.7) ÷ 2; under clear input, F(t−1); rounded to one decimal — and a carried simulation, if there is one, is Sim(t) in its place. At cycle 1 the simulation formed is given: 0.9, anticipating X |
+| How E(t) is set | E(t) = the frost-risk rating the orchard schedule gives for cycle t |
+| Persistence rule | carried into t + 1 if and only if E(t) ≥ 4; otherwise released |
+| Fading rule | none beyond the schedule; a released simulation is not kept |
+| Revision rule | after integration, if m(t) ≥ 0.5, the simulation's content becomes Input(t); the persistence rule then applies to the revised simulation |
+| Belief-prior rule | belief value 0.7 (leaning to X), fixed; acts only when a(t) ≥ 0.6, on retrieval (Minfo(t) = 0.7; otherwise the record value 0.5) and on formation |
+| Readout | X if F(t) > 0.5, not-X if F(t) < 0.5, no call at 0.5 |
+| Schedule | Input 0.8, 0.35, 0.4; frost-risk ratings 6, 6, 3 |
 
-You may revise and resubmit this once.
+A simulation is *belief-congruent* here when it is on the belief's side: Sim > 0.5, since the belief leans to X.
+
+## Task 1 — Classify the three points (3 points)
+
+Give each point's status in the Core by the status test, with the section your reason rests on. Where a point is declared, say why no admissible witness can exist.
+
+## Task 2 — The witness for point (c) (5 points)
+
+Write Rendering Y-2: identical to Y-1 except that the belief prior enters the revision rule for belief-congruent simulations at ambiguous cycles. Trace Y-1 and Y-2 for the three cycles. Name the consequence on which they differ and the Constraint Sheet statements both satisfy.
+
+| t | Input | a(t) | Minfo | Y-1: Sim, m(t), F(t), revised? | Y-2: Sim, m(t), F(t), revised? |
+|---|---|---|---|---|---|
+| 1 | 0.8 | | | | |
+| 2 | 0.35 | | | | |
+| 3 | 0.4 | | | | |
+
+## Task 3 — Edition-indexed status of (c) (2 points)
+
+Give the status of point (c) in the Core and in the Exploratory Edition, quoting the passage that decides the Exploratory's status.
+
+## Optional, not scored — your project cluster
+
+Choose the two underdetermined points from your cluster that your project's witnesses will use, and check that neither was worked in Seminars 1–4.

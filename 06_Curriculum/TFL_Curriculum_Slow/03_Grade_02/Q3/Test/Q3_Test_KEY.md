@@ -20,7 +20,7 @@ Teacher only.
 
 ## Marking rules
 
-- **Administration.** All items except 1(b), 5(b) and 9(c): private sheet behind a folder screen, every item read aloud twice, in the test's own 30-minute period after Lesson 24 (about 22 minutes of items; setting up 2 minutes). Items 1(b), 5(b) and 9(c): conference, one-to-one at the conference table. Conference part: one assessing adult, 25 children — items 1(b), 5(b) and 9(c) about 4 minutes, about 1 minute changeover and about ½ minute for one reattempt, so about 5½ minutes per child and about 138 adult minutes, in work time on the 4 school days after the test (about 34 assessing minutes a day, five children a day), finished before the next lesson; no project showing is booked on these days. Every illustrative response below is one child's answer.
+- **Administration.** All items except 1(b), 5(b) and 9(c): private sheet behind a folder screen, every item read aloud twice, in the test's own 30-minute period after Lesson 24 (setting up 2 minutes; the rules card read once, about 1½ minutes; about 23½ minutes of items). Items 1(b), 5(b) and 9(c): conference, one-to-one at the conference table. Conference part: one assessing adult, 25 children — items 1(b), 5(b) and 9(c) about 4 minutes, about 1 minute changeover and about ½ minute for one reattempt, so about 5½ minutes per child and about 138 adult minutes, in work time on the 4 school days after the test (about 34 assessing minutes a day, five children a day), finished before the next lesson; no project showing is booked on these days. Words by script: on the paper part the adult reads about 835 words (about 22 a point; each item twice, about 13 minutes of reading at about 130 words a minute) and the rules card once (about 190 words); the child writes about 18 words (the update sentence, the matching clue and the shows / does-not-show pair) and makes 29 marks, circles, ticks or numbers. Item time is estimated at about 23½ minutes (about 10–12 seconds per mark, circle, tick or number and about 10 seconds per written word). At the conference the adult reads about 35 words. Every illustrative response below is one child's answer.
 - **One supported reattempt per item** (the same rule on every Grade 2 paper, the final included). At the conference table, after the first answer is recorded, the adult rereads the item once and may give one of these prompts: "Read the rules card for this item again", "Show me on the chart or card where your answer comes from", or "Look at the story again." The prompt never names, points at or narrows down the answer. Record both scores; the higher stands.
 - Answer modes are equal: a circle, a tick, a mark on the chart, a number, a written word or (at the conference table) spoken words scribed exactly earn the same marks.
 - Partial credit is element by element, as in each table. Spelling and grammar are not marked.
@@ -74,8 +74,8 @@ Answer: (a) **update**; (b) **update**; (c) **not an update**.
 
 | Element | Points |
 |---|---|
-| (a) update (she noticed the sign) | 1 |
-| (b) update (she noticed four mornings off) | 1 |
+| (a) update (Kai noticed the sign) | 1 |
+| (b) update (Ruby noticed four mornings off) | 1 |
 | (c) not an update (nothing new noticed) | 1 |
 
 Common error: (a) "not an update, because there was no surprise" (an update needs something new noticed, not a surprise: 0).
@@ -157,8 +157,8 @@ Partial credit: 1 of 2 in (a) for a "shows" sentence that is true but adds somet
 
 **Item 2 (7 points)**
 - **Strong:** X on 4, 5, 6, 7; "day 8"; "4". — (a) 3 + (b) 2 + (c) 2 = **7/7**.
-- **Partial:** X on 4, 5, 6, 7 and 8; "day 8"; "5". — (a) four correct = 3, minus 1 for day 8 = 2 + (b) 2 + (c) 0 (includes the change day; the child's own marks before day 8 number four, so error carried forward does not rescue "5") = **4/7**.
-- **Misconception:** X on 4, 5, 6, 7; "day 4"; "0". — (a) 3 + (b) 0 (Happened row) + (c) 2 (error carried forward: the child's marks before day 4 number zero) = **5/7**.
+- **Partial:** X on 4, 5, 6, 7 and 8; "day 8"; "5". — (a) four correct = 3, minus 1 for day 8 = 2 + (b) 2 + (c) 0 (includes the change day: by the rule there are four surprises before day 8, so error carried forward does not rescue "5") = **4/7**.
+- **Misconception:** X on 4, 5, 6, 7; "day 4"; "0". — (a) 3 + (b) 0 (Happened row) + (c) 2 (error carried forward: by the rule there are no surprises before the child's day 4) = **5/7**.
 - **Revised after feedback** (the misconception response; at the conference table the adult rereads item 2 and says only, "Read the rules card for this item again"): X on 4, 5, 6, 7; "day 8"; "4". — 3 + 2 + 2 = **7/7**.
 
 **Item 6 (6 points)**

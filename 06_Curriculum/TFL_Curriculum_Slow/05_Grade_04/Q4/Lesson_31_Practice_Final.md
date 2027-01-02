@@ -70,22 +70,22 @@ Minutes 0–15: the practice paper (printout pages 1–2), sat in silence. Call 
 
 Practice paper, with answers for the teacher:
 
-**Item 1 — Jem (twin story) (3 points).** Jem's class is lined up at the classroom door, ready for PE. Version A, moment 1: the teacher says, "The fire drill is at 10:00 — when the bell rings, we walk out to the playground." Version B, moment 1: the teacher says, "The caretaker is testing the fire bell at 10:00 — when it rings, we stay right here." Moment 2 (the same in both): at 10:00 the fire bell rings.
+**Item 1 — Jem (twin story) (3 points).** Version A, moment 1: the teacher says, "Drill at 10 — walk out at the bell." Version B, moment 1: "Bell test at 10 — stay put." Moment 2 (the same in both): the bell rings at 10.
 
 | Element | Points |
 |---|---|
-| A: Jem expects to walk out to the playground (the drill is starting) | 1 |
-| B: Jem expects to stay where he is (it is only a test of the bell) | 1 |
+| A: Jem expects to walk out (the drill is starting) | 1 |
+| B: Jem expects to stay put (it is only a test of the bell) | 1 |
 | The difference is what the teacher said in moment 1 (not the bell, which is the same in both) | 1 |
 
-**Item 2 — Sky (wrong vs broken) (3 points).** Dev's trace of Sky on the Fernhill park swings:
+**Item 2 — Sky (wrong vs broken) (3 points).** Dev's trace of Sky swinging:
 
-| Moment | Handed on | Notices | Remembers | Expects next | Right now |
-|---|---|---|---|---|---|
-| 1 | ? (the story does not say) | the left chain of her swing squeaks every time she swings back | ? (the story does not say) | ? (the story does not say) | "The left chain squeaks every swing." |
-| 2 | the left chain squeaks | a park worker walks over carrying an oil can | ? (the story does not say) | the worker will oil the left chain | "He's got an oil can — he'll oil my squeaky chain." |
-| 3 | what happened before | the worker walks past the swings and oils the gate hinge | ? (the story does not say) | the chain will keep squeaking | "He oiled the gate, not the swing — the squeak will go on." |
-| 4 | the squeak will go on | the left chain squeaks on the next swing back | ? (the story does not say) | ? (the story does not say) | "Still squeaking, like I thought." |
+| Moment | Handed on | Right now |
+|---|---|---|
+| 1 | ? | "The left chain squeaks." |
+| 2 | the left chain squeaks | "Oil can — he'll oil my chain." |
+| 3 | what happened before | "He oiled the gate — it'll keep squeaking." |
+| 4 | it'll keep squeaking | "Still squeaking." |
 
 | Element | Points |
 |---|---|
@@ -95,17 +95,16 @@ Practice paper, with answers for the teacher:
 
 Accept "row 2 is wrong and linked" for the first point; "row 3 is broken and right" for the second.
 
-**Item 3 — Odette (audit and repair) (6 points).** Story: *At 5:20 Odette looks at her watch. She is walking to the post box on the corner of the market square with a letter, and she remembers that the box's plate says "Last collection 5:30". She hurries. She reaches the box at 5:27. A red post van pulls up beside it. The driver unlocks the box and empties every letter into his sack. Odette holds out her letter to the driver. He takes it and drops it into his sack.*
+**Item 3 — Odette (audit and repair) (6 points).** Story: *5:20: Odette hurries to the post box (last collection 5:30). 5:27: she is there. A van pulls up. The driver empties the box into his sack. She holds out her letter; he drops it in.*
 
 Dev's trace:
 
-| Moment | Handed on | Notices | Remembers | Expects next | Right now |
-|---|---|---|---|---|---|
-| 1 | ? (the story does not say) | her watch says 5:20 | the box's plate: "Last collection 5:30" | she must hurry to get there by 5:30 | "5:20, and the last collection is 5:30 — hurry." |
-| 2 | stuff from before | she reaches the box at 5:27 | ? (the story does not say) | she will post the letter before the van comes | "5:27 — I'm in time to post it." |
-| 3 | 5:27 | a red post van pulls up beside the box | ? (the story does not say) | the driver will empty the box | "The van's here at 5:27 — the driver will empty the box." |
-| 4 | the box has been emptied | Odette holds out her letter to the driver | ? (the story does not say) | the driver will take it | "The box is empty — I'll hand my letter to the driver." |
-| 5 | hand my letter to the driver | he takes it and drops it into his sack | ? (the story does not say) | ? (the story does not say) | "It's in his sack — posted." |
+| Moment | Handed on | Right now |
+|---|---|---|
+| 1 | ? | "5:20 — hurry, last collection 5:30." |
+| 2 | stuff from before | "5:27 — in time." |
+| 3 | 5:27 | "The van's here at 5:27." |
+| 4 | the box is emptied | "Empty — I'll hand him my letter." |
 
 Tasks: (a) mark each broken row with its reason; (b) repair each broken row with the repair rule.
 
@@ -114,17 +113,19 @@ Tasks: (a) mark each broken row with its reason; (b) repair each broken row with
 | Row 2 marked broken | 1 |
 | Reason: generic | 1 |
 | Row 4 marked broken | 1 |
-| Reason: not in the row above ("the box has been emptied" is not in row 3's Right now) | 1 |
-| Row 2 repaired by naming with a specific thing from row 1's Right now: "5:20", "last collection 5:30" or "hurry" | 1 |
-| Row 4 repaired by inserting row 3b, because the story has the moment: Notices "the driver unlocks the box and empties every letter into his sack", with a Right now that holds "the box has been emptied" (or equivalent); row 4's entry kept | 1 |
+| Reason: not in the row above ("the box is emptied" is not in row 3's Right now) | 1 |
+| Row 2 repaired by naming with a specific thing from row 1's Right now: "hurry", "5:20" or "last collection 5:30" | 1 |
+| Row 4 repaired by inserting row 3b, because the story has the moment: Handed on from row 3's Right now ("the van's here"), Notices "the driver empties the box into his sack", and a Right now that holds "the box is emptied" (or equivalent); row 4's entry kept | 1 |
 
-No other row is broken. A pupil who also marks a linked row broken (for example row 3, "because the van came") keeps the points earned above; take the error to Discussion. Row 2's expectation ("before the van comes") was wrong (the van arrived while she was there): not a break. If a pupil repairs row 4 by naming ("the driver will empty the box"), the repair passes the link test but breaks the repair rule (the story has the moment): 0 for the last element.
+No other row is broken: row 3's "5:27" is in row 2's Right now. A pupil who also marks a linked row broken keeps the points earned above; take the error to Discussion. If a pupil repairs row 4 by naming ("the van's here"), the repair passes the link test but breaks the repair rule (the story has the moment): 0 for the last element.
+
+Model answers for the self-check of writing length: item 1 "A: walk out. B: stay put. The teacher's words." · item 2 "2; 3; generic" · item 3 "(a) 2 generic; 4 not in row 3. (b) 2 naming: hurry; 4 inserting 3b | the van's here | he empties the box | 'Emptied!'" · item 4 "Shows row 3 came from row 2; not a real mind: she's made up." The paper has 229 words to read outside the rule box and about 43 words of model answers: the same reading and writing per point as the final.
 
 **Item 4 — bounded statement about Dev's Odette trace (3 points).**
 
 | Element | Points |
 |---|---|
-| "The trace shows…" with something specific the trace really shows (for example: row 5 started from "hand my letter to the driver"; Odette expected the driver to empty the box) | 1 |
+| "The trace shows…" with something specific the trace really shows (for example: row 3 started from "5:27", in row 2's Right now) | 1 |
 | "It does not show…" naming one of: what goes on inside a real person's head; that TFL is right; how long a moment lasts | 1 |
 | A reason: Odette is a story character / the trace was written from a story, so it cannot show that | 1 |
 
@@ -136,8 +137,8 @@ Minutes 15–17: hand out the self-marking sheet (printout page 3) with the elem
 
 Display the element tables for items 3 and 4 (2 minutes): pupils mark their own items 3–4 in the second colour. Then:
 
-1. "In item 3, some people repaired row 4 by writing 'the driver will empty the box' from row 3. Why does that lose the point?"
-   *Expected reasoning:* The entry "the box has been emptied" names something that is not in row 3, and the story describes the moment it happened (the driver unlocks the box and empties it). The repair rule says: if the story has the moment, insert it and keep the entry.
+1. "In item 3, some people repaired row 4 by writing 'the van's here' from row 3. Why does that lose the point?"
+   *Expected reasoning:* The entry "the box is emptied" names something that is not in row 3, and the story describes the moment it happened (the driver empties the box into his sack). The repair rule says: if the story has the moment, insert it and keep the entry.
    *Common wrong answer:* "It passes the link test, so it should be fine."
    *Response:* "Passing the link test is the goal of every repair. The repair rule says *which* repair. Which question does the rule ask first?" ("Is it in the row above? If not, does the story have the moment?")
 2. "In item 4, an answer said: 'The trace shows Odette posted her letter. It does not show anything else.' What is it missing?"

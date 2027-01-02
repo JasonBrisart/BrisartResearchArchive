@@ -18,6 +18,8 @@ In Lesson 3 two characters took in the same thing. Today they do not, because th
 
 The moment card is our classroom recording format; the manuscripts do not give it. Today's tool is the side-by-side comparison from Lesson 3 with one addition: an **arrows column**, where students draw the difference from line 2 down to line 5.
 
+**Starting from Grade 2.** Grade 2 Lesson 3 ("Different Clues") showed that characters standing in different places can notice different clues and so expect different things, using a bird's-eye picture of who can see what. Students arrive with that, so today opens with it rather than re-teaching it. What is new: the difference is followed down a whole five-line card in the arrows column (line 2 first, then line 3, because each person brings back what helps with what they noticed, then lines 4 and 5), and a contrast case in which a different seat gives the same moment because it gives the same noticing (Kayla).
+
 No new term today.
 
 **The misunderstanding this lesson exists to prevent (M3):** "Everyone at the same event has the same moment." A shared place looks like a shared experience. The opposite mistake follows close behind: "a different seat means a different moment." It doesn't, unless the seat lets you take in something different. Kayla, at the back of the hall, sees what Ava sees, and her moment matches Ava's.

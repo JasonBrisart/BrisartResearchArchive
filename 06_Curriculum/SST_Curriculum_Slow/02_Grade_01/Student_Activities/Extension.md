@@ -79,16 +79,16 @@ Adult reads: "Ruby the Robin and Kip the Kiwi each guess four times which worm h
 
 **Use after:** Lesson 28 (when the game ends).
 
-Adult reads: "Orbit the Alpaca plays three games. In the Rocket game Orbit is the astronaut. In the Hospital game Orbit is the nurse. In the Farm game Orbit is the tractor driver."
+Adult reads: "Orbit the Alpaca plays three games. In the Garden game Orbit is the gardener. In the Hospital game Orbit is the nurse. In the Farm game Orbit is the tractor driver."
 
 | Step | Adult says | Child does |
 |---|---|---|
 | 1 | "Make Orbit's job table." | Puts a job picture beside each game. |
-| 2 | "Here are four sentences. Which one is true in every game?" — "Orbit is the astronaut." · "Orbit is an alpaca." · "Orbit drives a tractor." · "Orbit is the nurse." | Points to "Orbit is an alpaca." |
+| 2 | "Here are four sentences. Which one is true in every game?" — "Orbit is the gardener." · "Orbit is an alpaca." · "Orbit drives a tractor." · "Orbit is the nurse." | Points to "Orbit is an alpaca." |
 | 3 | "For each of the other three, say the game it belongs to, with our frame." | Says three frames (adult writes). |
 | 4 | "One more: 'Orbit likes hay.' Is it true in one game, true in every game, or does the story not say?" | Says. |
 | 5 | "After all three games end, which sentence is still right?" | Says. |
 
-**Answers.** 1 Rocket → astronaut; Hospital → nurse; Farm → tractor driver. 2 "Orbit is an alpaca." 3 "In the Rocket game, Orbit is the astronaut." "In the Hospital game, Orbit is the nurse." "In the Farm game, Orbit is the tractor driver." 4 The story doesn't say. 5 "Orbit is an alpaca" (and any "Orbit was the ___ in the ___ game").
+**Answers.** 1 Garden → gardener; Hospital → nurse; Farm → tractor driver. 2 "Orbit is an alpaca." 3 "In the Garden game, Orbit is the gardener." "In the Hospital game, Orbit is the nurse." "In the Farm game, Orbit is the tractor driver." 4 The story doesn't say. 5 "Orbit is an alpaca" (and any "Orbit was the ___ in the ___ game").
 
 **What this deepens:** Lessons 25–28 sorted one sentence at a time. Here the child finds what stays the same across every game, and separates it from what the story never says.

@@ -1,45 +1,99 @@
-# Quarter 4 Test
+# Quarter 4 Test — Critiques, a Pilot and a Prospectus
+**Doctoral Year 1** · Specification Audit · **Quarter 4** · **120 minutes** · **30 points**
 
-**Doctoral Year 1** · Specification Audit
-**When:** end of Quarter 4, after every session and after the quiz
-**Total:** 30 points
+Name: ______  Date: ______
 
-Name: ______________________   Date: ______________
-
-## Before you start
-
-- Prediction accuracy is never graded. Reasoning and completeness are.
-- Applying the framework outside what it covers is a scored error.
-- Show your working. An answer with no reasoning scores partial credit at best.
+Answer all five items and show every calculation; clean copies of both editions are permitted, and the cards the items need are printed at the end.
 
 ---
 
-**1.** **Seminar 13 — Rehearsing The Defence.** Participants rehearse the audit defence. *(4 points)*
+**1.** Write a derivation critique of the second sentence of Core 4.3, in the Card 13 format. *(6 points)*
 
+> Core 4.3: “A useful way of thinking about delayed reentry is to ask whether a previously identified simulation continues to shape later choice or action after some interval. The model distinguishes itself most clearly when earlier content remains traceable in later behavior rather than disappearing without remainder.”
 
+Your demonstration must use two admissible renderings of the background below that differ in one respect only: whether a simulation that has been released can come back later, carrying the highest intensity it reached while active. State each rendering's rule for this, compute F(7) and the call at t = 7 under each, and name every bridge premise the claim needs. Marks: standard 1, located premises 1, demonstration 2, conclusion 1, scope line 1.
 
-**2.** **Seminar 14 — Revising The Audit.** Participants revise the audit against rehearsal feedback. *(4 points)*
+| Background rule (invented; every number is a rendering convention) | Setting |
+|---|---|
+| Integration | F(t) = 0.5·Input(t) + 0.3·Minfo(t) + 0.2·Sim(t) |
+| Retrieval | Minfo(t) = 0.5 throughout: the prior has no lean in this task |
+| Intensity and carry-over | E(t) is the stake, in points, on the outcome the simulation expects; a simulation is carried into t + 1 only while E(t) ≥ 4 |
+| Revision | the simulation's content is replaced by Input(t) whenever m(t) ≥ 0.5 |
+| Forming a simulation | only when none is active: halfway between F(t − 1) and Input(t), rounded to one decimal, with a stake of 0 |
+| Call | X when F(t) is above 0.5, not-X when it is below |
+| What happens | t = 1–3: a simulation expecting not-X at 0.2 is active, with stakes 8, 8, 0 and Input(t) = 0.3. t = 4–6: Input(t) = 0.75. t = 7: Input(t) = 0.5, and cycle 7 shares cues with cycles 1–3 (overlap 0.9). |
+| F(t) in both renderings, t = 1–6 | 0.34, 0.34, 0.34 (released after t = 3), then 0.625, 0.665, 0.665 |
 
+---
 
+**2.** Check the Nunthorpe critique with Card 14, give a consistency witness for its two passages, and say what survives. *(6 points)*
 
-**3.** **Seminar 15 — Audit Review.** Participants defend the audit and their field placement. *(4 points)*
+> **The Nunthorpe critique** (invented; circulated by a critic identified as N.)
+>
+> **Inconsistency critique: the Core demands what it forbids.** *Standard.* Consistency. *Located premises.* Core 3.3: “For the loop to remain meaningfully interpretable, some way of tracing active simulation, ambiguity-sensitive response, and affective intensity must remain available in principle.” Core 5.2: “Introspective report may help clarify active content, but it cannot bear the full interpretive weight of the model on its own.” *Demonstration.* Core 3.3 requires that active simulation be traceable. The only way to trace what a system is simulating is to ask it, so 3.3 requires tracing by report, and Core 5.2 says report cannot carry that weight. Every reading that satisfies 3.3 therefore violates 5.2. *Conclusion.* The Core's conditions of discernibility are inconsistent with its limits of introspective report. *Scope.* Core 3.3 and 5.2, and with them every prediction of the Core, since all of them need tracing.
 
+Marks: the check of the critique's elements 3, the consistency witness and its source 2, what survives 1.
 
+---
 
-**4.** **Seminar 16 — The Year In Findings.** Participants review the year's collective findings. *(4 points)*
+**Case material for items 3–5**
 
+> **The Tregarthen prospectus excerpt** (invented; by a candidate identified as T.; sentences numbered)
+>
+> **S1.** TFL is the first account to link affect and persistence; no existing model does what it does. **S2.** The specification problem: Core 2.4 says the prior constrains “memory retrieval” under ambiguity, yet the Core never says by what rule, so the Core is incomplete here and this programme completes it. **S3.** Renderings compared: replacement and partial pull, with the rules printed on the Rillington sheet. **S4.** Pilot: see the Rillington sheet. **S5.** Decision rule: fixed before the main study, using Card 15's four-outcome rule with the Δ stated in the full prospectus. **S6.** Inference ceiling: the programme will show whether TFL is true. **S7.** A positive result will also confirm the Exploratory Edition's identity convergence, since beliefs that bias retrieval are how identity forms.
 
+> **The Rillington pilot sheet** (invented for this course: summary results from hypothetical volunteers)
+>
+> *Design.* 36 hypothetical volunteers, within-person. Training blocks induce either a strong prior favouring X (belief value 0.8) or a neutral prior (belief value 0.5), in counterbalanced order. Each block ends with ambiguous probes, Input(t) = 0.5. *Outcome.* The proportion of X calls on the probes; the within-person difference is strong − neutral. *Result.* Mean difference 0.10; SD 0.24; n = 36. *Renderings* (rendering conventions). Shared: weights 0.5/0.3/0.2; record value 0.5; under ambiguous input a new simulation is formed halfway from the input to the belief value, (Input + belief value) ÷ 2; readout convention as on Card 15. **Replacement:** under ambiguous input, Minfo(t) = the belief value. **Partial pull:** under ambiguous input, Minfo(t) = the record value moved halfway toward the belief value.
 
-**5.** What does **specification audit** mean? *(2 points)*
+**3.** Run the pilot discrimination check on the Rillington pilot. *(8 points)*
 
+(a) The SE and the 95% CI (2 points). (b) Each rendering's predicted difference, computed from the printed rules (2 points). (c) State which of the two predictions the interval rules out, and what that means for this pilot (1 point). (d) n to separate the two renderings, and its consequence under the Protocol Constraints (2 points). (e) One auxiliary assumption the check rests on (1 point).
 
+**4.** Apart from the status of the central point (item 5), three sentences of the Tregarthen excerpt contain errors. Two claim more than the programme could show, and one states a positioning claim as though it had been checked. Identify the three and rewrite two of them. *(5 points)*
 
-**6.** What does **deliberate exclusion** mean? *(2 points)*
+For each, give the sentence number, the kind of error and the passage or card that shows it (1 point each). Then rewrite two of the three so that each says only what its evidence supports (1 point each).
 
+**5.** An examiner says to T.: 'Your central point is open, not underdetermined: Core 4.6 permits “retrieval functions”. Why is this a specification problem at all?' Write T.'s answer and name the defence move. *(5 points)*
 
+---
 
-**7.** What does **acknowledged open** mean? *(2 points)*
+## Cards printed for this paper
 
+> **Card 13 (Convention 17) — Formal critique.** A formal critique gives, in this order: Standard (consistency, determinacy for a named purpose, closure, or derivability) · Located premises (sections with verbatim anchors) · Demonstration (an inconsistency analysis, a witness with its consequence for the named purpose, a closure row, or a derivation audit) · Conclusion · Scope line (the edition, the claims affected and not affected, and any register reading used). An objection about TFL's evidential standing is a status objection; an objection about style is a complaint. Neither is a formal critique. *Classroom convention: the manuscripts give no such rule.*
 
+> **Card 14 (Convention 18) — Critique check.** Check every location and quotation word for word; the reading used, against the register; the admissibility of every rendering in the demonstration (K1–K9); that a witness varies one point only and that its consequence really differs; every premise; and the scope line. Then state the surviving core (what the critique still demonstrates once any defective element is removed) and, if its kind has changed, re-file it under the right kind. *Classroom convention: the manuscripts give no such rule.*
 
-**8.** **Applied.** Build the cohort's consolidated gap register with rankings. *(8 points)*
+> **Card 12 (Convention 16) — Derivation audit.** Record: the claim (verbatim, with section); the declared premises used (the Constraint Sheet, or the edition's own mechanism sections); each bridge premise needed, with whether the edition states it elsewhere and whether it adds an undeclared quantity; and the verdict: follows from declared premises / follows given the stated bridge premises / does not follow (a redescription). *Classroom convention: the manuscripts give no such rule.*
+
+> **Card 7 (Convention 11) — Consistency and precedence.** Two passages are consistent when some reading, or some admissible rendering, satisfies both. Record the consistency witness and its reading cost (the plain sense it strains). They are inconsistent when every reading that satisfies one violates the plain sense of the other. Precedence (classroom convention): when two passages of one edition conflict, prose that defines or restricts a variable's role governs a table offered as a restatement or an illustration; for any claim made as TFL's, the Core governs the Exploratory Edition. Precedence never decides what the Exploratory Edition itself claims, and the conflict is still recorded as a finding. *Classroom convention: the manuscripts give no such rule.*
+
+> **Card 9 (Convention 13) — Positioning claims, evidence and the ledger.** Types: problem claim (the question an account answers); novelty claim (what existing accounts lack, or what is distinctive); distinctness claim (what the account can be told apart from); nesting claim (what it sits inside, or contains); unification claim (which phenomena follow from one architecture). Evidence each needs: a problem claim needs the text (checkable here). A novelty claim needs a review of named accounts (not supplied, so 'asserted, unchecked'), plus, for a distinctive feature, a specification check. A distinctness claim needs a discriminating consequence under stated renderings and a stated rival specification (checkable formally). A nesting claim needs an interface map and the host's specification (hosts not supplied, so state the interface requirements). A unification claim needs derivation audits with bridge premises (checkable formally). Ledger columns: claim (verbatim, with section) · edition · type · evidence needed · evidence the manuscripts supply · status. Works the manuscripts cite were not supplied; never cite them as checked. *Classroom convention: the manuscripts give no such rule.*
+
+> **Card 1 (Conventions 1 and 2) — Audit entry and status test.** An audit entry gives, in this order: Section · Anchor (the exact words, at most 25, in quotation marks) · Edition · Status (declared, open, excluded or underdetermined, by the status test) · Consequence (which part of the stated purpose cannot be settled unless the point is fixed, or 'none for this purpose'). Status test, applied in order. (1) Excluded: a passage places the point outside what the edition explains or specifies. (2) Declared: a passage commits the edition to one answer, in prose or in a definition table, so every admissible rendering must agree. (3) Open: the edition leaves the point unfixed and a passage says so: it names the point as a parameter without a value (Core 2.5), lists it or a class containing it among permitted adaptations (Core 4.6), says it is not fixed (Core 4.4, 4.6), says a formula commits to nothing beyond the prose (Core 2.5), or calls it an open problem (Exploratory 5.0). (4) Underdetermined: the edition uses or needs the point, no passage acknowledges it as unfixed, and two admissible renderings can differ on it with a different consequence (from Seminar 4, shown by a witness). A point the edition neither uses nor needs is silent and is not an entry. Give the status separately for each edition. Where a passage has two plain readings, state both, classify under each, and name the reading adopted. *Classroom convention: the manuscripts give no such rule.*
+
+> **Card 3 (Conventions 5 and 6) — Core Constraint Sheet, admissibility, rendering format.**
+> - K1 Core 2.1 (first table, Role column): Input(t), Minfo(t), Sim(t): “Integration input”; E(t): “Persistence control only — not an integration input”; F(t): “Output of integration”; belief prior: “Cross-cycle constraint, not a momentary variable”.
+> - K2 Core 2.2: “At each cycle, sensory evidence is sampled, relevant memory is brought forward, affective intensity is registered, a predictive simulation is formed, and these elements are integrated into the current state. The resulting state is then propagated forward as a prior that conditions subsequent simulation and updating.”
+> - K3 Core 2.3: “Affective intensity functions exclusively as a persistence condition. It does not contribute representational content to the integrated state and does not alter integration weighting.”
+> - K4 Core 2.4: “Belief is treated as an affectively stabilized structural prior that constrains memory retrieval and simulation generation under ambiguity. It does not function as an independent stage within each cycle, but as a directional constraint on what retrieved content is reinstated and which simulations are preferentially sustained when input remains underdetermined.”
+> - K5 Core 2.5: “F(t) = Integration[Input(t), Minfo(t), Sim(t)]” · “Affective state is deliberately absent from this relation.” · “Persistence of Sim(t) into the next cycle depends on E(t)”
+> - K6 Core 2.5: “Relative integration weights determine how strongly sensory evidence, retrieved memory content, and predictive simulation contribute to the current state within each window. A persistence threshold determines whether a simulation remains active into the next cycle. Conditions of fading govern how quickly affective support and simulation strength diminish when the loop is not reinforced, while conditions of revision determine how strongly contradiction redirects the active simulation.”
+> - K7 Core 3.4: “It does not extend beyond the declared variables of sensory input, retrieved memory content, predictive simulation, affective intensity, integrated current state, and belief-based prior constraint.”
+> - K8 Core 3.4 (table and last paragraph): “Strong affective support tends to keep a simulation active across cycles.” · “Mismatch can trigger revision or release of the active simulation.” · “As contradiction intensifies, the active simulation becomes more likely to be revised or let go.” · “The framework remains coherent only if its defining conditions are preserved: bounded cycles, distinguishable simulation content, affective persistence, belief-constrained interpretation under ambiguity, and the possibility of contradiction-driven revision or release.”
+> - K9 Core 4.6: “Adaptations are not permitted if they eliminate fixed temporal windows, content-identifiable simulation, affective persistence, belief-constrained retrieval, contradiction-driven updating or suppression, or meaningful comparison against uncertainty-only, arousal-only, and habit-based alternatives.” Its last item is a research-rendering condition.
+>
+> A rendering is admissible when it satisfies every statement on the Constraint Sheet under the reading register. The predictions of Core 3.2, 4.1 and 4.2 are not on it: they are consequences. Every number in a rendering is a rendering convention, not a manuscript value; cycles are numbered only. Default scales: Input(t), Minfo(t), Sim(t) and F(t) run from 0 to 1 as evidence or expectation for outcome X (1 = X certain, 0 = not-X certain, 0.5 = no lean); ambiguity a(t) = 1 − |2·Input(t) − 1|; mismatch m(t) = |Sim(t) − Input(t)|; E(t) is a non-negative number; readout: X if F(t) > 0.5, not-X if F(t) < 0.5, no call at 0.5. *Classroom convention: the manuscripts give no such rule.*
+
+> **Reading register (Convention 4).** RR1: Core 2.5's “depends on E(t)” fixes no direction; the Core 3.4 table does: no admissible persistence rule makes a simulation less likely to persist when affective support rises. RR2: Core 3.4's “the possibility of contradiction-driven revision or release” and Core 4.6's “contradiction-driven updating or suppression” are kept when at least one of the named outcomes can occur; the both-possible reading is reported wherever it changes a verdict. RR3: Core 2.5's “how strongly … contribute” allows any weight value, including zero; the positive-weight reading is reported wherever it changes a verdict. RR4: in the Core, “simulation strength” is a description defined through persistence and influence (Core 5.1), not a separate state variable. RR5: where a consequence names ambiguous input, “ambiguous” means input the rendering's own rule treats as underdetermined (Core 2.4); where a consequence names no input condition, it is checked for all inputs. *Classroom convention: the manuscripts give no such rule.*
+
+> **From Card 6.** CL7 Core 3.2: “reentry is expected to depend on the affective intensity attached to the earlier simulation together with the degree of cue overlap at reactivation.” In a rendering, a consequence holds, fails, or is vacuous (its condition cannot occur in that rendering). *Classroom convention: the manuscripts give no such rule.*
+
+> **Card 15 (Conventions 19 and 20) — Prospectus template, readout convention and recalled statistics.** Sections: positioning (a ledger excerpt); the specification problem (audit entries, witness, dependency count); aims (which settings the programme will separate); renderings compared (admissible, formal); the pilot discrimination check (each rendering's predicted value for the pilot design, the pilot estimate with its 95% interval, and which predictions the interval excludes); proposed studies (design, manipulation checks, sample size within the Protocol Constraints); the decision rule; the inference ceiling (what each result would and would not show, edition by edition); risks, and what would end the programme. Readout convention (an observational choice, not a TFL claim): the probability of calling X equals F(t), so predicted differences in X calls are differences in F(t).
+> Recalled Master's 2 statistics: SE = SD of the within-person differences ÷ √n. 95% CI = estimate ± 1.96 × SE; 90% CI = estimate ± 1.645 × SE. To separate two predicted differences d1 and d2 with SD s (normal approximation, α = .05 two-sided, power .80): dz = (d1 − d2) ÷ s, and n = 7.84 ÷ dz², rounded up to the next whole number. Attrition allowance: recruit n ÷ (1 − expected loss rate), rounded up. Decision rule with a stated Δ, applied in order: (1) if the 90% CI lies entirely inside (−Δ, +Δ): counts against (smaller than Δ); (2) otherwise, if the 95% CI lies entirely above 0: supports; (3) otherwise, if the 95% CI lies entirely below 0: counts against (opposite direction); (4) otherwise: inconclusive. These are classroom conventions. *Classroom convention: the manuscripts give no such rule.*
+
+> **Protocol Constraints (recalled from Master's 2).** Hypothetical adult volunteers, at most 160 per study; one session of at most 60 minutes, or two of at most 40 minutes; invented stimuli; stakes in points only; no personal material, clinical scales or neural recording; students design, and no one runs anything. *Classroom convention: the manuscripts give no such rule.*
+
+> **Defence moves (recalled from Master's 2).** Concede and narrow the claim; cite evidence (here: a location, a witness or a derivation); change the analysis (reclassify an entry, replace a witness, re-file a critique); hold the position with a reason. Changing a hypothesis, Δ, outcome or decision rule after a challenge so that the claim can no longer fail is post-hoc rescue, not a defence move. *Classroom convention: the manuscripts give no such rule.*
+
+> **Arithmetic and rounding (Convention 22).** Carry unrounded values through a calculation. Report F(t), SE and interval limits to two decimals, giving a terminating third decimal where it decides a comparison (e.g. 0.075). Round a newly formed simulation to one decimal where a rendering says so. Always round n up. *Classroom convention: the manuscripts give no such rule.*

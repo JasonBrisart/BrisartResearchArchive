@@ -1,83 +1,97 @@
-# Lesson 30 Student Printout: Stable Predictions and Favorable Predictions - Repair
+# Lesson 30 Printout — When a Pattern Breaks
 
-**06_Grade_05** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Grade 5** · Patterns Across Encounters · **Quarter 4** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Does matching mean good?
+## Opening problem
 
-## What I think before the lesson
+Hattie's row before: *In 6 out of 6 known summer practices, from practice 1 to practice 6, Hattie called out positions (no practices unknown).* Label: **stable**.
 
-Ari expects a proposal to be declined and it is declined. The prediction matches an unwanted outcome.
-My first answer, before explanation: __________________________________
+> **Practice 7.** Coach Dunmore made Lumi captain for the day. Hattie did not call out positions.
 
-## Words I need today
+What should happen to Hattie's row, her pattern sentence and her label?
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+______________________________________________
 
-## Follow-along notes
+## Key idea
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+A **pattern break** is a known encounter in which a stable pattern did not happen.
 
-## Worked example : we do this together
+**Pattern break (classroom convention):**
+- **keep** every earlier row;
+- **rewrite** the pattern sentence with the new counts;
+- **re-apply** the pattern labels;
+- **write** what the break shows and one unknown.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+- A record grows. It does not restart.
+- Only a **stable** pattern can break. A repeated pattern just gets a new count.
+- Labels can change either way when new encounters arrive.
+- A break shows what happened at that one encounter. It does not show that the pattern has ended for good.
 
-## Guided practice
+**Pattern labels (classroom convention),** applied in this order to known encounters only:
+- **too few to tell** — fewer than 3 known encounters;
+- **one-off** — happened in exactly 1;
+- **repeated** — happened in 2 or more but not all;
+- **stable** — happened in every known encounter.
+- If it happened in none: "not seen in the record".
 
+## Worked example
 
+| Step | Hattie's row |
+|---|---|
+| 1 Keep every row | Practices 1–6 stay. Practice 7 is added: no. |
+| 2 New sentence | In 6 out of 7 known summer practices, from practice 1 to practice 7, Hattie called out positions (no practices unknown). |
+| 3 Label again | repeated |
+| 4 Break? | Yes. It was stable, and practice 7 is a known "no". |
+| Shows | At practice 7, when Lumi was captain for the day, Hattie did not call out positions. |
+| One unknown | Whether Hattie calls out positions at the next practice when she is captain again. |
 
-### Example one
+**Not right:** *Practice 7 doesn't count, because Hattie wasn't captain. Cross it out. Hattie's row stays stable.* Practice 7 is a known practice. It stays in the record.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## Practice
 
-### Example two : this one is different
+At practice 7, Lumi arrived after the 4:00 whistle again. Coach Dunmore blew the whistle at exactly 4:00.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Before practice 7: Lumi was late at practices 5 and 6. The whistle was on time at practices 1, 2, 3, 4 and 6. Practice 5's start time was not written.
 
-## My own work
+| Row | New sentence | Label before → after | Break? |
+|---|---|---|---|
+| Lumi arrived after the 4:00 whistle | In ___ out of ___ known summer practices, from practice ___ to practice ___, Lumi arrived after the 4:00 whistle (______). | ______ → ______ | |
+| Whistle at exactly 4:00 | In ___ out of ___ known summer practices, from practice ___ to practice ___, Coach Dunmore blew the whistle at exactly 4:00 (______). | ______ → ______ | |
 
-Fill all four cells of a matched/mismatched by favorable/unfavorable grid. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## On your own
 
-### My work is complete when
+Marmalade's pattern before: *In 6 out of 7 known Saturdays at the market, from Market Week 17 to Market Week 24, Marmalade slept on stall 3 (Week 22 unknown).*
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+> **Market Week 25.** Mr Yarrow moved stall 3 to the shady west row. Mrs Odum's notebook says Marmalade was asleep on the bread stall at 10:00.
 
-## Compare with a partner
+(a) Rewrite the pattern sentence with Week 25.
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+______________________________________________
 
-## What my work showed
+______________________________________________
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+(b) Label: ______________
 
-## Check myself
+(c) Is Week 25 a pattern break? Why?
 
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+______________________________________________
+
+(d) What Week 25 shows: ______________________________
+
+One unknown: ______________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Mr Yarrow's notebook: the bus stopped at the east gate at 9:15 in 5 out of 5 known Saturdays, Market Weeks 17–22 (Week 18 page missing).
 
-## Carry forward
+> **Market Week 23.** Roadworks closed the east road. The bus did not stop at the east gate.
 
-“We can now distinguish ____. Next we need to know ____.”
+1. New pattern sentence and label:
 
-## After this lesson, I can
+______________________________________________
 
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+2. Is Week 23 a pattern break? Why?
+
+______________________________________________

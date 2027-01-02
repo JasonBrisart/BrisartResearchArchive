@@ -120,7 +120,7 @@ Expected: row 2 not given the link test (first row after a gap) — no mark; row
    *Common wrong answer:* "We should mark it because Bo was wrong."
    *Response:* "Did Pat make a mistake in row 4, or did Bo?" Bo. Pat wrote down exactly what Bo expected. Marking it would punish Pat for being accurate.
 2. "Why circle the first break and not just count them?"
-   *Expected reasoning:* Because a break high up can make the rows below it unreliable too; the first break is where to start fixing. (Lessons 14–15 fix breaks; Lesson 19 shows why the order matters.)
+   *Expected reasoning:* Because the first break is where fixing starts: we repair from the top down, and a repair by inserting changes which row sits above the next one. (Lessons 14–15 fix breaks; Lesson 19 shows why the order matters.)
    *Common wrong answer:* "So we know which one is worst."
    *Response:* "Is row 3's break worse than row 5's?" Not worse — just first. "First" is about position in the chain, not how bad it is.
 3. "Pat wrote 'stuff from before'. Should the audit say 'Pat is careless'?"

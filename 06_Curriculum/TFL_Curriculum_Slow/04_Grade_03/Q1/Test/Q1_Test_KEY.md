@@ -3,6 +3,8 @@
 
 Teacher only.
 
+**Administration.** Own 35-minute period after Lesson 8; 46 points, about three quarters of a minute a point. Words to read: 729 outside the rule box (15.8 a point). Expected writing: about 131 words (2.8 a point), counted from the model answers below.
+
 ## Alignment and source
 
 | Item | Lesson(s) | Source (teacher background) | What it assesses |
@@ -10,11 +12,11 @@ Teacher only.
 | 1 | 1 | Core 2.5; list test is a classroom convention | Applying the list test, including the one-part failure |
 | 2 | 2 | Core 2.1 (sensory evidence, retrieved memory content, predictive simulation) | Sorting phrases onto the noticed, remembered and expected lines |
 | 3 | 2 | Core 2.1; moment card is a classroom convention | Reconstructing a full card from a paragraph |
-| 4 | 3 | Core 2.1 (retrieved memory content); Core 2.5 | Same noticing, different remembering |
+| 4 | 3 | Core 2.1 (retrieved memory content); Core 2.5 | Same noticing, different remembering: the first different line traced to lines 4 and 5 |
 | 5 | 4 | Core 2.4; Core 2.1 (second table, Belief prior row) | Why remembering steers while the noticing is unclear, and why it stops once clear |
 | 6 | 5 | Core 2.1 (sensory evidence) | A different place changes line 2, and the difference reaches lines 4 and 5 |
 | 7 | 6 | Core 2.3; Core 2.5; feeling box is a classroom convention | Finding a feeling in line 5, rewriting it, filling the box |
-| 8 | 6 | Core 2.3; Core 2.5 | Explaining why a stronger feeling leaves lines 2–5 unchanged |
+| 8 | 6 | Core 2.3; Core 2.5 | Feeling-box values from the word list; explaining why a stronger feeling leaves line 5 unchanged |
 | 9 | 7 | Core 2.1 (opening paragraph); one instant per card is a classroom convention | Splitting a stretch into instants and placing line 5 |
 | 10 | 8 | Core 2.1; Core 2.5; checklist is a classroom routine | Auditing a card: naming two faults by checklist question and fixing them |
 
@@ -26,11 +28,13 @@ Felix, Zara and Mr Hale are reserved for this test; no lesson, printout or homew
 - Short phrases are fine. Spelling is not marked.
 - Item 3: a student may copy words straight from the paragraph; that is what reconstructing asks. A line 1 with no "when" earns 0 for line 1 only.
 - Item 10: the two faults may be given in either order. If the question number is wrong but "what is wrong" and the fix are right, award those two elements.
-- Nothing is awarded for saying a character was right or wrong, or for agreeing with the moment card idea. A student who gives a different answer with a reason that correctly uses the card's definitions (for example, arguing in item 2 that (f) is part of a right now rather than an expectation) can earn the element; note the argument and discuss it.
+- Nothing is awarded for saying a character was right or wrong, or for agreeing with the moment card idea. A student who gives a different answer with a reason that correctly uses the card's definitions (for example, arguing in item 2 that (d) is part of a right now rather than an expectation) can earn the element; note the argument and discuss it.
 
 ## Item-by-item key
 
 ### Item 1 (4 points)
+
+**Model answer.** PASS · FAIL · FAIL · PASS
 
 Answer: (a) PASS. (b) FAIL. (c) FAIL. (d) PASS.
 
@@ -47,6 +51,8 @@ Common errors: (b) marked PASS because it is short and has no "and" (one part on
 
 ### Item 2 (6 points)
 
+**Model answer.** R · E · N · E · N · R
+
 Answer: (a) R. (b) E. (c) N. (d) E. (e) N. (f) R.
 
 | Element | Points |
@@ -60,19 +66,21 @@ Answer: (a) R. (b) E. (c) N. (d) E. (e) N. (f) R.
 
 Acceptable alternatives: full words.
 
-Common errors: (f) marked N because Mr Hale is there (what he *said in assembly* is from before); (d) marked R because it mentions the start.
+Common errors: (f) marked N because Mr Hale is there (what he *said* is from before); (d) marked R because it mentions the start.
 
 ### Item 3 (5 points)
+
+**Model answer.** Felix, 1:30 · the starter's call · at practice "Get set", then the whistle · the whistle soon · "Whistle's coming — be ready!"
 
 Answer:
 
 | Moment card | Felix |
 |---|---|
-| 1 Who and when | Felix, sports day Wednesday 1:30, at the start line, when the starter calls "On your marks!" |
+| 1 Who and when | Felix, 1:30 on sports day, at the start, when the starter calls "On your marks!" |
 | 2 Noticed | the starter calling "On your marks!" |
-| 3 Remembered | at every practice the starter said "Get set" next and then blew the whistle |
+| 3 Remembered | at practice "Get set" came next, then the whistle |
 | 4 Expected | the whistle any second |
-| 5 Right now | "Whistle's coming — keep the egg still and be ready to go!" |
+| 5 Right now | "Whistle's coming — be ready!" |
 
 | Element | Points |
 |---|---|
@@ -82,26 +90,30 @@ Answer:
 | Line 4: the whistle any second | 1 |
 | Line 5: Felix's combined line (copied, or any one-thing line that fits) | 1 |
 
-Acceptable alternatives: line 2 may add "holding his spoon and egg"; line 4 "the race will start any second".
+Acceptable alternatives: line 2 may add "waiting at the start"; line 4 "the race will start any second".
 
 Common errors: line 1 "Felix at sports day" (no instant); line 2 "the whistle" (not yet blown: it is expected).
 
 ### Item 4 (4 points)
 
-Answer: (a) line 2. (b) line 3. (c) They heard the same whistle, but they remembered different things about a long blast (go / false start), so they expected different things, and that made different right nows.
+**Model answer.** 3 · Felix remembers "go", Zara a false start, so they expect and say different things.
+
+Answer: (a) line 3, remembered (line 2 is the same for both: one long whistle). (b) They noticed the same whistle, but they remembered different things about a long blast (go / false start), so they expected different things (the race starting / the runners being called back), and those expectations made different right nows ("Go — eyes on the egg!" / "False start — stay put.").
 
 | Element | Points |
 |---|---|
-| (a) line 2 | 1 |
-| (b) line 3 | 1 |
-| (c) names the difference in what they remembered | 1 |
-| (c) links it to what each expected or to their right nows | 1 |
+| (a) line 3 | 1 |
+| (b) names the difference in what they remembered about a long blast | 1 |
+| (b) links it to what each expected | 1 |
+| (b) links it to their different right nows | 1 |
 
-Acceptable alternatives: "noticed" for (a), "remembered" for (b).
+Acceptable alternatives: "remembered" for (a). In (b), "Zara remembers a false start last year, so she expects them called back and says stay put" earns all three (b) elements.
 
-Common errors: (b) "line 1" (0: the item says to read down from line 2, because line 1 always names a different person); (c) "Zara wasn't listening" (line 2 is the same: 0 for both (c) elements).
+Common errors: (a) "line 4" (0: line 3 already differs, and line 4 differs because of it); (b) "Zara wasn't listening" (they notice the same whistle: 0 for every (b) element); (b) naming only the expectations, with no link back to line 3 (the expected row only).
 
 ### Item 5 (4 points)
+
+**Model answer.** It could be either, so memory chose. · Only a gull now, so memory didn't matter.
 
 Answer: (a) The shape could be a ball or a seagull, so each one's memory decided what they expected. (b) When it flew up, it could only be a seagull, so their memories no longer had to choose.
 
@@ -118,7 +130,9 @@ Common errors: (a) "Felix was wrong"; (b) "Felix changed his mind" with nothing 
 
 ### Item 6 (5 points)
 
-Answer: (a) line 2. (b) Zara is behind Felix and sees only his back and elbows; Mr Hale faces him and can see the egg. (c) Because they noticed different things, they brought back different memories and expected different things: Zara expects Felix to win, Mr Hale expects the egg to fall; so their right nows differ ("he'll win this" / "get ready to send him back").
+**Model answer.** 2 · Zara sees his back, Mr Hale the egg · so Zara expects a win, Mr Hale a fall, and their line 5s differ
+
+Answer: (a) line 2. (b) Zara is behind Felix and sees only his back and elbows; Mr Hale faces him and can see the egg. (c) Because they noticed different things, they brought back different memories and expected different things: Zara expects Felix to win, Mr Hale expects the egg to fall; so their right nows differ ("He's flying — he'll win!" / "That egg's going — send him back!").
 
 | Element | Points |
 |---|---|
@@ -133,6 +147,8 @@ Acceptable alternatives: (b) "Zara can't see the egg from behind." (c) arrows dr
 Common errors: (a) line 3 (the remembered line also differs, but line 2 is the first difference); (b) "Zara wasn't paying attention".
 
 ### Item 7 (5 points)
+
+**Model answer.** feeling in line 5; it goes in the box · "Egg's sliding — turn slowly!" · high
 
 Answer: (a) The feeling ("very scared") is in line 5; feelings go in the feeling box, never in line 5. (b) For example "Egg's sliding — turn slowly!" (c) high.
 
@@ -150,19 +166,23 @@ Common errors: (b) "The egg will drop — turn slowly" accepted; "Egg sliding an
 
 ### Item 8 (3 points)
 
-Answer: (a) lines 2, 3, 4 and 5. (b) The feeling is not one of the parts that builds the moment; it goes in the feeling box. Felix noticed, remembered and expected the same things both days, so line 5 is the same.
+**Model answer.** low · high · same: the feeling doesn't build line 5
+
+Answer: (a) Monday low ("relaxed" → low), sports day high ("very" → high). (b) The same. The feeling goes in the feeling box and is not one of the parts that builds the moment; he noticed, remembered and expected the same things both days, so line 5 is the same.
 
 | Element | Points |
 |---|---|
-| (a) circles 2, 3, 4 and 5, and not 1 | 1 |
-| (b) the feeling does not build the moment / goes in the box | 1 |
-| (b) lines 2–4 are the same both days, so line 5 is the same | 1 |
+| (a) Monday low and sports day high (both) | 1 |
+| (b) the same | 1 |
+| (b) reason: the feeling does not build line 5 (it goes in the box), or lines 2–4 are the same both days | 1 |
 
-Acceptable alternatives: (b) "being nervous doesn't change what he saw, knew or expected" (both (b) elements).
+Acceptable alternatives: (b) "Same — being nervous doesn't change what he saw, knew or expected" earns both (b) elements.
 
-Common errors: (a) circling 1 (Monday and sports day are different instants); (b) "because he's used to it" (not on the cards).
+Common errors: (a) "medium" for "very nervous" (the word list gives high); (b) "different, because he was nervous so he'd say 'Help!'" (0 for both (b) elements: the feeling is used as a part, M4); (b) "the same, because he's used to it" (the "same" row only: the reason is not on the cards).
 
 ### Item 9 (4 points)
+
+**Model answer.** whistle blows · tape just ahead · end: the tape is near the finish
 
 Answer: (a) Start: "Felix, sports day, when the starter's whistle blows." End: "Felix, sports day, when he sees the finish tape just ahead." (b) The end instant, because the finish tape is noticed near the end of the race, not at the start.
 
@@ -179,6 +199,8 @@ Common errors: "Felix in the first half of the race" (a stretch: 0 for that elem
 
 ### Item 10 (6 points)
 
+**Model answer.** 2 · from before · hard and light · 5 · joined by "and" · "Wooden egg — no smash!"
+
 Answer: Fault 1: question 2. Line 2 holds something from before (last year's real eggs), not what Felix takes in now. Fix: line 2 "the egg feeling hard and light, painted white". Fault 2: question 5. Line 5 is lines 2–4 joined by "and". Fix: "Wooden egg — no smash this year!" (or any one-thing line that fits).
 
 | Element | Points |
@@ -192,7 +214,7 @@ Answer: Fault 1: question 2. Line 2 holds something from before (last year's rea
 
 Acceptable alternatives: moving "last year the eggs were real…" to line 3 as part of the fix is fine, as long as line 2 is replaced with what he takes in now. Naming "question 3" for fault 1 earns 0 for the number but the other two elements can be earned.
 
-Common errors: naming question 4 (there is no feeling in any line; the box is correct at medium for "quite pleased"); calling line 3 a fault because Mr Hale said it in assembly (it is from before and helps with now, so it passes).
+Common errors: naming question 4 (there is no feeling in any line; the box is correct at medium for "quite pleased"); calling line 3 a fault because Mr Hale said it (it is from before and helps with now, so it passes).
 
 ## Illustrative responses
 

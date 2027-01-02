@@ -88,7 +88,7 @@ Pip's toy train (printed in the printout; the adult reads it twice). The questio
 - C. Stop the train inside the tunnel and switch off the room lights.
 - D. Stop the train inside the tunnel.
 
-Child does: circles the change that shows (D), says why C cannot show it, and finishes the frame: "If Pip is surprised by ___, it shows he expected ___."
+Child does, by circling only: circles the change that shows (D), crosses the change that changes two things (C), and circles the picture that finishes "If Pip is surprised by your change, it shows he expected ___" (the train coming out of the far end · the lights going off · a green tunnel). While the class works, the adult asks three or four children (a different few each lesson) why C cannot show it, and writes their words down.
 
 Expected answer: D. C changes two things (the train stops and the lights go off), so if Pip is surprised we cannot tell whether it was the train or the dark. A shows nothing (nothing changes); B shows nothing (the train still comes out). "If Pip is surprised by D, it shows he expected the train to come out of the far end."
 

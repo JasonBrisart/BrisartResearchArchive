@@ -8,7 +8,7 @@ Name: ______  Date: ______
 
 Did Tobias expect Mrs Plum to pick green? Use the timeline.
 
-**What happened at the market, Saturday 1**
+**The market, Saturday 1**
 
 | Time | What happened |
 |---|---|
@@ -22,9 +22,10 @@ Did Tobias expect Mrs Plum to pick green? Use the timeline.
 
 - **Said afterwards**: a sentence about what someone "expected" that they said only after they already knew what happened. It does not count as an expectation.
 - **Before rule (classroom convention, not from SST):** "An expectation counts only if the story shows it was said or written before the response. If it was said afterwards, it does not count."
-- Some notebook lines just record what happened. Mark them **Not an expectation**.
+- Said before: it counts. Said after: it does not count.
+- Some lines are records. They tell what happened. Mark them **Not an expectation**.
 
-Ask: When was this said? When did the thing it is about happen? Which came first?
+Ask three things. When was it said? When did the thing happen? Which came first?
 
 ## Six entries from Dot's market notebook, Saturday 1
 

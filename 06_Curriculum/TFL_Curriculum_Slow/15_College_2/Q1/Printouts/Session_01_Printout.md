@@ -104,6 +104,8 @@ The smallest set of further operations that would make the remaining rows visibl
 
 One operation that serves two rows, and what the study loses if it fails: ______________________________________________
 
+A decision rule for the repaired study that could fail. The comparison: ______________________ The result that would fit the prediction: ______________________ The result that would count against it: ______________________ (all fixed before any data)
+
 ## Exit ticket
 
 1. A design records each participant's spoken expectation, presents ambiguous trials, and has no intensity record. Which demand-map rows are empty?

@@ -1,210 +1,77 @@
-# Lesson 22 Student Printout — Guessing About Each Other
+# Lesson 22 Printout — A New Guess After No Match
 
-**Kindergarten** · Noticing and Remembering · **Quarter 3**
+**Kindergarten** · Noticing and Remembering · **Quarter 3** · **20 minutes**
 
-Name: ______________________________    Date: ______________________
+Child: ______  Adult: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## For the adult
 
----
+Every card for Lesson 22 is on this page. The adult runs the fishing game and the tunnel door and tells every strip; children place tokens, point to cards and finish the frame aloud. No child reads or writes.
 
-## Today's question
+Frame (classroom convention): **"Pip noticed ___, so now Pip guesses ___."** Every guess card goes down before the check (Lesson 17); every check gets a token (Lesson 18).
 
-**Guessing About Each Other: children guess about a partner's choice and check it?**
+## Opening problem
 
-## What I think before the lesson
+Ask: "Pip lifted his backpack every day and nothing surprising happened. Did he have a guess? How did we see it?"
 
-Answer this **before** your teacher explains anything.
+## Key idea
 
-My first answer to today's question:
+Adult says: "After a no match, look at what Pip noticed. His new guess is made from what he noticed. If a puppet didn't see the check, it keeps its old guess."
 
-____________________________________________________________
+## Worked example — Pip's fishing game
 
-____________________________________________________________
+**The fish** (cut out of card; slide a large paper clip onto the red fish's nose):
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+| Red fish | Blue fish | Yellow fish |
+|---|---|---|
+| paper clip on its nose | no clip | no clip |
 
-Why:
+**Guess cards** (one set for Pip, one for Molly):
 
-____________________________________________________________
-
-## Words I need today
-
-**notice** — what I see, hear, or feel right now.
-
-My own example: ____________________________________________________________
-
-**remember** — what comes back from before.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "We will check tomorrow. Do not change it."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A child guesses blue and their partner picks blue.
-
-| Step | What I write |
+| Sticks | Won't stick |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| a fish touching the magnet | a fish lying under the magnet, with a gap |
 
-Why this is a valid example:
+| Round | Fish | Pip's card | Molly | What happens |
+|---|---|---|---|---|
+| 1 | red | sticks | watching | sticks |
+| 2 | red | sticks | watching | sticks |
+| 3 | blue (swapped in) | sticks | down in her tunnel | stays in the pond; Pip notices: no clip |
+| 4 | yellow | won't stick | sticks | stays in the pond |
 
-____________________________________________________________
+## Practice — Molly's tunnel door
 
-## Guided practice
+**Guess cards for Molly:** *opens* (the flap swung open) · *won't open* (the flap shut, with a little cross).
 
-### Example one
+Rounds 1–2: opens. Round 3: blue tape across the flap (Pip behind the curtain). Round 4: tape still there. Round 5: tape peeled off while Molly watches.
 
-The case: A child guesses red and their partner picks green.
+## On your own — two picture strips (one per group of three)
 
-What was there before: ____________________________________________________________
+In round 3 of each strip, draw a magnifying-glass ring round the thing Pip noticed. Lay the two new-guess cards exactly as shown.
 
-What happened: ____________________________________________________________
+**Strip 1 — Pip's bubble wand**
 
-How they relate: ____________________________________________________________
+| Round 1 | Round 2 | Round 3 | New-guess card left | New-guess card right |
+|---|---|---|---|---|
+| Pip blows: bubbles | Pip blows: bubbles | no bubbles; ring round the empty bubble pot | Pip blowing, with bubbles | Pip pointing at the empty pot, no bubbles |
 
-### Example two — this one is different
+**Strip 2 — Pip's paint bottle**
 
-The case: A child who asks and then reports the answer.
+| Round 1 | Round 2 | Round 3 | New-guess card left | New-guess card right |
+|---|---|---|---|---|
+| Pip squeezes: red paint | Pip squeezes: red paint | nothing comes out; ring round the cap still on the bottle | Pip pointing at the cap, no paint | Pip squeezing, with blue paint coming out |
 
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Four rounds of partner-choice guessing, each checked immediately.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Question for each strip: "Which new guess is made from what Pip noticed? What did he notice?"
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. "Round 5: while Pip watches, the adult clips a paper clip onto the yellow fish's nose. What does Pip guess now?"
+2. "What did Pip notice when the blue fish didn't stick?"
 
-____________________________________________________________
+## Adult notes
 
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Noticing means anything I can think of" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "You guessed about a person. Sometimes right, sometimes not."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name something noticed right now and something remembered
-- [ ] Complete 'I remember ___ so I guess ___' with a connected pair
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Kindergarten | Lesson 22 | Student Printout
+| What to note | Notes |
+|---|---|
+| Children who called Molly silly | |
+| Groups that chose the old guess (strip 1) or the blue-paint guess (strip 2) | |
+| Children who answered "won't stick" in exit item 1 | |

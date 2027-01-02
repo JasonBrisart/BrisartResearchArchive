@@ -9,7 +9,7 @@ Grade 10 sits between Grade 9 (reconstructing the loop with full notational supp
 
 ## Scope and sources
 
-SST is a proposed framework that has not been validated: its own Section 5.1 says it "has not yet been validated through direct neural tracing studies", and the experiments in its Appendix C are proposals with no reported results. This year's lessons use SST's rule and claims to teach calculation, modelling and careful reasoning about evidence; they illustrate ideas and do not show that SST is true or false. Every record is invented, nothing is collected from students, and no one is graded on agreeing with SST or on predicting correctly. Clinical-adjacent material (the "trait anxiety" measure in SST Appendix C.3, and SST 4.2 named once) is studied only as a claim with its testing status.
+SST is a proposed framework that has not been validated: its own Section 5.1 says it "has not yet been validated through direct neural tracing studies", and the experiments in its Appendix C are proposals with no reported results. This year's lessons use SST's rule and claims to teach calculation, modelling and careful reasoning about evidence; they illustrate ideas and do not show that SST is true or false. Every record is invented, nothing is collected from students, and no one is graded on agreeing with SST or on predicting correctly. The manuscript's clinical material is left to Grade 12 and above, where it is studied as claims with their testing status; this year SST Appendix C.3 is read for its design, its measures and the ending of its hypothesis, and the measure named in the first half of that hypothesis is referred to only as a sensitivity measure.
 
 The source is *Simulation Synchronization Theory* (June 2025). Sections used:
 
@@ -21,10 +21,9 @@ The source is *Simulation Synchronization Theory* (June 2025). Sections used:
 | SST 3.1 Recursive Simulation Updating | Past experience enters the update | 19, 22 |
 | SST 3.2 Affective Weighting of Feedback | The central weighting claim | 9–17, 21, 27–30 |
 | SST 3.4 Temporal Integration of Role Feedback | Only the cumulative idea ("producing a temporally cumulative identity model") | 19 |
-| SST 4.2 Social Anxiety as Amplified Prediction Error | Named once as a clinical claim not studied here | 26 |
 | SST 5.0 Limitations and Future Work; SST 5.1 Lack of Direct Neural Tracing | Status: "empirically grounded" against "has not yet been validated through direct neural tracing studies" | 1, 24, 26, 29, 30 |
 | SST 5.2 Temporal Resolution Constraints | What a round-by-round record cannot reach | 28 |
-| SST 5.3 Ambiguity in Subjective Valence | Why intensity is coded case by case | 10, 15, 22, 28 |
+| SST 5.3 Ambiguity in Subjective Valence | The manuscript's admission that intensity is not universal (with no coding rule anywhere in the manuscript, intensity is coded case by case); responses are "context-dependent and idiosyncratic" | 10, 15, 22, 28 |
 | SST 5.4 Role of Memory and Narrative Coherence | "underrepresents the role of autobiographical memory in simulation persistence" | 20, 22 |
 | SST 5.5 Boundary Conditions and Pathological States | The status sentence only | 4 |
 | SST Appendix A: Defined Terms and Concepts | Affective Prediction Error; Emotional Salience Modulation | 1, 9, 17 |
@@ -33,15 +32,15 @@ The source is *Simulation Synchronization Theory* (June 2025). Sections used:
 | SST Appendix B.3 Stability Criterion | Read once, as what a finite table cannot show | 4 |
 | SST Appendix C.3 Emotional Feedback Learning Rate Calibration | Hypothesis wording (Lesson 5); the proposed delta-rule fit (16); read in full as a proposal (25–27, 29, 30) | 5, 16, 25–27, 29, 30 |
 
-Not used this year (later levels): SST 2.5, 3.3, 3.5, 4.1, 4.3–4.7, 5.6, Appendix B.4, B.5, C.1, C.2, C.4, C.5.
+Not used this year (later levels): SST 2.5, 3.3, 3.5, 4.1–4.7, 5.6, Appendix B.4, B.5, C.1, C.2, C.4, C.5.
 
 **Source tensions taught**
 
 | Tension | What the passages say | Taught in | Assessed in |
 |---|---|---|---|
-| 6 — notation | The Abstract lists {S(t), R(t), E(t), F(t), A(t)} with A(t) "Affective weight" and F(t) "Feedback valence"; Appendix B.1 uses S_t, F_t (feedback), F̂_t, ε_t, ΔS_t and α, with no crosswalk | Lessons 1, 13 | Q1 Quiz 1; Q1 Test 1; Q2 Test 5; Final 10 |
-| 8 — fixed α versus intensity weighting | SST 3.2 says intense or unexpected feedback "carries greater weight"; B.2 updates with a single α | Lesson 11 (main); 12, 13, 14, 16 | Q2 Quiz 3–4; Q2 Test 3, 5, 9; Final 4, 5, 10 |
-| 9 — evidence status | SST 5.0 "empirically grounded" against SST 5.1 "has not yet been validated through direct neural tracing studies"; Appendix C proposals with no results; C.3's clinical-adjacent measure | Lesson 24; Lesson 26 (main) | Q3 Test 9; Q4 Quiz 2; Q4 Test 2; Final 10 |
+| 6 — notation | The Abstract lists {S(t), R(t), E(t), F(t), A(t)} with A(t) "Affective weight" and F(t) "Feedback valence"; Appendix B.1 uses S_t, F_t (feedback), F̂_t, ε_t, ΔS_t and α, with no crosswalk | Lessons 1, 13 | Q1 Quiz 1; Q1 Test 1; Q2 Test 5 |
+| 8 — fixed α versus intensity weighting | SST 3.2 says intense or unexpected feedback "carries greater weight"; B.2 updates with a single α | Lesson 11 (main); 12, 13, 14, 16 | Q2 Quiz 3–4; Q2 Test 3, 5, 9; Q4 Test 2; Final 3, 4, 9 |
+| 9 — evidence status | SST 5.0 "empirically grounded" against SST 5.1 "has not yet been validated through direct neural tracing studies"; Appendix C proposals with no results | Lesson 24; Lesson 26 (main) | Q3 Test 9; Q4 Quiz 2; Q4 Test 2; Final 9 |
 | 10 — stability criterion | B.3 defines synchronization by a limit no finite record can show; SST 5.5 "has not yet been formally tested under conditions of identity disruption" | Lesson 4 only, briefly (Grade 11 teaches it fully) | Q1 Quiz 5 |
 
 **Classroom conventions** (each labelled "classroom convention, not a manuscript value" wherever it is used)

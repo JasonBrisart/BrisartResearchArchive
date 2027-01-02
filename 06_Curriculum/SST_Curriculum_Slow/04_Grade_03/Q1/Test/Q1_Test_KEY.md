@@ -4,6 +4,12 @@
 
 Teacher only.
 
+Administration: one paper per student, sat alone in its own 35-minute period after Lesson 8. Writing runs from minute 1 to minute 34 (33 minutes for 46 points, about three-quarters of a minute a point). Any item, story line or printed rule is read aloud word for word on request; reading is not what is assessed.
+
+Budget, counted word by word: the paper has 695 words to read outside the rule boxes (15.1 a point; the Grade 3 limit is 16). The lean full-mark answers below total 105 words and marks (2.3 a point; the limit is 3).
+
+The case is new: Puffin Ferry Morning (Captain Ottoline the seal, Sami the puffin, Mrs Dimble the duck) appears in no lesson, printout, homework, practice set, reteaching routine, extension task or other paper in Grade 3.
+
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) or classroom convention | What it assesses |
@@ -14,7 +20,7 @@ Teacher only.
 | 4 | 4 | Character's words rule (classroom convention) | Character's words versus reader's guess, using line evidence |
 | 5 | 5 | Four-box record (classroom convention); teacher background SST 2.2 | Filling Words · Voice · Face · Actions with the time, from a story moment |
 | 6 | 6 | Camera test (classroom convention); teacher background SST 2.2 | Sorting happened from meant, including meant sentences that sound like facts |
-| 7 | 7 | Not told rule (classroom convention); teacher background SST 2.2 | Keeping an unanswered question as "not told" and explaining why it is not "no" |
+| 7 | 7 | Not told rule (classroom convention); teacher background SST 2.2 | Keeping an unanswered question as not told, and explaining why the record must not say no |
 | 8 | 8 | Correction rule (classroom convention) | Choosing the more exact record for a stated reason and writing a fair correction |
 | 9 | 2, 5 | Three-question card; four-box record (classroom conventions) | Transfer: writing a clear expectation at the right moment, then recording the response |
 
@@ -31,22 +37,24 @@ Teacher only.
 
 ### Item 1 (6 points)
 
-**Answer:** a Expect · b Hope · c Expect · d Hope · e Neither · f Expect.
+**Lean full-mark answer:** Expect · Hope · Expect · Hope · Neither · Expect
 
 | Element | Points |
 |---|---|
 | a. Ferry leaves at 8:00 — Expect | 1 |
 | b. Ring the ship's bell — Hope | 1 |
-| c. Sea calm until the lighthouse — Expect | 1 |
+| c. Puffins beside us at the lighthouse — Expect | 1 |
 | d. Sun hat — Hope | 1 |
 | e. Rope twenty steps long — Neither | 1 |
 | f. Horn when we leave — Expect | 1 |
 
-**Acceptable alternatives:** none needed. **Common errors:** a or f on Neither because there is no "I think" (Lesson 1 Discussion 1); d on Neither because it is about the past ("had brought") — it says what she wants, so Hope.
+**Acceptable alternatives:** none needed. **Common errors:** a or f on Neither because there is no "I think" (Lesson 1 Discussion 1); b on Expect because of "will" (it starts "I hope": Sami says what he wants, M1); d on Neither because it is about the past ("had brought") — it says what she wants, so Hope.
 
 ### Item 2 (6 points)
 
-**Answer (examples):** a "Mrs Dimble will smile when she sees the seals at 8:10." / "Mrs Dimble will say 'What a lovely trip!' when she gets off at 8:30." b "Mrs Dimble will say 'Thank you, Sami' when he helps her at 8:20." / "The passengers will clap for Sami when he ties up the ferry at 8:30."
+**Lean full-mark answer (one of many):** Mrs Dimble will smile at the seals at 8:10. · Mrs Dimble will say "Thank you, Sami" at 8:20.
+
+Other full-mark cards: a "Mrs Dimble will say 'What a lovely trip!' when she gets off at 8:30." b "The passengers will clap for Sami when he ties up the ferry at 8:30."
 
 | Element | Points |
 |---|---|
@@ -61,7 +69,9 @@ Teacher only.
 
 ### Item 3 (6 points)
 
-**Answer:** 8:05 Before · 8:15 Before · 8:30 Not an expectation · 8:35 Said afterwards · 8:40 Said afterwards. Reason (either afterwards entry): Sami said it at 8:35, after the ferry arrived at 8:30, so he already knew; or Mrs Dimble said it at 8:40, after the bumpy bit at 8:22, so she already knew.
+**Lean full-mark answer:** Before · Before · Not an expectation · Said afterwards · Said afterwards · after the ferry arrived
+
+Why: Sami said it at 8:35, after the ferry arrived at 8:30, so he already knew; or Mrs Dimble said it at 8:40, after the bumpy bit at 8:22.
 
 | Element | Points |
 |---|---|
@@ -76,20 +86,20 @@ Teacher only.
 
 ### Item 4 (4 points)
 
-**Answer:** a Reader's guess (line 1: an action) · b Character's words (line 2) · c Reader's guess (line 3: an action) · d Character's words (line 4).
+**Lean full-mark answer:** Guess · Words · Guess · Words
 
 | Element | Points |
 |---|---|
-| a. Reader's guess | 1 |
-| b. Character's words | 1 |
-| c. Reader's guess | 1 |
-| d. Character's words | 1 |
+| a. Guess (line 1 shows only an action) | 1 |
+| b. Words (line 2) | 1 |
+| c. Guess (line 3 shows only an action) | 1 |
+| d. Words (line 4) | 1 |
 
 **Acceptable alternatives:** d — "follow the ferry" against "follow us out of the harbour" is the same expectation in the reader's sentence; still Character's words. **Common errors:** a as Character's words "because checking the sky means a storm" (the obvious-guess error, Lesson 4).
 
 ### Item 5 (4 points)
 
-**Answer:** Time 8:10 · Words "Ooh, look — seals!" · Voice loud · Face eyes went wide, smiled · Actions stood up, pointed at the rocks.
+**Lean full-mark answer:** 8:10 · "Ooh, look — seals!" · loud · eyes went wide, smiled · stood up, pointed
 
 | Element | Points |
 |---|---|
@@ -102,7 +112,7 @@ Teacher only.
 
 ### Item 6 (6 points)
 
-**Answer:** a Happened · b Meant · c Happened · d Meant · e Happened · f Meant.
+**Lean full-mark answer:** Happened · Meant · Happened · Meant · Happened · Meant
 
 | Element | Points |
 |---|---|
@@ -117,20 +127,24 @@ Teacher only.
 
 ### Item 7 (4 points)
 
-**Answer:** a not told. b No line in the story shows the captain answering — not yes and not no. A "no" needs its own line, such as the captain saying "No". She was looking at her map and may not have heard, or may answer later; the story ends before we find out.
+**Lean full-mark answer:** not told · the captain's answer · a line where she says no
+
+Why: no line shows the captain answering, not yes and not no. She was looking at her map and may not have heard, or may answer later; the story ends before we find out.
 
 | Element | Points |
 |---|---|
-| a. Circles not told | 1 |
-| b. No line shows the captain's answer / the story does not say | 1 |
-| b. No reply is not the same as saying no / a "no" would need a line where she says no | 1 |
-| b. Gives a possible reason there was no answer in the story (not heard, busy with the map, may answer later, story ended) | 1 |
+| a. Writes not told | 1 |
+| b. First blank: the captain's answer / a reply (no line shows it) | 1 |
+| b. Second blank: a line where she says no / her own words saying no | 1 |
+| b. The whole answer keeps no guess about what she meant or will say (it does not finish with "so she meant no" or "she will say yes") | 1 |
 
-**Acceptable alternatives:** "Writing no would be guessing" earns the second b point. **Common errors:** a "no" with b "because she didn't answer" (M4: 0 for a and for the second b point; the first b point can still be earned if the student says there is no answer line).
+**Acceptable alternatives:** second blank "her saying 'No'" or "the story to show a no". **Common errors:** a "no" with b "No line shows she said yes. A no would need nothing" (M4: 0 for a and for the second blank; the first blank can still earn 1); a guess added after the frame ("…she was too busy": 0 for the third element).
 
 ### Item 8 (5 points)
 
-**Answer:** a The captain's log — it says how many waved (three) and what Mrs Dimble did (reading). b Sami's line: "8:00 ~~Everyone waved.~~ Three passengers waved. Mrs Dimble was reading. (Checked with the captain's log at 8:45.)"
+**Lean full-mark answer:** captain's · it says how many waved · ~~Everyone waved.~~ Three passengers waved. Checked with the captain's log, 8:45.
+
+Model correction: "8:00 ~~Everyone waved.~~ Three passengers waved. Mrs Dimble was reading. (Checked with the captain's log at 8:45.)"
 
 | Element | Points |
 |---|---|
@@ -144,7 +158,7 @@ Teacher only.
 
 ### Item 9 (5 points)
 
-**Answer:** a e.g. "Sami will carry my bag to the door when I ask him at 8:20." b Words "Right away!" · Actions lifted the bag and carried it to the door.
+**Lean full-mark answer:** Sami · carry my bag to the door · 8:20 · "Right away!" · lifted the bag, carried it to the door
 
 | Element | Points |
 |---|---|

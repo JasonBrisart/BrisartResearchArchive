@@ -6,9 +6,9 @@ Name: ______  Date: ______
 
 ## Opening problem
 
-> **Kettle Square Pet Show** — Saturday, 2:00–4:00 pm, Kettle Square Hall. Ticket-table helper: Tobias. Organiser: Mr Lark.
+> **Kettle Square Pet Show** — Saturday, 2:00–4:00 pm, in Kettle Square Hall. Tobias helps at the ticket table. Mr Lark runs the show.
 
-It is Friday in the story. What does our record say happened at the Pet Show?
+It is Friday in the story. What does our record say about the Pet Show?
 
 ______________________________________________________________
 
@@ -27,7 +27,7 @@ ______________________________________________________________
 
 Written on Friday: "Tobias sold 40 tickets at the Pet Show." → The show is on Saturday. It cannot be a record yet. **Bin D. "No record yet for the Pet Show."**
 
-Not bin A: "Tobias will be quiet at the Pet Show because he read quietly at Story Hour." (The "because" borrows Story Hour → bin B.)
+Not bin A: "Tobias will be quiet at the Pet Show because he read quietly at Story Hour." It is bin B. The word "because" borrows from Story Hour.
 
 ## Practice — the Pet Show (all written on Friday of Week 2)
 
@@ -44,7 +44,7 @@ This goes in bin __ because ______.
 
 ## On your own — the Book Sale
 
-> **Kettle Square Library Book Sale** — Sunday of Week 2, 2:00–4:00 pm, Kettle Square Library. Price-sticker helper: Dot. It is Saturday of Week 2 in the story.
+> **Book Sale at Kettle Square Library** — Sunday of Week 2, 2:00–4:00 pm. Dot puts price stickers on the books. It is Saturday of Week 2 in the story.
 
 | Statement | Bin |
 |---|---|
@@ -55,13 +55,13 @@ This goes in bin __ because ______.
 
 What goes in the record for the Book Sale today? ______________________________
 
-Rewrite j as a bin A expectation (a character's words; who, what, when; no "because" from another setting):
+Rewrite j so it goes in bin A. Use a character's words. Say who, what and when. Do not borrow from another setting.
 
 ______________________________________________________________
 
 ## Exit ticket
 
-Juniper will help at the Kettle Square Fair face-painting table next Monday. It is Sunday.
+Next Monday, Juniper will help at the face-painting table at the Kettle Square Fair. It is Sunday now.
 
 1. "Juniper will paint faces well because she makes good lemonade." Bin: ______
 2. "Juniper painted 15 faces at the fair." Bin: ______

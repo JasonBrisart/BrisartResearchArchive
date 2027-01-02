@@ -24,7 +24,7 @@ Teacher only.
 - Mark element by element using each item's table. Partial credit is the normal case.
 - Notation: "Minfo" for Minfo(t) and similar shortenings are not penalised. A plain-kind answer (e.g. "brought back") earns full credit in items 1 and 6–8 where a name is asked for.
 - E(t) levels: any level consistent with the quoted words earns the point (classroom convention; the manuscripts give no scale).
-- Error carried forward: there are no calculations. In item 8, an item placed in the wrong row costs one point only — the point of the row where it belongs. For example, if the stay-still rule is written in Input(t) and Minfo(t) is left "not given", the Minfo(t) point is lost and the Input(t) row is not marked down for carrying the extra item.
+- Error carried forward: there are no calculations. In item 8, an item placed in the wrong row costs one point only — the point of the row where it belongs. For example, if the curator's speak-first instruction is written in Input(t) and Minfo(t) is left "not given", the Minfo(t) point is lost and the Input(t) row is not marked down for carrying the extra item.
 - Agreeing with TFL earns nothing in itself. A student who argues in item 5 that the second-table row is the better reading, using the text accurately, can earn the reason point; the student must still identify the statement that matches Core 2.5.
 - Quotations need not be letter-perfect; they must be recognisably the account's words.
 
@@ -159,7 +159,7 @@ Common errors: the curator's instruction in Input(t) (Lesson 2 topic-sorting: it
 
 ### Item 9 (4 points)
 
-Answer: Minfo(t) — strike *she remembered the oven has heated unevenly since it was repaired*; write **not given**; the account mentions no memory. Sim(t) — strike *she expected the customers to complain*; write **not given**; the account mentions no expectation.
+Answer: Minfo(t) — strike *she remembered the stands blew over last Sunday too*; write **not given**; the account mentions no memory. Sim(t) — strike *she expected the band to arrive late*; write **not given**; the account mentions no expectation.
 
 | Element | Points |
 |---|---|

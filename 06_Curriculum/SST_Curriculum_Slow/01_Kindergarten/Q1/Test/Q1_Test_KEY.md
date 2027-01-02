@@ -4,7 +4,7 @@
 
 Teacher only.
 
-**Administration:** one-to-one — one assessing adult, one child, objects behind a low screen until each item starts; window: the play-time blocks of eight school days after Lesson 8; two sittings on different days — Sitting A (items 1–4) on Days 1–4 and Sitting B (items 5–8) on Days 5–8 — each about 8 minutes (four items of about 2 minutes) plus 1 minute changeover; a class of 16 takes 32 sittings, about 288 adult minutes — four children a day, about 36 assessing minutes a day, for eight days. Nothing is scored from group or in-turn answers.
+**Administration:** one-to-one — one assessing adult, one child, objects behind a low screen until each item starts; window: the play-time blocks of eight school days after Lesson 8; two sittings on different days — Sitting A (items 1–4) on Days 1–4 and Sitting B (items 5–8) on Days 5–8 — each about 8 minutes (four items of about 2 minutes) plus 1 minute changeover; a class of 16 takes 32 sittings, about 288 adult minutes — four children a day, about 36 assessing minutes a day, for eight days; the Quarter 1 Project's one-to-one sittings follow on Days 9–12 (about 112 adult minutes), outside this window. Nothing is scored from group or in-turn answers. Words (counted by script): the adult reads about 470 words aloud in all — 40 to 67 per item, about a minute of slow reading or less in every item — and the child reads and writes nothing: every answer is placed, pointed or said, and the adult scribes it.
 
 ## Alignment and source
 
@@ -44,7 +44,7 @@ Teacher only.
 | E in box 5 | 1 |
 | Just before the wave: Bram stepped off (C) | 1 |
 
-**Acceptable alternatives:** pointing to C for "just before"; "he got off". **Common errors:** C, B, A, D, E (order of hearing — D and E still earn their points: 2); "the bus stopped" for just before the wave (two steps back: 0 for that element).
+**Acceptable alternatives:** pointing to C for "just before"; "he got off". **Common errors:** C, B, A, D, E (order of hearing — B, D and E still sit in their own boxes and earn their points: 3); "the bus stopped" for just before the wave (two steps back: 0 for that element).
 
 ### Item 2 (6 points)
 
@@ -121,7 +121,7 @@ Teacher only.
 
 ### Item 7 (6 points)
 
-**Answer:** (a) different — the bus stopped past the line; nearly is not the same. (b) same — 2 bags. Last question: no — same and different tell us about the guess and what happened, not about who is a better guesser; nobody knew before.
+**Answer:** (a) different — the bus stopped past the line; nearly is not the same. (b) same — 2 bags. Gus is not right — same and different tell us about the guess and what happened, not about who is a better guesser; nobody knew before.
 
 | Element | Points |
 |---|---|
@@ -129,10 +129,10 @@ Teacher only.
 | (a) why: points to the gap / says it went past the line / nearly is not the same | 1 |
 | (b) same card | 1 |
 | (b) counts or points to the 2 bags | 1 |
-| Not a better guesser: says no | 1 |
+| Gus is not right: not a better guesser | 1 |
 | Reason: the cards are about the guess, not the guesser / nobody knew before | 1 |
 
-**Acceptable alternatives:** "No — Tibby just said 2 and it was 2"; "Bram can guess again". **Common errors:** same card for (a) "because it's nearly there" (0 for (a)'s card); "Yes, Tibby won" (0 for both last elements — M4).
+**Acceptable alternatives:** "No — Tibby just said 2 and it was 2"; "Bram can guess again". **Common errors:** same card for (a) "because it's nearly there" (0 for (a)'s card); "Yes, Tibby's was the same, so she won" (0 for both last elements — M4).
 
 ### Item 8 (5 points)
 
@@ -159,10 +159,10 @@ Teacher only.
 - **Revised after feedback.** After the misconception response, the adult says "Show me again" and reads the item's words again exactly. The child looks at card 1, taps the bell words: "No — she said bell." Swaps in the different card. "Tibby guessed the bell. The driver waved. Different." Score on the better answer: 2 + 1 + 1 + 1 + 1 = **6**.
 
 **Item 7 (6 points)**
-- **Strong.** (a) Different card, finger in the gap: "It went past." (b) Same card: "One, two bags." "No, Tibby isn't better — she just said 2 and it was 2. Nobody knew." Score: 1 + 1 + 1 + 1 + 1 + 1 = **6**.
+- **Strong.** (a) Different card, finger in the gap: "It went past." (b) Same card: "One, two bags." "No, Gus — Tibby isn't better. She just said 2 and it was 2. Nobody knew." Score: 1 + 1 + 1 + 1 + 1 + 1 = **6**.
 - **Partial.** (a) Different card, no reason given. (b) Same card, counts 2. "No." Asked why: "Because." Score: 1 + 0 + 1 + 1 + 1 + 0 = **4**.
-- **Misconception.** (a) Same card: "Nearly at the line." (b) Same card, counts 2. "Yes, Tibby is better, she got it." Score: 0 + 0 + 1 + 1 + 0 + 0 = **2** (close-as-same, and judging the guesser — M4).
-- **Revised after feedback.** After the misconception response, the adult says "Show me again" and reads the words again exactly. The child looks at pair (a) again, touches the gap: "Oh — past it. Different." Keeps (b) same. On the last question: "No… it's about the bags, not Tibby." Score on the better answer: 1 + 1 + 1 + 1 + 1 + 1 = **6**.
+- **Misconception.** (a) Same card: "Nearly at the line." (b) Same card, counts 2. "Yes, Gus is right — Tibby is better, she got it." Score: 0 + 0 + 1 + 1 + 0 + 0 = **2** (close-as-same, and judging the guesser — M4).
+- **Revised after feedback.** After the misconception response, the adult says "Show me again" and reads the words again exactly. The child looks at pair (a) again, touches the gap: "Oh — past it. Different." Keeps (b) same. To Gus: "No… it's about the bags, not Tibby." Score on the better answer: 1 + 1 + 1 + 1 + 1 + 1 = **6**.
 
 ## Use of results
 
@@ -173,4 +173,4 @@ Teacher only.
 | Items 2, 7a: "nearly" given the same card | Lesson 5 one-thing window | [Practice set Q1](../../Student_Activities/Practice_Sets.md) |
 | Item 3b: feelings or causes read into a picture | Lesson 3 | [Reteaching M3](../../Student_Activities/Reteaching.md) (Ozzy the Ostrich) |
 | Items 4b, 5c, 8: filling a missing page or ending | Lesson 4 finger walk | [Reteaching M2](../../Student_Activities/Reteaching.md) (Mabel the Magpie) |
-| Item 7 last question: "Tibby is better" | Lesson 5 Talk prompt 2; Lesson 11 next quarter | [Reteaching M4](../../Student_Activities/Reteaching.md) |
+| Item 7: agrees with Gus that the "same" guesser is better | Lesson 5 Talk prompt 2; Lesson 11 next quarter | [Reteaching M4](../../Student_Activities/Reteaching.md) |

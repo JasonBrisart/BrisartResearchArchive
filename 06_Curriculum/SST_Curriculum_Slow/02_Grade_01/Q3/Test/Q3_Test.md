@@ -8,9 +8,10 @@ Listen to each item two times, then answer on your own sheet behind your folder;
 
 ## For the adult
 
-- **When.** After Lesson 24, in its own 25-minute lesson period. **Window:** the test period (items 1–7 for everyone; items 8–9 for children who finish early) and work time on the three school days after the test (items 8–9 for everyone else).
-- **Paper part, items 1–7 (about 17 minutes).** The whole group answers at once, each child with their own answer sheet inside a standing folder screen. Read the rules box once (1 minute). Read each item aloud two times, then wait; children circle or write a number on their own sheet (about 2 minutes per item). Nobody answers aloud; a called-out answer is never scored, and the adult says only "Show me on your sheet." Collect (1 minute).
-- **Conference part, items 8–9 (about 3 minutes per child).** One child at a time at the conference table, away from the others. Show the item's picture card, read the item two times, and write the child's words exactly. Each child takes each conference item once; the picture cards stay at the table.
+- **When.** After Lesson 24, in its own 25-minute lesson period. **Window:** the test period (items 1–7 for everyone; items 8–9 for children who finish early) and work time on the four school days after the test (items 8–9 for everyone else).
+- **Paper part, items 1–7 (about 17 minutes).** The whole group answers at once, each child with their own answer sheet inside a standing folder screen. Read the rules box once (1 minute). Read each item aloud two times, then wait; children circle or write a number on their own sheet (about 2 minutes per item). After item 4, everyone stands and stretches for one minute behind their screens, sheets face down, then sits for item 5. Nobody answers aloud; a called-out answer is never scored, and the adult says only "Show me on your sheet." Collect (1 minute).
+- **Conference part, items 8–9 (about 4 minutes per child: two items of about 2 minutes).** One child at a time at the conference table, away from the others. Show the item's picture card, read the item two times, and write the child's words exactly. Each child takes each conference item once; the picture cards stay at the table.
+- **Adult time (one assessing adult, class of 25).** 4 minutes + 1 minute changeover = 5 minutes a child; 25 × 5 = 125 adult minutes: one child in the last minutes of the test period, the rest over the four school days after it (about 30 minutes a day). No project session runs on those days.
 - **Have ready:** one answer sheet per child, pencils, folder screens, the picture cards for items 8 and 9, one recording grid per child.
 - **Reattempt (the same on every paper this year).** Any item that did not earn full marks may be taken once more, one-to-one, within the window. Re-read the item exactly, point to each picture in turn while naming it, and say only "Listen again and show me your answer." The better score counts.
 
@@ -24,11 +25,11 @@ Listen to each item two times, then answer on your own sheet behind your folder;
 
 **1.** Crumpet's strawberry board *(5 points)*
 
-Adult reads (two times): "Crumpet the Heron keeps every card on her board. Monday card: 'The strawberries will be red by Friday.' On Wednesday she sees they are still green, and puts a card beside it: 'They will still be green on Friday.' On Thursday she adds: 'We will pick them on Saturday.' On Friday the strawberries are red. The story ends on Friday night. Circle a mark for each card. Circle changed or stayed from the Monday card to the Wednesday card. Then circle what we would lose if the Monday card were rubbed out."
+Adult reads (two times): "Crumpet the Heron keeps every card on her board. Monday: 'The strawberries will be red by Friday.' Wednesday, seeing them still green: 'They will still be green on Friday.' Thursday: 'We will pick them on Saturday.' On Friday they are red, and the story ends that night. Circle a mark for each card, and changed or stayed from Monday's card to Wednesday's. Then write how many cards are about Friday."
 
-Child's sheet: [Picture: Crumpet's board with three cards side by side — Monday (red strawberries, a Friday sun), Wednesday (green strawberries, a Friday sun), Thursday (a basket, a Saturday sun).] Under each card: [two socks the same] [two different socks] [closed box]. Between the Monday and Wednesday cards: [two different guess cards, arrow] [two same guess cards, arrow]. Below: [Picture: the Monday card with two same socks — "that Crumpet's first card matched"] [Picture: red strawberries — "what colour the strawberries were on Friday"].
+Child's sheet: [Picture: Crumpet's board with three cards side by side — Monday (red strawberries, a Friday sun), Wednesday (green strawberries, a Friday sun), Thursday (a basket, a Saturday sun).] Under each card: [two socks the same] [two different socks] [closed box]. Between the Monday and Wednesday cards: [two different guess cards, arrow] [two same guess cards, arrow]. Below: Cards about Friday: [ ]
 
-Child does: circles a mark under each card, changed or stayed, and one of the two last pictures.
+Child does: circles a mark under each card and changed or stayed, then writes a number.
 
 **2.** One cloud, two cards *(4 points)*
 
@@ -40,7 +41,7 @@ Child does: circles changed or stayed twice, then one clue, then one picture for
 
 **3.** Eight mornings *(5 points)*
 
-Adult reads (two times): "Each morning Crumpet guesses which window Mr Nettle the Stoat will open first. Here are her eight marks. Write how many matched in the first four mornings and how many in the last four. Circle the half with more matches. Then circle the number of the careful sentence. One: 'In the last four mornings, more of Crumpet's guesses matched. The story does not tell us about next week.' Two: 'Crumpet will always be right now.' Three: 'Crumpet is a better guesser now.'"
+Adult reads (two times): "Each morning Crumpet guesses which window Mr Nettle the Stoat will open first. Here are her eight marks. Write the matches in the first four mornings and in the last four, and circle the half with more. Then circle the careful sentence. One: 'In the last four mornings, more of Crumpet's guesses matched. The story does not tell us about next week.' Two: 'Crumpet will always be right now.' Three: 'Crumpet is a better guesser now.'"
 
 Child's sheet: eight boxes in a row with a ribbon drawn across the middle: 1 [two socks the same] · 2 [two different socks] · 3 [two different socks] · 4 [two socks the same] | 5 [two socks the same] · 6 [two socks the same] · 7 [two socks the same] · 8 [two socks the same]. First half matches: [ ] Last half matches: [ ] Circle the half with more: [first half] [last half]. Three boxes numbered 1, 2, 3.
 
@@ -88,7 +89,7 @@ Child does: circles one number, then one half.
 
 At the conference table. Picture card: [Picture 1: Crumpet's eight marks again, the ribbon across the middle. Picture 2: Mr Nettle's mornings 5 to 8 — a new stiff latch on the right window, and Mr Nettle opening the left window first every one of those mornings. Crumpet's cards for mornings 5 to 8 all say "left".]
 
-Adult reads (two times): "In the last four mornings, Crumpet's card said 'left' every day, and Mr Nettle opened the left window first every day, because the right window had a new stiff latch. Mr Nettle says, 'Crumpet has got better at guessing.' What does the record show? Could there be another reason? Can the record tell us which reason is true?"
+Adult reads (two times): "In the last four mornings, the right window had a new stiff latch. Each of those mornings Crumpet's card said 'left', and it matched. Mr Nettle says, 'Crumpet has got better at guessing.' What does the record show? Could there be another reason her card matched? Can the record tell us which reason is true?"
 
 Child does: says the answer; the adult writes the child's words exactly.
 
@@ -96,7 +97,7 @@ Child does: says the answer; the adult writes the child's words exactly.
 
 At the conference table. Picture card: [Picture 1: Crumpet's card, the same every day: Mr Nettle handing her a seed packet. Picture 2: Monday and Tuesday, Mr Nettle hands her a seed packet. Picture 3: Wednesday, the seed tin on the shelf is empty, and Mr Nettle hands her a bulb.]
 
-Adult reads (two times): "Every day Crumpet's card says, 'Mr Nettle will give me a seed packet.' On Monday and Tuesday he does. On Wednesday the seed tin on the shelf is empty, and he gives her a bulb. The card stayed the same, but it stopped matching. Which one changed: the card, or what Mr Nettle did? Is there a clue in the story? Tell me."
+Adult reads (two times): "Every day Crumpet's card says, 'Mr Nettle will give me a seed packet.' On Monday and Tuesday he does. On Wednesday the seed tin on the shelf is empty, and he gives her a bulb, and her card stops matching. Which one changed: the card, or what Mr Nettle did? Is there a clue in the story? Tell me."
 
 Child does: says the answer; the adult writes the child's words exactly.
 
@@ -104,7 +105,7 @@ Child does: says the answer; the adult writes the child's words exactly.
 
 | Item | What the child circled, wrote or said | Points |
 |---|---|---|
-| 1 | Monday ___ Wednesday ___ Thursday ___ · changed/stayed ___ · lost ___ | /5 |
+| 1 | Monday ___ Wednesday ___ Thursday ___ · changed/stayed ___ · cards about Friday ___ | /5 |
 | 2 | Crumpet ___ Yoyo ___ · clue ___ · why Yoyo ___ | /4 |
 | 3 | first half ___ last half ___ · more ___ · sentence ___ | /5 |
 | 4 | reason picture ___ · yes/no ___ | /4 |

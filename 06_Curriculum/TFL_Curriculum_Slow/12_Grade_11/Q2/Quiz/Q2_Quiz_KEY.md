@@ -3,6 +3,8 @@
 
 Teacher only.
 
+**Administration.** 15 minutes for 20 points, about a minute a point, in its own period. Reading: 500 words for the student to read plus 81 words of printed rule and conventions boxes that students already know from the lessons (25.0 words a point). Writing: the model answers at the head of each item total 188 words (9.4 words a point); a full-mark answer needs no more, and longer answers earn nothing extra.
+
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) or classroom convention | What it assesses |
@@ -25,6 +27,8 @@ All cases are new to this quiz: the Orrery Spinner game appears in no lesson, pr
 
 ### Item 1 (4 points)
 
+*Model answer (33 words).* (a) Habit-based: past frequency, whatever the points. (b) Uncertainty-only: the unsettled pointer; points ruled out. (c) Arousal-only: general activation, moon token included. (d) TFL: points tied to the expectation "Saturn"; moon token flat.
+
 **Answer.** (a) habit-based. (b) uncertainty-only. (c) arousal-only. (d) TFL.
 
 | Element | Points |
@@ -38,6 +42,8 @@ All cases are new to this quiz: the Orrery Spinner game appears in no lesson, pr
 **Common errors.** Sorting (d) as arousal-only because it mentions points (send to Lesson 9's fingerprint table); sorting (b) as TFL because Saturn "remained" (persistence alone does not identify the account).
 
 ### Item 2 (5 points)
+
+*Model answer (63 words).* Fails criterion A: no supporter would state it so (and it predicts nothing, B). Classroom statement: a prediction recurs while the pointer stays unclear (shade 5 or more); points play no part. At any fixed shade, 1-point and 5-point spins give equal runs; runs are longer at shade 8 than shade 2, at both values, which also covers long runs after 5-point spins.
 
 **Answer.** The statement fails criterion A (supporters would not accept "ignores feelings, so obviously wrong" as their view: it is a caricature) and B (it makes no prediction); either earns the point with a reason. A strongest-form rewrite, for example: *Classroom statement of the uncertainty-only account for the Orrery Spinner game: a player's current prediction recurs when the pointer is still unclear (shade 5 or more) because nothing has settled where it will stop; at shade 4 or less it tends to be replaced. The points play no part. So at any fixed shade level, 1-point and 5-point spins should show the same persistence runs, and runs should be longer at shade 8 than at shade 2 at both point values. On shaded spins, the planet a player names follows the earlier prediction, because nothing visible contradicts it.*
 
@@ -53,6 +59,8 @@ All cases are new to this quiz: the Orrery Spinner game appears in no lesson, pr
 **Common errors.** A rewrite that defines "unclear" by whether the player repeated (circular; earns 0 for the condition and result elements). A rewrite whose prediction is "more repetition at 5 points" (that is TFL's or arousal-only's prediction, not the uncertainty-only account's).
 
 ### Item 3 (5 points)
+
+*Model answer (53 words).* Uncertainty-only: yes, detail (i): 5-point spins at shade 7, 1-point at shade 2. Arousal-only: no, detail (ii): the moon token did not rise. Habit-based: no, detail (iii): no planet had 3 earlier predictions. So it favours TFL over arousal and habit here, not over uncertainty; both values at one shade would separate them.
 
 **Answer.**
 - **Uncertainty-only: yes**, from detail (i). Every 5-point spin was at shade 7 (high) and every 1-point spin at shade 2 (low), so its card predicts recurrence after 5-point spins and none after 1-point spins: longer runs after 5-point spins, with the points doing nothing.
@@ -72,6 +80,8 @@ All cases are new to this quiz: the Orrery Spinner game appears in no lesson, pr
 **Common errors.** Saying all three rivals predict the result (detail (ii) and (iii) not read; this is the Lesson 11 pilot pattern, not this study's); concluding "so TFL is supported" (the uncertainty-only account still predicts it).
 
 ### Item 4 (6 points)
+
+*Model answer (39 words).* a: TFL Y/N; U Y/N; R Y/Y; H N/N. b: TFL N/N; U N/N; R N/N; H Y/N. c: TFL Y/N; U N/N; R Y/Y; H N/N.
 
 **Answer.**
 

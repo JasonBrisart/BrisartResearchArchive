@@ -8,16 +8,16 @@ The adult reads every item aloud twice; the child answers only on this sheet (Pa
 
 **How the final runs (for the adult).**
 - **Part A — the child's own sheet (items 1–9, 36 points), the whole of Lesson 32's 30-minute period.** Each child sits behind a standing folder screen with this sheet and a pencil; the item 5 flaps (Lesson 32 printout) are taped on before the lesson. The lead adult reads the cover and then each item aloud twice, at the pace in Lesson 32, and waits; children circle, tick, or write a number or a word on their own sheet. Nobody answers aloud: if a child calls out, say "On your sheet, please" — nothing spoken is scored. Do not confirm, hint or rephrase.
-- **Part B — conference table, one child at a time (items 10–12, 14 points, about 5 minutes per child).** Taken at a table out of earshot during work time on the day of Lesson 32 (after the paper) and on the next three school days, as scheduled in Lesson 32. Read each item twice; you may say "Tell me again" once per item and nothing else; write the child's words exactly in the box.
+- **Part B — conference table, one child at a time (items 10–12, 14 points).** One assessing adult takes each child alone, out of earshot, in work time on the day of Lesson 32 (after the paper) and on the next four school days, as scheduled in Lesson 32. Budget about 2 minutes each for items 10 and 11, about 2½ minutes for item 12 and 1 minute to change over: 7½ minutes a child, about 190 adult minutes for a class of 25 — five days of about 38 minutes. Read each item twice (for item 12, read the record once with the child's own Part A sheet on the table, then the question twice); you may say "Tell me again" once per item and nothing else; write the child's words exactly in the box.
 
 **Cover (adult reads first):** "This final is about Lark the lamb and Quill the porcupine at the Harbour Fair. Mrs Gull looks after the fair stalls. Mr Tern is the first-aid nurse. Every answer comes from what I read to you."
 
 **Class rules for this final (the adult reads each one when its item comes):**
 - **Keep-it rule:** We never rub out a guess. Each new guess goes below the clue that came just before it. **Change marks:** → means the guess changed. = means the guess stayed the same.
-- **Three bins:** Shown — the story tells it. Guessed — a character or reader thinks it (cards with I think, I bet, maybe). Not told — the story does not tell us. **Endings:** could be — it still fits everything shown; ruled out — it breaks something shown.
+- **Three bins:** Shown — the story tells it. Guessed — a character or reader thinks it. Not told — the story does not tell us. A card goes in Guessed only when it is a character's guess, with the guess words (I think, I bet, maybe); a plain sentence goes in Shown if the story tells it and Not told if it does not. **Endings:** could be — it still fits everything shown; ruled out — it breaks something shown.
 - **Who-saw-it rule:** A character knows something only if the story shows that character seeing it or hearing it.
 - **Check words:** Match — every part of the guess or expectation is what the story showed. Not a match — one part or more is different, even if we don't know why. Can't tell yet — the story has not shown it yet: the reveal is hidden or missing, a part is not shown, or the response could mean more than one thing. Check the shown parts first.
-- **Which page?** An expectation about what someone will say is checked by the response; about what someone will do, by the page that shows the doing.
+- **Which page?** An expectation about what someone will say is checked by the response; an expectation about what someone will do is checked by the page that shows the doing; if no page shows it, can't tell yet.
 - **Story map:** one Expect box, then a row for each try: Try · Response · Match?
 - **Job frame:** In the ___ game, ___ is the ___, so ___ expects ___. Each job gets its own mark.
 - **Too-big word check:** Circle always, never, everyone, everybody, nobody, every, forever and best ever. Ask: did the story show that?
@@ -79,7 +79,7 @@ The adult reads every item aloud twice; the child answers only on this sheet (Pa
 
 (a) Quill: [red bag]  [hat]   ☐ He heard Mrs Gull say where it is.  ☐ That is where it really is.
 
-(b) Mr Tern: [red bag]  [hat]   ☐ He saw it go in the bag and did not see or hear it moved.  ☐ He forgot.
+(b) Mr Tern: [red bag]  [hat]   ☐ He forgot.  ☐ He saw it go in the bag and did not see or hear it moved.
 
 ---
 
@@ -114,26 +114,28 @@ The adult reads every item aloud twice; the child answers only on this sheet (Pa
 
 **7.** The candyfloss map. *(5 points)*
 
-**Adult reads (twice):** "Lark expected: *Quill will hold my candyfloss while I ride the carousel.* Try 1: Lark held the candyfloss out to Quill. Quill said, *My paws are full of hoops!* Try 2: Lark asked, *Will you hold it when your paws are free?* Quill said, *Hmm,* and looked at the hoop stall. Try 3: Lark asked, *Is that a yes or a no?* Quill said, *Yes — after my last hoop,* and then he held the candyfloss while she rode." Then: "(a) Circle a mark for each try. (b) Circle the try that asked a question to find out. (c) From try 1 to try 2, what changed?"
+**Adult reads (twice):** "Lark expected: *Quill will hold my candyfloss while I ride the carousel.* Try 1: Lark asked, *Will you hold my candyfloss?* Quill said, *Hmm,* and looked at his sticky paws. Try 2: Lark said, *You can have a bite if you hold it.* Quill said, *No thanks — I don't like sweet things.* Try 3: Lark wrapped a paper napkin round the stick and asked, *Will you hold it by the napkin?* Quill said, *All right — I'll hold it.* Then the carousel bell rang, and this part of the story stops." Then: "(a) Circle a mark for each try. (b) Lark thought of the napkin because of something in a response. Circle it. (c) Try 2's response box is empty. Tick the sentence that belongs in it."
 
 | | Try | Response | (a) Mark |
 |---|---|---|---|
 | **Expect:** Quill will hold my candyfloss while I ride the carousel. | | | |
-| 1 | held the candyfloss out | "My paws are full of hoops!" | match · not a match · can't tell yet |
-| 2 | asked, "Will you hold it when your paws are free?" | "Hmm," and looked at the hoop stall | match · not a match · can't tell yet |
-| 3 | asked, "Is that a yes or a no?" | "Yes — after my last hoop," and held it while she rode | match · not a match · can't tell yet |
+| 1 | asked, "Will you hold my candyfloss?" | "Hmm," and looked at his sticky paws | match · not a match · can't tell yet |
+| 2 | said, "You can have a bite if you hold it." | (c) ______________ | match · not a match · can't tell yet |
+| 3 | wrapped a napkin round the stick and asked, "Will you hold it by the napkin?" | "All right — I'll hold it." Then the story stops. | match · not a match · can't tell yet |
 
-(b) try 1 · try 2 · try 3    (c) the expectation · the try
+(b) "Hmm" · "I don't like sweet things" · "looked at his sticky paws"
+
+(c) ☐ Quill said, "No thanks — I don't like sweet things."  ☐ Quill was grumpy.
 
 ---
 
 **8.** The boat-ride game. *(4 points)*
 
-**Adult reads (twice):** "In the pretend boat-ride game, Lark is the ticket checker: she expects riders to show a ticket. Quill is the captain: he expects riders to sit down before the boat goes. A little goat showed a ticket and stayed standing up." Then: "(a) Circle Lark's mark. (b) Circle Quill's mark. (c) In round 2 the jobs swap, and Quill is the ticket checker. Tick what Quill expects now. (d) Does the boat-ride game get a mark of its own?"
+**Adult reads (twice):** "In the pretend boat-ride game, Lark is the life-jacket helper: she expects riders to put on a life jacket. Quill is the rower: he expects riders to sit still so the boat does not rock. A little goat put on a life jacket and then jumped up and down in the boat." Then: "(a) Circle Lark's mark. (b) Circle Quill's mark. (c) In round 2 the jobs swap, and Quill is the life-jacket helper. Tick what Quill expects now. (d) Does the boat-ride game get a mark of its own?"
 
 (a) Lark: match · not a match   (b) Quill: match · not a match
 
-(c) ☐ riders show a ticket  ☐ riders sit down before the boat goes
+(c) ☐ riders sit still so the boat does not rock  ☐ riders put on a life jacket
 
 (d) yes · no
 
@@ -153,9 +155,9 @@ The adult reads every item aloud twice; the child answers only on this sheet (Pa
 
 ## Part B — at the conference table
 
-**10.** A fair retelling. *(4 points)*
+**10.** Silly twice? *(4 points)*
 
-**Adult reads (twice), one-to-one:** "Remember the lucky dip. Before any clue, Lark guessed *a yo-yo*. In the end the bag held a toy bunny. A narrator says, *Lark was silly to guess a yo-yo.* Is that fair? Why? Then tell me a fair retelling of Lark's first guess."
+**Adult reads (twice), one-to-one:** "Remember the lucky dip. Before any clue, Lark guessed *a yo-yo*. After the clue *It is soft*, she guessed *a beanbag*. In the end the bag held a toy bunny. A narrator says, *Lark was silly twice — the yo-yo and the beanbag were both wrong!* Is that fair? Tell me why, for each guess. Then tell me a fair retelling of Lark's beanbag guess."
 
 | Adult writes the child's words exactly |
 |---|
@@ -171,7 +173,9 @@ The adult reads every item aloud twice; the child answers only on this sheet (Pa
 
 **12.** A careful ending for Lark's day, and a repair. *(6 points)*
 
-**Adult reads (twice), one-to-one:** "In the morning Lark said, *I think the fair will open at 10, and I'll win 3 prizes.* The fair opened at 10. Lark won 2 prizes: a rosette and a toy bunny. At hoop toss, 1 of her 4 rings landed. The story stops as the fair closes. The narrator said: *Lark won every prize at the fair, she is the best player ever, and she will win again next year.* Tell me a careful ending for Lark's day. Then pick one part of the narrator's ending: why does it not fit the record, and what does the record show instead?"
+**Adult puts the child's own Part A sheet on the table, open at item 9, and reads the record once, one-to-one:** "In the morning Lark said, *I think the fair will open at 10, and I'll win 3 prizes.* The fair opened at 10. Lark won 2 prizes: a rosette and a toy bunny. At hoop toss, 1 of her 4 rings landed. The story stops as the fair closes. The narrator said: *Lark won every prize at the fair, she is the best player ever, and she will win again next year.*"
+
+**Adult reads (twice):** "Tell me a careful ending for Lark's day. Then pick one part of the narrator's ending: why does it not fit the record, and what does the record show instead?"
 
 | Adult writes the child's words exactly |
 |---|

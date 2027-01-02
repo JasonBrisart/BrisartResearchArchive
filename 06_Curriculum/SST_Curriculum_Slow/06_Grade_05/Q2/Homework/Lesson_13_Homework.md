@@ -1,37 +1,31 @@
-# Lesson 13 Homework: One Character, Different Contexts - Audit
+# Lesson 13 Homework — Kasimir of Linnet Hill
 
-**06_Grade_05** · Quarter 2 · **Points: 5**
+**Grade 5** · Patterns Across Encounters · **Quarter 2** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Role sentence frame (classroom convention):** *When [name] was [role] at [setting], [what happened, with a count].* The label word goes. Every setting in the record gets its own sentence.
 
-## 1. Recall *(1 point)*
+> **Friday, 6:00 to 7:30 — Linnet Hill youth orchestra rehearsal.** Kasimir is the drummer. The music asked for loud drum rolls, and he played 14 of them.
+>
+> **Tuesday, 4:00 to 5:00 — the homework club at Linnet Hill library.** Kasimir is the book monitor. The book monitor puts returned books back on the shelf. He put back 30 books. He spoke 2 times.
 
-Recall the distinction from memory: Can expectations differ without contradiction? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+The orchestra newsletter says: **"Kasimir is noisy."** A homework-club leaflet says: **"Kasimir is a quiet boy."**
 
-## 2. The task *(2 points)*
+## Task 1 — Rewrite "Kasimir is noisy" (2 points)
 
-Construct two settings for the same fictional action. Explain the different predictions and identify missing evidence for an identity claim. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
+______________________________________________
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+______________________________________________
 
-## 3. Explain it *(1 point)*
+## Task 2 — Rewrite "Kasimir is a quiet boy" (2 points)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+______________________________________________
 
-## 4. Carry forward *(1 point)*
+______________________________________________
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+## Task 3 — Is it a role sentence? (1 point)
 
-## How this is marked
+A reader writes: "When Kasimir was drummer at the Friday rehearsal, he was noisy 14 times." Is this a role sentence? Explain.
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+______________________________________________

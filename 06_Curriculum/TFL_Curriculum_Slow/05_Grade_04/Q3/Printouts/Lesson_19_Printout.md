@@ -86,7 +86,7 @@ Dev's trace of "The Lost Lunch Box", already audited: ✗ row 3 not in the row a
 | 2 | off to the bus stop | her shoelace is undone | ? (the story does not say) | ? (the story does not say) | My lace is undone — I need both hands to tie it. |
 | 3 ✗ | the lunch box is on the bench | the bus arrives; she climbs on with her bag | ? (the story does not say) | ? (the story does not say) | Here's the bus — on I get. |
 | 4 | on I get | on the bus she cannot find her lunch box | ? (the story does not say) | ? (the story does not say) | No lunch box — I left it on the bench! |
-| 5 | I left it on the bench | she gets off at the next stop and walks back | ? (the story does not say) | the glove will still be on the bench | I'll go back — it'll still be on the bench. |
+| 5 | I left it on the bench | she gets off at the next stop and walks back | ? (the story does not say) | it will still be on the bench | I'll go back — it'll still be on the bench. |
 | 6 | it'll still be on the bench | the bench is empty | ? (the story does not say) | ? (the story does not say) | The bench is empty — my lunch box has gone! |
 | 7 ✗ | everything | a woman in the shelter holds up a red lunch box: "Is this yours?" | ? (the story does not say) | ? (the story does not say) | She's got my lunch box! |
 | 8 | she's got my lunch box | she takes it and says thank you | ? (the story does not say) | ? (the story does not say) | My lunch box is back — thank you! |

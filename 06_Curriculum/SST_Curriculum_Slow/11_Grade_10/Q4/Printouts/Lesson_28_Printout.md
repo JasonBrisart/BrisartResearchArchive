@@ -22,7 +22,7 @@ Coder X: α_H = ______ α_L = ______ Contrast α_H − α_L = ______
 
 - **Inter-rater agreement:** the share of items on which two coders give the same code.
 - α_H = mean ratio of the rounds a coder marked H; α_L = mean ratio of the rounds marked L (classroom convention, not a manuscript value).
-- SST 5.3: SST "does not predict the valence or intensity of emotional responses in a universal way". Intensity codes are declared choices.
+- SST 5.3 admits that SST "does not predict the valence or intensity of emotional responses in a universal way", and the manuscript gives no coding rule anywhere. Intensity codes are declared choices.
 - SST 5.2: "Identity simulations unfold rapidly, often below conscious awareness."
 - What matters is not only how often coders agree, but whether their disagreements change the estimate.
 

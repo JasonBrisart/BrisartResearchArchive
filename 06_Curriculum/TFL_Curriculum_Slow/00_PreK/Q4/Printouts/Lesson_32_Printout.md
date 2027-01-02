@@ -12,7 +12,13 @@ Classroom convention used for recording (observation scoring): saying, pointing,
 
 ## Opening problem — the order board
 
-One child at a time at the final table, no other child within earshot. Sitting 1 (items 1–5) in the Lesson 32 period and on days 1–2; sitting 2 (items 6–9) on days 3–4, in the same order; day 5 for anyone away or upset. Children whose Lesson 31 notes ask for a quiet room or an early sitting go first.
+One child at a time at the final table, no other child within earshot. One assessing adult (never more), about 35 assessing minutes in each day's play-time block, about four sittings a day.
+
+- Sitting 1 (items 1–4): the first child on the board in the Lesson 32 period; the other 15 on days 1–4 (four, four, four, three).
+- Sitting 2 (items 5–8): days 5–8, four a day, in the same order, so each child's two sittings are about four days apart and never on the same day.
+- Day 9: anyone who was away or upset, and any item marked "heard".
+
+Children whose Lesson 31 notes ask for a quiet room or an early sitting go first. Close friends are not placed next to each other, and where possible their sitting 1 falls on different days.
 
 | Order | Child | Note from Lesson 31 (quiet room, early sitting, pointing room) | Sitting 1: day, done? | Sitting 2: day (later than sitting 1), done? |
 |---|---|---|---|---|
@@ -34,12 +40,12 @@ One child at a time at the final table, no other child within earshot. Sitting 1
 | Final table (quiet corner or next room) | one assessing adult and one child | the Final Exam script, word for word; the trays behind a low screen |
 | Play stations (book corner, drawing table, block corner) | the second adult and everyone else | reading, drawing, building; no guessing games, no lesson puppets |
 
-| Sitting | Items | Points | Minutes per child |
+| Sitting | What happens (minutes) | Points | Minutes per child |
 |---|---|---|---|
-| 1, "Picnic morning" | hello ½; items 1–5, about a minute each; goodbye ½ | 27 | about 6 |
-| 2, "Picnic afternoon" | hello and the sock-and-sunglasses set-up 1; items 6–9, about a minute each; goodbye ½ | 23 | about 5½ |
+| 1, "Picnic morning" | hello ½ · item 1 (guess or peek) 1 · item 2 (the shadow) 1½ · item 3 (the ant, then the next guess) 1½ · item 4 (the sleeping bunny) 1½ · goodbye ½ | 25 | about 6½ |
+| 2, "Picnic afternoon" | hello and the sock-and-sunglasses set-up 1 · item 5 (two hearts) 1½ · item 6 (the bag opened) 1 · item 7 (the sock again) 1 · item 8 (five named cards, two laps) 2½ · goodbye ½ | 25 | about 7½ |
 
-Reset between children: about a minute (about seven sittings in a 45-minute play-time block).
+Reset between children: about a minute. Adult minutes: sitting 1, 16 × 7½ = 120; sitting 2, 16 × 8½ = 136; total 256 of about 320 available across the Lesson 32 period and nine days.
 
 ## Worked example — running an item
 
@@ -61,13 +67,13 @@ Reset between children: about a minute (about seven sittings in a 45-minute play
 ## On your own — reset before each child
 
 Sitting 1:
-- Shadow screen pegged, melon behind it, lamp off.
-- Trays 1–5 in order behind the screen; F-cards back in their trays; bread roll back in the bread bag (tray 5).
+- Shadow screen pegged between two chairs, melon behind it, lamp off.
+- Trays 1–4 in order behind the screen; F-cards back in their trays; peach back in the little wooden box, lid shut (tray 4).
 - A fresh Final Exam sheet with the child's name.
 
 Sitting 2:
 - Grey sock poking out of the picnic basket; sunglasses beside it.
-- Trays 6–9 in order behind the screen; cricket bat back in the long thin bag, bag closed (trays 6–7); the circle mat to hand.
+- Trays 5–8 in order behind the screen; cricket bat back in the long thin bag, bag closed (trays 5–6); the five F8 cards stacked in the naming order (F8-d, F8-a, F8-e, F8-b, F8-c); the circle mat to hand.
 - The child's own Final Exam sheet from sitting 1.
 
 ## Exit ticket

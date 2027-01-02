@@ -28,7 +28,7 @@ Which event shows most clearly that intensity and surprise are separate properti
 (b) Run the intensity-weighted rule with α_H = 0.75 and α_L = 0.25 (classroom convention). Give ε_2, S_2 and S_3.
 (c) In one sentence, explain why ε_2 is not the same under the two rules.
 
-**4.** Two rounds from Mei's invented robotics record, with no intensity codes recorded: round A has ε = −2 and ΔS = −0.3; round B has ε = 6 and ΔS = 0.9. A teammate writes: *Round B moved Mei's state three times as far as round A, so B must have been the intense round and got the greater weight.* *(5 points)*
+**4.** Two rounds from Mei's invented robotics record, with no intensity codes recorded: round A has ε = −3.5 and ΔS = −0.7; round B has ε = 9 and ΔS = 1.8. A teammate writes: *Round B moved Mei's state more than twice as far as round A, so B must have been the intense round and got the greater weight.* *(5 points)*
 
 (a) Compute the update ratio for each round.
 (b) Is the teammate's claim supported? Explain using your ratios.

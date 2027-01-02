@@ -3,45 +3,45 @@
 
 Name: ______  Date: ______
 
-Read this sheet in Lesson 31. On the day it will be on your desk, on top of the paper.
+You read this sheet in the practice lesson. On the day of the final it lies face up on your desk, on top of the paper.
 
 ## How the final runs
 
-- The paper is face down on your desk. It starts when the teacher says "Begin" at minute 0 and ends at minute 45.
-- No talking. Hand up for questions about instructions only.
-- Bring two pens and a pencil. Nothing else on the desk.
-- Every rule you need (θ, fading rate, cut-off, accuracy and prospective rules) is printed on the paper.
+- The teacher's "Begin" is minute 0; "Pens down" comes at minute 45.
+- Work in silence. A raised hand is for a question about what an instruction means, never about an answer.
+- On the desk: two pens, a pencil, this sheet and the paper.
+- Every rule you need (θ, fading rate, cut-off, the accuracy, prospective and ending rules) is printed in the box at the top of the paper.
+- **Item 3 comes before the slip.** Write item 3, then put your hand up. The teacher initials item 3 and gives you the item 4 slip. Item 3 is marked as it was when you got the slip. A counter-result that turns out to be met is not a wrong answer.
 
-## Pacing checkpoints
+## The four sections
 
-The teacher calls each checkpoint. If you are behind, move on and come back at the end.
+At minutes 6, 15 and 30 the teacher calls the next section. If a call comes before you have finished, start the next section anyway and return to the gap after item 5.
 
-| By minute | You should be through | Points so far |
-|---|---|---|
-| 6 | item 1 | 5 |
-| 16 | item 3 | 14 |
-| 34 | item 7 | 35 |
-| 41 | item 9 | 45 |
-| 45 | item 10 and checking | 50 |
+| Section | Minutes | Items | Points |
+|---|---|---|---|
+| A | 0–6 | 1 | 8 |
+| B | 6–15 | 2 | 12 |
+| C | 15–30 | 3 and 4 (the slip) | 15 |
+| D | 30–45 | 5, then your check | 15 |
 
-## How items are marked
+## How the marks work
 
-Each item shows its points. The points are split into elements: separate things that each earn a point. A later step that is right for your own wrong number still earns its point. No point is given for agreeing with TFL or for a table coming out one way; a well-argued disagreement that uses the records and sections correctly can earn full marks.
+The points beside each part are separate marks, one for each thing the part asks for. If an early number is wrong, a later step done correctly from it still gets its mark. Agreeing with TFL earns nothing, and neither does a table pointing one way; an answer that disagrees with the year's argument can get every mark if it uses the records and the printed sections correctly.
 
-**Sample (not scored, 2 points).** A card: E(1) = 7, fading rate 4, no reinforcement, θ = 5 (classroom convention, not a manuscript value). Give E(t) in each active window (1) and the run (1).
+**Sample (not scored, 2 points).** A card: E(1) = 6, fading rate 1, no reinforcement, θ = 5 (classroom convention, not a manuscript value). Give E(t) in each active window *(1)* and the run *(1)*.
 
-**Model answer.** 7, 3. Carried after window 1 (7 is at or above 5); not after window 2 (3 is below 5). Run = 2 windows.
+**Model answer.** 6, 5, 4. Run = 3 windows (window 3 is active because E(2) = 5 is at θ).
 
-**Non-example (earns 0):** *The run is how many windows the simulation was active, which depends on E(t), the fading rate and θ.* — true, but it repeats the question. No values, no run. Answer with the numbers, labels and reasons the item asks for.
+**Earns 0:** *The run depends on E(t), the fading rate and the threshold, so it is however many windows the simulation stays active.* — true, but it finds no run. Give the numbers, labels and reasons the item asks for.
 
-## End-of-paper self-check
+## End-of-paper check
 
-Tick before the end:
+Tick before minute 45:
 
 | | ✓ |
 |---|---|
-| Name and date on the paper | |
-| Every item attempted (write "not attempted" rather than leave a blank) | |
-| Every number that is a convention (θ, fading rate, cut-off, 200 ms) has its label | |
-| Every quotation has its section | |
-| Every run is in windows; every rate is a fraction and a whole percent | |
+| Name on the paper and on the slip | |
+| Every item attempted ("not attempted" rather than a blank) | |
+| Every convention (θ, fading rate, cut-off) labelled where you use it | |
+| Every quotation has its section beside it | |
+| Every run in windows; every rate a fraction and a whole percent | |

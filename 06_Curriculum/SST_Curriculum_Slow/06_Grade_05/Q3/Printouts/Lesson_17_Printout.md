@@ -1,83 +1,83 @@
-# Lesson 17 Student Printout: Possible Role Revision - Record
+# Lesson 17 Printout — What Changed?
 
-**06_Grade_05** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Grade 5** · Patterns Across Encounters · **Quarter 3** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What would count as a changed expectation?
+## Opening problem
 
-## What I think before the lesson
+> Market Week 15. At 7:55 Mrs Odum said, "The new lavender honey will sell out first." The clover honey sold out first.
+> A reader writes: "After that, Mrs Odum changed."
 
-Ari first expects no requests, receives two, then predicts one. This changes a stated expectation but does not establish lasting identity change.
-My first answer, before explanation: __________________________________
+Changed what? Write one thing that could change.
 
-## Words I need today
+______________________________________________
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+## Key idea
 
-## Follow-along notes
+- **Changed expectation:** before the next encounter, the character says something different about what will happen.
+- **Changed action:** the character does something differently.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**Change sort (classroom convention):** changed expectation · changed action · label about themself · no change shown · can't tell (someone else's words). Each sentence goes in one box.
 
-## Worked example : we do this together
+| Box | How to tell |
+|---|---|
+| changed expectation | the character's own words, said before the next encounter, about what will happen — and different from last time |
+| changed action | the character does something differently |
+| label about themself | the character says what they are like |
+| no change shown | the sentence shows something staying the same |
+| can't tell (someone else's words) | another person says what the character thinks or will do |
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Three checks for a changed expectation: **own words · said before · about what will happen.**
 
-## Guided practice
+## Worked example
 
+| Sentence | Box | What decides it |
+|---|---|---|
+| 1. Week 16, 7:55. Mrs Odum tells Marisol, "I think the clover will go first this time." | changed expectation | her own words; said before the honey sold; about what will happen; not lavender now |
+| 2. Week 16. Mrs Odum puts the clover jars at the front of the stall. | changed action | something she does; it does not say what she expects |
+| 3. Week 16, 8:30. Marisol tells a customer, "Mrs Odum thinks clover will win now." | can't tell (someone else's words) | Marisol's words; she could be guessing |
 
+**Not right:** sentence 2 in *changed expectation*, "so she must think clover will sell first". Moving jars is an action. She could move them to make room, or for a reason the story does not give. Only sentence 1 shows what she expects.
 
-### Example one
+## Practice
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Sort each sentence. Then finish the frame.
 
-### Example two : this one is different
+| Sentence | Box |
+|---|---|
+| 4. Week 15, 1:10. Mrs Odum says, "I'm hopeless at guessing." | |
+| 5. Week 16. The prices on the honey board are the same as in Week 15. | |
+| 6. Week 16. Mrs Odum brings 12 clover jars, as she does every week. | |
+| 7. Week 16. Mrs Odum hangs a new sign: "Clover — from local hives." | |
+| 8. Week 16, 9:00. Mr Yarrow says, "Mrs Odum has gone off lavender." | |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Sentence 4 goes in ______________ because ______________________________.
 
-## My own work
+Which box did none of sentences 4–8 go into? ______________
 
-Create one revision case and one no-revision case. State how later behavior would be observed. Preserve a first response before discussion; mark the exact story statements used.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## On your own
 
-### My work is complete when
+Marisol reads to the under-7s at the library story club on Thursdays, from 3:30 to 4:15.
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+**Thursday 1.** At 3:25 Marisol told the story-club leader, "I think they'll ask for a dragon story." The children asked for pirates.
 
-## Compare with a partner
+| Sentence | Box | Words that decide it |
+|---|---|---|
+| (a) Thursday 2. Marisol reads in the same beanbag corner as on Thursday 1. | | |
+| (b) Thursday 2. Marisol brings two pirate books in her bag. | | |
+| (c) Thursday 2, 3:40. A boy in the club says, "Marisol thinks we only like pirates now." | | |
+| (d) Thursday 2, 3:25. Marisol tells the story-club leader, "I think they'll ask for pirates today." | | |
+| (e) Thursday 1, 4:20. Marisol says, "I'm useless at guessing what little ones like." | | |
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+Which sentence shows a changed expectation? ______ Write the two things that make it count.
 
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+1. ______________________________________________
+2. ______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Week 11: Cormac said 30 people would gather for the noon notices. 12 gathered. Sort each sentence.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Week 12, 11:45. Cormac says, "About 20 today, I think." → ______________
+2. Hattie says, "Cormac thinks nobody listens to the notices." → ______________

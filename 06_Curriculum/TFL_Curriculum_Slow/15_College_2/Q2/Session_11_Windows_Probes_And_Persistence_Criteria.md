@@ -58,7 +58,7 @@ Scores (reference):
 
 **Assigned reading:** Core 2.5 (first two paragraphs, the parameters); Core 5.1.
 **Why:** the Core names a threshold without a value and defines simulation strength through persistence "across windows".
-**What to notice:** "A persistence threshold determines whether a simulation remains active into the next cycle" — a role, not a number; Core 5.1's "only".
+**What to notice:** "A persistence threshold determines whether a simulation remains active into the next cycle" (Core 2.5) — a role, not a number; Core 5.1's "only".
 **Preparation question:** Find where the Core gives a persistence threshold value — record the result.
 **Effort:** about 15 minutes.
 

@@ -31,7 +31,7 @@ Quotes the arguments use: Core 2.1 "The model is fully defined by this declared 
 
 > 1. On release, Sim(t+1) is set to F(t) itself (e.g. 7.8) instead of the nearest whole number (8); nothing else changes.
 > 2. The Core says nothing about rounding: Core 2.5 gives no numbers, and the rounding rule is classroom convention C4.
-> 3. It is a change to a classroom convention only, so it sits at the level of "parameter values" or "coding labels" (Core 4.6); no Core 3.4 defining condition is touched.
+> 3. It changes only the precision at which a classroom value is carried, which on the course's reading sits at the level of "coding labels" (Core 4.6); it is not a "parameter value", because it changes a rule rather than a number, and no Core 3.4 defining condition is touched.
 > 4. Testability is unchanged: the rule is fixed before the run, so a record can contradict the new run exactly as it could the old one.
 
 ✂ - - - - - fold here - - - - -

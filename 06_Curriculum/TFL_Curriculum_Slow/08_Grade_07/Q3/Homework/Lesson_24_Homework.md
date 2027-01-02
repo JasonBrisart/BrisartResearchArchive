@@ -7,7 +7,7 @@ Dov Brenner drives the Fernmouth Library van. He kept an invented deck of 11 car
 
 What the cards show:
 - Ten cards are prospective: long-running 4 (3 accurate), short-lived 6 (2 accurate).
-- Card B6 is short-lived and inaccurate. It was written at 11:05; its outcome was known at 11:00.
+- Card BR6 is short-lived and inaccurate. It was written at 11:05; its outcome was known at 11:00.
 
 Dov's report:
 

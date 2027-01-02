@@ -12,9 +12,9 @@ Answer every item; show your working and give reasons where asked.
 
 | Customer | Expected (written before) | Observed (helper's score) | Observed minus expected | Next expected |
 |---|---|---|---|---|
-| 1 | 3 | 4 | +1 | 4 |
-| 2 | 4 | 4 | 0 | 4 |
-| 3 | 4 | 2 | −2 | 3 |
+| 1 | 4 | 5 | +1 | 5 |
+| 2 | 5 | 5 | 0 | 5 |
+| 3 | 5 | 2 | −3 | 3 |
 
 The five parts of the loop SST proposes are: 2.1 Affective Simulation Engine · 2.2 Real-Time Feedback Sampling · 2.3 Prediction Error Detection · 2.4 Role Recalibration · 2.5 Synchronization Stabilization.
 

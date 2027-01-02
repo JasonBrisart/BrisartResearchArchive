@@ -4,194 +4,165 @@
 
 Teacher only.
 
-The test is sat after Lesson 30, in its own lesson period, before the practice final (Lesson 31). It covers Lessons 25–30. Brightwater Museum, Mrs Lund, Iris and Mateo appear nowhere else in Grade 4. Every rule an item needs is printed on the paper. Items may be read aloud on request; reading is not what is assessed.
+**Administration:** one paper per student, sat alone in its own 40-minute period after Lesson 30; it covers Lessons 25–30. Items may be read aloud on request; reading is not what is assessed. Reading load (counted by script, not counting the printed rules box): 635 words, 13.8 per point (limit 16). Expected writing (the model answers below, counted by script): 137 words, 2.98 per point (limit 3). Pace: a little under a minute a point. Brightwater Museum, Mrs Lund, Thandi and Mateo appear nowhere else in Grade 4. All rules are in one box at the top. Compared with the Quarter 3 test, items ask students to judge other people's entries and maps, repair them, and link a change to the kind of line that could explain it.
 
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) or classroom convention | What it assesses |
 |---|---|---|---|
-| 1 | 25 | Before/after table (classroom convention); teacher background SST 2.4 | Recording a next try feature by feature, with a "can't tell" row |
-| 2 | 26 | Reason rule (classroom convention); teacher background SST 2.5 (second paragraph) | Listing other reasons from a timeline; naming the line that would give a character's own account |
-| 3 | 26 | Reason rule (classroom convention) | Finding the flaw in a cause sentence and rewriting it in order-only terms |
-| 4 | 27 | Classroom reading practice; teacher background SST 5.3 | Same response, different next steps: recording each, refusing to rank them |
-| 5 | 28 | Kinds of question (classroom convention); teacher background SST 5.0 headings | Known vs unknown, including numbers that fit; an answerable question and its kind |
-| 6 | 29, 17, 19 | Story map and comparison rule (classroom conventions); teacher background SST Appendix A | Filling a four-box map, choosing the stated expectation over a hope, a checked Compare label |
-| 7 | 29 | Story map (classroom convention) | Finding a guessed Expect box and its effect on Compare |
-| 8 | 30 | Classroom reading practice; teacher background SST 5.1 | Naming overclaim types and rewriting with a clue or number |
+| 1 | 25 | Before/after table (classroom convention); teacher background SST 2.4 | Changed / stayed / can't tell for four features; judging a "better" entry |
+| 2 | 26 | Reason rule (classroom convention); teacher background SST 2.5 (second paragraph) | Other reasons from a timeline; naming and repairing a cause overclaim; the line that would give the character's own reason |
+| 3 | 27 | Reason rule as applied in Lesson 27; teacher background SST 5.3 | What the record shows for two next steps after the same words; judging a "right step" claim; what the record does not show |
+| 4 | 28 | Known and unknown; kinds of question (classroom conventions); teacher background SST 5.0–5.6 headings | Known vs unknown with numbers that fit; an answerable question and its kind; a what-if question |
+| 5 | 29 | Story map; comparison rule (classroom conventions); teacher background SST Appendix A | Filling the four boxes from a story with a hope beside the expectation; explaining the Compare label with the numbers |
+| 6 | 29 | Story map (classroom convention) | Judging and repairing a map whose Expect box holds a reader's guess; the effect on Compare |
+| 7 | 30 (and 13, 3, 23) | Overclaim types (classroom convention); teacher background SST 5.1 | Naming three overclaim types and rewriting each with the clue or number |
 
 ## Marking rules
 
-- Score each element separately against its table. A right label with a wrong reason earns the label's point only.
-- Short answers and the student's own words earn the point when they state what the element names. Spelling is not scored.
-- Error carried forward: in item 6, a student who puts the wrong line in Expect but then compares it correctly with the Response earns the Compare points that follow correctly from their Expect.
-- One supported reattempt per item is allowed: "Read the rule printed above the item again", with no hint at the answer. Score the better attempt.
-- No point depends on liking either guide, agreeing with Mrs Lund, or whether Iris's expectation came true. A well-argued answer that differs from this key, fits the printed rules and uses only the story's lines earns full marks for that element.
+- Score each element separately. A right label beside a wrong reason earns the label's point only.
+- Short answers in the student's own words earn the point when they state what the element names. Spelling is not scored.
+- Item 5 uses the comparison rule exactly as printed: "most of my visitors" is checked against the count (3 of 10 is not most), so Compare is *mismatch*, as in Lesson 29's worked example. Item 6 uses the story-map rule exactly as printed: when Expect is not stated, Compare is "cannot compare — no stated expectation".
+- Item 7 rewrites earn their points only if they keep what the story does show and add nothing new; no overclaim type may remain in the rewrite.
+- One supported reattempt per item is allowed: the teacher may say "Read that rule in the box again", with no hint at the answer. Score the better attempt.
+- No point depends on which guide the student prefers, on agreeing with Mrs Lund or any visitor, or on guessing what any character felt or meant. A well-argued answer that differs from this key, fits the printed rules and uses only the story's lines earns full marks for that element.
 
 ## Item-by-item key
 
-### Item 1 (5 points)
+### Item 1 (6 points)
 
-**Answer:**
-
-| Feature | Tour 1 | Tour 2 | Changed, stayed or can't tell |
-|---|---|---|---|
-| Length | 12 minutes | 8 minutes | changed |
-| Stops | 5 | 4 | changed |
-| Where it started | dinosaur hall | dinosaur hall | stayed |
-| Question for visitors | none | one, at the end | changed |
-| Leaflets | one for every visitor | not recorded | can't tell |
+**Model answer:** 12, 8, changed; 5, 4, changed; hall, hall, stayed; yes, not recorded, can't tell; (b) a judgement — changed
 
 | Element | Points |
 |---|---|
-| Length row | 1 |
-| Stops row | 1 |
-| Where it started row | 1 |
-| Question for visitors row | 1 |
-| Leaflets row with "can't tell" | 1 |
+| Length: 12 minutes, 8 minutes, changed | 1 |
+| Stops: 5, 4, changed | 1 |
+| Where it started: dinosaur hall, dinosaur hall, stayed | 1 |
+| Leaflets: every visitor, not recorded, can't tell | 1 |
+| (b) "better" is a judgement, not a change | 1 |
+| (b) the entry should be "changed" | 1 |
 
-**Acceptable alternatives:** short wording ("12 min", "yes" for leaflets in Tour 1). **Common errors:** Leaflets "stayed" or "changed" (0 for that row); "shorter — worse" or "changed — better" in any row (0 for that row).
+**Acceptable alternatives:** short cell wording; a blank Tour 2 leaflet cell if the last column says "can't tell". **Common errors:** Leaflets "stayed" (assumes he kept giving them out: 0 for that row); (b) "fine, because shorter is better for feet" (takes Mrs Lund's view as a fact about the tour: 0 for both (b) points).
 
-### Item 2 (6 points)
+### Item 2 (7 points)
 
-**Answer:** (a) The closing time moved from 4:30 pm to 4:00 pm (Monday line); Mateo lost the map page for the last stop (Tuesday line). (b) A line where Mateo says or writes why his tour was shorter — it would be Mateo's account.
-
-| Element | Points |
-|---|---|
-| Other reason 1 named | 1 |
-| Other reason 1 tied to its line | 1 |
-| Other reason 2 named | 1 |
-| Other reason 2 tied to its line | 1 |
-| (b) a line in which Mateo says or writes his reason | 1 |
-| (b) it would be Mateo's account | 1 |
-
-**Acceptable alternatives:** lines given as a day, a quotation or a paraphrase. For (b), a student who suggests "which stop he left out — if it was the last stop, that fits the lost map page" has reasoned well about a clue; award the first (b) element, and the second only if they also say whose account a stated reason would be. **Common errors:** Mrs Lund's words as one reason (excluded by the item: 0 for that reason); (b) "Mrs Lund's account" or "the story's" (0 for the second element).
-
-### Item 3 (4 points)
-
-**Answer:** (a) It turns "came before" into "caused": Mrs Lund's comment came before, but no line says it was Mateo's reason, and other things also came before (the earlier closing time, the lost map page). (b) e.g. "After Mrs Lund said, 'Visitors' feet get tired', Mateo's tour went from 12 minutes to 8 minutes. The story does not say why."
+**Model answer:** closing time moved; lost map page; (b) cause — Mrs Lund spoke, then the tour was shorter; (c) Mateo's own words
 
 | Element | Points |
 |---|---|
-| (a) names the flaw: coming before is treated as the reason | 1 |
-| (a) no line gives Mateo's reason / other things also came before | 1 |
-| (b) keeps the order of events with the story's facts or numbers | 1 |
-| (b) states no cause, or says the story does not say why | 1 |
+| (a) the closing time moved from 4:30 to 4:00 (Monday) | 1 |
+| (a) Mateo lost the map page for the last stop (Tuesday) | 1 |
+| (b) names the problem: it turns "came before" into "made it happen" (cause) | 1 |
+| (b) rewrite keeps what happened, in order (Mrs Lund's words, then the shorter tour) | 1 |
+| (b) rewrite gives no cause | 1 |
+| (c) a line in which Mateo says why he shortened the tour | 1 |
+| (c) it would be Mateo's own account | 1 |
 
-**Acceptable alternatives:** (a) "It says 'made' but the story never says that" earns the first element; naming either other reason earns the second. (b) Any rewrite that keeps the comment and the shorter tour in order and adds no cause. **Common errors:** (b) "Mateo shortened his tour because the museum closed earlier" (swaps one cause for another: 0 for the last element).
+**Acceptable alternatives:** (b) "After Mrs Lund said visitors' feet get tired, Mateo's next tour was 8 minutes. The story does not say why." **Common errors:** (a) Mrs Lund's words as one of the two (excluded: 0); (b) "Mateo shortened his tour because of the closing time" (swaps one cause for another: 0 for the no-cause element); (c) "Mrs Lund saying why" (her account would not be Mateo's reason: 0 for both (c) points).
 
-### Item 4 (5 points)
+### Item 3 (5 points)
 
-**Answer (model):** "Mrs Lund said the same words to both guides: 'Try a question for visitors.' Iris asked her question at stop 1 and said she asks at the start so visitors look for the answer. Mateo asked his at the end and did not say why. The record shows what each one did. It does not say one way is right."
-
-| Element | Points |
-|---|---|
-| Both got the same words from Mrs Lund | 1 |
-| Iris's next step recorded (question at stop 1) | 1 |
-| Mateo's next step recorded (question at the end) | 1 |
-| A difference the story shows (Iris gave her reason; Mateo gave none) | 1 |
-| The record shows each step, not which is right | 1 |
-
-**Acceptable alternatives:** for the difference element, "only Iris said why" or "Mateo gave no reason"; simply restating where each asked does not earn it, because that is already credited in elements 2 and 3. **Common errors:** agreeing with the classmate ("Iris is right because visitors look for the answer" — that is Iris's account, not a ruling: 0 for the last element); "Mateo didn't listen" (a judgement: 0 for element 3 if it replaces the record of his step).
-
-### Item 5 (6 points)
-
-**Answer:** (a) unknown · (b) known · (c) unknown · (d) known (20 − 6 = 14, from two records of the tray). (e) Any question about an unknown with its kind, e.g. "How many quiz sheets were handed in with answers?" — record question; "Who left the sheets in the café?" — record question or ask-the-character question; "Iris, did anyone take more than one sheet?" — ask-the-character question.
+**Model answer:** Thandi at stop 1, with a reason; Mateo at the end; (b) unfair — no right step; (c) his reason
 
 | Element | Points |
 |---|---|
-| (a) unknown | 1 |
-| (b) known | 1 |
-| (c) unknown | 1 |
-| (d) known | 1 |
-| (e) a question about something the story does not tell | 1 |
-| (e) its kind named correctly | 1 |
+| (a) Thandi asked at stop 1 and gave her reason | 1 |
+| (a) Mateo asked at the end | 1 |
+| (b) judges the claim not shown by the record | 1 |
+| (b) because both took a next step after the same words; the record does not make either one "the right" step | 1 |
+| (c) the record does not show why Mateo asked at the end | 1 |
 
-**Acceptable alternatives:** (d) is known because it comes from two counts of the same tray; a student who writes "unknown — someone might have added sheets" has not used the records, but if they also write "the two counts show 14 fewer" they earn the point. **Common errors:** (a) known "because 14 went" (fewer sheets in the tray does not show 14 visitors did the quiz — numbers that fit are not a record); (e) a what-if question (0 for both (e) elements).
+**Common errors:** (b) "fair, because Thandi gave a reason" (giving a reason does not make her step the right one: 0 for both (b) points); (c) "whether he listened" (a guess about Mateo, not something the record leaves out: 0).
 
-### Item 6 (6 points)
+### Item 4 (7 points)
 
-**Answer:**
-
-| Box | Entry |
-|---|---|
-| Expect | "Most of my visitors will ask about the whale skeleton." (Friday) |
-| Response | 3 of Iris's 10 visitors asked about the whale skeleton (Saturday 1) |
-| Compare (label) | mismatch |
-| Next try | added a whale fact at stop 2 (Saturday 2) |
-
-Explanation: "Most of 10 visitors would be 6 or more. Only 3 asked, which is fewer than half, so fewer asked than she expected."
+**Model answer:** unknown, known, unknown; (b) "Who left the café sheets?" — record question; (c) no — a what-if.
 
 | Element | Points |
 |---|---|
-| Expect: the stated expectation (not the hope) | 1 |
-| Response: 3 of 10 visitors | 1 |
-| Next try: whale fact at stop 2, with no "because" | 1 |
-| Compare label: mismatch | 1 |
-| Explanation: "most" of 10 means more than half (6 or more) | 1 |
-| Explanation: 3 is fewer than that, so fewer than expected | 1 |
+| (a) 14 visitors did the quiz: unknown | 1 |
+| (a) 14 fewer sheets at 4:00: known | 1 |
+| (a) café sheets from the tray: unknown | 1 |
+| (b) a question that could find out one of the unknowns | 1 |
+| (b) its kind, correctly named | 1 |
+| (c) no record could answer it | 1 |
+| (c) because it is a what-if question — the tray was not by the door | 1 |
 
-**Acceptable alternatives:** "more than 5" for "most of 10"; "fewer than expected" with or without a number. A Next try with "because only 3 asked" loses the Next try point (Lesson 26). **Common errors:** Expect "I hope the whale lights work" (a hope: 0 for Expect; Compare then scored by error carried forward — a hope about lights cannot be compared with whale questions, so "not enough information — different question" earns the label point and one explanation point); "not enough information — 'most' is too vague" (most of 10 can be checked: 0 for the label).
+**Acceptable alternatives:** (b) "How many sheets were filled in?" — record question; "Thandi, did you count the quiz answers?" — ask-the-character question. **Common errors:** "14 visitors did the quiz" marked known because "20 − 6 = 14" (14 sheets left the tray; 3 were in the café and nobody recorded how many were done — numbers that fit are not a record); (b) a what-if question (0 for both (b) points).
 
-### Item 7 (5 points)
+### Item 5 (7 points)
 
-**Answer:** (a) Expect — nothing in the story has Mateo saying or writing this; it is a reader's guess. (b) "not stated in the story". (c) With no stated expectation, Compare must say "cannot compare — no stated expectation"; the guess created a mismatch nobody recorded.
+**Model answer:** Most will ask about the whale; 3 of 10 asked; mismatch; whale fact at stop 2; (b) 3 of 10 isn't most; (c) a hope
 
 | Element | Points |
 |---|---|
-| (a) Expect box | 1 |
-| (a) it is a guess — no line where Mateo says or writes it | 1 |
+| (a) Expect: "Most of my visitors will ask about the whale skeleton." (or a fair retelling) | 1 |
+| (a) Response: 3 of her 10 visitors asked about the whale skeleton | 1 |
+| (a) Compare: mismatch | 1 |
+| (a) Next try: she added a whale fact at stop 2 | 1 |
+| (b) uses both numbers (3 of 10) | 1 |
+| (b) says 3 of 10 is not most, so the response differs from the expectation | 1 |
+| (c) it is a hope, not a stated expectation | 1 |
+
+**Common errors:** Expect box "I hope the whale lights work" (a hope — that is what (c) asks); Compare "fewer than expected" alone (a kind of mismatch, accepted for the Compare point only if the word mismatch or the rule's label also appears in (b)); Next try "she will get more whale questions" (a guess, not the next try).
+
+### Item 6 (5 points)
+
+**Model answer:** Expect — a reader's guess; (b) not stated in the story; (c) cannot compare — no stated expectation.
+
+| Element | Points |
+|---|---|
+| (a) the Expect box | 1 |
+| (a) why: Mateo stated no expectation; the entry is a reader's guess | 1 |
 | (b) "not stated in the story" | 1 |
-| (c) Compare should be "cannot compare — no stated expectation" | 1 |
-| (c) the guess made a comparison or mismatch the story does not give | 1 |
+| (c) Compare becomes "cannot compare — no stated expectation" | 1 |
+| (c) because with no stated expectation there is nothing to compare | 1 |
 
-**Acceptable alternatives:** (b) "not stated" or "the story doesn't say". (c) "There is nothing to compare, so 'mismatch' is wrong" earns both (c) elements. **Common errors:** (a) naming the Response box because Mrs Lund's comment "isn't about Mateo's expectation" (the Response box is correct: 0 for both (a) elements).
+**Common errors:** (a) the Response box "because Mrs Lund's words aren't a response" (her words are a response to Tour 1: 0); (c) Compare left as mismatch (0 for both (c) points).
 
-### Item 8 (9 points)
+### Item 7 (9 points)
 
-**Answer:**
-- (a) Type: person label. Rewrite e.g.: "Mateo's Tour 2 was 8 minutes with 4 stops. His Tour 1 was 12 minutes with 5 stops."
-- (b) Type: inside feeling. Rewrite e.g.: "On Saturday 1, Iris's visitors clapped at the end of her tour. The story does not say what they thought."
-- (c) Type: always or never. Rewrite e.g.: "On Saturday 1, 3 of Iris's 10 visitors asked about the whale skeleton. The record shows only that tour."
+**Model answer:** person label — Tour 2 was 8 minutes; inside feeling — they clapped at the end; always or never — 3 of 10 asked on Saturday 1.
 
 | Element | Points |
 |---|---|
 | (a) type: person label | 1 |
-| (a) rewrite uses the story's facts or numbers about the tours | 1 |
-| (a) rewrite adds no label or new claim | 1 |
+| (a) rewrite keeps a record (Tour 2: 8 minutes, 4 stops; Tour 1: 12 minutes, 5 stops) | 1 |
+| (a) rewrite has no word for what Mateo is like | 1 |
 | (b) type: inside feeling | 1 |
-| (b) rewrite keeps the clapping | 1 |
-| (b) rewrite adds no feeling, or says the story does not say what they thought | 1 |
+| (b) rewrite keeps the clue (her visitors clapped at the end, Saturday 1) | 1 |
+| (b) rewrite says nothing about what visitors felt | 1 |
 | (c) type: always or never | 1 |
-| (c) rewrite gives 3 of 10 on Saturday 1 | 1 |
-| (c) rewrite claims nothing beyond that tour | 1 |
+| (c) rewrite keeps the number (3 of 10 asked on Saturday 1) | 1 |
+| (c) rewrite says nothing about later Saturdays | 1 |
 
-**Acceptable alternatives:** (a) person label only. (b) inside feeling only. (c) always or never must be named; a student who also names person label for (c) loses nothing. Rewrites in the student's own words are accepted when they keep the true part with a fact or number and add no new claim. **Common errors:** (a) rewrite "Mateo gives short tours" (still a label-like rule from two tours: 0 for the third element); (c) rewrite "Iris usually gets whale questions" (still beyond the record: 0 for the third element).
+**Acceptable alternatives:** rewrites with a second sentence from the rewrite frame ("The story does not say why."). **Common errors:** (a) "Mateo is a quick guide" (still a person label: 0 for the last (a) element); (b) "Visitors liked Thandi's tour" (swaps one feeling for another: 0 for the last (b) element).
 
 ## Illustrative responses
 
 *Illustrative, not real student work.*
 
-**Item 8 (9 points)**
+**Item 7 (9 points)**
 
-- **Strong** — (a) "person label — Mateo's second tour was 8 minutes and 4 stops; his first was 12 minutes and 5 stops." (b) "inside feeling — Iris's visitors clapped at the end on Saturday 1. The story doesn't say what they thought." (c) "always or never — on Saturday 1, 3 of her 10 visitors asked about the whale. That is one tour." Elements: 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1. **9/9.**
-- **Partial** — (a) "person label — Mateo gave a shorter tour." (b) "inside feeling — the visitors clapped." (c) "always — Iris sometimes gets whale questions." Elements: (a) 1 + 0 (no facts or numbers) + 1; (b) 1 + 1 + 1 (keeps the clapping and adds no feeling); (c) 1 + 0 (no 3 of 10) + 0 ("sometimes" claims other tours). **6/9.**
-- **Misconception** — (a) "cause — Mateo is lazy because his tour is short." (b) "person label — the visitors are nice." (c) "always — Iris is good at whale facts." Elements: (a) 0 + 0 + 0; (b) 0 + 0 + 0; (c) 1 + 0 + 0 (a new claim about Iris). **1/9.**
-- **Revised after feedback** — first answer as the misconception response. On the reattempt the student rereads the overclaim box and the "What the story shows" line, and writes: (a) "person label — Tour 2 was 8 minutes with 4 stops." (b) "inside feeling — they clapped at the end." (c) "always — on Saturday 1, 3 of 10 visitors asked about the whale." Elements: (a) 1 + 1 + 1; (b) 1 + 1 + 1; (c) 1 + 1 + 1. **9/9.**
+- **Strong** — (a) person label, "Mateo's Tour 2 was 8 minutes with 4 stops." (b) inside feeling, "Her visitors clapped at the end on Saturday 1." (c) always or never, "On Saturday 1, 3 of her 10 visitors asked about the whale." Elements: 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1. **9/9.**
+- **Partial** — (a) person label, "Mateo's tour was shorter." (b) taken meaning as fact, "The visitors clapped." (c) always or never, "Thandi got whale questions." Elements: 1 + 1 (the shorter tour is in the record) + 1 + 0 + 1 + 1 + 1 + 0 (no number) + 1. **7/9.**
+- **Misconception** — (a) person label, "Mateo is a fast guide." (b) inside feeling, "Visitors enjoyed it." (c) cause, "Thandi will get whale questions because she added a fact." Elements: 1 + 0 + 0 + 1 + 0 + 0 + 0 + 0 + 0. **2/9.**
+- **Revised after feedback** — first answer as the misconception response. On the reattempt ("Keep only what the story shows, with a clue or a number") the student writes (a) "Tour 2 was 8 minutes; Tour 1 was 12", (b) "They clapped at the end", (c) always or never, "3 of 10 asked about the whale on Saturday 1". Elements: 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1. **9/9.**
 
-**Item 6 (6 points)**
+**Item 5 (7 points)**
 
-- **Strong** — Expect "Most of my visitors will ask about the whale skeleton." · Response "3 of 10 visitors asked about the whale" · Compare "mismatch" · Next try "added a whale fact at stop 2". Explanation: "Most of 10 is 6 or more. Only 3 asked, so fewer than she expected." Elements: 1 + 1 + 1 + 1 + 1 + 1. **6/6.**
-- **Partial** — Expect "Most of my visitors will ask about the whale skeleton." · Response "3 asked about the whale" · Compare "mismatch" · Next try "added a whale fact because only 3 asked". Explanation: "3 is not most." Elements: 1 + 1 (3 is given; "of 10" is implied by the story and accepted) + 0 (a "because") + 1 + 0 (does not say what "most" of 10 would be) + 1 (3 is fewer than most, so fewer than expected — stated as "not most"). **4/6.**
-- **Misconception** — Expect "I hope the whale lights work." · Response "3 of 10 asked about the whale" · Compare "mismatch" · Next try "whale fact at stop 2". Explanation: "She hoped and it didn't happen." Elements: Expect 0 + 1 + 1 + label 0 (by error carried forward, a hope about lights and whale questions are different questions, so "mismatch" is not what follows) + 0 + 0. **2/6.**
-- **Revised after feedback** — on the reattempt the student moves the Friday "Most of my visitors…" line into Expect, keeps the rest, and writes: "Most would be more than 5. 3 is fewer, so it's a mismatch." Elements: 1 + 1 + 1 + 1 + 1 + 1. **6/6.**
+- **Strong** — Expect: "Most of my visitors will ask about the whale skeleton." Response: 3 of 10 asked about the whale. Compare: mismatch. Next try: whale fact at stop 2. (b) "3 out of 10 is not most." (c) "It's a hope." Elements: 1 + 1 + 1 + 1 + 1 + 1 + 1. **7/7.**
+- **Partial** — Expect: "Most visitors will ask about the whale." Response: 3 asked. Compare: mismatch. Next try: not stated in the story. (b) "Only 3." (c) "It's a hope." Elements: 1 + 0 (the 10 is missing, so the count cannot be checked) + 1 + 0 + 0 (one number) + 0 + 1. **3/7.**
+- **Misconception** — Expect: "I hope the whale lights work." Response: 3 of 10 asked. Compare: match. Next try: whale fact at stop 2. (b) "Some asked, so it matched." (c) (blank). Elements: 0 + 1 + 0 + 1 + 0 + 0 + 0. **2/7.**
+- **Revised after feedback** — first answer as the misconception response. On the reattempt ("Which line was said before, and is it an expectation?") the student writes Expect "Most of my visitors will ask about the whale skeleton", Compare mismatch, (b) "3 of 10 isn't most", (c) "a hope". Elements: 1 + 1 + 1 + 1 + 1 + 1 + 1. **7/7.**
 
 ## Use of results
 
-- Item 1 Leaflets not "can't tell" → Lesson 25 guided practice (the pond row); Practice set Q4 (Marigold Street model-boat race).
-- Items 2–3 reasons without lines, or a cause swapped for another cause → Lesson 26 worked example and Discussion 1; Student_Activities, Reteaching routine M8 ("What else happened?", Sol the kite-maker).
-- Item 4 agreeing that one guide was right → Lesson 27 Discussion 1 and its Non-example.
-- Item 5 (a) known → Lesson 28 worked example row 3 and Discussion 1.
-- Item 6 hope in Expect → Lesson 17's four labels and Lesson 29's Expect box rule; "most" called too vague → Lesson 29 worked example (Juniper's Compare box).
-- Item 7 missed → Lesson 29 Non-example and Discussion 2.
-- Item 8 types confused → Lesson 30 type table and the question for each type card (Support); rewrites that delete the true part → Lesson 30 Non-example.
-- Students secure across items → Q4 Extension in Student_Activities; all students → Lesson 31 practice final, which revisits the whole year.
+- Item 1 "stayed" for leaflets, or (b) accepted → Lesson 25 Non-example and the table rule.
+- Item 2 Mrs Lund's words as the reason, or (c) "Mrs Lund" → Lesson 26 Discussion and the reason rule; Reteaching routine M8 ("What else happened?").
+- Item 3 (b) fair → Lesson 27 Discussion 2.
+- Item 4 "14 visitors" known, or a what-if marked answerable → Lesson 28 Worked example and the three kinds of question.
+- Item 5 the hope in Expect, or Compare match → Lesson 29 Worked example; Reteaching routine M9 ("Whose words, and when?").
+- Item 6 Compare left as mismatch → Lesson 29 Non-example map.
+- Item 7 a swapped feeling or a new label → Lesson 30 rewrite frame and the overclaim-type table.
+- Students strong across the paper → the Q4 Extension task and Lesson 31's practice final.

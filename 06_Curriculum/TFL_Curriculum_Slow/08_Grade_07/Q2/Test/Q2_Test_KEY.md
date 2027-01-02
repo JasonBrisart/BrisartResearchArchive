@@ -3,6 +3,8 @@
 
 Teacher only.
 
+**Administration.** Its own period after Lesson 16: 46 points in 45 minutes (about a minute a point). Counted by script: the paper has 1314 words to read outside the printed rules box (28.6 per point; the limit for Grades 6–8 is 30), and the model answers below total 277 words (6.0 per point; the limit is 7).
+
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) or classroom convention | What it assesses |
@@ -17,13 +19,13 @@ Teacher only.
 | 8 | 16 | Core 2.1 | intensity versus confidence |
 | 9 | 13 (with 11) | Core 2.3 (optional); classroom conventions | a bounded conclusion about a row-rate comparison |
 
-All cases (cards T1–T5, log L1–L6, cards A–E, F1–F10, the summer-deck table, Leona's 14:40 simulation, Sami's rucksack, the four statements) are new to this paper; the numbers (2/4 and 4/6; 6/8 and 3/6) do not appear in any lesson, printout or homework.
+All cases (cards FO1–FO5, log L1–L6, cards A–E, F1–F10, the summer-deck table, Leona's 14:40 simulation, Sami's rucksack, the four statements) are new to this paper.
 
 ## Marking rules
 
 - Score each element in the item's table; the item score is the sum.
 - Calculations (items 2 and 5): carry errors forward. If a student misidentifies a back-filled entry in item 2(a) but computes the shares correctly from that choice, award the share points.
-- Agreement with TFL earns nothing, and no point depends on which row of a table comes out ahead. A well-argued disagreement (for example, that the accuracy rule is too strict for T4) can earn the reasoning points if it states correctly what the rule says and applies the rule as printed for the label.
+- Agreement with TFL earns nothing, and no point depends on which row of a table comes out ahead. A well-argued disagreement (for example, that the accuracy rule is too strict for FO4) can earn the reasoning points if it states correctly what the rule says and applies the rule as printed for the label.
 - Accept any wording that carries the element; do not require quotation of the sources, only correct use. A source cited for something it does not say earns no point for that element.
 - Do not award points for length.
 
@@ -31,21 +33,21 @@ All cases (cards T1–T5, log L1–L6, cards A–E, F1–F10, the summer-deck ta
 
 ### Item 1 (5 points)
 
-T1 **accurate** (left 10:15 with 72, more than 60). T2 **cannot be judged** ('needed for something' fails the identifiability rule). T3 **cannot be judged** (no outcome record). T4 **inaccurate** (the pram part failed). T5 **inaccurate** (no failure before noon).
+**Model answer.** FO1 accurate; FO2 cannot be judged (fails identifiability); FO3 cannot be judged (no outcome record); FO4 inaccurate (the pram part failed); FO5 inaccurate.
 
 | Element | Points |
 |---|---|
-| T1 accurate | 1 |
-| T2 cannot be judged — fails the identifiability rule | 1 |
-| T3 cannot be judged — no outcome record | 1 |
-| T4 inaccurate — names the pram part | 1 |
-| T5 inaccurate | 1 |
+| FO1 accurate | 1 |
+| FO2 cannot be judged — fails the identifiability rule | 1 |
+| FO3 cannot be judged — no outcome record | 1 |
+| FO4 inaccurate — names the pram part | 1 |
+| FO5 inaccurate | 1 |
 
-Acceptable alternatives: "too vague" for T2; "page missing" for T3. Common errors: T3 labelled inaccurate; T4 labelled accurate because the bicycle fitted; T2 labelled accurate because the trolley was used.
+Acceptable alternatives: "too vague" for FO2; "page missing" for FO3. Common errors: FO3 labelled inaccurate; FO4 labelled accurate because the bicycle fitted; FO2 labelled accurate because the trolley was used.
 
 ### Item 2 (6 points)
 
-(a) **L2** (09:40 later than 09:30) and **L5** (12:30 same minute as 12:30) are back-filled. (b) Prospective L1, L3, L4, L6: accurate L4, L6 → **2/4 = 50%**. Wrongly including L2 and L5 (both accurate): **4/6 = 67%**. (c) Report 50% (2 of 4 prospective entries), with L2 and L5 listed as set aside, because back-filled entries were written when the outcome was known and cannot show what was expected.
+**Model answer.** (a) L2 and L5 (L5 at the same minute). (b) Without them 2/4 = 50%; with them 4/6 = 67%. (c) Report 50%, listing L2 and L5 as set aside: written with the outcome known, they cannot show what was expected.
 
 | Element | Points |
 |---|---|
@@ -61,7 +63,7 @@ Common errors: L5 treated as prospective; 67% reported because it is "all the da
 
 ### Item 3 (5 points)
 
-Premises A, C, B (any order of the three premises is accepted), conclusion E last. Reject D: true but does no work — a crowded hall says nothing about E(t)'s role or about accuracy. Sources: A — S1 (Core 2.5; S2 also accepted); C — S2 (Core 2.3); B — the accuracy rule (classroom convention).
+**Model answer.** A, C, B, then E. Reject D: true, but it does no work. A: S1 (Core 2.5); C: S2 (Core 2.3); B: the accuracy rule (a classroom convention).
 
 | Element | Points |
 |---|---|
@@ -71,17 +73,14 @@ Premises A, C, B (any order of the three premises is accepted), conclusion E las
 | C sourced to S2 | 1 |
 | B sourced to the accuracy rule | 1 |
 
+Teacher note: any order of the three premises is accepted, with E last; D (the crowded hall) says nothing about E(t)'s role or about accuracy. S2 is also accepted for A.
+
 Acceptable alternatives: D rejected as "not about persistence or accuracy". Students who argue D could matter through ambiguity (Core 4.1) earn the D point only if they still say it is not a premise *for this conclusion*.
 Common errors: B sourced to the Core; E placed first; D kept as a premise.
 
 ### Item 4 (6 points)
 
-F9 stays out: back-filled (written 12:25, outcome known 12:05).
-
-| | accurate | inaccurate |
-|---|---|---|
-| long-running | F1, F3, F10 | F5, F7 |
-| short-lived | F4, F8 | F2, F6 |
+**Model answer.** F9 out (back-filled). Long: F1, F3, F10 accurate; F5, F7 inaccurate. Short: F4, F8 accurate; F2, F6 inaccurate.
 
 | Element | Points |
 |---|---|
@@ -92,12 +91,14 @@ F9 stays out: back-filled (written 12:25, outcome known 12:05).
 | F9 left out as back-filled, with the time comparison | 1 |
 | Boundary right throughout: runs of 4 (F3, F7) long, runs of 3 (F2, F8) short | 1 |
 
+Teacher note: F9 was written at 12:25, after its outcome was known at 12:05.
+
 A box earns its point only if it contains exactly the listed cards. If a boundary card is misplaced, its two boxes lose their points and the boundary point is lost (no double penalty beyond that).
 Common errors: F9 placed in short & inaccurate; F3/F7 in the short row.
 
 ### Item 5 (6 points)
 
-(a) Long-running 6/8 = **75%**; short-lived 3/6 = **50%**. (b) **25 percentage points**. (c) The volunteer divided by 14, the total of the whole table, not by the long row's 8; a row rate divides by the row.
+**Model answer.** (a) 6/8 = 75%; 3/6 = 50%. (b) 25 percentage points. (c) They divided by 14, the whole table; a row rate divides by the row's 8.
 
 | Element | Points |
 |---|---|
@@ -112,7 +113,7 @@ Error carried forward on (b). Accept 0.75 and 0.5 for the fractions only if the 
 
 ### Item 6 (5 points)
 
-Lasted: E(t) 10, 9, 9, 7, 6 in windows 1–5 is at or above θ = 5, so it was carried each time; E(6) = 4 is below θ; run 6 windows (S1). Readings: the tannoy was unclear in every window and Leona read it as 'cancelled' each time — what S4 (Core 4.1) expects as persistence increases. Not evidence: the readings were made while the simulation was active and lean toward it, so they are not an outcome record; the run comes from E(t), which adds no content (S2). The outcome record says the 14:40 sailed → inaccurate.
+**Model answer.** It lasted because E(t) stayed at or above 5 in windows 1–5 (run 6). Her "cancelled" readings lean toward the simulation, as S4 expects, so they are not outcome records, and E(t) adds no content (S2). It sailed: inaccurate.
 
 | Element | Points |
 |---|---|
@@ -122,11 +123,13 @@ Lasted: E(t) 10, 9, 9, 7, 6 in windows 1–5 is at or above θ = 5, so it was ca
 | Run not evidence of accuracy: E(t) adds no content (S2 / Core 2.3) | 1 |
 | Outcome record → inaccurate | 1 |
 
+Teacher note: E(t) 10, 9, 9, 7, 6 carries the simulation out of windows 1–5 and E(6) = 4 ends it (S1). The readings were made while the simulation was active; only the outcome record (the 14:40 sailed) decides accuracy.
+
 Acceptable alternatives: "the Core expects…" or "Core 4.1 predicts…" for S4. A student who adds that this invented record cannot test Core 4.1 is right but earns no extra point. Common errors: "the noise made it last" (the run is set by E(t); no point for the first element unless E(t) and θ are used); treating 'cancelled' readings as support.
 
 ### Item 7 (5 points)
 
-Record **(i) E(2)** discriminates. Under A, E(2) is below 5; under B (if A is false), E(2) is 5 or above, so the simulation should have carried and only a different explanation (such as confirmation) remains. Non-discriminating: (ii) the outcome record is the same under both (the man claimed it); (iii) is confidence, not E(t), and neither explanation is about it; (iv) E(1) = 8 is shared by both. B's idea comes from the Exploratory Edition (S5, Exploratory 3.4), not the Core; the Core's words (S6) are "released, replaced, or allowed to decay".
+**Model answer.** (i) E(2): below 5 fits A; 5 or more rules A out. (ii) does not discriminate: the outcome is the same under both. B is the Exploratory Edition's claim (S5), not the Core's.
 
 | Element | Points |
 |---|---|
@@ -135,24 +138,26 @@ Record **(i) E(2)** discriminates. Under A, E(2) is below 5; under B (if A is fa
 | Why one other record does not discriminate | 1 |
 | B identified as the Exploratory Edition's claim, not the Core's | 1 |
 
+Teacher note: under B (if A is false) E(2) is 5 or above, so the simulation should have carried and only another explanation, such as confirmation, remains. (iii) is confidence, not E(t); (iv) E(1) = 8 is shared by both. The Core's words (S6) are "released, replaced, or allowed to decay".
+
 Acceptable alternatives: for the non-discriminating record, any of (ii), (iii), (iv) with a correct reason. Common errors: choosing (ii) because "it shows he was confirmed" (accuracy is the same under both); saying "the Core says confirmation ends simulations".
 
 ### Item 8 (4 points)
 
-(a) I. (b) C. (c) M. (d) M.
+**Model answer.** (a) M: sureness read off E(t). (b) I. (c) M: E(t) read off a report of sureness. (d) C.
 
 | Element | Points |
 |---|---|
-| (a) I | 1 |
-| (b) C | 1 |
-| (c) M | 1 |
-| (d) M | 1 |
+| (a) M, with the reason: sureness (confidence) is read off E(t) | 1 |
+| (b) I | 1 |
+| (c) M, with the reason: E(t) is read off a report of sureness | 1 |
+| (d) C | 1 |
 
-Common errors: (c) marked I because it mentions E(t); (b) marked M because 'certain' sounds intense.
+Every label a student might give: an M without a reason earns 0 for that statement; I for (a) or (c) earns 0 (each sentence ends in a claim about sureness or about E(t) drawn from the other); M for (d) earns 0 ('certain' is a report of sureness, however strong it sounds); C for (b) earns 0 (an E(t) value says nothing about sureness). Common errors: (a) marked I because it mentions E(t); (d) marked M because 'certain' sounds intense.
 
 ### Item 9 (4 points)
 
-Model: 'In this invented summer deck, long-running cards were accurate more often (6 of 8, 75%) than short-lived ones (3 of 6, 50%). The deck is small and invented, so it says nothing about real minds, and it does not make any single card's run evidence that the card was accurate.'
+**Model answer.** In this invented summer deck long-running cards were accurate more often (75% against 50%); it shows nothing about real minds or about any single card.
 
 | Element | Points |
 |---|---|

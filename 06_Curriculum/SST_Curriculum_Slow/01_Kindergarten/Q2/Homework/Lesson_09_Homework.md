@@ -11,6 +11,6 @@ Nothing to return. A play idea for a grown-up at home and a child.
 2. Before anyone lifts a cup, Sam says: "I think it's under the blue cup." Spoon says: "I think it's under the red cup."
 3. Ask: "Did Sam and Spoon guess the same thing or different things?" (Different.)
 4. Lift the cup that hides the button. Check each guess by itself: "Sam guessed blue — is it under blue? Spoon guessed red — is it under red?"
-5. Play again and let both puppets guess the *same* cup once. Then both guesses are checked the same way.
+5. Play again: hide the button under the red cup, and let both puppets guess the blue cup. Ask: "Are Sam's and Spoon's guesses the same as each other?" (Yes.) Lift the cups. "Is Sam's guess the same as what happened? Is Spoon's?" (No, and no.) "The same as each other — but both different from what happened."
 
-In class: two characters can guess different things about one thing. We check each guess against what happened, one at a time.
+In class: two characters can guess different things about one thing. We check each guess against what happened, one at a time — "the same as each other" and "the same as what happened" are two different questions.

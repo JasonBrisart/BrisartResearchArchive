@@ -1,79 +1,17 @@
-# Lesson 20 Homework — Checking A Guess
+# Lesson 20 Home Play — What Was the Toy Guessing?
 
-**Kindergarten** · Noticing and Remembering · **Quarter 3**
-**Follows:** Lesson 20 — Checking A Guess · **Points:** 5 · **Optional:** yes
+**Kindergarten** · Noticing and Remembering · **Quarter 3** · **5 minutes**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Optional. Not scored. Nothing to return.
 
-Name: ______________________   Date set: ________   Due: ________
+**What we learned in class.** A surprise is when something different happens from what you guessed. When our puppet jumps, the jump shows us the guess it never said. We say: "Pip was surprised, so Pip was guessing ___."
 
----
+**A game to play if you like (about 5 minutes).**
 
-## 1. Recall *(1 point)*
+1. Choose a soft toy. Secretly put a sock inside an empty cereal box (or any box that usually holds one thing).
+2. Make the toy open the box, see the sock, and jump.
+3. Ask the child: "The toy was surprised, so the toy was guessing ___?" (Cereal — what the box usually holds.)
+4. Now say the wrong answer on purpose: "I think the toy was guessing a sock!" Let the child tell you why not. (The sock is what happened. If the toy had guessed a sock, it would not have jumped.)
+5. Try again with a new hiding place if you like.
 
-Write the sentence Lesson 20 ended on, from memory:
-
-> "Some were right and some were wrong. Both were real guesses."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Reveal each hidden object. Children mark their own drawing right or wrong.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every child checks their own and marks it
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 21 is **Guessing About Tomorrow**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+There is nothing to write down or send back.

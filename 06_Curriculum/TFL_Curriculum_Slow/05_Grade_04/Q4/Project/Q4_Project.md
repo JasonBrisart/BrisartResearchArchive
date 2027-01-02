@@ -7,7 +7,7 @@ Name: ______________________  Date: ______________
 
 ## The task
 
-Read a story about Agatha, Fernhill's clock keeper. Trace her moments across a night, draw two of them as a loop, run a what-if, reply to a newspaper headline, and sum up what your trace shows. Everything you need is on these pages. Each part uses a tool from one of this quarter's lessons, so you can do each part after its lesson.
+Read a story about Agatha, Fernhill's clock keeper. Trace her moments across a night, draw two of them as a loop, run a what-if and decide where it stops, argue for or against a newspaper headline, and sum up what your trace shows. Everything you need is on these pages. Each part uses a tool from one of this quarter's lessons, so you can do each part after its lesson.
 
 ## The story: The Market Clock
 
@@ -40,7 +40,7 @@ The next week's *Fernhill Times* has a headline on page 2: **"Old clock makes a 
 
 ## Steps
 
-**Part A — The trace (after Lesson 25).** Make a six-row trace of Agatha, one row for each of these moments:
+**Part A — The trace (after Lesson 25).** Trace Agatha in six rows, one row for each of these moments:
 
 1. Sunday at 6:00, winding the clock
 2. Monday morning, crossing the market square
@@ -53,18 +53,18 @@ Draw the gap line where the story jumps over time, and use the gap rule for the 
 
 **Part B — The loop (after Lesson 25).** Choose two moments that follow each other in your trace (not across the gap). Draw them as two turns of the loop diagram, with the arrow between them labelled.
 
-**Part C — The what-if (after Lesson 28).** What if row 3 had handed on **"the hands are bent"** instead of "the hands are free"? Write row 4 with this new Handed on, then follow the change to row 5, using the what-if rule. Say whether the change stops.
+**Part C — The what-if (after Lesson 28).** What if row 3 had handed on **"the hands are bent"** instead of "the hands are free"? Write row 4 with this new Handed on, then follow the change to row 5, using the what-if rule. Decide whether the change stops, and justify your decision with the stop check.
 
-**Part D — The headline (after Lesson 27).** Write three sentences replying to "Old clock makes a fresh start!" Your reply is about **Agatha's moments**, not about the clock's machinery. Use story evidence from your trace: say what the "?" in your first Monday row's Handed on means; give one thing Agatha brought back; and give one thing that was handed on, naming the row it is in.
+**Part D — The headline (after Lesson 27).** Judge whether "Old clock makes a fresh start!" holds for **Agatha's moments** (not the clock's machinery), and argue your answer in three sentences. Use story evidence from your trace: say what the "?" in your first Monday row's Handed on means; give one thing Agatha brought back; and give one thing that was handed on, naming the row it is in.
 
-**Part E — Sum it up (after Lesson 29).** Write one accurate summary sentence of what this year's idea is, and one bounded statement about your trace of Agatha.
+**Part E — Sum it up (after Lesson 29).** Write one accurate summary sentence of this year's idea, and one bounded statement about your trace of Agatha. Check your summary against the three summary labels, and revise it if it overclaims.
 
 ## What to hand in
 
 - Part A: your six-row trace with the gap line.
 - Part B: your two-turn loop diagram.
-- Part C: your new rows 4 and 5, and one sentence on whether the change stops.
-- Part D: three sentences.
+- Part C: your new rows 4 and 5, and one sentence deciding whether the change stops, with the stop-check reason.
+- Part D: three sentences that judge the headline for Agatha's moments.
 - Part E: one summary sentence and one bounded statement.
 
 ## What is never scored

@@ -26,7 +26,7 @@ The method has three steps:
 2. **Direction.** Compare the *recorded* number with the *expected* number. Recorded bigger → "more than expected". Recorded smaller → "fewer than expected". The direction is about what happened, measured from what was expected.
 3. **Size.** Subtract the smaller number from the bigger one (or count on along the number line from the smaller to the bigger).
 
-The common slip is the direction. "Rosa expected 30, 24 were given out" invites "6 more", because 30 is the bigger number on the page. The gap describes the recorded number: 24 is 6 *fewer* than expected.
+The common slip is the direction. "Yasmin expected 30, 24 were given out" invites "6 more", because 30 is the bigger number on the page. The gap describes the recorded number: 24 is 6 *fewer* than expected.
 
 Teacher background. SST Appendix B.1 describes the error as the observed feedback minus the predicted feedback (the formula is not shown to students). Our gap is a word version of the same subtraction for counts in a story. "More than expected" and "fewer than expected" carry the direction that the order of subtraction carries in B.1. Grade 4 uses no signs and no symbols; signed differences come in Grade 6 or later. The gap is a classroom tool for reading records about invented characters. It measures nothing about any real person. Students do not meet SST's words.
 
@@ -36,15 +36,15 @@ Teacher background. SST Appendix B.1 describes the error as the observed feedbac
 
 Board:
 
-> Rosa's card: "We'll give out 30 copies at the fair." Record: 24 copies given out.
-> Felix's card: "Four people will stop at the photo wall every half hour." Record, 10:30–11:00: 6 stopped.
+> Yasmin's card: "We'll give out 30 copies at the fair." Record: 24 copies given out.
+> Luca's card: "Four people will stop at the photo wall every half hour." Record, 10:30–11:00: 6 stopped.
 
 Ask: "Both rows are mismatches. Are they the same kind of mismatch? What would you say about each?"
 
 Likely answers and what to do:
-- "Rosa was 6 out, Felix was 2 out." — Good start on size. "Out which way?"
-- "Rosa got fewer, Felix got more." — Good start on direction. "How many fewer? How many more?"
-- "Rosa's was worse." — "The record says fewer. Does it say worse? Lesson 22 is about that word. Today we only say which way and how many."
+- "Yasmin was 6 out, Luca was 2 out." — Good start on size. "Out which way?"
+- "Yasmin got fewer, Luca got more." — Good start on direction. "How many fewer? How many more?"
+- "Yasmin's was worse." — "The record says fewer. Does it say worse? Lesson 22 is about that word. Today we only say which way and how many."
 
 ## Mini-Lesson (9 minutes)
 
@@ -54,7 +54,7 @@ Put one "expected" counter on 30 and one "recorded" counter on 24 on the board n
 
 ### Worked example
 
-Rosa's card: "We'll give out 30 copies at the fair." Record: 24 copies given out.
+Yasmin's card: "We'll give out 30 copies at the fair." Record: 24 copies given out.
 1. Label: same question, recorded, clear, different number → mismatch.
 2. Direction: recorded 24 is smaller than expected 30 → **fewer than expected**.
 3. Size: 30 − 24 = 6 (count on from 24: 25, 26, 27, 28, 29, 30 — six jumps).
@@ -62,11 +62,11 @@ Rosa's card: "We'll give out 30 copies at the fair." Record: 24 copies given out
 
 ### Non-example
 
-> Rosa's row: "more than expected by 6".
+> Yasmin's row: "more than expected by 6".
 
 The size is right but the direction is backwards. The writer looked at which number is bigger on the page (30) instead of asking where the *recorded* number sits. 24 copies is fewer than the 30 expected.
 
-A second non-example: "Juniper's 'The puzzle will go well' — fewer than expected by 0." Juniper's row is *not enough information* (too vague). It has no expected number, so it has no gap. Write "no gap — not enough information".
+A second non-example: "Gita's 'The puzzle will go well' — fewer than expected by 0." Gita's row is *not enough information* (too vague). It has no expected number, so it has no gap. Write "no gap — not enough information".
 
 ## Workshop (17 minutes)
 
@@ -76,36 +76,36 @@ Pairs place counters on their 0–20 number line for each row, then fill the sen
 
 | Row | Expected | Recorded | Label | Which way? | How many? | Gap |
 |---|---|---|---|---|---|---|
-| Felix, 10:30–11:00 | 4 | 6 | mismatch | recorded is bigger | 6 − 4 = 2 | more than expected by 2 |
-| Felix, 12:00–12:30 | 4 | 3 | mismatch | recorded is smaller | 4 − 3 = 1 | fewer than expected by 1 |
-| Felix, 11:00–11:30 | 4 | not recorded | not enough information | — | — | no gap — not enough information |
+| Luca, 10:30–11:00 | 4 | 6 | mismatch | recorded is bigger | 6 − 4 = 2 | more than expected by 2 |
+| Luca, 12:00–12:30 | 4 | 3 | mismatch | recorded is smaller | 4 − 3 = 1 | fewer than expected by 1 |
+| Luca, 11:00–11:30 | 4 | not recorded | not enough information | — | — | no gap — not enough information |
 
 Support: the sentence frame "The record shows ___, which is ___ (more / fewer) than the ___ expected, by ___."
 
 ### Independent application (9 minutes)
 
-> Juniper's card: "We'll get 12 answers in the fair puzzle box." Record: 15 answers.
+> Gita's card: "We'll get 12 answers in the fair puzzle box." Record: 15 answers.
 > Theo's card: "Eight people will ask me about the lunchbox story." Theo's tally: 8.
-> Felix, 12:30–1:00: expected 4, recorded 4.
+> Luca, 12:30–1:00: expected 4, recorded 4.
 
 Students write label and gap for each.
 
 Expected answers:
-- Juniper: mismatch; recorded 15 is bigger than 12; 15 − 12 = 3 → **more than expected by 3**.
+- Gita: mismatch; recorded 15 is bigger than 12; 15 − 12 = 3 → **more than expected by 3**.
 - Theo: **match, no gap**.
-- Felix 12:30–1:00: **match, no gap**.
+- Luca 12:30–1:00: **match, no gap**.
 
 ## Discussion (6 minutes)
 
-1. "Two students wrote Rosa's gap. One wrote 'fewer than expected by 6'. The other wrote '6 fewer copies than Rosa wanted'. Are both right?"
-   *Expected reasoning:* The first is right. The second changes *expected* to *wanted*. Rosa's card says what she expected, not what she wanted (Lesson 17). The gap is measured from the expectation.
+1. "Two students wrote Yasmin's gap. One wrote 'fewer than expected by 6'. The other wrote '6 fewer copies than Yasmin wanted'. Are both right?"
+   *Expected reasoning:* The first is right. The second changes *expected* to *wanted*. Yasmin's card says what she expected, not what she wanted (Lesson 17). The gap is measured from the expectation.
    *Common wrong answer:* "Both — they say the same number."
-   *Response:* "Read Rosa's card. Does she say she wants 30? Which label from Lesson 17 does 'wanted' belong to?"
+   *Response:* "Read Yasmin's card. Does she say she wants 30? Which label from Lesson 17 does 'wanted' belong to?"
 
-2. "Felix's 10:30 row is 'more than expected by 2'. Does that mean Felix did better?"
-   *Expected reasoning:* No. It means 2 more people stopped than Felix expected. The record does not say whether that is better, and Felix did not do the stopping — visitors did.
+2. "Luca's 10:30 row is 'more than expected by 2'. Does that mean Luca did better?"
+   *Expected reasoning:* No. It means 2 more people stopped than Luca expected. The record does not say whether that is better, and Luca did not do the stopping — visitors did.
    *Common wrong answer:* "Yes — more is better."
-   *Response:* "Who stopped at the wall — Felix or the visitors? The gap describes the record, not Felix."
+   *Response:* "Who stopped at the wall — Luca or the visitors? The gap describes the record, not Luca."
 
 3. "Why does a not-enough-information row get no gap, even when part of it has a number?"
    *Expected reasoning:* A gap needs an expected number *and* a recorded number on the same question. If either is missing, unclear or about something else, there is nothing to subtract that would mean anything.
@@ -133,7 +133,7 @@ Close: "We can now say which way and how far. Next lesson: what to do when one c
 
 - Support: a two-colour number line. Students always place the *expected* counter first, then walk to the *recorded* counter. If they walk up, it is "more than expected"; if they walk down, "fewer than expected". The number of steps is the gap.
 - Support: allow subtraction on scrap paper with the bigger number written first, then copy only the words into the table.
-- Extension: "Felix's six half-hours had gaps of: none, more by 2, none (not recorded), none, fewer by 1, none. Someone says, 'The gaps cancel out, so Felix's card was right overall.' What is wrong with that?" (Different half-hours are different rows; adding gaps that go opposite ways hides both mismatches; and one slot was not recorded at all.)
+- Extension: "Luca's six half-hours had gaps of: none, more by 2, none (not recorded), none, fewer by 1, none. Someone says, 'The gaps cancel out, so Luca's card was right overall.' What is wrong with that?" (Different half-hours are different rows; adding gaps that go opposite ways hides both mismatches; and one slot was not recorded at all.)
 
 ## Homework notes
 

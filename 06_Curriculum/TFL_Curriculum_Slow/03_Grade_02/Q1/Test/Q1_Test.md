@@ -10,7 +10,7 @@ The adult reads every item aloud twice; the child answers items 1–8 on this sh
 
 - **Paper part (items 1–8, 37 points).** Each child has their own sheet behind a standing folder screen. The adult reads each item aloud twice, shows its picture card, and waits. Children circle, tick, write a letter, or write a word or a short frame answer on their own sheet. Nobody answers aloud.
 - **Conference part (items 9–10, 9 points).** One-to-one at the conference table, away from the others: the adult reads each item twice and writes the child's words exactly.
-- **Window and time.** Paper part: the test's own 30-minute period after Lesson 8 — setting up 2 minutes; items 1–8 about 2½ minutes each (about 20 minutes); 8 minutes spare. Conference part: one assessing adult, 25 children — items 9–10 about 4½ minutes, about 1 minute changeover and about ½ minute for one reattempt, so about 6 minutes per child and about 150 adult minutes, in work time on the 5 school days after the test (about 30 assessing minutes a day, five children a day), finished before the next lesson; no project showing is booked on these days.
+- **Window and time.** Paper part: the test's own 30-minute period after Lesson 8 — setting up 2 minutes; the class rules read once (about 1 minute); items 1–8 about 26 minutes (item 1 about 2½, item 2 about 4, item 3 about 3, item 4 about 4½, item 5 about 3½, item 6 about 2½, item 7 about 3½, item 8 about 3). Conference part: one assessing adult, 25 children — item 9 about 2 minutes and item 10 about 3½ minutes (each read twice, answered and written down), about 1 minute changeover and about ½ minute for one reattempt, so about 7 minutes per child and about 175 adult minutes, in work time on the 5 school days after the test (about 35 assessing minutes a day, five children a day), finished before the next lesson; no project showing is booked on these days.
 
 Our class rules on this paper:
 - Comparison: "___ expects ___, but ___ expects ___."
@@ -29,11 +29,11 @@ Ivy the squirrel, Ben the beaver and Rhea the robin live in the town of Greenway
 
 | Adult reads | Child does |
 |---|---|
-| "Ivy expects the toy shop will open at 9 o'clock. Ben expects it will open at 10 o'clock. Finish the sentence. Then write what they are both thinking about." | Writes the two parts and a few words for what both are thinking about. |
+| "Ivy expects the toy shop will open at 9 o'clock. Ben expects it will open at 10 o'clock. Finish the sentence. Then circle what they are both thinking about." | Writes the two parts; circles one. |
 
 Ivy expects ______________, but Ben expects ______________.
 
-Both are thinking about: ______________
+Both are thinking about: &nbsp; **the rain** · **when the toy shop opens** · **the van**
 
 **2.** Where did each expectation come from? *(5 points)*
 
@@ -53,13 +53,13 @@ Ben expects 10 o'clock because ______________________________.
 
 | Adult reads | Child does |
 |---|---|
-| "The next Saturday, Ivy and Ben both remember: 'When the sign on the door says Open, the shop is open.' Ben is in the café across the road. He sees the shopkeeper turn the door sign to 'Open'. Ivy is behind a parked van and cannot see the door. Ben expects the shop is opening now. Ivy expects it is not open yet. First circle the cause. Then finish the two lines." | Circles one; writes two short endings. |
+| "The next Saturday, Ivy and Ben both remember: 'When the sign on the door says Open, the shop is open.' Ben is in the café across the road. He sees the shopkeeper turn the door sign to 'Open'. Ivy is behind a parked van and cannot see the door. Ben expects the shop is opening now. Ivy expects it is not open yet. First circle the cause. Then finish the line, and tick why Ivy did not have it." | Circles one; writes a short ending; ticks one. |
 
 Cause: &nbsp; different usually idea &nbsp; · &nbsp; different memory &nbsp; · &nbsp; different clue
 
 What was different for Ben: ______________________________
 
-Ivy did not have it, because ______________________________.
+Ivy did not have it, because: &nbsp; ☐ she was not looking &nbsp; ☐ the van was in the way &nbsp; ☐ she forgot the rule
 
 > **Picture card T3 — The goldfish tank.** The goldfish tank in Greenway Library. The librarian lifts the lid, holding a pot of fish food. Ben stands at the front and looks at the librarian's hand. Ivy stands beside him. Rhea is at the far side of the tank; on the shelf above her side sits a big grey cat, which only she can see.
 
@@ -67,7 +67,7 @@ Ivy did not have it, because ______________________________.
 
 | Adult reads | Child does |
 |---|---|
-| "The librarian lifts the lid of the goldfish tank. Ivy and Rhea were here last week, and both remember that the fish swam to the top when the lid opened. Ben was not here last week. Ivy expects the fish will swim to the top, because she remembers last week. Ben sees the pot of fish food in the librarian's hand and expects the fish will swim to the top. Rhea, on the far side, sees a big cat on the shelf above the tank and expects the fish will hide behind the rock. Circle SAME or DIFFERENT for each pair. For each different pair, circle the cause. Then finish the sentence about the pair who expect the same thing." | Circles for each pair; circles a cause for each different pair; finishes one sentence. |
+| "The librarian lifts the lid of the goldfish tank. Ivy and Rhea both remember that last week the fish swam to the top when the lid opened. Ben was not here last week. Ivy expects the fish will swim to the top. Ben sees the pot of fish food in the librarian's hand; he expects the fish will swim to the top. Rhea sees a big cat on the shelf above the tank; she expects the fish will hide behind the rock. Circle SAME or DIFFERENT for each pair, and the cause for each different pair. Then finish the sentence." | Circles for each pair; circles a cause for each different pair; finishes one sentence. |
 
 | Pair | Same or different? | Cause, if different |
 |---|---|---|
@@ -81,13 +81,13 @@ Ivy and Ben expect the same thing, but Ivy ______________ and Ben ______________
 
 | Adult reads | Child does |
 |---|---|
-| "Greenway School's sports day is tomorrow. Will the paddling pool be out? For each row, tick if the expectation is reasonable or cross if it is not. Then tick what it fits." | Writes ✓ or ✗ in each row; ticks one box in each row. |
+| "Sports day is tomorrow. Will the paddling pool be out? For each row, tick if the expectation is reasonable or cross if it is not. Then tick what it fits." | Writes ✓ or ✗ in each row; ticks one box in each row. |
 
-| | Noticed | Remembered | Expects | ✓ or ✗ | It fits… |
+| | Noticed | Remembered | Expects | ✓ or ✗ | Tick one |
 |---|---|---|---|---|---|
-| Ivy | the paddling pool, pumped up, leaning by the PE shed | last sports day, the pool was out | the pool will be out | | ☐ what she noticed or remembered &nbsp; ☐ nothing she noticed or remembered |
-| Ben | a cold, grey sky | last year, on a cold sports day, the pool stayed in the shed | the pool will not be out | | ☐ what he noticed or remembered &nbsp; ☐ nothing he noticed or remembered |
-| Rhea | the sun coming out | last sports day, the pool was out | the pool will be full of orange juice | | ☐ what she noticed or remembered &nbsp; ☐ nothing she noticed or remembered |
+| Ivy | the paddling pool, pumped up, by the PE shed | last sports day, the pool was out | the pool will be out | | ☐ fits what she noticed or remembered &nbsp; ☐ fits nothing |
+| Ben | a cold, grey sky | on a cold sports day last year, the pool stayed in | the pool will not be out | | ☐ fits what he noticed or remembered &nbsp; ☐ fits nothing |
+| Rhea | the sun coming out | last sports day, the pool was out | the pool will be full of orange juice | | ☐ fits what she noticed or remembered &nbsp; ☐ fits nothing |
 
 **6.** Sort the cards. *(4 points)*
 
@@ -111,7 +111,7 @@ Ivy and Ben expect the same thing, but Ivy ______________ and Ben ______________
 
 | Adult reads | Child does |
 |---|---|
-| "At the cake sale, Rhea and Ivy both remember: 'The cake sale ends at home time.' Rhea, in front of the table, sees only six cakes left on top. Ivy, behind the table, sees a big box of extra cakes underneath. Jules, a made-up classmate, wrote: 'Rhea expects the cakes will all be sold by lunch, but Ivy expects there will be cakes left at home time.' Tick what is missing. Then circle the cause. Then finish the cause sentence." | Ticks one box; circles one cause; finishes the sentence. |
+| "At the cake sale, Rhea and Ivy both remember: 'The cake sale ends at home time.' Rhea, in front of the table, sees only six cakes left on top. Ivy, behind the table, sees a big box of extra cakes underneath. Jules, a made-up classmate, wrote: 'Rhea expects the cakes will all be sold by lunch, but Ivy expects there will be cakes left at home time.' Tick what is missing, circle the cause, and finish the cause sentence." | Ticks one box; circles one cause; finishes the sentence. |
 
 Missing: ☐ the word *but* &nbsp; ☐ what Ivy expects &nbsp; ☐ why they expect different things
 
@@ -123,7 +123,7 @@ They expect different things because Rhea ______________ and Ivy ______________.
 
 | Adult reads | Child does |
 |---|---|
-| "Jules wrote notes on the first Saturday at the toy shop: Ivy expects the shop will open at 9 o'clock. Ben expects the shop will open at 10 o'clock. Ben also expects it will rain later. Then Jules wrote: 'Ivy expects the shop will open at 9 o'clock, but Ben expects it will rain.' Tick Jules's mistake. Circle the half of Jules's sentence that has to change. Then write a new sentence that really compares." | Ticks one box; circles one half; finishes the frame. |
+| "Jules's notes from the first Saturday say: Ivy expects the shop will open at 9 o'clock. Ben expects it will open at 10 o'clock. Ben also expects rain later. Then Jules wrote: 'Ivy expects the shop will open at 9 o'clock, but Ben expects it will rain.' Tick Jules's mistake, circle the half that has to change, and finish a sentence that really compares." | Ticks one box; circles one half; finishes the frame. |
 
 Mistake: ☐ the two halves are about different things &nbsp; ☐ there is no *but* &nbsp; ☐ Ivy's name is missing
 

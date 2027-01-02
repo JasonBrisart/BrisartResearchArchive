@@ -1,37 +1,32 @@
-# Lesson 17 Homework: Possible Role Revision - Record
+# Lesson 17 Homework — The Corrin Valley Farm Shop
 
-**06_Grade_05** · Quarter 3 · **Points: 5**
+**Grade 5** · Patterns Across Encounters · **Quarter 3** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Change sort (classroom convention):** changed expectation · changed action · label about themself · no change shown · can't tell (someone else's words).
 
-## 1. Recall *(1 point)*
+A changed expectation must be the character's own words. They are said before the next encounter. They say what will happen, and it is different from last time.
 
-Recall the distinction from memory: What would count as a changed expectation? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Mrs Ogilvie runs the Corrin Valley farm shop. It is open on Fridays.
 
-## 2. The task *(2 points)*
+**Friday 1.** At 8:00 Mrs Ogilvie said, "The strawberries will sell out before the eggs." The eggs sold out first, at 11:00.
 
-Create one revision case and one no-revision case. State how later behavior would be observed. Preserve a first response before discussion; mark the exact story statements used.
+## Task 1 — Sort the sentences (4 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+Write the box for each sentence.
 
-## 3. Explain it *(1 point)*
-
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Sentence | Box |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| (a) Friday 2. The delivery driver says, "Mrs Ogilvie thinks eggs will win again." | |
+| (b) Friday 2, 7:50. Mrs Ogilvie says, "I think the eggs will sell out first today." | |
+| (c) Friday 2. Mrs Ogilvie puts the eggs on the shelf by the door. | |
+| (d) Friday 1, 5:00 pm. Mrs Ogilvie says, "I'm no good with strawberries." | |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Task 2 — Explain (1 point)
 
+Sentence (c) does not show a changed expectation. Why not?
+
+______________________________________________
+
+______________________________________________

@@ -26,7 +26,7 @@ Draw or say Milo's clue ladder.
 
 The story: Dara sat by the window. Milo said, "I think the library closes at 4." Dara read a book about whales.
 
-Three bins: Shown — the story tells it. Guessed — a character or reader thinks it (cards with I think, I bet, maybe). Not told — the story does not tell us.
+Three bins: Shown — the story tells it. Guessed — a character or reader thinks it. Not told — the story does not tell us. A card goes in Guessed only when it is a character's guess, with the guess words (I think, I bet, maybe); a plain sentence goes in Shown if the story tells it and Not told if it does not.
 
 Put a tick in one bin for each card.
 

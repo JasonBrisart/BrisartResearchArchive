@@ -5,11 +5,11 @@ Name: ______  Date: ______
 
 ## Opening problem
 
-Two answers to the question *Does a long run show that a simulation was right?* Both are about the Fernmouth Casebook.
+Two answers to the question *Does a long run show that a simulation was right?* Both are about Felix Moreau's Thursday Club Deck (13 invented cards from Fernmouth Junior Chess Club).
 
 > **Answer A.** Core 2.3 says "Affective intensity functions exclusively as a persistence condition." So no.
 >
-> **Answer B.** In the Casebook, long-running cards were accurate 5 of 9 times (56%) and short-lived cards 3 of 7 times (43%). So yes, a little.
+> **Answer B.** In the Thursday Club Deck, long-running cards were accurate 4 of 7 times (57%) and short-lived cards 3 of 6 times (50%). So yes, a little.
 
 What does Answer A leave out? ________________________________________________
 
@@ -41,51 +41,69 @@ Conventions used in all three decks:
 - Long-running: a run of 4 windows or more. Short-lived: a run of 3 windows or fewer. (classroom convention, not a manuscript value)
 - Row rate = accurate in the row ÷ episodes in the row; give the fraction and the percent rounded to the nearest whole percent. (classroom convention, not a manuscript value)
 
-## Worked example — the Fernmouth Casebook (16 invented cards)
+## Worked example — the Thursday Club Deck (13 invented cards, all written before the outcome)
+
+Cards (run in windows; A accurate, I inaccurate): TC1 6 A · TC2 2 I · TC3 4 I · TC4 1 A · TC5 4 A · TC6 3 I · TC7 7 I · TC8 5 A · TC9 2 A · TC10 4 I · TC11 3 I · TC12 5 A · TC13 2 A
 
 | | Accurate | Inaccurate | Row rate |
 |---|---|---|---|
-| Long-running | 5 | 4 | 5/9 = 56% |
-| Short-lived | 3 | 4 | 3/7 = 43% |
+| Long-running | TC1, TC5, TC8, TC12 → 4 | TC3, TC7, TC10 → 3 | 4/7 = 57% |
+| Short-lived | TC4, TC9, TC13 → 3 | TC2, TC6, TC11 → 3 | 3/6 = 50% |
 
-If C11's run had been 3 instead of 5, both rows would be 4 of 8 = 50%.
+If TC5 had run 3 instead of 4, the rows would be 3/6 = 50% and 4/7 = 57%: one card turns the difference round.
 
 1. **Claim.** How long a simulation persisted is not, by itself, evidence that it was accurate.
 2. **Reason from the source.** Core 2.5 gives the rule "Persistence of Sim(t) into the next cycle depends on E(t)". Core 2.3 says E(t) "does not contribute representational content to the integrated state and does not alter integration weighting." So what keeps a simulation active has no say in what it predicts, and whether a prediction is right depends on its content and on what happened.
-3. **Evidence from the records.** In the Fernmouth Casebook all four boxes are used: 5 long-running accurate, 4 long-running inaccurate, 3 short-lived accurate, 4 short-lived inaccurate. Long-running cards were accurate 5 of 9 times (56%), short-lived 3 of 7 (43%). Moving one card (C11) would make the rows equal.
-4. **Counter-result.** Stated before the cards were sorted: every long-running card accurate and every short-lived card inaccurate. Not met: four long-running cards were inaccurate and three short-lived cards were accurate.
-5. **Bounded conclusion.** In these 16 invented cards, knowing a card's run did not tell us whether it was accurate; long-running cards were accurate a little more often, and one card changes that. The Casebook shows nothing about real minds and does not make a long run evidence for any single card. Core 2.1's second table does link fit with incoming information to what happens next, so the claim is only about the run's length, not about fit.
+3. **Evidence from the records.** In the Thursday Club Deck (θ = 5 and a 4-window cut-off, both classroom conventions) all four boxes are used: 4, 3, 3, 3. Long-running cards were accurate 4 of 7 times (57%), short-lived 3 of 6 (50%). Moving one card (TC5) would turn the difference round.
+4. **Counter-result.** Stated before the cards were sorted: every long-running card accurate and every short-lived card inaccurate. Not met: three long-running cards were inaccurate and three short-lived cards were accurate.
+5. **Bounded conclusion.** In these 13 invented cards, knowing a card's run did not tell us whether it was accurate; long-running cards were accurate a little more often, and one card changes that. The deck shows nothing about real minds and does not make a long run evidence for any single card. Core 2.1's second table does link fit with incoming information to what happens next, so the claim is only about the run's length, not about fit.
 
-**Not a bounded conclusion:** *The Casebook proves that persistence and accuracy are independent.* ("Proves" and "independent" both say far more than 16 invented cards can show.)
+**Not a bounded conclusion:** *The Thursday Club Deck proves that persistence and accuracy are independent.* ("Proves" and "independent" both say far more than 13 invented cards can show.)
 
-## Worked example — partly completed: the Quayside Deck (20 invented cards)
+## Worked example — partly completed: the Stall Deck (13 invented cards, all written before the outcome)
+
+Kind: **M** = about the market's fixed times; **C** = about what a customer would do. Selection note: Priya kept only the cards whose outcome she could see from her stall.
+
+| Card | Kind | Sim(t) | Run | Accuracy |
+|---|---|---|---|---|
+| SD1 | M | the opening bell will ring at 8:00 | 5 | accurate |
+| SD2 | C | the first customer will ask for goat's cheese | 2 | inaccurate |
+| SD3 | M | the delivery van will pull in at 9:00 | 4 | accurate |
+| SD4 | C | the man with the terrier will buy a whole wheel | 1 | inaccurate |
+| SD5 | M | the warden will check the scales at 10:00 | 6 | accurate |
+| SD6 | M | the noon whistle will sound at 12:00 | 3 | accurate |
+| SD7 | C | the school cook will order ten blocks of cheddar | 4 | inaccurate |
+| SD8 | C | a customer will ask for a discount before 10:00 | 2 | inaccurate |
+| SD9 | M | the 13:00 stall check will start on time | 7 | accurate |
+| SD10 | C | the woman in the red hat will come back for more brie | 3 | inaccurate |
+| SD11 | C | the café owner will buy the last smoked cheese | 4 | accurate |
+| SD12 | C | a child will ask to taste the blue cheese | 1 | inaccurate |
+| SD13 | M | the fee collector will reach the stall at 11:00 | 5 | accurate |
 
 | | Accurate | Inaccurate | Row rate |
 |---|---|---|---|
-| Long-running | 9 | 1 | 9/10 = 90% |
-| Short-lived | 3 | 7 | 3/10 = 30% |
+| Long-running | | | |
+| Short-lived | | | |
 
-| Event type | Long-running (accurate / total) | Short-lived (accurate / total) |
+| Accurate / cards | M cards | C cards |
 |---|---|---|
-| Timetabled events | 8 / 8 | 3 / 3 |
-| Other events | 1 / 2 | 0 / 7 |
-
-Selection note on the deck: only events whose outcome came within the hour were included.
+| Long-running | | |
+| Short-lived | | |
 
 1. **Claim.** How long a simulation persisted is not, by itself, evidence that it was accurate.
-2. **Reason from the source.** As in the Casebook outline above (Core 2.5 rule; Core 2.3).
-3. **Evidence from the records.** In the Quayside Deck, long-running cards were accurate ___ of ___ times (___%) and short-lived cards ___ of ___ times (___%). Broken down by event type, ____________________________________________.
+2. **Reason from the source.** As in the Thursday Club outline above (Core 2.5 rule; Core 2.3).
+3. **Evidence from the records.** In the Stall Deck, long-running cards were accurate ___ of ___ times (___%) and short-lived cards ___ of ___ times (___%). Broken down by kind, ____________________________________________.
 4. **Counter-result.** Stated before the deck was opened: ____________________. It was / was not met because ____________________.
-5. **Bounded conclusion.** In these 20 invented cards, ____________________. This difference may be explained by ____________________. The deck does not show ____________________.
+5. **Bounded conclusion.** In these 13 invented cards, ____________________. This difference may be explained by ____________________. The deck does not show ____________________.
 
-## On your own — Sets A–C (30 invented cards)
+## On your own — the Night Tram Deck (12 invented cards, all written before the outcome)
 
-| Set | Long-running (accurate / total) | Short-lived (accurate / total) |
-|---|---|---|
-| A, Ferry slip (10 cards) | 3 / 4 = 75% | 3 / 6 = 50% |
-| B, Market hall (12 cards) | 2 / 6 = 33% | 4 / 6 = 67% |
-| C, Tram depot (8 cards) | 2 / 3 = 67% | 2 / 5 = 40% |
-| Pooled (30 cards) | 7 / 13 = 54% | 9 / 17 = 53% |
+Arlo Penn's cards from his late runs on tram Line 2 (run in windows; A accurate, I inaccurate): NT1 5 I · NT2 2 A · NT3 4 I · NT4 1 A · NT5 6 A · NT6 3 I · NT7 4 I · NT8 2 A · NT9 3 A · NT10 7 I · NT11 1 I · NT12 3 A
+
+| | Accurate | Inaccurate | Row rate |
+|---|---|---|---|
+| Long-running | | | |
+| Short-lived | | | |
 
 Write all five parts.
 
@@ -98,5 +116,5 @@ Write all five parts.
 ## Exit ticket
 
 1. Write the five parts of an argument outline in order.
-2. Which part is faulty, and why? *Bounded conclusion: in the Quayside Deck, long runs made the simulations accurate.*
+2. Which part is faulty, and why? *Bounded conclusion: in the Stall Deck, long runs made Priya's simulations accurate.*
 3. What makes a counter-result different from a result?

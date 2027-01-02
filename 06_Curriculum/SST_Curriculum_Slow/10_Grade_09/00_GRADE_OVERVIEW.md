@@ -10,7 +10,7 @@ The four quarters move from words to symbols to records to the proposal as a who
 - **Quarter 1 — Reading the proposal in words.** Kinds of sentence; the five components one at a time; a loop diagram checked arrow by arrow; three lists with no crosswalk; "empirically grounded" against "has not yet been validated".
 - **Quarter 2 — From words to symbols: error and update.** The B.1 symbols; signed error; when subtraction is not allowed; the unspecified function f; the update rule run for one step, five steps and several α values; the same arithmetic on bakery and weather records.
 - **Quarter 3 — What a record can show.** Component audits; indicator and construct; rival explanations and discriminating observations; "may" claims; integration across contexts; SST's own limitations; the structure of the applications; contrary, compatible and indeterminate records.
-- **Quarter 4 — The proposal as a whole.** Prose against formula; congruence in finite records; clinical sections as claims; the loop rebuilt without frames; a rival model on the same numbers; a bounded verdict; a practice final and the Final.
+- **Quarter 4 — The proposal as a whole.** Prose against formula; congruence in finite records; SST's applications reported as claims about the text; the loop rebuilt without frames; a rival model on the same numbers; a bounded verdict; a practice final and the Final.
 
 Grade 9 is the year formal notation enters with full support. Every symbol comes with a symbol–word table, every calculation is first done in a supplied table, and every written conclusion has a sentence frame in Quarters 1–2. Frames are withdrawn step by step in Quarters 3–4: the Q4 Test and Project keep pre-headed tables and a planner of parts but no sentence frames, and Lesson 28 and the Final's last item are done without frames or listed parts.
 
@@ -29,12 +29,13 @@ SST is an unvalidated proposal: by its own account it "has not yet been validate
 | Appendix B.4 Branching Simulations | Lesson 20, named only | Its symbolic version is studied at later levels |
 | Appendix B.5 Compression Function | Lesson 25; Quarter 4 Extension and Practice Set | A function named without a rule |
 | 3.1–3.5 | Quarters 2–4 | Recursion, weighting, branching, integration, compression, read in words and checked against the formula |
-| 4.0, 4.1, 4.3, 4.5 | Quarter 3; 4.1 again in Quarter 4; 4.5 in the Lesson 31 practice paper | Interpretation, prediction and example; what would count against a prediction |
-| 4.2, 4.4, 4.7, 5.5, Appendix C.3, C.4 | Lesson 27 (and Q4 Quiz item 3 on 4.4, Q4 Test item 3 on C.3); 5.5 also in Lesson 26 | Clinical claims studied as claims with the manuscript's testing status, applied to no one |
+| 4.0, 4.1, 4.3, 4.5, 4.6 | Quarter 3 (4.6 in the Lesson 23 extension); 4.3, 4.5 and 4.6 again in Lesson 27; 4.1 in Quarter 4; 4.5 in the Lesson 31 practice paper | Interpretation, prediction and example; what would count against a prediction; reporting an application as a claim about the text |
+| 5.5 | Lesson 26 only: its statement that the model "has not yet been formally tested under conditions of identity disruption" | The stability tension (tension 10), disclosed |
+| 4.2, 4.4, 4.7, Appendix C.3, C.4 | Not used this year | These sections concern clinical conditions; they are studied, as claims with their testing status, from Grade 12 |
 | 5.0, 5.1 | Lessons 8, 21, 27, 30 | Evidence status |
 | 5.2, 5.3, 5.4, 5.6 | Lesson 22 | The manuscript's own stated limitations as scope limits |
 | 6.0 | Lessons 16, 30 | Closing claims, read as claims |
-| Appendix C: Experimental Testing Paradigms | Lessons 1, 8, 27; C.1 and C.5 (proposed designs without results) in Lesson 30; C.5's hypothesis judged against an invented record in Final item 9 | Proposed paradigms with no results; measurement lists are paraphrased, never quoted |
+| Appendix C: Experimental Testing Paradigms | Lessons 1, 8, 27 (C.2); C.1 and C.5 (proposed designs without results) in Lesson 30; C.1 in Q4 Test item 3; C.5's hypothesis judged against an invented record in Final item 9 | Proposed paradigms with no results; measurement lists are paraphrased, never quoted |
 
 **Source tensions taught this year.**
 
@@ -76,7 +77,7 @@ Grade 8 ([Many Possible Roles](../09_Grade_08/00_GRADE_OVERVIEW.md)) should have
 | 1 | 1–8 | Reading the proposal in words | Claim types; the five components of SST 2.1–2.5 and what a story record can show of each; the loop diagram checked against the text; the three lists (tension); the evidence status (tension) | [Quarter 1 Guide](Q1/00_QUARTER_GUIDE.md) |
 | 2 | 9–16 | From words to symbols: error and update | B.1 symbols; signed error on a declared scale; refusing subtraction; the unspecified f; the update rule iterated; α and overshoot (tension); fit versus mechanism | [Quarter 2 Guide](Q2/00_QUARTER_GUIDE.md) |
 | 3 | 17–24 | What a record can show | Component audits; indicator versus construct; rivals and discriminating observations; branching as a "may" claim; integration across contexts; stated limitations; interpretation, prediction and example; contrary, compatible and indeterminate records | [Quarter 3 Guide](Q3/00_QUARTER_GUIDE.md) |
-| 4 | 25–32 | The proposal as a whole | Prose against formula (B.2, B.5); congruence in finite records (tension); clinical sections as claims; the loop rebuilt without frames; a rival model; a bounded verdict; Practice Final; Final | [Quarter 4 Guide](Q4/00_QUARTER_GUIDE.md) |
+| 4 | 25–32 | The proposal as a whole | Prose against formula (B.2, B.5); congruence in finite records (tension); claims about the text; the loop rebuilt without frames; a rival model; a bounded verdict; Practice Final; Final | [Quarter 4 Guide](Q4/00_QUARTER_GUIDE.md) |
 
 Calendar of assessments: Q1 Quiz after Lesson 4, Q1 Test after Lesson 8; Q2 Quiz after Lesson 12, Q2 Test after Lesson 16; Q3 Quiz after Lesson 20, Q3 Test after Lesson 24; Q4 Quiz after Lesson 28; Q4 Project due and Q4 Test after Lesson 30, each test in its own period; Lesson 31 Practice Final; Lesson 32 Final. Quizzes sit in their own short period.
 
@@ -110,7 +111,7 @@ Calendar of assessments: Q1 Quiz after Lesson 4, Q1 Test after Lesson 8; Q2 Quiz
 | [Lesson 24 — What Would Count Against?](Q3/Lesson_24_What_Would_Count_Against.md) | 3 | Which records would be contrary to, compatible with, or indeterminate for SST 4.1's prediction? | Condition check first, then the variability score (classroom convention), with no score for a block with missing weeks; classifying records; "falsifiable" examined. |
 | [Lesson 25 — Does the Formula Say What the Prose Says?](Q4/Lesson_25_Does_The_Formula_Say_What_The_Prose_Says.md) | 4 | Does the update rule in Appendix B.2, by itself, contain SST 2.2's special sensitivity to disconfirming feedback and SST 3.5's resistance to change? | Computational checks of prose claims against the formula; prose features with no symbol (tension 6); B.5 as an unspecified function. Terms: formal counterpart, identity compression. Q4 Project set. |
 | [Lesson 26 — Congruence in a Finite Record](Q4/Lesson_26_Congruence_In_A_Finite_Record.md) | 4 | When may we call part of a finite record "congruent", and what can no finite record show? | A labelled threshold applied to error records; verdicts that change with the threshold; tension 10 disclosed (B.3, SST 5.5). Term: congruent run. |
-| [Lesson 27 — Clinical Sections as Claims](Q4/Lesson_27_Clinical_Sections_As_Claims.md) | 4 | How do we study SST's clinical claims without applying them to anyone? | Status table for SST 4.2, 4.4, 4.7 and Appendix C.4, with C.3 read as part of tension 9; rewriting person-applied sentences; tension 9 (SST 1.0 versus 5.5). Term: claim about the text. |
+| [Lesson 27 — Claims About the Text](Q4/Lesson_27_Claims_About_The_Text.md) | 4 | How do we report what SST proposes about everyday social life, with its section and its status, without turning it into a statement about anyone? | Status table for SST 4.3, 4.5, 4.6 and Appendix C.2; where a claim's status is found; rewriting person-applied sentences; tension 9 (SST 1.0's stated reach versus 5.1). Term: claim about the text. |
 | [Lesson 28 — Rebuilding the Loop End to End](Q4/Lesson_28_Rebuilding_The_Loop_End_To_End.md) | 4 | Can we take a new record through every component in words and in numbers, declaring every convention? | Unscaffolded synthesis: no frames and no pre-headed tables for the main case. |
 | [Lesson 29 — A Rival Model for the Same Numbers](Q4/Lesson_29_A_Rival_Model_For_The_Same_Numbers.md) | 4 | If an ‘audience-learning’ model computes the same table as SST, what observation could separate them? | A model-level rival with identical arithmetic; a discriminating observation about meaning; the SST side labelled as an inference from SST 3.4. Term: rival model. |
 | [Lesson 30 — A Bounded Verdict on the Proposal](Q4/Lesson_30_A_Bounded_Verdict_On_The_Proposal.md) | 4 | What can a careful reader say about SST as a whole, and what can they not say? | Ranking and repairing verdicts against five parts; SST 6.0's closing claims read as claims. Term: bounded verdict. Q4 Project due. |
@@ -138,7 +139,7 @@ Every lesson has a printout and a homework file (linked from the lesson); homewo
 | Final | Lesson 32, after the Lesson 31 Practice Final | 50 minutes | 50 | [Paper](Final/Final_Exam.md) · [Key](Final/Final_Exam_KEY.md) |
 | Homework | After every lesson (Lesson 32's is not scored) | About 25 minutes | 5 each | Linked from each lesson |
 
-The Final has nine items on new invented cases, covering all four quarters: Quarter 1 items 1–3 (14 points), Quarter 2 items 4–5 (12), Quarter 3 items 6–7 (9), Quarter 4 items 8–9 (15). Item 9, a 10-point bounded verdict on a hypothesis the year has not judged, with no parts listed, is the most demanding item of the year.
+The Final has nine items on new invented cases, covering all four quarters: Quarter 1 items 1–3 (14 points), Quarter 2 items 4–5 (12), Quarter 3 items 6–7 (9), Quarter 4 items 8–9 (15). Item 9, a 10-point bounded verdict on a hypothesis the year has not judged against a record, with no parts listed, is the most demanding item of the year. The Final asks for no more reading or writing per point than the Q4 Test; it is the most demanding paper because its items join quarters and give less framing.
 
 **Student activities** ([guide](Student_Activities/00_ACTIVITY_GUIDE.md)): [Practice Sets](Student_Activities/Practice_Sets.md) (one per quarter) · [Reteaching](Student_Activities/Reteaching.md) (one routine per misconception) · [Extension](Student_Activities/Extension.md) (one task per quarter) · [Vocabulary](Student_Activities/Vocabulary.md) · [Portfolio Guide](Student_Activities/Portfolio_Guide.md).
 
@@ -207,7 +208,7 @@ Each term is used with exactly this meaning in every lesson, printout, homework 
 | M5 | Classroom conventions (the scale, f(S) = S, α = 0.5, the congruent-run threshold) are SST's numbers. | They are used every lesson and look official. | Lessons 12 and 13 search B.2 for them and start the conventions box; Lesson 26 shows verdicts changing with the threshold. | Find the source |
 | M6 | A model that fits the numbers proves SST's mechanism. | Correct arithmetic feels like confirmation. | Lesson 16 runs the same rule on bakery and weather records; Lesson 29 sets a rival model on the same numbers. | Same numbers, different story |
 | M7 | The three symbol lists are the same thing with different letters. | Students assume an author is consistent. | Lesson 7's crosswalk and the F conflict; Lesson 25's prose features with no formal counterpart. | Letter hunt |
-| M8 | "Empirically grounded" means tested; the cited references are checked evidence. | Academic wording and citations look like proof. | Lesson 8's status ladder; Lesson 27's status table for the clinical sections. | Status ladder |
+| M8 | "Empirically grounded" means tested; the cited references are checked evidence. | Academic wording and citations look like proof. | Lesson 8's status ladder; Lesson 27's status table for SST's applications and one Appendix C design. | Status ladder |
 
 ## Exit outcomes
 

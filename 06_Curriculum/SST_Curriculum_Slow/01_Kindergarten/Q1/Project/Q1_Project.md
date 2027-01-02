@@ -1,10 +1,10 @@
 # Quarter 1 Project — The Guess-and-See Story Strip
 
-**Kindergarten** · What Happened? · **Quarter 1** · **25 points**
+**Kindergarten** · What Happened? · **Quarter 1** · **Set in Lesson 1, due after Lesson 8** · **25 points**
 
 Child: ______  Adult: ______
 
-**Set:** Lesson 1 (Goodbye) — the adult shows the six cards and reads the story once. **Play sessions:** two 10-minute small-group play sessions at centre time, after Lesson 5 and after Lesson 7 — nothing is scored in them. **Due:** one 5-minute one-to-one sitting with the adult in the week after Lesson 8. Only that sitting is scored, from the adult's notes on this child alone. Everything stays in class; nothing goes home.
+**Set:** Lesson 1 (Goodbye) — the adult shows the six cards and reads the story once. **Play sessions:** two 10-minute small-group play sessions at centre time, after Lesson 5 and after Lesson 7 — nothing is scored in them. **Due:** one one-to-one sitting of about 6 minutes per child, on Days 9–12 after Lesson 8 — the four school days straight after the Quarter 1 Test's eight-day window — in play-time blocks. With about 1 minute to change over, that is about 7 adult minutes a child and about 112 adult minutes for a class of 16, with one assessing adult: four children a day, about 28 assessing minutes a day, for four days; the second adult runs the play stations and never assesses. Only that sitting is scored, from the adult's notes on this child alone. Everything stays in class; nothing goes home.
 
 ## The task in plain words
 
@@ -27,7 +27,7 @@ The adult reads every word. The child places, points and says. No reading or wri
 
 - the six picture cards, shuffled, laid in the order 4, 1, 6, 2, 5, 3;
 - a 6-box story strip (first box on the left);
-- one cloud card, two eye cards, one same card, one different card and one question card, in an envelope.
+- two cloud cards, four eye cards, two same cards, two different cards and two question cards, in an envelope — more than any answer needs, so the cards left over never give an answer away.
 
 ## Steps
 
@@ -35,7 +35,7 @@ The adult reads every word. The child places, points and says. No reading or wri
 
 **Play session 2 (after Lesson 7, small group).** The adult rereads the story. The group tries the story cards on the shared strip and practises the frames (classroom conventions): "First ___, then ___." · "Nell guessed ___." · "The guess said ___. The story showed ___. It was ___." · "We know ___. We don't know yet ___." Nothing is recorded or scored.
 
-**The one-to-one sitting (due; about 5 minutes; a small table with a low screen).** The adult lays the shuffled cards, reads the story once, and says: "Put Nell and Otto's story on your strip, and put the story cards where they go." (Wait.) "Now tell me the story." The adult uses only the "Show me again" rule (say it once and read the same words again; no other help) and writes down what the child placed and said.
+**The one-to-one sitting (due; about 6 minutes; a small table with a low screen).** The adult lays the shuffled cards, reads the story once, and says: "Put Nell and Otto's story on your strip, and put the story cards where they go." (Wait.) "Now tell me the story." The adult uses only the "Show me again" rule (say it once and read the same words again; no other help) and writes down what the child placed and said.
 
 ## What the adult records
 

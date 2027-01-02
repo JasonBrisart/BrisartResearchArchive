@@ -6,7 +6,9 @@ Name: ______  Date: ______
 
 **Marking rule (classroom convention, not from SST):** "✓ match: the record shows the expected thing happening. ✗ mismatch: the record shows the same thing happening differently, or not happening. ? can't tell: the record is not told, or it is about a different thing."
 
-Mr Tock the weasel runs the Clocktower Toy Shop. On Saturday at 2:55 pm, before Mrs Wimble the koala came in, he wrote five cards about her visit.
+Mr Tock the weasel runs the Clocktower Toy Shop. At 2:55 pm on Saturday he wrote five cards. They say what Mrs Wimble the koala will do when she comes in.
+
+For each pair, ask two things. Is the record about the same thing? Does the record say what she did?
 
 ## Task 1 — Mark four pairs (4 points)
 

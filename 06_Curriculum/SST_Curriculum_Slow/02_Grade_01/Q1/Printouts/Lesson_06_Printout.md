@@ -20,7 +20,7 @@ A **clue** is something a character saw, heard or smelled in the story before gu
 
 Go back to *before* the guess. Draw a line from the guess to the clue. If there is no clue in the story, point to the closed book: **the story doesn't tell**.
 
-A clue does not decide the mark. What happened decides the mark.
+A clue does not decide the mark. What happened decides the mark. Two friends can have the same clue and guess different things: each guess gets its own mark.
 
 ## Cards (cut out)
 
@@ -42,13 +42,15 @@ Not right: a line from Lulu's guess to the toy zebra. The zebra is what happened
 
 Adult reads: each little story. Then "Let's go back to before the guess. What did the story show? Eye, ear or nose — or nothing?"
 
-Child does: draws a line from each guess to its clue, or to the closed book; then lays a mark card.
+Child does: draws a line from each guess to its clue, or to the closed book (two lines may go to the same clue, and one picture is not a clue at all); then lays a mark card for each guess.
 
 | Clues | | Guesses | What happened | Mark |
 |---|---|---|---|---|
-| [an orange-scented paper bag, a nose sniffing] | | Benny: "I think it's keys." | [a bell] | |
-| [a closed book] | | Pip: "I think it's an orange." | [an orange] | |
+| [a toy boat, seen when the green lid is lifted] | | Benny (shaking the small box): "I think it's keys." | [a bell] | |
+| [a closed book] | | Pip (next to Benny, hearing the same jingling): "I think it's a bell." | [a bell] | |
 | [a small box with jingle lines] | | Benny (looking at the shut green box): "I think it's a toy car." | [a toy boat] | |
+
+Adult asks after the first two guesses: "Same clue? Same guess? Same mark?"
 
 ## On your own — Zara and the umbrella
 
@@ -64,6 +66,6 @@ Child does: draws a line from Zara's guess to her clue, lays a clue card (saw, h
 
 ## Exit ticket
 
-Adult reads: 1. Lulu hears a "quack" behind the curtain and says, "I think it's a duck." What is her clue? 2. Pip looks at a shut drawer and says, "I think there's a pencil." What is his clue?
+Adult reads: 1. Lulu and Zara both hear a "quack" behind the curtain. Lulu says, "I think it's a duck." Zara says, "I think it's a goose." Behind the curtain is a toy duck. What is each one's clue, and whose guess is a match? 2. Pip looks at a shut drawer and says, "I think there's a pencil." What is his clue?
 
-Child does: points to the eye, ear, nose or closed-book card for each.
+Child does: points to the eye, ear, nose or closed-book card for each guess, then to a mark card for Lulu's guess and for Zara's.

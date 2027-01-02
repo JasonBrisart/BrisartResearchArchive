@@ -63,8 +63,10 @@ Laps with "under the bed": 3. What made it change: Bumble's words. Was "under th
 
 ## Exit ticket
 
-1. Three tokens: how many laps with "under the bed"? (three)
-2. What made Pip change? (Bumble told him to look in the toy box)
+New story (Bumble's quilt, big heart): laps 1–3 start with "on my chair"; on lap 3 he sees a corner of the quilt behind the curtain and guesses again; lap 4 finds it there.
+
+1. Tokens: how many laps started with "on my chair"? (three)
+2. What made Bumble change? (he saw a corner of the quilt poking out behind the curtain)
 
 ## Adult notes
 

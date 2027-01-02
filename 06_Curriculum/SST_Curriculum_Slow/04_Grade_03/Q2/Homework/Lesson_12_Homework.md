@@ -8,7 +8,7 @@ Name: ______  Date: ______
 
 **Tally rule (classroom convention, not from SST):** "Count the ✓, ✗ and ? marks. Each part of a two-part expectation counts as one try. Write: '__ out of the __ tries that could be checked' (✓ out of ✓ + ✗), and say how many were ?."
 
-Rufus the fox delivers newspapers. Every morning before he sets off, he writes the same card:
+Rufus the fox takes the papers round. Each morning, before he sets off, he writes the same card:
 **"When I bring the paper at 7:00, Mr Quayle will be waiting at his gate."**
 
 ## Task 1 — Mark each morning (2 points)
@@ -23,6 +23,8 @@ Rufus the fox delivers newspapers. Every morning before he sets off, he writes t
 | Saturday | 7:00 The gate was empty. | |
 
 ## Task 2 — Count (1 point)
+
+Count the ✓ marks. Count the ✗ marks. Count the ? marks. Then add the ✓ and ✗ marks. That is how many tries could be checked.
 
 | ✓ | ✗ | ? | Tries that could be checked (✓ + ✗) |
 |---|---|---|---|

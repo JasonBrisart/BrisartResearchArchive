@@ -3,6 +3,8 @@
 
 Teacher only.
 
+**Administration.** One 50-minute period after Lesson 16, 46 points: about a minute a point. Word counts (by script): 985 words to read (not counting 66 words of printed rule boxes students already know) — 21.4 per point, within the Grade 9 limit of 40; the model answers below total 369 words — 8.0 per point, within the limit of 10. Full marks never need more than the model answer's length.
+
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) or classroom convention | What it assesses |
@@ -18,6 +20,7 @@ Teacher only.
 
 ## Marking rules
 
+- Length earns nothing. A short answer that contains every element earns full marks; the model answers below show the expected length.
 - Award the element marks in each table; half points are allowed only where shown.
 - **Error carried forward:** in items 3, 5 and 7, a wrong F or `Sim` followed correctly through later rows loses marks only in the row where the error was made. A student who releases correctly from their own wrong F earns the decision and `Sim(t+1)` marks.
 - Agreement with TFL earns no marks anywhere. In item 4 a student may conclude that Wynn's side is stronger and earn full marks if the observations are weighed accurately.
@@ -28,7 +31,9 @@ Teacher only.
 
 ### Item 1 (4 points)
 
-Answer: (a) Right: closure does restrict TFL to its declared variables (sensory input, retrieved memory content, predictive simulation, affective intensity, integrated current state); nothing undeclared is added. (b) Wrong: (1) the list leaves out the belief prior; Core 2.1 defines the model by the declared variable set "together with a belief-based prior constraint", and Core 3.4 names "belief-based prior constraint" in its list. (2) Closure is a claim about what the *model* uses to explain, not about what exists in a mind or what can change expectations; Core 3.4 says that where its conditions fall away, for example under "extreme physiological disruption", "the framework's explanatory reach becomes limited". It does not deny that illness has effects; it says TFL's explanation stops there. (c) Example: *Variable closure: TFL explains with its declared variables (sensory input, memory, simulation, affective intensity, the integrated state) and the belief prior, and adds no undeclared variables or stages (Core 2.1, 3.4).*
+**Answer.** (a) Closure does restrict TFL to its declared variables. (b) It leaves out the belief prior (Core 2.1); and closure is about what the model explains with, not what exists — under illness TFL's "explanatory reach becomes limited" (Core 3.4). (c) ‘TFL explains with its declared variables and the belief prior, and adds no undeclared variables or stages (Core 2.1, 3.4).’
+
+*Teacher note.* (a) Right: closure does restrict TFL to its declared variables (sensory input, retrieved memory content, predictive simulation, affective intensity, integrated current state); nothing undeclared is added. (b) Wrong: (1) the list leaves out the belief prior; Core 2.1 defines the model by the declared variable set "together with a belief-based prior constraint", and Core 3.4 names "belief-based prior constraint" in its list. (2) Closure is a claim about what the *model* uses to explain, not about what exists in a mind or what can change expectations; Core 3.4 says that where its conditions fall away, for example under "extreme physiological disruption", "the framework's explanatory reach becomes limited". It does not deny that illness has effects; it says TFL's explanation stops there. (c) Example: *Variable closure: TFL explains with its declared variables (sensory input, memory, simulation, affective intensity, the integrated state) and the belief prior, and adds no undeclared variables or stages (Core 2.1, 3.4).*
 
 | Element | Points |
 |---|---|
@@ -42,7 +47,9 @@ Common errors: calling the belief prior a sixth variable (accept the missing-pri
 
 ### Item 2 (4 points)
 
-Answer: (a) absorbed into `Input(t)`: the floodlit coach park is information available from the environment in the current cycle; the flicker makes that evidence unclear (low or ambiguous coding). (b) absorbed into the belief prior: it is long-standing and stabilized, operating across cycles, and constrains retrieval and simulation when the dark and the flicker leave things ambiguous (Core 2.1, 2.4).
+**Answer.** (a) Absorbed: `Input(t)`, current sensory evidence made unclear. (b) Absorbed: the belief prior, built across cycles, which constrains retrieval and simulation under ambiguity.
+
+*Teacher note.* (a) absorbed into `Input(t)`: the floodlit coach park is information available from the environment in the current cycle; the flicker makes that evidence unclear (low or ambiguous coding). (b) absorbed into the belief prior: it is long-standing and stabilized, operating across cycles, and constrains retrieval and simulation when the dark and the flicker leave things ambiguous (Core 2.1, 2.4).
 
 | Element | Points |
 |---|---|
@@ -56,7 +63,9 @@ Common errors: (b) mapped to `Minfo(t)` alone (a single remembered event is `Min
 
 ### Item 3 (5 points)
 
-Answer: The club's rule gives 0.5 × 2.0 + 0.5 × 3.0 = 2.5 m. (a) Pia: K = 3.4 − 2.5 = 0.9. (b) Sol: 2.5 + 0.3 = 2.8 m; the gap 3.4 − 2.8 = 0.6 m is at least 0.1 m, so the measurement contradicts Sol's version. (c) A testable claim is a claim that some possible record could contradict. Sol's version is testable: it fixed its number before the measurement, and (b) shows a measurement contradicting it. Pia's version is not: whatever level is measured, K = measured − 2.5 fits it exactly, so no measurement could contradict it. (d) Variable closure: the classroom model adds no undeclared term (Core 3.4, also Core 2.1; rule T3). Acceptable addition: such a term works against the Core's description of TFL as "falsifiable" (Core 6.1).
+**Answer.** (a) The rule gives 2.5 m, so K = 0.9. (b) 2.8 m; the 0.6 m gap contradicts it. (c) A claim that some possible record could contradict. Sol's version is testable; Pia's fits any measurement (K = measured − 2.5). (d) Variable closure (Core 3.4).
+
+*Teacher note.* The club's rule gives 0.5 × 2.0 + 0.5 × 3.0 = 2.5 m. (a) Pia: K = 3.4 − 2.5 = 0.9. (b) Sol: 2.5 + 0.3 = 2.8 m; the gap 3.4 − 2.8 = 0.6 m is at least 0.1 m, so the measurement contradicts Sol's version. (c) A testable claim is a claim that some possible record could contradict. Sol's version is testable: it fixed its number before the measurement, and (b) shows a measurement contradicting it. Pia's version is not: whatever level is measured, K = measured − 2.5 fits it exactly, so no measurement could contradict it. (d) Variable closure: the classroom model adds no undeclared term (Core 3.4, also Core 2.1; rule T3). Acceptable addition: such a term works against the Core's description of TFL as "falsifiable" (Core 6.1).
 
 | Element | Points |
 |---|---|
@@ -71,7 +80,9 @@ Common errors: (b) "not contradicted, because Sol's K is also an extra term" (co
 
 ### Item 4 (4 points)
 
-Answer: (a) O2. Lesson 12's criteria ask whether a limit is stated in advance and checkable without knowing the outcome; O2 shows Core 3.4's named situations meet the first and, for some conditions, the second. It supports Cato. (b) O1 is about use: it shows the limit *can be* invoked after the fact, which is a real risk, but one member's misuse does not show that the limit as written is unprincipled. (O3 is about wording across editions and bears on neither side.) (c) "affective intensity can plausibly govern persistence" (Core 3.4): "plausibly" comes with no test, so it cannot be checked in advance; this helps Wynn.
+**Answer.** (a) O2: the conditions are named in advance and some can be checked without the outcome, which supports Cato. (b) O1: it shows misuse after a miss, not that the limit as written is unprincipled. (c) "can plausibly govern persistence" comes with no test; it helps Wynn.
+
+*Teacher note.* (a) O2. Lesson 12's criteria ask whether a limit is stated in advance and checkable without knowing the outcome; O2 shows Core 3.4's named situations meet the first and, for some conditions, the second. It supports Cato. (b) O1 is about use: it shows the limit *can be* invoked after the fact, which is a real risk, but one member's misuse does not show that the limit as written is unprincipled. (O3 is about wording across editions and bears on neither side.) (c) "affective intensity can plausibly govern persistence" (Core 3.4): "plausibly" comes with no test, so it cannot be checked in advance; this helps Wynn.
 
 | Element | Points |
 |---|---|
@@ -85,7 +96,9 @@ Common errors: choosing O3 in (a) because it quotes two editions; choosing O1 in
 
 ### Item 5 (10 points)
 
-Answer:
+**Answer.** 0.8 + 2.4 + 1.0 = 4.2, persist, 5; 1.6 + 2.4 + 1.0 = 5.0, release, 5; 2.8 + 3.2 + 1.0 = 7.0, persist, 5; 4.0 + 2.4 + 1.0 = 7.4, release, 7.
+
+*Teacher note.* Full answer with working:
 
 | Cycle | Sim(t) | Contributions | F(t) | E(t) | Decision | Sim(t+1) |
 |---|---|---|---|---|---|---|
@@ -111,7 +124,9 @@ Common errors: in row 2, thinking a release "must change" the simulation (here F
 
 ### Item 6 (6 points)
 
-Answer: Row 1 breaks **T1**: Dev's working adds 0.6 = 0.1·`E(1)`, so affect enters the integration line; behind T1 is Core 2.5 ("Affective state is deliberately absent from this relation."; also Core 2.3: affect "does not contribute representational content to the integrated state"). Row 2 breaks **T2**: `E(2)` = 3 < 5, so the simulation must be released and `Sim(3)` = F(2) rounded = 7; Dev kept it at 4; behind T2 is Core 2.5 ("Persistence of Sim(t) into the next cycle depends on E(t)"), with threshold 5 as a classroom convention.
+**Answer.** Row 1, T1: 0.1·`E(1)` is added; Core 2.5, "Affective state is deliberately absent from this relation." Row 2, T2: `E(2)` = 3 < 5, so the simulation must be released (`Sim(3)` = 7), not kept at 4; Core 2.5, "Persistence of Sim(t) into the next cycle depends on E(t)".
+
+*Teacher note.* Row 1 breaks **T1**: Dev's working adds 0.6 = 0.1·`E(1)`, so affect enters the integration line; behind T1 is Core 2.5 ("Affective state is deliberately absent from this relation."; also Core 2.3: affect "does not contribute representational content to the integrated state"). Row 2 breaks **T2**: `E(2)` = 3 < 5, so the simulation must be released and `Sim(3)` = F(2) rounded = 7; Dev kept it at 4; behind T2 is Core 2.5 ("Persistence of Sim(t) into the next cycle depends on E(t)"), with threshold 5 as a classroom convention.
 
 | Element | Points |
 |---|---|
@@ -127,7 +142,9 @@ Common errors: flagging row 3 as a break (its F is wrong only because `Sim(3)` w
 
 ### Item 7 (7 points)
 
-Answer: (a) F(1) = 1.5 + 1.5 + 0.8 = 3.8 (persist, `Sim(2)` = 4); F(2) = 4.0 + 1.8 + 0.8 = 6.6 (release, `Sim(3)` = 7); F(3) = 4.0 + 1.8 + 1.4 = 7.2. (b) The row-1 T1 break did not travel: `E(1)` = 6 ≥ 5, so the simulation persisted and `Sim(2)` = `Sim(1)` = 4 whatever F(1) was. (c) The row-2 T2 break travelled: `Sim(3)` was 4 instead of 7, so the final F was 6.6 instead of 7.2, a difference of 0.6 (= 0.2 × 3).
+**Answer.** (a) 3.8; 6.6, released, so `Sim(3)` = 7; 7.2. (b) Row 1's T1 break: that row persisted, so F(1) was not carried. (c) Row 2's T2 break: the final F is 7.2, not 6.6, a difference of 0.6.
+
+*Teacher note.* (a) F(1) = 1.5 + 1.5 + 0.8 = 3.8 (persist, `Sim(2)` = 4); F(2) = 4.0 + 1.8 + 0.8 = 6.6 (release, `Sim(3)` = 7); F(3) = 4.0 + 1.8 + 1.4 = 7.2. (b) The row-1 T1 break did not travel: `E(1)` = 6 ≥ 5, so the simulation persisted and `Sim(2)` = `Sim(1)` = 4 whatever F(1) was. (c) The row-2 T2 break travelled: `Sim(3)` was 4 instead of 7, so the final F was 6.6 instead of 7.2, a difference of 0.6 (= 0.2 × 3).
 
 | Element | Points |
 |---|---|
@@ -144,7 +161,9 @@ Common errors: saying both breaks changed the result because both are errors; re
 
 ### Item 8 (6 points)
 
-Answer: (a) From cycle 2 to cycle 3 the Input contribution fell 0.6 → 0.4 (−0.2), the Minfo contribution 2.1 → 1.5 (−0.6), and the Sim contribution 4.0 → 3.5 (−0.5); total −1.3. The Sim contribution fell because the simulation was released after cycle 2 (`E(2)` = 5 is below this item's threshold of 6) and replaced by 7. `E(3)` = 4 did not enter F(3) (rule T1); it caused the release after cycle 3, so `Sim(4)` = 5 and the Sim contribution fell to 2.5 in cycle 4. (b) Any two: "Solvei's hope" and "her worry" treat an invented, coded record as a person's mind and feelings; "anyone watching for the fleet" generalises one invented run to people; "within three cycles" is a count produced by this record and these conventions (the Core gives no cycle count, weights or threshold value: source tension 2); "collapsed" overstates a fall of 1.3 in one cycle, and F kept falling to 3.9. (c) Example: *In this run of the classroom model (weights 0.2, 0.3, 0.5; threshold 6; release with rounding; all classroom conventions) on an invented coded record, F fell from 7.3 to 3.9. In cycle 3 the fall came from lower Input and Minfo contributions and from the release after cycle 2; later releases lowered the Sim contribution further. With threshold 5 the same codes give a different path and end at 4.4, so the values depend on the conventions. The run does not show what any person expects or how many cycles anyone takes, and the Core gives no such values.*
+**Answer.** (a) Input (−0.2), Minfo (−0.6) and Sim (−0.5, from the release after cycle 2) contributions fell; `E(3)` is not in F(3) — it caused the next release, lowering F(4). (b) ‘Hope’ and ‘worry’ treat a coded record as a mind; ‘anyone … within three cycles’ generalises from one invented run. (c) ‘In this classroom run (weights 0.2, 0.3, 0.5; threshold 6; conventions), F fell from 7.3 to 3.9; the values depend on these conventions, and the run shows nothing about any person.’
+
+*Teacher note.* (a) From cycle 2 to cycle 3 the Input contribution fell 0.6 → 0.4 (−0.2), the Minfo contribution 2.1 → 1.5 (−0.6), and the Sim contribution 4.0 → 3.5 (−0.5); total −1.3. The Sim contribution fell because the simulation was released after cycle 2 (`E(2)` = 5 is below this item's threshold of 6) and replaced by 7. `E(3)` = 4 did not enter F(3) (rule T1); it caused the release after cycle 3, so `Sim(4)` = 5 and the Sim contribution fell to 2.5 in cycle 4. (b) Any two: "Solvei's hope" and "her worry" treat an invented, coded record as a person's mind and feelings; "anyone watching for the fleet" generalises one invented run to people; "within three cycles" is a count produced by this record and these conventions (the Core gives no cycle count, weights or threshold value: source tension 2); "collapsed" overstates a fall of 1.3 in one cycle, and F kept falling to 3.9. (c) Example: *In this run of the classroom model (weights 0.2, 0.3, 0.5; threshold 6; release with rounding; all classroom conventions) on an invented coded record, F fell from 7.3 to 3.9. In cycle 3 the fall came from lower Input and Minfo contributions and from the release after cycle 2; later releases lowered the Sim contribution further. With threshold 5 the same codes give a different path and end at 4.4, so the values depend on the conventions. The run does not show what any person expects or how many cycles anyone takes, and the Core gives no such values.*
 
 | Element | Points |
 |---|---|

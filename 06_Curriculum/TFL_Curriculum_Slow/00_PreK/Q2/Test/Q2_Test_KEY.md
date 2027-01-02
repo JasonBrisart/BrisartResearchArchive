@@ -20,6 +20,7 @@ Teacher only.
 
 - **Administration.** One-to-one: one adult and one child at a small table, each item's objects behind a low screen until the item starts, no other child at the table or within earshot, the other children at play stations with a second adult. Two sittings on different days: sitting A (items 1–3, 20 points, about 5½ minutes per child) and sitting B (items 4–7, 26 points, about 6½ minutes per child), each item budgeted at its real length (1½ minutes for the multi-step items 1–4, 6 and 7; 1 minute for item 5). Each child's answers go on that child's own grid.
 - **Window and adult minutes.** Class of 16, one assessing adult, about 35 assessing minutes a day. The play-time blocks of the eleven days after Lesson 16: days 1–3 the Gus project showings (16 × 5 = 80 adult minutes), days 4–6 sitting A (16 × 6½ = 104), days 7–10 sitting B (16 × 7½ = 120), day 11 spare. Total about 304 adult minutes of the 385 available. Each per-child figure includes 1 minute to change over.
+- **Paper budget (SPEC §12, words counted by script).** The child reads 0 words and writes 0 words: the adult reads every line aloud and scribes every answer, so the reading and writing budgets are met at 0 words per point. The adult's item script is about 450 words (sitting A about 200, sitting B about 250), of which about 190 are spoken to the child (about 4.1 words per point).
 - **Own answer.** Score only answers the child gave in their own sitting. If another child heard the item or answered aloud, write "heard" beside the item, do not score that answer, and give the item again later in the window. A re-given item keeps its supported reattempt: the child is not charged for another child's intrusion.
 - Scoring rules (classroom convention, as printed on the paper): saying, pointing, moving, gesturing or placing a card count equally; the adult may repeat a question once and offer the two printed picture choices once, and supported answers earn the same points; one supported reattempt per item after re-showing the scene; no point depends on whether a puppet's or a child's guess turned out right; a "why" is met by any reason that names what the item asks for, and a pointed-to card counts.
 - The surprise frame (classroom convention): any wording that names both the guess and what happened earns the frame's points; the exact words are not required.
@@ -78,7 +79,7 @@ Answer: the spade card; Taro guessed the bucket before, but on the last turn the
 | Element | Points |
 |---|---|
 | Points to the spade card as Taro's next guess | 2 |
-| Names the bucket as the guess Taro is leaving behind (the old-guess rule: "he guessed the bucket before", "it used to be the bucket", "not the bucket now") | 2 |
+| Says the next guess is different from his guess before, naming the bucket as the guess Taro is leaving behind (the old-guess rule: "different, he guessed the bucket before", "it used to be the bucket", "not the bucket now") | 2 |
 | Links the change to what just happened (the crab was under the spade last time) | 3 |
 
 Alternatives: the old guess may be named inside the reason ("not the bucket, because last time it was the spade": 2 + 2 + 3). By the guess-again rule, a child who points to the bucket but says "he'll check the spade too, because it was there last time" earns 0 + 0 + 3: the link is stated, but a bucket chosen as the next guess does not earn the old-guess element (the old-guess rule). Common errors: bucket "because it was there lots" (0 + 0 + 0: the bucket is chosen as the next guess, not named as the old one, and nothing links to what just happened); "the game is over" (0).
@@ -136,7 +137,7 @@ Alternatives: "Taro, 'cause he was sleeping" (2 + 2); "Bea knows it's in the buc
 **Item 4 (7 points), sitting B**
 
 - **Strong.** Adult record: "Pointed at spade card. 'It was under the spade last time. Not the bucket now.'" Spade 2 · old guess (bucket, "not the bucket now") 2 · link 3 = **7/7**.
-- **Partial.** Adult record: "Pointed at spade card. Asked why: 'Spade.'" Spade 2 · old guess 0 · link 0 = **2/7**.
+- **Partial.** Adult record: "Pointed at spade card. Asked why: 'Spade.' Asked same or different: shrugged." Spade 2 · old guess 0 · link 0 = **2/7**.
 - **Misconception.** Adult record: "Pointed at bucket. 'He finded it. The game's finished.'" Spade 0 · old guess 0 (bucket chosen as the next guess, not named as the old one: the old-guess rule) · link 0 = **0/7**. The child treats finding out as the end of guessing (M8).
 - **Revised after feedback.** The same child as the misconception record, supported reattempt (adult laid turn card 3 beside the guess cards and asked "Where was it last time?"): "The spade! So he guesses the spade. He guessed the bucket before." Spade 2 · old guess 2 · link 3 = **7/7**.
 

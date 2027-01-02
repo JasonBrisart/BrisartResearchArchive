@@ -159,7 +159,7 @@ Expected:
 Three new scenarios and one explanation.
 
 - **Task 1 (3 points, 1 each — decision plus a reason or condition)**:
-  (a) *In a diving novel, the diver Bryn blacks out from lack of air at the bottom of a wreck.* — Limited; extreme physiological disruption; any condition with a reason (main reading: condition 2).
+  (a) *In a school story, Demelza faints from the heat just after the Harbourtown fun run, and a teacher helps her into the shade.* — Limited; extreme physiological disruption (a faint is a story event, not a diagnosis); any condition with a reason (main reading: condition 2: while she has fainted, felt intensity cannot sensibly decide whether an expectation carries on).
   (b) *Sol is alarmed as a swimmer drifts toward the rocks; he expects the swimmer to reach the rocks within a minute.* — Applies; strong feeling is E(t); all three conditions hold.
   (c) *The account of Dale's morning gives his barometer reading and his walk to the office but nothing he expected.* — Applies; the account is silent, so Sim(t) is "not given"; not a boundary case.
 - **Task 2 (2 points)** — explain the difference between "not given" and "absent simulation content": 1 point for "not given = the account does not say"; 1 point for "absent simulation content = the account says there was no expectation, so Core 3.4's first condition falls away".

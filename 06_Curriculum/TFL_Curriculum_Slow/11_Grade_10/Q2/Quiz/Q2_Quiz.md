@@ -7,7 +7,7 @@ Answer every item; give a section number wherever you use a manuscript, and labe
 
 **1.** The invented **Cobble Hill Model** describes a reservoir warden's expectation of whether the spillway will open tonight. Two lines of its specification are below. For each line, name the Core 1.0 central commitment it breaks and say why in one sentence. *(4 points)*
 - Line (i): *Any gauge report that disagrees with the current forecast is treated as a faulty reading and removed before it reaches Input(t).*
-- Line (ii): *An "alertness clock" counts 0, 1, 2 … 9 and back to 0, one step per cycle, whatever the gauge, the memories or E(t) show. Whenever it reads 9, Sim(t) is raised by 2.*
+- Line (ii): *Each cycle, a "drift" value is looked up in a table that the specification does not include and is added to F(t) before carry-over is decided.*
 
 **2.** Label each statement **shared** (made in both editions) or **Exploratory-only**. Then, for statement (c), name the exclusion in Core 5.4 that it meets and rewrite (c) as a careful writer would report it. *(5 points)*
 - (a) *A computer program built from the same components as the loop would show the same persistence and escalation as a person does.*

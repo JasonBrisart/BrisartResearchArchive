@@ -22,7 +22,15 @@ The **identifiability rule** (a classroom test for Core 3.4's "Simulation coding
 
 ---
 
-**2.** Ezra's notebook page (every line is Ezra's own; nothing is copied from anyone else) and two draft Sim(t) entries. Use the sharpening rule: sharpen only to an outcome the page gives as Ezra's own expectation on the same topic as the entry, or write **not given**. (Same topic: the expectation is about the thing, place or event the entry is about; an entry about only a stretch of time, such as "tonight", can be sharpened only if the page says what it expects of that stretch in the entry's own terms. A changed entry that still fails the identifiability rule has not been sharpened.) Give your reason. *(6 points)*
+**2.** Ezra's notebook page (every line is Ezra's own; nothing is copied from anyone else) and two draft Sim(t) entries. Use the sharpening rule below: sharpen, or write **not given**, and give your reason. *(6 points)*
+
+> **Sharpening rule (Lesson 18).**
+> 1. Use only an expectation that the page gives as Ezra's own.
+> 2. It must be on the same topic as the entry: about the same thing, place or event.
+> 3. Keep only the details the page gives with it.
+> 4. An entry about only a stretch of time ("tonight") can be sharpened only if the page says what it expects of that stretch, in the entry's own terms.
+> 5. If nothing fits, write "not given".
+> 6. A rewrite that still fails the identifiability rule has not been sharpened.
 
 > **17:20.** Fog bank expected over the harbour mouth from 19:00; visibility under 200 m. Two trawlers due in at 19:30.
 
@@ -89,7 +97,7 @@ ______________________________________________________________________
 
 **7.** Core 3.4 names three examples where its boundary conditions fall away: chaotic input, absent simulation content, extreme physiological disruption. For each scenario, name the example it matches and one condition that falls away, with a reason. *(6 points)*
 
-(a) In a story, a fault in the pilot boat's radio makes it pick up every channel at once: dozens of voices talk over one another, reading out call signs, times and warnings in no order, and Ezra cannot make out any one message.
+(a) In a story, a bag of bouncy balls bursts at the top of the harbour steps: hundreds of balls fly every way at once, off the steps, the railings and each other, and Mabyn, trying to catch them, cannot follow any single ball.
 
 ______________________________________________________________________
 

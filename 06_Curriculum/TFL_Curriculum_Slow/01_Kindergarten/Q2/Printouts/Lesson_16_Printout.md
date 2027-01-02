@@ -1,210 +1,63 @@
-# Lesson 16 Student Printout — The Remembering Review
+# Lesson 16 Printout — When Noticing Is Not Enough
 
-**Kindergarten** · Noticing and Remembering · **Quarter 2**
+**Kindergarten** · Noticing and Remembering · **Quarter 2** · **20 minutes**
 
-Name: ______________________________    Date: ______________________
+Child: ______  Adult: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## For the adult
 
----
+1. Prepare a closed biscuit tin with about ten crayons inside (nobody can see in), a cloth drawstring bag with a woolly hat inside, and a closed shoebox with toy bricks inside.
+2. For each trio, cut out the three "Lid On, Lid Off" scene cards and the three marker cards below.
+3. **Hard to tell** (Lesson 7): what you notice could be two different things. Lid on = hard to tell; lid off = clear.
+4. You read every card aloud; children place markers, point and show thumbs.
 
-## Today's question
+## Opening problem (Gather)
 
-**The Remembering Review: children consolidate noticing and remembering together?**
+Let a child shake the closed tin. "What can we notice?" (A rattle.)
 
-## What I think before the lesson
+## Key idea (say it)
 
-Answer this **before** your teacher explains anything.
+When it is hard to tell, remembering helps the guess — if the puppet has something to remember. When we can see clearly, we just notice.
 
-My first answer to today's question:
+## Worked example (Show): the tin
 
-____________________________________________________________
+| | Pip (has seen this tin) | Molly (never seen this tin) |
+|---|---|---|
+| Lid on: rattle, hard to tell | "I remember this tin always has crayons, so I guess crayons!" — remembering helps | "I've never seen this tin. I guess marbles!" — only the rattle to go on |
+| Lid off: crayons in view | "Crayons!" — just notices | "Crayons!" — just notices |
+| Non-example (lid off) | "I remember… so I guess crayons" — no need to guess; he can see them | — |
 
-____________________________________________________________
+## Practice (Play, whole group): the soft bag
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+Pass the closed bag round; squeeze, no peeking: soft and squashy — hard to tell.
 
-Why:
+- Molly: "I remember the dressing-up bag always has the woolly hats, so I guess a woolly hat."
+- Pip: "I've never felt this bag before… I guess a sock."
+- "Who is using remembering?" (Molly) "Why can't Pip?" (He has nothing to remember about this bag.)
+- Open it: a woolly hat. "Do they need remembering to tell now?" (No.)
 
-____________________________________________________________
+## On your own (Play, trios): Lid On, Lid Off
 
-## Words I need today
-
-**notice** — what I see, hear, or feel right now.
-
-My own example: ____________________________________________________________
-
-**remember** — what comes back from before.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Your noticing was the same. Your remembering was different."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Twelve cards sorted with nine or more correct.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A child self-corrects using the timing test.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A child who sorts by which word sounds better.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Sorting relay: the group sorts twelve items under the two words.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| Scene card | Picture | Adult reads | Marker |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| A | Pip beside a closed box with rattle lines; a small cloud above Pip showing toy coins | "Pip and a closed box that rattles. Pip remembers this box always has toy coins." | Thumb Back |
+| B | the same box, lid off, toy coins inside | "The same box with the lid off. Toy coins inside, for everyone to see." | Looking Hand |
+| C | Molly beside the closed box with rattle lines; an empty cloud above Molly | "Molly and the closed box. Molly has never seen this box." | question mark |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+Marker cards (one set per trio): Thumb Back (remembering helps) · Looking Hand (just notice) · question mark (nothing to remember — only the rattle).
 
-____________________________________________________________
+## Exit ticket (adult asks; every child answers at the same moment)
 
-____________________________________________________________
+Shake the closed shoebox. Pip: "I remember this box always has toy bricks, so I guess toy bricks." Molly: "I've never seen this box."
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+1. "Point to the puppet who can use remembering to guess." (Pip)
+2. Lid off: toy bricks. "Do they still need remembering to tell?" (Thumbs down.)
 
-____________________________________________________________
+## Adult notes
 
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
-
-## Exit ticket
-
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Noticing means anything I can think of" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next time we say the guess out loud before we find out."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name something noticed right now and something remembered
-- [ ] Complete 'I remember ___ so I guess ___' with a connected pair
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Kindergarten | Lesson 16 | Student Printout
+| Child or trio | Task | Markers placed / pointed to / said |
+|---|---|---|
+| | | |
+| | | |
+| | | |
+| | | |

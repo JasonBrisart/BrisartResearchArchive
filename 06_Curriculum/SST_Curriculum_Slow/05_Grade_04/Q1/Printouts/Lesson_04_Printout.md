@@ -6,7 +6,7 @@ Name: ______  Date: ______
 
 ## Opening problem
 
-Rosa found this sticky note in the Post's box:
+Yasmin found this sticky note in the Post's box:
 
 > "Can I have one?" — smiled.
 
@@ -24,12 +24,12 @@ Every response gets a row, even one with no words.
 
 ## The passage
 
-> Issue 1 of *The Pebble Bay Post* came out on a Friday. Rosa handed out copies at the Room 4B door from 8:45 to 8:55.
+> Issue 1 of *The Pebble Bay Post* came out on a Friday. Yasmin handed out copies at the Room 4B door from 8:45 to 8:55.
 > 1. At 8:46 Lena from Room 4A took a copy. She read the front page as she walked. She said loudly, "Who took the lunchbox?!"
-> 2. At 8:48 Rosa gave Mr Pike, the caretaker, a copy. He said, "I'll read it at break," and folded it into his pocket.
-> 3. At 8:50 Sami from Room 3C took two copies. He said, "One's for my brother."
+> 2. At 8:48 Yasmin gave Mr Pike, the caretaker, a copy. He said, "I'll read it at break," and folded it into his pocket.
+> 3. At 8:50 Umar from Room 3C took two copies. He said, "One's for my brother."
 > 4. At 8:52 Ms Varga read the headline. She laughed and said, "Theo, you'll have to tell me the ending."
-> 5. At 8:54 Rosa held out a copy to Ollie from Room 5A. He was carrying a box of recorders in both hands. He walked past without taking one. He said nothing.
+> 5. At 8:54 Yasmin held out a copy to Seb from Room 5A. He was carrying a box of recorders in both hands. He walked past without taking one. He said nothing.
 
 ## Worked example
 
@@ -41,7 +41,7 @@ Every response gets a row, even one with no words.
 
 | Time | Who | To what | Exact words | Voice, face, actions, timing |
 |---|---|---|---|---|
-| 8:54 | Ollie | Issue 1 | — | didn't like the paper |
+| 8:54 | Seb | Issue 1 | — | didn't like the paper |
 
 "Didn't like" is a meaning. The words cell should say "none — said nothing". The box of recorders is missing.
 
@@ -61,7 +61,7 @@ Every response gets a row, even one with no words.
 
 ## Exit ticket
 
-Rosa's helper wrote this row:
+Yasmin's helper wrote this row:
 
 | Time | Who | To what | Exact words | Voice, face, actions, timing |
 |---|---|---|---|---|

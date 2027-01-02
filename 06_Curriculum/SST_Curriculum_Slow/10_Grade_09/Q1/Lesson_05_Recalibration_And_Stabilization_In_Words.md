@@ -84,7 +84,7 @@ Why it is wrong: two matches in a row, the last on the final outing recorded, do
 
 ### Guided practice
 
-Larch Hill Choir (invented). Dov, the new alto section leader, over the three rehearsals of the spring term (numbered 1–3); the choir librarian keeps the rehearsal notes.
+Larch Hill Choir (invented). Dov, the new alto section leader, over the three rehearsals of the spring term in his first year (numbered 1–3); the choir librarian keeps the rehearsal notes.
 
 | Rehearsal | Stated expectation (before) | Action | Self-description (choir noticeboard) | Recorded response | Match? |
 |---|---|---|---|---|---|

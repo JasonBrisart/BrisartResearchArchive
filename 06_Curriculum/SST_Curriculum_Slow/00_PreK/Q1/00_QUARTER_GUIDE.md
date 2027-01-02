@@ -25,8 +25,8 @@ Next: Quarter 2 begins with [Lesson 9 — Try Again Tomorrow](../Q2/Lesson_09_Tr
 
 | Assessment | When (window) | Length and adult time | Points | Paper |
 |---|---|---|---|---|
-| Quiz — Roo's Lunch Bag | 3 school days after Lesson 4 | one-to-one, about 6½ minutes per child; about 105 adult minutes | 20 | [Quiz](Quiz/Q1_Quiz.md) · [Key](Quiz/Q1_Quiz_KEY.md) |
-| Test — Rusty and Hugo's Picnic | test period after Lesson 8, then 8 school days in all | two one-to-one sittings (about 8 and 8½ minutes) on different days; about 265 adult minutes | 46 | [Test](Test/Q1_Test.md) · [Key](Test/Q1_Test_KEY.md) |
+| Quiz — Roo's Lunch Bag | 4 school days after Lesson 4 | one-to-one, about 7½ minutes per child; 120 adult minutes | 20 | [Quiz](Quiz/Q1_Quiz.md) · [Key](Quiz/Q1_Quiz_KEY.md) |
+| Test — Rusty and Horace's Picnic | test period after Lesson 8, then 8 school days in all | two one-to-one sittings (about 8½ minutes each) on different days; 272 adult minutes | 46 | [Test](Test/Q1_Test.md) · [Key](Test/Q1_Test_KEY.md) |
 | Project — Lettie's Kite Story Card | Set in Lesson 1; sessions after Lessons 2, 5 and 6; due after Lesson 8 | one 5-minute group story session (not scored), then about 3 and 2 minutes per child one-to-one at choice time (48 and 32 adult minutes) | 25 | [Project](Project/Q1_Project.md) · [Rubric](Project/Q1_Project_RUBRIC.md) |
 
 Every quiz and test is given **one-to-one**: one assessing adult with one child at a small table, each item's objects behind a low screen until the item starts, the other children at the play stations with the class teacher. Nothing is scored from answers given aloud in a group or in turn. Each paper names its window and its adult-minute budget for a class of 16 with one assessing adult (about 30–40 assessing minutes a day); the lesson periods are not shortened, and the next lesson follows when the window closes. Tests are given in two sittings on different days. One recording grid per child; the 2/1/0 observation code (classroom convention) is printed on every paper. Projects are one-to-one sessions at choice time, scored from the adult's notes on that child alone, and never fall inside a quiz or test window unless that window counts them. Home play is optional, about 5 minutes, never scored, and nothing comes back to school.
@@ -47,7 +47,7 @@ Pre-K uses only observable replies (actions and words) between invented puppets.
 
 ## Materials to prepare
 
-- Puppets: Pip (penguin, he), Bo (bear, he), Dot (duck, she), Rumi (rabbit, he), Moss (tortoise, he), Gus (goose, he). Assessment-only puppets, kept out of sight during lessons: Roo (kangaroo), Orla (owl), Rusty (fox), Hugo (hippo); project picture cards for Lettie (lamb) and Nim (newt).
+- Puppets: Pip (penguin, he), Bo (bear, he), Dot (duck, she), Rumi (rabbit, he), Moss (tortoise, he), Gus (goose, he). Assessment-only puppets, kept out of sight during lessons: Roo (kangaroo), Orla (owl), Rusty (fox), Horace (hippo); project picture cards for Lettie (lamb) and Nim (newt).
 - The Mystery Box (shoebox with a loose lid), the Guess Jar (jar with a lid), one large BEFORE/AFTER mat and one small mat per pair, a peek tray, first-then strips, the four-step story strip, yellow surprise stars, grey don't-know-yet cards.
 - Props: wooden spoon, toy car, wooden block, plastic cup, a shell, paper hat, paper leaf, small bell, red ball, toy bun, paper bag, plate, stall bell (Dot's Bakery Stall), shoebox bus with a bell, a box house front with a blue door, bun basket and tea towel, water tray and paper boat, bun tin, picnic rug, toy apple, half a toy pear, toy cup, jam jar, teaspoon.
 - For the baseline play check (Lesson 1): one button, two paper cups, the two teddy picture cards.

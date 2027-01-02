@@ -10,7 +10,7 @@ Over three short sessions (after Lessons 25, 29, 30), each child builds a two-pl
 
 | Criterion | Points | Full | Partial | Substantive error | Missing |
 |---|---|---|---|---|---|
-| 1. Replies matched to places (pages 1–2) | 5 | Whisper card on the museum and shouting-and-waving card on the fair, with no prompt | Both cards right, but only after the prompt for one or both | Cards swapped, or both cards on one place | No placement after the prompt |
+| 1. Replies matched to places (pages 1–2) | 5 | Map card on the museum and hat-throwing card on the fair, with no prompt | Both cards right, but only after the prompt for one or both | Cards swapped, or both cards on one place | No placement after the prompt |
 | 2. Here, maybe not there (page 5) | 5 | Don't-know-yet card on the museum, and the balloon counters left on the fair, with no prompt | Don't-know-yet on the museum only after the prompt, or counters moved to the museum while the don't-know-yet card is placed | Balloon card put on the museum ("Cal always gives balloons") | No card placed after the prompt |
 | 3. Careful ending for the last page (page 7) | 5 | K3 placed on the museum and the child points to the roaring dinosaur on K1 or the speech bubble on K2, with no prompt | K3 placed but no unseen part found, or K3 only after the prompt | K1 or K2 placed as the ending (something told that nobody saw) | No ending placed after the prompt |
 | 4. The guess did not make the balloon come (page 6) | 5 | Balloon-bell card as what made it happen and the covered ear, with no prompt | One of the two right with no prompt and the other right after the prompt, or both only after the prompt | Guess-jar card as what made Cal bring the balloon | No card placed after the prompt |
@@ -22,7 +22,7 @@ Over three short sessions (after Lessons 25, 29, 30), each child builds a two-pl
 - Page 5: nothing seen at the museum about balloons → don't-know-yet; the two counters stay on the fair.
 - Page 6: the balloon bell made Cal bring the balloon; Cal could not hear the guess in the shut jar (covered ear).
 - Page 7: careful ending K3, "Cal opened the box. We don't know yet what is inside." Unseen parts: the roaring dinosaur (K1, added), the speech bubble (K2, guess told as seen).
-- Pages 1–2: whisper → museum; shout and wave → fair.
+- Pages 1–2: holds up his map → museum; throws his hat and cheers → fair.
 - Maximum 25; a child with Partial on every criterion scores 15.
 
 ## Use of results

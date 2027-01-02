@@ -1,83 +1,73 @@
-# Lesson 14 Student Printout: One Character, Different Contexts - Repair
+# Lesson 14 Printout — When Settings Disagree
 
-**06_Grade_05** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Grade 5** · Patterns Across Encounters · **Quarter 2** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Can expectations differ without contradiction?
+## Opening problem
 
-## What I think before the lesson
+> Stall 3, Market Week 9 — bookmark seller: greeted 23 shoppers; told the price 11 times.
+>
+> Otters practice, Tuesday after Market Week 9 — scorekeeper: spoke 4 times, at the end of each quarter.
+>
+> **A reader's note:** "At the stall Marisol greeted 23 shoppers. At practice she spoke only 4 times. One of these must be the real Marisol."
 
-Ari expects detailed questions at a planning meeting and brief acknowledgment in casual chat.
-My first answer, before explanation: __________________________________
+Is the reader right? ______ Why? ______________________________________________
 
-## Words I need today
+## Key idea
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+**The settings check (classroom convention).** Two records about the same person look different. Ask: **are they from the same role in the same setting?**
 
-## Follow-along notes
+| Answer | What we write |
+|---|---|
+| **No** | **No contradiction.** The roles explain the difference. Keep both role sentences. |
+| **Yes** | It **needs a reason.** Write the reason the story gives. If the story gives none, write **reason unknown**. Never guess. |
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Worked example
 
-## Worked example : we do this together
+> Stall 3, Market Week 9, bookmark seller: greeted 23 shoppers. · Otters practice, Tuesday after Market Week 9, scorekeeper: spoke 4 times.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Same role and setting? **No.** → **No contradiction.** Both records are real. They come from different roles.
 
-## Guided practice
+**Not right:** "She greeted 23 shoppers on Saturday but spoke only 4 times on Tuesday, so she must have been tired on Tuesday." The roles already explain it, and the story never says she was tired.
 
+## Practice
 
+> Stall 3, Market Week 9, bookmark seller: greeted 23 shoppers. · Stall 3, Market Week 12, bookmark seller: greeted 6 shoppers. The story says nothing about why.
 
-### Example one
+Same role and setting? ______
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+What do we write? ______________________________________________
 
-### Example two : this one is different
+What would we need to know? (questions only)
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+1. ______________________________________________
 
-## My own work
+2. ______________________________________________
 
-Construct two settings for the same fictional action. Explain the different predictions and identify missing evidence for an identity claim. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## On your own
 
-### My work is complete when
+> **Card 1 — the story club.** On the Thursday after Market Week 11, 9 children came to hear Marisol read. On the Thursday after Market Week 12, only 3 came, because most of the under-7s were away on a school trip that day.
+>
+> **Card 2 — the information table.** In Market Week 13, 11 visitors asked Cormac for a map between 8:00 and 9:00. In Market Week 14, between 8:00 and 9:00, 5 visitors asked him for a map. The story says nothing about why.
+>
+> **Card 3 — the story-club leader.** At Thursday story club she reads the stories in loud, funny voices. On Saturday mornings she is the library's quiet-room monitor, and last Saturday she said "Shh" 9 times. A reader asks: "Is she loud, or does she want everyone quiet?"
+>
+> **Card 4 — Mr Kerrow, Market Week 14.** At 7:30, as car-park steward, he waved his arms and called out to drivers 15 times. At 8:30, as fudge seller at stall 9, he stood behind the counter cutting fudge and spoke when shoppers spoke to him. A reader says: "He's wild in the car park and calm at the stall — which one is he?"
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
-
-## Compare with a partner
-
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
-
-## What my work showed
-
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Card | Same role and setting? | What we write |
+|---|---|---|
+| 1 | | |
+| 2 | | |
+| 3 | | |
+| 4 | | |
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+1. Mr Yarrow rang the closing bell at 1:00 in Market Week 13 and at 1:20 in Market Week 14. The story gives no reason.
 
-## Carry forward
+Same role and setting? ______ What we write: ______________________
 
-“We can now distinguish ____. Next we need to know ____.”
+2. At the information table Cormac speaks quietly to one visitor at a time. As goal shooter at the Tuesday practice he calls "Here!" to get the ball. A reader says he cannot be both quiet and loud.
 
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+Same role and setting? ______ What we write: ______________________

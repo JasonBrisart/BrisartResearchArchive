@@ -9,7 +9,7 @@
 | **Source** | Teacher background: SST 3.3 Simulation Branching and Divergence |
 | **Before** | [Lesson 19 — Counting Tries](Lesson_19_Counting_Tries.md) |
 | **After** | [Lesson 21 — Job Words Need a Game](Lesson_21_Job_Words_Need_A_Game.md) |
-| **Student material** | [Printout](Printouts/Lesson_20_Printout.md) · [Home play](Homework/Lesson_20_Homework.md) · [Q3 Quiz](Quiz/Q3_Quiz.md) — window opens after this lesson (one-to-one, about 5 minutes per child, in play-time blocks) |
+| **Student material** | [Printout](Printouts/Lesson_20_Printout.md) · [Home play](Homework/Lesson_20_Homework.md) · [Q3 Quiz](Quiz/Q3_Quiz.md) — window opens after this lesson (one-to-one, about 9 minutes per child, in the play-time blocks of the next four school days) |
 | **Materials** | Puppets Tavi, Pip, Rosa, Momo, Gus; the two playground swings (or a picture of them); a toy bucket; a jar on a high shelf with a small step and a toy grabber beside it; the way cards in the printout (three per case); the eye card and the question card for each child |
 | **Timing** | Gather 3 · Show 4 · Play 8 · Talk 3 · Goodbye 2 = 20 minutes |
 

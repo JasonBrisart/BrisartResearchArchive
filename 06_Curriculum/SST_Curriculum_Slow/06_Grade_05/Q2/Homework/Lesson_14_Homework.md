@@ -1,37 +1,31 @@
-# Lesson 14 Homework: One Character, Different Contexts - Repair
+# Lesson 14 Homework — Imelda of Marlow Green
 
-**06_Grade_05** · Quarter 2 · **Points: 5**
+**Grade 5** · Patterns Across Encounters · **Quarter 2** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**The settings check (classroom convention).** Are the two records from the same role in the same setting? **No** → no contradiction; the roles explain the difference. **Yes** → it needs a reason: write the reason the story gives, or **reason unknown**. Never guess.
 
-## 1. Recall *(1 point)*
+> **Monday, 4:00 to 5:00 — the puzzle club at Marlow Green library.** The club has a rule: whisper only. Imelda is a member. She spoke in a whisper 2 times in the hour.
+>
+> **Sunday, 10:00 to 11:00 — Marlow Green under-11 football.** Imelda is the goalkeeper. A goalkeeper shouts "Mine!" when she goes for the ball. On the first Sunday she shouted "Mine!" 12 times. On the second Sunday she shouted "Mine!" 3 times. The story does not say why.
 
-Recall the distinction from memory: Can expectations differ without contradiction? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 — Quiet or loud? (2 points)
 
-## 2. The task *(2 points)*
+A reader says: "Imelda can't be quiet and loud. One of them must be wrong." Use the settings check to answer the reader.
 
-Construct two settings for the same fictional action. Explain the different predictions and identify missing evidence for an identity claim. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
+______________________________________________
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+______________________________________________
 
-## 3. Explain it *(1 point)*
+## Task 2 — The two Sundays (2 points)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+(a) Are the two Sundays the same role and setting? ______
 
-## 4. Carry forward *(1 point)*
+(b) What do we write about the reason for 12 and 3? ______________________
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+## Task 3 — A coach's note (1 point)
 
-## How this is marked
+A coach writes: "Imelda shouted less on the second Sunday because she was tired." What is wrong with this sentence?
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+______________________________________________

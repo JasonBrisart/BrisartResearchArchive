@@ -10,6 +10,8 @@ Name: ______  Date: ______
 
 Wilf the warthog sells raffle tickets at the village fête. At 2:00 he said: **"Everyone at the fête will buy a raffle ticket."**
 
+That card is about three animals. Make one row for each one. Give each row its own mark.
+
 The fête notebook says:
 - "2:10 Mrs Higgins the hippo bought two raffle tickets."
 - "2:20 Mr Pockett the possum said, 'Not for me, thanks,' and walked on."
@@ -17,7 +19,7 @@ The fête notebook says:
 
 ## Task 1 — One row per responder (3 points)
 
-1 point for each row with the responder, the record and the mark all correct.
+Each row with the right responder, record and mark gets 1 point.
 
 | Responder | Expectation (Wilf's action) | Record | Mark |
 |---|---|---|---|

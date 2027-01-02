@@ -25,11 +25,11 @@ Every item is about invented records from the Gull Island ferry office, where Le
 
 | Card | Who | `Sim(t)` | Outcome record |
 |---|---|---|---|
-| T1 | Leona | the 10:15 sailing will leave with more than 60 passengers | left 10:15 with 72 passengers |
-| T2 | Sami | the trolley will be needed for something | the trolley was used four times |
-| T3 | Leona | the school party will collect 32 return tickets before noon | (outcome page missing) |
-| T4 | Sami | the bicycle and the pram will both fit in the luggage bay | the bicycle fitted; the pram went on deck |
-| T5 | Leona | the card machine will fail before noon | no failure all day |
+| FO1 | Leona | the 10:15 sailing will leave with more than 60 passengers | left 10:15 with 72 passengers |
+| FO2 | Sami | the trolley will be needed for something | the trolley was used four times |
+| FO3 | Leona | the school party will collect 32 return tickets before noon | (outcome page missing) |
+| FO4 | Sami | the bicycle and the pram will both fit in the luggage bay | the bicycle fitted; the pram went on deck |
+| FO5 | Leona | the card machine will fail before noon | no failure all day |
 
 **2.** Leona's office log for one Monday. (a) Which entries are back-filled? (b) Give the share accurate using prospective entries only, and the share if the back-filled entries were wrongly included. (c) Which share belongs in a report, and why? *(6 points)*
 
@@ -81,7 +81,7 @@ Stays out: ______________________
 
 **6.** Leona's long-running, inaccurate simulation. The ticket hall is crowded and noisy. `Sim(t)`: 'the 14:40 sailing will be cancelled'. E(t) while active: 10, 9, 9, 7, 6, 4. In each window the tannoy is half-drowned by the crowd — the words 'fourteen forty' can be heard, the rest cannot; the record notes Leona's reading each time as 'cancelled'. Outcome record: the 14:40 sailed on time. Explain why the simulation lasted, how source S4 applies to Leona's readings, and why neither the run nor the readings are evidence that she was right. *(5 points)*
 
-**7.** Sami's short-lived, accurate simulation. `Sim(t)`: 'the green rucksack on the trolley belongs to the man at window 2'. E(1) = 8; nobody wrote down E(2); by window 3 Sami's simulation is no longer active. The man at window 2 later claimed the rucksack, so the entry is accurate. Two explanations are offered for why the simulation ended after window 2 (see below). *(5 points)*
+**7.** Sami's short-lived, accurate simulation. `Sim(t)`: 'the green rucksack on the trolley belongs to the man at the left-luggage desk'. E(1) = 8; nobody wrote down E(2); by window 3 Sami's simulation is no longer active. The man at the left-luggage desk later claimed the rucksack, so the entry is accurate. Two explanations are offered for why the simulation ended after window 2 (see below). *(5 points)*
 
 - **A.** E(t) dropped below θ in window 2 (released).
 - **B.** It ended because it was confirmed when the man pointed at the rucksack in window 2.
@@ -89,10 +89,10 @@ Stays out: ______________________
 Pick the ONE record below that would tell A and B apart. Say how it would come out under each explanation, say why one of the other records would not discriminate, and say where explanation B's idea comes from.
 (i) E(2) · (ii) the outcome record · (iii) what Sami said about how sure he was · (iv) E(1) = 8
 
-**8.** For each statement, decide whether it is about intensity only (I), about confidence only (C), or confuses the two (M). *(4 points)*
-(a) 'Sami's E(t) was 8 when the rucksack came off the ramp.'
-(b) 'Leona told her supervisor she was certain the 14:40 would be cancelled.'
-(c) 'Leona's E(t) stayed high, which shows how sure she was.'
-(d) 'Sami said he was only half sure, so his E(t) must have been low.'
+**8.** For each statement, decide whether it is about intensity only (I), about confidence only (C), or confuses the two (M). For each M, say what is wrongly read off what. *(4 points)*
+(a) 'Leona's E(t) stayed high, which shows how sure she was.'
+(b) 'Sami's E(t) was 8 when the rucksack came off the ramp.'
+(c) 'Sami said he was only half sure, so his E(t) must have been low.'
+(d) 'Leona told her supervisor she was certain the 14:40 would be cancelled.'
 
 **9.** Write one bounded conclusion about the table in item 5: what it shows, and what it does not show. *(4 points)*

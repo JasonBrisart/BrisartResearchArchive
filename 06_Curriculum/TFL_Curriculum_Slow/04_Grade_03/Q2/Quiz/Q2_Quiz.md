@@ -3,58 +3,44 @@
 
 Name: ______  Date: ______
 
-Answer every item. Use only what each story tells you. Our class rules:
+Use only what each story tells you.
 
-- **Moment card (our class way of writing a moment):** 1 Who and when · 2 Noticed · 3 Remembered · 4 Expected · 5 Right now. A feeling goes in the feeling box beside the card, never in a line.
-- **Forward check:** Read lines 2, 3 and 4 in order. Would they build line 5? If not, something is wrong. A decomposition passes only if it matches the story and builds line 5.
-- **Wrong part:** the one line that does not match the story or would not help build line 5.
+> **Moment card:** 1 Who and when · 2 Noticed · 3 Remembered · 4 Expected · 5 Right now. A feeling goes in the feeling box, never in a line.
+> **Forward check:** read lines 2, 3 and 4 in order. Would they build line 5? If not, something is wrong. A decomposition passes only if it matches the story and builds line 5.
+> **Wrong part:** the one line that does not match the story or would not help build line 5.
 
-**1.** Read the story. Fill lines 2, 3 and 4. *(6 points)*
+**1.** Fill lines 2, 3 and 4 from the story. *(6 points)*
 
-> At 4:00 on Saturday, Omar was sweeping the floor of the Brookfield pet shop when the hamster wheel in the corner cage began to squeak. He knew the hamster slept all day and came out at teatime to eat. He was sure it would soon be at its food bowl. "The hamster's awake — feeding time!"
+> At 4:00, in the pet shop, the hamster wheel starts to squeak. Omar knows the hamster sleeps all day and wakes at teatime to eat. He is sure it will soon be at its bowl. "The hamster's awake — feeding time!"
 
-| Line | |
-|---|---|
-| 1 Who and when | Omar in the pet shop, Saturday 4:00, when the wheel squeaks |
-| 2 Noticed | |
-| 3 Remembered | |
-| 4 Expected | |
-| 5 Right now | "The hamster's awake — feeding time!" |
+2 Noticed: ______________ 3 Remembered: ______________ 4 Expected: ______________
 
-**2.** Here are two decompositions of Omar's line "The hamster's awake — feeding time!" from the story in item 1. For each, write **pass** or **fail** and give the reason. *(4 points)*
+**2.** Two pupils took apart Omar's line. Judge each: pass or fail? Explain why. *(4 points)*
 
-| Line | Decomposition P | Decomposition Q |
+| Line | P | Q |
 |---|---|---|
-| 2 Noticed | the wheel in the corner cage squeaking | the wheel squeaking |
-| 3 Remembered | the hamster sleeps all day and eats at teatime | the wheel squeaks because it needs oil |
-| 4 Expected | it will soon be at its food bowl | the squeak will get louder |
+| 2 | the wheel squeaking | the wheel squeaking |
+| 3 | the hamster sleeps all day and eats at teatime | the wheel needs oil |
+| 4 | it will soon be at its bowl | the squeak will get louder |
 
-P: pass / fail. Reason: ______________________________________________
+P: pass / fail, because ______________________________
 
-Q: pass / fail. Reason: ______________________________________________
+Q: pass / fail, because ______________________________
 
-**3.** The sentences below are out of order. For lines 2, 3 and 4, write which letter belongs there. *(3 points)*
+**3.** Out of order! Which letter goes on lines 2, 3 and 4? *(3 points)*
 
-> (A) Omar was sure the parrot would squawk "Hello!" (B) Every time the shop door opened last Saturday, the parrot had squawked "Hello!" (C) At 2:30 the shop door swung open and a woman with a puppy walked in. (D) "Here comes the parrot's hello — cover my ears!"
+> (A) Omar was sure the parrot would squawk "Hello!" (B) Last Saturday the parrot squawked "Hello!" each time the door opened. (C) At 2:30 the door swung open and a woman came in. (D) "Parrot's hello — cover my ears!"
 
-Line 2 (noticed): ______ Line 3 (remembered): ______ Line 4 (expected): ______
+Line 2: ______ Line 3: ______ Line 4: ______
 
-**4.** Read the story and the decomposition. One line is the wrong part. Name the line, give the reason, and write the fixed line from the story. *(4 points)*
+**4.** One line is the wrong part. Find it, explain why, and fix it. *(4 points)*
 
-> Later that afternoon, Omar saw that the water in the big fish tank had stopped bubbling. The fish had been fed at 12:00. He remembered the owner saying that the fish need the bubbling filter to get enough air. He was sure the fish would soon swim up to the top, gulping. "Filter's stopped — tell the owner now!"
+> Later the fish tank stops bubbling. The fish were fed at 12:00. Omar remembers the owner saying fish need the filter for air. He is sure they will soon gulp at the top. "Filter's stopped — tell the owner!"
 
-| Line | Decomposition |
-|---|---|
-| 2 Noticed | the water in the big tank has stopped bubbling |
-| 3 Remembered | the fish were fed at 12:00 |
-| 4 Expected | the fish will soon swim up to the top, gulping |
+2 the tank has stopped bubbling · 3 the fish were fed at 12:00 · 4 the fish will soon gulp at the top
 
-Wrong part: line ______ Reason: ______________________________________________
+Wrong line: ______ Why: ______________________________ Fix: ______________________________
 
-Fixed line: ______________________________________________
-
-**5.** A pretend student decomposed "The hamster's awake — feeding time!" like this: Noticed "Omar's broom is in his hand" · Remembered "the pet shop opens at 9:00" · Expected "he will finish sweeping before 5:00". Suppose all three lines really are true in Omar's story. The student says: "Every line is true, so it must pass." Explain why it still fails. *(3 points)*
-
-______________________________________________________________
+**5.** Another pupil took apart the hamster line: 2 Omar's broom in his hand · 3 the shop opens at 9:00 · 4 he will finish sweeping by 5:00. All three are true. The pupil says, "Every line is true, so it passes." Explain why it still fails. *(3 points)*
 
 ______________________________________________________________

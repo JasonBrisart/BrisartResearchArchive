@@ -1,37 +1,33 @@
-# Lesson 16 Homework: One Character, Different Contexts - Review
+# Lesson 16 Homework — The Thornhill School Newsletter
 
-**06_Grade_05** · Quarter 2 · **Points: 5**
+**Grade 5** · Patterns Across Encounters · **Quarter 2** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**The five faults (classroom convention):** **label** (a word for what someone is like, everywhere and always) · **no setting** (no role, place or occasion) · **unfair swap** (a comparison that fails one of the four checks) · **gap filled** (a reason or fact the record does not give) · **one assignment** (one go turned into a lasting role or a trait). A sentence with none of these is **sound**.
 
-## 1. Recall *(1 point)*
+> **Record sheet — Thornhill School monitors, one week**
+> - Monday: Lowri was lunch monitor in the hall. She handed out 60 cartons of milk.
+> - Wednesday: Bryn was bell monitor for the first time. He rang the end-of-break bell once.
+> - Thursday: Bryn was library monitor. He stamped 18 books and said "Shh" 4 times.
+> - Friday: Lowri was library monitor. She stamped 25 books.
+>
+> **The newsletter says:**
+> (a) Lowri is the best monitor in the school.
+> (b) When Lowri was lunch monitor in the hall on Monday, she handed out 60 cartons of milk.
+> (c) Bryn is the school's bell monitor now.
+> (d) The library was quiet on Thursday because Bryn was the monitor.
 
-Recall the distinction from memory: Can expectations differ without contradiction? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 — Audit the newsletter (4 points)
 
-## 2. The task *(2 points)*
+For each sentence, write **sound** or the name of its fault.
 
-Construct two settings for the same fictional action. Explain the different predictions and identify missing evidence for an identity claim. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
+(a) ______________________  (b) ______________________
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+(c) ______________________  (d) ______________________
 
-## 3. Explain it *(1 point)*
+## Task 2 — Repair (1 point)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+Repair sentence (c) so that it says only what the record shows.
 
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+______________________________________________

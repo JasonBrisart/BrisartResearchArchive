@@ -1,37 +1,27 @@
-# Lesson 9 Homework: A Role Is Not the Whole Person - Record
+# Lesson 9 Homework — The Ravelston Harbourmaster
 
-**06_Grade_05** · Quarter 2 · **Points: 5**
+**Grade 5** · Patterns Across Encounters · **Quarter 2** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**The role-or-label sort (classroom convention).** Ask the steps in order. 1. A word for what someone is like (kind, shy, bossy)? → **What they are like**, even if it names a place. 2. What someone did, or their job, at a named place or occasion? → **Role in a setting**. 3. Only a job word, with no place or occasion? → **Can't tell**.
 
-## 1. Recall *(1 point)*
+> Mr Ince is the harbourmaster at Ravelston harbour. Each morning at 6:00 he raises a flag on the harbour wall. A green flag means boats may go out. A red flag means they must stay in. On Monday the sea was rough, so he raised the red flag. At 7:30 two fishermen asked him when the sea would calm down. He told them to look at the flag again at noon.
 
-Recall the distinction from memory: What does a role describe? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 — Sort the sentences (4 points)
 
-## 2. The task *(2 points)*
+Write **what they are like**, **role in a setting** or **can't tell**.
 
-Give a fictional character two temporary roles, an expected response for each, and an unsupported whole-person conclusion. Preserve a first response before discussion; mark the exact story statements used.
+(a) Mr Ince is grumpy. ______________________
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+(b) At 6:00 on Monday, Mr Ince raised the red flag on the harbour wall. ______________________
 
-## 3. Explain it *(1 point)*
+(c) Mr Ince is a sailor. ______________________
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+(d) At the harbour, Mr Ince is careful. ______________________
 
-## 4. Carry forward *(1 point)*
+## Task 2 — Role and setting (1 point)
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+For sentence (b), write the role and the setting.
 
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+Role: ______________________  Setting: ______________________

@@ -9,13 +9,13 @@ One adult gives every item to this child alone, in two sittings on different day
 ## How it runs (adult only)
 
 - **Who and where.** One assessing adult and one child at a small table away from the group. A low screen (a standing folder) hides each item's objects until the item starts. The other children are at play stations with a second adult. Nothing is scored from answers spoken in a group or in turn.
-- **Window, sittings and adult minutes.** The play-time blocks of eight school days after Lesson 8; the lesson periods are not shortened, and if Lesson 9 falls inside the window it is taught as usual in its own period (the test asks only about Lessons 1–8). **Sitting A** (items 1–4) is given on Days 1–4 and **Sitting B** (items 5–8) on Days 5–8, so each child's two sittings fall on different days. Each item takes about 2 minutes with its objects: about 8 minutes a sitting, plus about 1 minute to change over. A class of 16 needs 32 sittings, about 288 adult minutes with one assessing adult: four children a day, about 36 assessing minutes a day, for eight days. The second adult runs the play stations and never assesses.
+- **Window, sittings and adult minutes.** The play-time blocks of eight school days after Lesson 8; the lesson periods are not shortened, and if Lesson 9 falls inside the window it is taught as usual in its own period (the test asks only about Lessons 1–8). **Sitting A** (items 1–4) is given on Days 1–4 and **Sitting B** (items 5–8) on Days 5–8, so each child's two sittings fall on different days. Each item takes about 2 minutes with its objects: about 8 minutes a sitting, plus about 1 minute to change over. A class of 16 needs 32 sittings, about 288 adult minutes with one assessing adult: four children a day, about 36 assessing minutes a day, for eight days. The second adult runs the play stations and never assesses. The Quarter 1 Project's one-to-one sittings (about 112 adult minutes) follow on Days 9–12, after this window, so no day asks the assessing adult for more than about 36 minutes.
 - **Script.** Read each item's *Adult says* words exactly, once, then wait. The child answers by placing, pointing or saying; all three earn the same points, in any language or by a clear gesture. Do not point, nod or add words.
 - **"Show me again" (one supported reattempt, the same on every Kindergarten paper).** If an answer is incomplete or the child seems unsure, say once, "Show me again," and read the item's words again exactly. No other help. Score the better answer.
 - **Clear the table between items.** Every card goes back in the envelope and every object back behind the screen before the next item. No item uses another item's cards.
 - **Never scored:** the child's own guesses, whether any guess came true, drawing, neatness or how clearly the child speaks.
 
-**Card envelope (classroom conventions, from the Lesson 1–5 printouts):** one cloud card, one eye card, one question card, one same card, one different card, a 3-box strip and a 5-box story strip (first box on the left).
+**Card envelope (classroom conventions, from the Lesson 1–5 printouts):** two cloud cards, three eye cards, three question cards, two same cards, two different cards, a 3-box strip and a 5-box story strip (first box on the left). There are more cards than any answer needs, so the cards left over never give an answer away.
 
 **Characters (pictures or puppets):** Tibby the kitten (she), Bram the badger (he), and Gus the goose (he), the puppet who sometimes mixes things up.
 
@@ -27,7 +27,7 @@ One adult gives every item to this child alone, in two sittings on different day
 
 *Materials:* five picture cards, laid in a row in this order: **E**, **C**, **A**, **D**, **B**. **A:** Tibby waiting at the bus stop. **B:** the bus stopping at the Birch Street sign. **C:** Bram stepping off the bus. **D:** Bram waving to Tibby. **E:** Tibby and Bram walking away together.
 
-*Adult says:* "Listen. Bram stepped off the bus. Before that, the bus stopped at Birch Street. Tibby had been waiting at the stop from the very start. After Bram stepped off, he waved to Tibby. Last of all, they walked away together. Put the cards on your strip in the order things happened." (Wait.) "What happened just before Bram waved?"
+*Adult says:* "Listen. Bram stepped off the bus. Before that, the bus stopped at Birch Street. Tibby had been waiting at the stop from the very start. After Bram stepped off, he waved to Tibby. Last of all, they walked away together. Lay the bus story on your strip, from the very first thing to the very last." (Wait.) "What happened just before Bram waved?"
 
 *Child does:* lays the five cards on the 5-box strip, then points to or says one event.
 
@@ -35,7 +35,7 @@ One adult gives every item to this child alone, in two sittings on different day
 
 *Materials:* behind the screen, a toy bus (a box with a door flap) with seven small figures inside; three pictures laid in a row: 5 riders getting off, 7 riders getting off, 6 riders getting off.
 
-*Adult says:* (door shut) "Before the bus door opens, Tibby says: 'I think 6 riders will get off.'" (Open the flap; walk the seven figures out one by one, without counting aloud.) "Put your cloud card on Tibby's guess. Put your eye card on what the reveal showed. Put the same card or the different card between them." (Wait.) "Tell me: The guess said ___. The story showed ___."
+*Adult says:* (door shut) "Before the bus door opens, Tibby says: 'I think 6 riders will get off.'" (Open the flap; walk the seven figures out one by one, without counting aloud.) "Now use three cards: the cloud for Tibby's guess, the eye for what we saw when the door opened, and a same or different card between them." (Wait.) "Tell me: The guess said ___. The story showed ___."
 
 *Child does:* places three cards, counts if they wish, and says or shows the two halves.
 
@@ -43,7 +43,7 @@ One adult gives every item to this child alone, in two sittings on different day
 
 *Materials:* one picture: Bram at the bus stop holding a closed umbrella; two puddles on the path; a grey cloud in the sky. His face is drawn plainly (dot eyes, short straight mouth).
 
-*Adult says:* "I will say three things about this picture. If you can point to it, use the eye card. If nobody can point to it, use the question card." Then, one at a time: (a) "There are 2 puddles." (b) "Bram is cross because it rained." (c) "Bram has an umbrella." After each: "Which card? Show me where — or tell me why not."
+*Adult says:* "Listen to three things people said about Bram's picture. For each one, find the part of the picture that says it and give it the eye card — or, if no part of the picture says it, give it the question card and tell me why." Then, one at a time, waiting after each: (a) "There are 2 puddles." (b) "Bram is cross because it rained." (c) "Bram has an umbrella."
 
 *Child does:* places a card for each sentence and points to the picture or says nothing shows it.
 
@@ -51,7 +51,7 @@ One adult gives every item to this child alone, in two sittings on different day
 
 *Materials:* a three-page picture story. **Page 1:** Bram putting 2 apples into his bag at the fruit cart. **Page 2:** torn out — only a jagged edge. **Page 3:** Bram's open bag with 1 apple inside; Tibby beside him, eating an apple.
 
-*Adult says:* (show the pages in order) "Here is the story. Page 2 is missing." Then, one at a time: (a) "Bram bought 2 apples." (b) "Bram gave Tibby an apple." (c) "Tibby is eating an apple." After each: "Which card?" After (b): "Why?" Then: "Tell me: We know ___. We don't know yet ___."
+*Adult says:* (show the pages in order) "Bram's apple story has a torn-out middle page. I'll say three things. Give each one the card it needs." Then, one at a time, waiting after each: (a) "Bram bought 2 apples." (b) "Bram gave Tibby an apple." (c) "Tibby is eating an apple." Then: "Why did the second one get that card?" (Wait.) "Now tell me what we know and what we don't know yet."
 
 *Child does:* places a card for each sentence, says why for (b), and says the two halves.
 
@@ -77,9 +77,9 @@ One adult gives every item to this child alone, in two sittings on different day
 
 *Materials:* two guess–reveal pairs. **Pair (a):** guess picture — the bus stopped exactly on a yellow line painted on the road; reveal picture — the bus stopped a little past the yellow line, a clear gap between the line and the front wheel. **Pair (b):** guess picture — 2 bags on a bus seat; reveal picture — 2 bags on the seat.
 
-*Adult says:* (pair a) "Bram says: 'I think the bus will stop right at the yellow line.' Here is what happened. Same or different? Why?" (pair b) "Tibby says: 'I think there are 2 bags on the seat.' Here is what happened. Same or different? Show me." Then: "Tibby's was the same and Bram's was different. Is Tibby a better guesser than Bram?"
+*Adult says:* (pair a) "Bram says: 'I think the bus will stop right at the yellow line.' Here is what happened. Same or different? Why?" (pair b) "Tibby says: 'I think there are 2 bags on the seat.' Here is what happened. Same or different? Show me." Then Gus says: "The one whose guess was the same is the better guesser." "Is Gus right? Why?"
 
-*Child does:* places a shape card for each pair, points or says why, and answers the last question.
+*Child does:* places a shape card for each pair, points or says why, and answers Gus.
 
 **8.** The cards at a new place (Lesson 8). *(5 points)*
 

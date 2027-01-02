@@ -1,37 +1,39 @@
-# Lesson 28 Homework: Repeated Congruence and Proposed Stabilization - Transfer
+# Lesson 28 Homework — The Nettlefield School Newspaper
 
-**06_Grade_05** · Quarter 4 · **Points: 5**
+**Grade 5** · Patterns Across Encounters · **Quarter 4** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Beyond-the-record checks (classroom convention):**
+- **time** — does it talk about times not recorded ("always", "never", "will")?
+- **setting** — does it talk about places or roles not recorded?
+- **person** — does it say what someone is like rather than what happened?
 
-## 1. Recall *(1 point)*
+A claim about someone that names no place at all is about everywhere, so it fails setting. Tick every check a claim fails.
 
-Recall the distinction from memory: When might a pattern count as stable? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+**Role sentence frame (classroom convention):** "When [name] was [role] at [setting], [what happened, with a count]."
 
-## 2. The task *(2 points)*
+Two records from Nettlefield School:
+- Mr Lusk, the caretaker, unlocked the school gate at 8:00 on 4 out of 4 known school days this week, Monday to Friday. Wednesday was not written down.
+- Dewi is the lunch monitor in the dinner hall. On Monday he told children to walk, not run, 4 times.
 
-Propose a stability measure and a separate identity indicator. Explain why agreement alone is insufficient. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
+Three letters to the school newspaper:
+1. "Mr Lusk will always open the school gate on time."
+2. "Dewi is a fusspot."
+3. "Mr Lusk unlocks the park gates at 8:00 too."
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 1 — Run the checks (3 points)
 
-## 3. Explain it *(1 point)*
+Tick every check each letter fails.
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+| Letter | Time | Setting | Person |
+|---|---|---|---|
+| 1 | | | |
+| 2 | | | |
+| 3 | | | |
 
-## 4. Carry forward *(1 point)*
+## Task 2 — Rewrite letter 2 (2 points)
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+Use the role sentence frame.
 
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+When ______ was ______________ at ______________, ______________________________.

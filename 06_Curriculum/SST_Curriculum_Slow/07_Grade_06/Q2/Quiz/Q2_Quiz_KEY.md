@@ -14,6 +14,7 @@ Teacher only.
 
 ## Marking rules
 
+- **Administration.** One sitting of 15 minutes after Lesson 12, no notes; 20 points, 0.75 minutes a point. Word counts: about 370 words to read (about 19 a point); the model answers below (the **Answer** lines) come to about 115 words, about 5.8 a point (numbers and signs not counted).
 - Mark each element in the tables below. Half points are allowed where shown.
 - An answer earns marks for what it records and how it reasons, never for whether a character's expectation was right, and never for agreeing with SST.
 - Any wording that carries the element counts; spelling and grammar are not marked.
@@ -42,7 +43,7 @@ Teacher only.
 
 ### Item 2 (5 points)
 
-**Answer:** (a) available 9; sampled 3 (comments 1 to 3, from the log); interpreted 1 (comment 2, from Rafe's reply). (b) Not from this record: the log shows Rafe scrolled only to comment 3, so comment 7 was available but not sampled. It could explain the handrail only if another route is recorded (for example someone told him, or he opened the board again); the handrail could also have other reasons (safety rules, his own idea). The record cannot tell.
+**Answer:** (a) Available 9; sampled 3; interpreted 1. (b) Not from this record: Rafe scrolled only to comment 3, so comment 7 was available, not sampled. Another route (someone told him) would have to be recorded.
 
 | Element | Points |
 |---|---|
@@ -52,12 +53,13 @@ Teacher only.
 | (b) Says the record cannot show comment 7 explains it, because the log shows it was not sampled | 1 |
 | (b) Names a route that would need recording, or another possible reason for the handrail | 1 |
 
+**Why:** Sampled = comments 1 to 3, from the log; interpreted = comment 2, from Rafe's reply. The handrail could also have other reasons (safety rules, his own idea); the record cannot tell.
 **Acceptable alternatives:** "Can't tell" with the sampling reason earns the first (b) mark. "No, unless someone told him" earns both (b) marks.
 **Common errors:** "Yes, he added exactly what it said" (available treated as sampled: misconception for Lesson 10). Counting sampled as 1 (only the comment he replied to).
 
 ### Item 3 (4 points)
 
-**Answer:** Entry: "1:00–1:10 pm: 0 visitors. Hall doors locked by mistake; nobody could enter. Response to the sign: not recorded." Why: no one could reach the stall, so no response to the sign was possible; 0 visitors is not a negative response and must not be scored or labelled negative.
+**Answer:** Entry: *1:00–1:10 pm, 0 visitors; hall doors locked, nobody could enter; response to the sign: not recorded.* Why: nobody could respond, so 0 is not a negative response.
 
 | Element | Points |
 |---|---|
@@ -66,21 +68,13 @@ Teacher only.
 | Gives the reason in the entry (doors locked) | 1 |
 | Explains why: nobody could respond, so zero is not a negative response | 1 |
 
+**Why:** The 0 must not be scored or labelled negative: no one could reach the stall, so no response to the sign was possible.
 **Acceptable alternatives:** "no response possible" in place of "not recorded" earns the mark if no direction or score is given.
 **Common errors:** "Negative: nobody wanted seeds"; "Score 1". Both turn a hole into a response (Lesson 11).
 
 ### Item 4 (5 points)
 
-**Answer:**
-
-| Channel | Observation |
-|---|---|
-| Tone | "Sure, no problem," said quickly and quietly |
-| Expression | mouth turned down at the corners while looking at the screen |
-| Timing | about 3 seconds before answering (kept looking at screen) |
-| Behaviour | kept looking at the screen; stamped a new date; slid the book back |
-
-(b) Yes, mixed: for example, the words "Sure, no problem" and the renewal (tone, behaviour) against the mouth turning down and the pause (expression, timing). No overall verdict.
+**Answer:** (a) Tone: *Sure, no problem*, quickly and quietly. Expression: mouth turned down at the corners. Timing: about 3 seconds before answering. Behaviour: kept looking at the screen; stamped a new date; slid the book back. (b) Yes: the words and the renewal against the turned-down mouth and the pause.
 
 | Element | Points |
 |---|---|
@@ -90,6 +84,7 @@ Teacher only.
 | Behaviour entry, observation only | 1 |
 | (b) Names two channels that could be read in different directions, with no overall verdict | 1 |
 
+**Why:** Each entry is an observation only; in (b) any two channels that could be read in different directions earn the mark, with no overall verdict.
 **Acceptable alternatives:** "kept looking at the screen" may go under behaviour or timing. Any pair of channels in (b) is accepted if the student shows how they could be read differently (for example tone against expression).
 **Common errors:** "Expression: annoyed"; "Overall: unhelpful"; choosing one channel as the "real" one.
 

@@ -38,9 +38,9 @@ Grade 3 sorted "expect" from "hope". Grade 4 adds the reader's guess and the sai
 
 Write on the board:
 
-> On Friday afternoon, the day before the Winter Fair, Rosa wrote on a card: "We'll give out 30 copies at the fair." On Saturday at 1:30 pm, after the Fair, Rosa said: "I knew we'd only give out about 24."
+> On Friday afternoon, the day before the Winter Fair, Yasmin wrote on a card: "We'll give out 30 copies at the fair." On Saturday at 1:30 pm, after the Fair, Yasmin said: "I knew we'd only give out about 24."
 
-Ask: "Rosa says two things about the copies. Which one tells us what she expected *before* the Fair? How do you know?"
+Ask: "Yasmin says two things about the copies. Which one tells us what she expected *before* the Fair? How do you know?"
 
 Likely answers and what to do:
 - "The card — she wrote it on Friday." — Yes. Point to the Friday mark on the timeline.
@@ -61,17 +61,17 @@ Three lines, worked aloud with the three questions:
 
 | Line | Who? | When? | What kind of words? | Label |
 |---|---|---|---|---|
-| Rosa's card: "We'll give out 30 copies at the fair." | Rosa | Friday 3:00, before | says what will happen | **stated expectation** |
+| Yasmin's card: "We'll give out 30 copies at the fair." | Yasmin | Friday 3:00, before | says what will happen | **stated expectation** |
 | Theo: "I hope Ms Varga takes a copy." | Theo | Friday 3:00, before | "I hope" — what he wants | **hope or wish** |
-| Narrator: "Rosa probably expected a quiet stall." | the narrator | — | "probably expected" — someone guessing about Rosa | **reader's guess** |
+| Narrator: "Yasmin probably expected a quiet stall." | the narrator | — | "probably expected" — someone guessing about Yasmin | **reader's guess** |
 
-Say for the third: "Rosa never said 'quiet'. Somebody is guessing what was in her head. We can't check a guess about Rosa against the Fair. We could only check what Rosa herself said."
+Say for the third: "Yasmin never said 'quiet'. Somebody is guessing what was in her head. We can't check a guess about Yasmin against the Fair. We could only check what Yasmin herself said."
 
 ### Non-example
 
-> Saturday 1:30 pm, Rosa: "I knew we'd only give out about 24." Label: **stated expectation**.
+> Saturday 1:30 pm, Yasmin: "I knew we'd only give out about 24." Label: **stated expectation**.
 
-It is Rosa's own words, so it looks like one. But it was said *after* the Fair, when 24 had already been counted. It is **said afterwards**. Checking it against 24 would only show that Rosa can remember a number she has just seen.
+It is Yasmin's own words, so it looks like one. But it was said *after* the Fair, when 24 had already been counted. It is **said afterwards**. Checking it against 24 would only show that Yasmin can remember a number she has just seen.
 
 ## Workshop (17 minutes)
 
@@ -81,16 +81,16 @@ Pairs sort eight more strips from the same Friday afternoon onto the mats, askin
 
 | # | Line | Label | Clue |
 |---|---|---|---|
-| 1 | Felix's card: "Four people will stop at the photo wall every half hour." | stated expectation | Felix, Friday, says what will happen |
-| 2 | Juniper: "I wish we had a bigger table." | hope or wish | "I wish" |
+| 1 | Luca's card: "Four people will stop at the photo wall every half hour." | stated expectation | Luca, Friday, says what will happen |
+| 2 | Gita: "I wish we had a bigger table." | hope or wish | "I wish" |
 | 3 | Theo's card: "Ms Varga will read my interview and say it's funny." | stated expectation | Theo, Friday, says what will happen |
-| 4 | Narrator: "Felix looked at the grey sky. He must have expected rain." | reader's guess | the narrator guesses; Felix said nothing about rain |
-| 5 | Juniper's card: "The puzzle will go well." | stated expectation | Juniper, Friday, says what will happen (vague — Lesson 19) |
-| 6 | Mr Lindqvist's card: "The hall will be busy by eleven and Rosa will run out of copies." | stated expectation | Mr Lindqvist, Friday, says what will happen |
-| 7 | Juniper's card: "We'll get 12 answers in the fair puzzle box." | stated expectation | Juniper, Friday, a number that will happen |
+| 4 | Narrator: "Luca looked at the grey sky. He must have expected rain." | reader's guess | the narrator guesses; Luca said nothing about rain |
+| 5 | Gita's card: "The puzzle will go well." | stated expectation | Gita, Friday, says what will happen (vague — Lesson 19) |
+| 6 | Mr Lindqvist's card: "The hall will be busy by eleven and Yasmin will run out of copies." | stated expectation | Mr Lindqvist, Friday, says what will happen |
+| 7 | Gita's card: "We'll get 12 answers in the fair puzzle box." | stated expectation | Gita, Friday, a number that will happen |
 | 8 | Theo's card: "Eight people will ask me about the lunchbox story." | stated expectation | Theo, Friday, says what will happen |
 
-Support: if a pair puts line 4 on *stated expectation*, ask "Show me Felix's words." If they put line 5 on *hope or wish*, ask "Does Juniper say she wants it, or that it will happen?" (It will happen. It is stated, just vague.)
+Support: if a pair puts line 4 on *stated expectation*, ask "Show me Luca's words." If they put line 5 on *hope or wish*, ask "Does Gita say she wants it, or that it will happen?" (It will happen. It is stated, just vague.)
 
 ### Independent application (9 minutes)
 
@@ -98,19 +98,19 @@ A new set of lines, from the Thursday before Issue 4 went out. Students label ea
 
 > Thursday 3:15 pm, in the newsroom:
 > - (a) Amara: "Mr Pike will take a copy before the bell."
-> - (b) Felix: "I hope the photo comes out sharp when it's printed."
+> - (b) Luca: "I hope the photo comes out sharp when it's printed."
 > - (c) Narrator: "Theo seemed sure his interview would be popular."
-> - (d) Rosa: "We'll run out of staples before we finish folding."
-> - (e) Juniper: "I wish the crossword had a picture clue."
+> - (d) Yasmin: "We'll run out of staples before we finish folding."
+> - (e) Gita: "I wish the crossword had a picture clue."
 >
 > Friday 9:30 am, after the hand-out:
-> - (f) Rosa: "I just knew Mr Pike would be first in the queue."
+> - (f) Yasmin: "I just knew Mr Pike would be first in the queue."
 
 Expected answers:
 - (a) stated expectation — Amara's own words, Thursday, says what will happen.
 - (b) hope or wish — "I hope".
 - (c) reader's guess — the narrator says what Theo "seemed" to think; Theo's words are not given.
-- (d) stated expectation — Rosa's own words, Thursday, says what will happen.
+- (d) stated expectation — Yasmin's own words, Thursday, says what will happen.
 - (e) hope or wish — "I wish".
 - (f) said afterwards — Friday 9:30, after the hand-out had happened.
 
@@ -118,17 +118,17 @@ Then: "Which lines could we later check against what happened?" Expected: (a) an
 
 ## Discussion (6 minutes)
 
-1. "Line 4 says Felix 'must have expected rain'. Felix looked at a grey sky. Isn't that a clue, so it's a fair guess about Felix?"
-   *Expected reasoning:* It may be a fair guess (Lesson 12). But it is still the narrator's guess, not Felix's expectation. We can only compare what Felix said. If Felix said nothing about rain, we have nothing of his to check.
+1. "Line 4 says Luca 'must have expected rain'. Luca looked at a grey sky. Isn't that a clue, so it's a fair guess about Luca?"
+   *Expected reasoning:* It may be a fair guess (Lesson 12). But it is still the narrator's guess, not Luca's expectation. We can only compare what Luca said. If Luca said nothing about rain, we have nothing of his to check.
    *Common wrong answer:* "He looked at the sky, so he expected rain."
-   *Response:* "Point to Felix's words about rain. If there are none, which label do we use? A fair guess about someone's thinking is still a reader's guess."
+   *Response:* "Point to Luca's words about rain. If there are none, which label do we use? A fair guess about someone's thinking is still a reader's guess."
 
-2. "Rosa's 'I knew we'd only give out about 24' is closer to what happened than her card. Why don't we use the closer one?"
+2. "Yasmin's 'I knew we'd only give out about 24' is closer to what happened than her card. Why don't we use the closer one?"
    *Expected reasoning:* She said it after the count. It was made from what happened, so it cannot tell us what she expected before. We check the line written before — the card that says 30.
    *Common wrong answer:* "Use the one that is right."
    *Response:* "Being right is not what we're checking. We're checking what was expected *before*. Which line was written before the Fair?"
 
-3. "Juniper's 'The puzzle will go well' is very vague. Should it go on *hope or wish* instead?"
+3. "Gita's 'The puzzle will go well' is very vague. Should it go on *hope or wish* instead?"
    *Expected reasoning:* No. She says it will happen, in her own words, before. It is a stated expectation. It may be too vague to check, and Lesson 19 deals with that. A vague expectation is still not a wish.
    *Common wrong answer:* "Yes — it's not a real expectation, so it's a hope."
    *Response:* "Find 'hope', 'wish' or 'want' in her line. If it isn't there, keep the label. We'll ask 'Can we check it?' as a separate question."
@@ -138,7 +138,7 @@ Then: "Which lines could we later check against what happened?" Expected: (a) an
 **Exit ticket**
 
 Label each line.
-1. Felix, Friday: "I want the photo wall to look neat."
+1. Luca, Friday: "I want the photo wall to look neat."
 2. Narrator: "Amara probably thought nobody would ask for a copy."
 3. Saturday 1:00 pm, Theo: "I could tell exactly eight people would ask me."
 
@@ -154,7 +154,7 @@ Close: "We now know which lines we can check. Next lesson: before we check, we m
 
 - Support: give each pair the three-question strip (Who? When? What kind of words?) with a picture of a speech bubble, a clock and a pencil. Pairs must point to the word that gives the clue before placing a strip.
 - Support: for students who mix up *reader's guess* and *stated expectation*, highlight every character's own words in one colour first. Lines with no highlighted words cannot be stated expectations.
-- Extension: "Rewrite line 4 so it becomes a stated expectation of Felix's that we could check on Saturday." (e.g. Felix's card: "It will rain before 11:00.") Then: "What would the record need to show to check it?" (Whether it rained, and when.)
+- Extension: "Rewrite line 4 so it becomes a stated expectation of Luca's that we could check on Saturday." (e.g. Luca's card: "It will rain before 11:00.") Then: "What would the record need to show to check it?" (Whether it rained, and when.)
 
 ## Homework notes
 

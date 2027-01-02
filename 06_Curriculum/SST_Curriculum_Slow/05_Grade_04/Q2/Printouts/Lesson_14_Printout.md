@@ -25,10 +25,10 @@ No target clue → **can't tell**. When two things happen at once, the time is n
 
 ## The newsroom, Tuesday, 2:40 pm
 
-> Theo stood up and read his Issue 3 headline aloud: "Big Puddle Swallows Football". At that exact moment, Felix dropped a box of 200 paper clips. They scattered across the floor.
-> - Juniper laughed.
+> Theo stood up and read his Issue 3 headline aloud: "Big Puddle Swallows Football". At that exact moment, Luca dropped a box of 200 paper clips. They scattered across the floor.
+> - Gita laughed.
 > - Amara laughed, pointing at the clips on the floor.
-> - Rosa said, "Not again!" She was looking at the floor.
+> - Yasmin said, "Not again!" She was looking at the floor.
 > - Mr Lindqvist said, "Good headline, Theo."
 
 ## Worked example
@@ -36,23 +36,23 @@ No target clue → **can't tell**. When two things happen at once, the time is n
 | Response | Label | Target clue |
 |---|---|---|
 | Mr Lindqvist: "Good headline, Theo." | for Theo's headline | his words name the headline |
-| Juniper laughed. | can't tell | none — no words, no looking, no pointing |
+| Gita laughed. | can't tell | none — no words, no looking, no pointing |
 
-**Not right:** "Juniper laughed for the headline, because she laughed straight after he read it." The clips fell at the same moment.
+**Not right:** "Gita laughed for the headline, because she laughed straight after he read it." The clips fell at the same moment.
 
 ## Practice
 
 | Response | Label | Target clue |
 |---|---|---|
 | Amara | | |
-| Rosa | | |
+| Yasmin | | |
 
 ## On your own
 
-> **Friday, 12:20, Felix's photo wall outside Room 4B.** Felix pinned up a new photo of a snail on the school garden wall. At that moment, the dinner trolley rolled past, full of trays.
+> **Friday, 12:20, Luca's photo wall outside Room 4B.** Luca pinned up a new photo of a snail on the school garden wall. At that moment, the dinner trolley rolled past, full of trays.
 > - Lena pointed at the photo and said, "Look at its shell!"
-> - Ollie said, "Chips today!"
-> - Sami turned his head and smiled.
+> - Seb said, "Chips today!"
+> - Umar turned his head and smiled.
 > - Ms Varga said, "Mind out!" and pulled her bag out of the trolley's way.
 
 Labels: **for the photo** · **for something else (name it)** · **can't tell**
@@ -60,16 +60,16 @@ Labels: **for the photo** · **for something else (name it)** · **can't tell**
 | Response | Label | Target clue |
 |---|---|---|
 | Lena | | |
-| Ollie | | |
-| Sami | | |
+| Seb | | |
+| Umar | | |
 | Ms Varga | | |
 
 ## Exit ticket
 
-> Juniper held up her finished crossword. At that moment, the window blind fell down with a bang.
-> - Felix said, "Wow!" He was looking at the window.
-> - Rosa said, "Ten clues — perfect!"
+> Gita held up her finished crossword. At that moment, the window blind fell down with a bang.
+> - Luca said, "Wow!" He was looking at the window.
+> - Yasmin said, "Ten clues — perfect!"
 
-Felix: ______________________ Clue: ______________________
+Luca: ______________________ Clue: ______________________
 
-Rosa: ______________________ Clue: ______________________
+Yasmin: ______________________ Clue: ______________________

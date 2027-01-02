@@ -16,7 +16,8 @@ Teacher only.
 
 ## Marking rules
 
-- **Administration.** Part A (items 1–4) is a private written response: each child answers on his or her own sheet behind a folder screen, in the 15-minute quiz period, every item read aloud twice; score only what is on the sheet. Part B (item 5) is a one-to-one conference at the conference table during work time on the day of the quiz and the next school day, about 1 minute per child; score only the adult's word-for-word record.
+- **Administration.** Part A (items 1–4) is a private written response: each child answers on his or her own sheet behind a folder screen, in the 15-minute quiz period, every item read aloud twice; score only what is on the sheet. Part B (item 5) is a one-to-one conference with one assessing adult at the conference table, in work time on the day of the quiz and the next school day: about 2 minutes for the item plus 1 minute to change over, so 3 minutes a child and about 75 adult minutes for 25 children, over two days of about 38 minutes; score only the adult's word-for-word record.
+- **Words by script (counted).** Part A: the adult reads 260 words of items (their stories included) twice and 121 words of class rules — about 640 words, about 5½ minutes of reading at 120 words a minute inside the 15-minute period. Children read nothing unaided and write only ticks and circles. Part B: a 32-word prompt read twice; the model answer is about 40 words, said by the child and written by the adult.
 - **One reattempt, without hints.** In Part B the adult may say "Tell me again" once and nothing else; score the better answer. Part A has no reattempt during the quiz.
 - **Partial credit** is by the element tables; each element is scored on its own.
 - **Reasons in the child's words** earn an element when they give what it requires. Spelling and handwriting are never scored.

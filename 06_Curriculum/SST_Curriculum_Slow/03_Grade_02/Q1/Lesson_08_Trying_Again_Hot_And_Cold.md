@@ -21,7 +21,7 @@ Searchers do not need to be lucky. After "warmer" at the shelf and "colder" at t
 
 **Classroom convention, not from the manuscript (C11 hot and cold):** *Warmer means closer than the last try. Colder means farther than the last try. Hot means found it.* Cold on the first try means "not close". The map is always read left to right, and places are one step apart.
 
-Teacher background. SST's symbolic appendix describes, in words beside its update rule, what happens after a mismatch: "The internal simulation is updated to reduce future error" (SST Appendix B.2). The formula is not used at this grade and is never shown. The plain version is: each "colder" or "warmer" is used to make the next try closer. Children are not told about SST.
+Teacher background. SST's symbolic appendix describes, in words beside its update rule, what happens after a mismatch: "The internal simulation is updated to reduce future error" (SST Appendix B.2). The formula is not used at this grade and is never shown. The plain version is: each "colder" or "warmer" is used to make the next try closer.
 
 **The misunderstanding this lesson prevents:** *A try that didn't find it was wasted,* and its partner, "after 'colder' just try anywhere". Every answer narrows the search, and the next try should use it.
 

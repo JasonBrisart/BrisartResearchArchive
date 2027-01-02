@@ -7,11 +7,11 @@ Name: ______  Date: ______
 
 ## The task
 
-You will cut a story into genuine moments, write your own eight-row trace of it, audit a trace that Robin (a pupil in another class) wrote of the same story, repair Robin's trace from the top with a recheck, and explain what a trace is to someone who has never seen one. Everything you need is on these pages, except Robin's trace: it is on sheet 2, which your teacher gives you **after you hand in Part 2** (your own trace). You use one new tool each week: Part 1 after Lesson 17, Part 2 after Lesson 18, Parts 3 and 4 after Lesson 19, Part 5 after Lesson 21.
+You will do five things. Cut a story into genuine moments. Write your own eight-row trace of it. Audit Robin's trace of the same story (Robin is a pupil in another class). Repair Robin's trace from the top, with a recheck. Explain what a trace is to someone who has never seen one. Everything you need is on these pages, except Robin's trace. It is on sheet 2, which your teacher gives you **after you hand in Part 2** (your own trace). You use one new tool each week: Part 1 after Lesson 17, Part 2 after Lesson 18, Parts 3 and 4 after Lesson 19, Part 5 after Lesson 21.
 
 ## The story: "The Snow Day"
 
-**¶1** There was no school in Fernhill: snow had fallen all night, and the lane outside the village hall was buried. By ten o'clock the sledging hill behind the hall was crowded with sledges, scarves and shouting. Some children had proper wooden sledges, some had tea trays, and one boy was sliding down on a plastic sack. Tamsin's red sledge had metal runners underneath and two ropes at the front, one on each side, for steering: pull the left rope and it turns left, pull the right rope and it turns right. The hill warden, in a bright yellow jacket, stood halfway down beside the old gatepost, keeping an eye on everyone. Tamsin dragged her red sledge all the way to the top, stamped the snow off her boots, and lined the sledge up.
+**¶1** There was no school in Fernhill: snow had fallen all night, and the lane outside the village hall was buried. By ten o'clock the sledging hill behind the hall was crowded with sledges, scarves and shouting. Some children had proper wooden sledges, some had tea trays, and one boy was sliding down on a plastic sack. Tamsin's red sledge had metal runners and two ropes at the front for steering. Pull the left rope and it turns left; pull the right rope and it turns right. The hill warden, in a yellow jacket, stood halfway down by the old gatepost. She kept an eye on everyone. Tamsin dragged her red sledge all the way to the top, stamped the snow off her boots, and lined the sledge up.
 
 **¶2** Tamsin sat down on her sledge at the top of the hill. Below her the snow was smooth and white. She pushed off with both hands.
 
@@ -45,10 +45,10 @@ You will cut a story into genuine moments, write your own eight-row trace of it,
 ## Steps
 
 1. **Genuine moments.** The story from ¶2 to ¶10 has eight genuine moments. Underline the sentence where each one starts and number it 1–8 in the margin. Two paragraphs contain smaller steps of the same noticing: do not start a new row there.
-2. **Your own trace.** Write an eight-row trace of Tamsin, one row per genuine moment, in the trace table (on your own paper or the blank table your teacher gives you). Every Handed on in rows 2–8 must be specific and in the Right now of the row above. Write "? (the story does not say)" wherever the story is silent.
+2. **Your own trace.** Write an eight-row trace of Tamsin, one row per genuine moment. Use your own paper or the blank table your teacher gives you. Every Handed on in rows 2–8 must be specific and in the Right now of the row above. Write "? (the story does not say)" wherever the story is silent.
 3. **Audit Robin's trace** (sheet 2, given out after Part 2 is handed in). Run the link test on rows 2–8 of Robin's trace. Mark each broken row ✗ with its reason, and circle the first break.
 4. **Repair from the top.** Repair Robin's first break with the repair rule. If you insert a row, write it out in full. Recheck every row below and write down what you find. Then repair the next break, recheck, and so on, until a recheck finds no breaks. Keep a repair log: Row · Reason · Repair type · New entry · Recheck result.
-5. **Explain it.** Write three sentences for someone who has never seen a trace: what a trace is, one thing from Tamsin's trace as an example, and — as your last sentence — one bounded statement about Tamsin's trace.
+5. **Explain it.** Write three sentences for someone who has never seen a trace. Say what a trace is. Give one thing from Tamsin's trace as an example. End with one bounded statement about Tamsin's trace.
 
 ## What to hand in
 

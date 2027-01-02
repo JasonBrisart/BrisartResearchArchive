@@ -3,6 +3,8 @@
 
 Teacher only.
 
+**Administration.** Own 35-minute period after Lesson 16; 46 points, about three quarters of a minute a point. Words to read: 722 outside the rule box (15.7 a point). Expected writing: about 132 words (2.9 a point), counted from the model answers below.
+
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) or classroom convention | What it assesses |
@@ -32,7 +34,9 @@ Every item uses the reserved test case (Isla and the ice-cream van on Elm Road; 
 
 ### Item 1 (6 points)
 
-**Answer.** Line 2: a tinkly tune from the end of the road. Line 3: the ice-cream van plays that tune every Saturday when it turns into Elm Road. Line 4: the van will stop outside number 12 in a minute.
+**Model answer.** a tinkly tune · the van plays it every Saturday, turning in · it'll stop at number 12 in a minute
+
+**Answer.** Line 2: a tinkly tune from the end of the road. Line 3: the ice-cream van plays that tune every Saturday when it turns into Elm Road. Line 4: the van will stop at number 12 in a minute.
 
 | Element | Points |
 |---|---|
@@ -40,7 +44,7 @@ Every item uses the reserved test case (Isla and the ice-cream van on Elm Road; 
 | Line 2 is what Isla hears now (not "the van is coming") | 1 |
 | Line 3: the van plays that tune | 1 |
 | Line 3: every Saturday when it turns into Elm Road | 1 |
-| Line 4: it will stop outside number 12 | 1 |
+| Line 4: it will stop at number 12 | 1 |
 | Line 4: in a minute (next) | 1 |
 
 **Acceptable alternatives.** Line 2 "music from the end of Elm Road". Line 3 "that tune means the van is turning into Elm Road". Line 4 "it'll stop at number 12 soon".
@@ -48,6 +52,8 @@ Every item uses the reserved test case (Isla and the ice-cream van on Elm Road; 
 **Common errors.** Line 2 "the ice-cream van" (worked out from the tune and the memory): 1 of the 2 line-2 marks at most if the tune is also named, otherwise 0. Line 4 "grab my coins" (that is in line 5): 0 for both line-4 marks.
 
 ### Item 2 (6 points)
+
+**Model answer.** pass: matches, builds line 5 · fail: no louder music · fail: the cat doesn't build line 5
 
 **Answer.** R: pass — matches the story and builds "The van's going — I'm too late!" S: fail — line 2 does not match the story (it never mentions the music getting louder). T: fail — the lines would not build line 5 (the cat is in the story but has nothing to do with the van; "cats sleep in the sun" is not in the story either).
 
@@ -66,6 +72,8 @@ Every item uses the reserved test case (Isla and the ice-cream van on Elm Road; 
 
 ### Item 3 (6 points)
 
+**Model answer.** B · E · C · A · "Last two choc ices — gone before my turn!"
+
 **Answer.** Line 1: B. Line 2: E. Line 3: C. Line 4: A. Sentence D is none of the lines. Model line 5: "Only two choc ices left — they'll be gone before my turn!"
 
 | Element | Points |
@@ -83,14 +91,16 @@ Every item uses the reserved test case (Isla and the ice-cream van on Elm Road; 
 
 ### Item 4 (5 points)
 
-**Answer.** Wrong part: line 4. Reason: it does not match the story — the story says she was sure the van man would give her 20p change, not that the van would drive away (and it would not help build line 5). Fixed line: the van man will give her 20p change. (£1 = 100p; 100p − 80p = 20p.)
+**Model answer.** 4 · story says 20p change · she will get 20p change
+
+**Answer.** Wrong part: line 4. Reason: it does not match the story — the story says she was sure she would get 20p change, not that the van would drive away (and it would not help build line 5). Fixed line: she will get 20p change. (£1 = 100p; 100p − 80p = 20p.)
 
 | Element | Points |
 |---|---|
 | Names line 4 | 1 |
 | Reason: does not match the story, or would not help build line 5 | 1 |
 | Reason explained from the story (she expected change, not the van leaving) | 1 |
-| Fix: the van man will give her change | 1 |
+| Fix: she will get change | 1 |
 | Fix gives the amount, 20p | 1 |
 
 **Acceptable alternatives.** Fix "she'll get 20p back". Reason "the story says 20p change".
@@ -99,22 +109,26 @@ Every item uses the reserved test case (Isla and the ice-cream van on Elm Road; 
 
 ### Item 5 (6 points)
 
-**Answer.** (a) Build B: Noticed "a red scooter lying on the pavement beside the van"; Remembered "the boy from number 4 rides a red scooter to the van every Saturday"; Expected "she will have to queue". (b) Build B, because the sentence says Isla had not heard the hatch, so Build A's noticed line cannot be hers; she was staring at the scooter, which is Build B's noticed line.
+**Model answer.** the red scooter · the boy at number 4 rides it to the van · she must queue · B: she didn't hear the hatch; she saw the scooter
+
+**Answer.** (a) Build B: Noticed "a red scooter on the pavement"; Remembered "the boy at number 4 rides a red scooter to the van"; Expected "she will have to queue". (b) Build B, because the sentence says Isla had not heard the hatch, so Build A's noticed line cannot be hers; she was staring at the scooter, which is Build B's noticed line.
 
 | Element | Points |
 |---|---|
 | (a) Line 2: the red scooter | 1 |
-| (a) Line 3: the boy from number 4 rides a red scooter to the van every Saturday | 1 |
+| (a) Line 3: the boy at number 4 rides a red scooter to the van | 1 |
 | (a) Line 4: she will have to queue | 1 |
 | (b) Chooses Build B | 1 |
 | (b) Says the sentence rules out A (she had not heard the hatch) | 1 |
 | (b) Says the sentence fits B (she was staring at the scooter) | 1 |
 
-**Acceptable alternatives.** (a) Line 3 "the scooter belongs to the boy at number 4, who comes every Saturday". Line 4 "someone will be in front of her".
+**Acceptable alternatives.** (a) Line 3 "the scooter belongs to the boy at number 4". Line 4 "someone will be in front of her".
 
 **Common errors.** (a) Copying Build A with new words: 0 for lines 2–3. (b) "B, because scooters are easier to see" (a guess, not the sentence): the choice mark only.
 
 ### Item 6 (5 points)
+
+**Model answer.** 3 · ? · not told · not complete — line 3 is ?
 
 **Answer.** Line 3 should be "?". The story never says what Isla remembered; Nell's line is a guess, however likely. Lines 2 and 4 stay — the story tells both. Forward check: not complete — line 3 is ?.
 
@@ -128,11 +142,13 @@ Every item uses the reserved test case (Isla and the ice-cream van on Elm Road; 
 
 **Acceptable alternatives.** "Line 3 = ?, because it's made up." Students who do not mention lines 2 and 4 but leave them unchanged earn the fourth element.
 
-**Common errors.** "? — wasps like sweet things" (a guess beside the "?"): 0 for the second element. Writing "nothing" in line 3: 0 for the second element. Forward check "fail": 0 for the last element.
+**Common errors.** "? — pigeons peck at food" (a guess beside the "?"): 0 for the second element. Writing "nothing" in line 3: 0 for the second element. Forward check "fail": 0 for the last element.
 
 ### Item 7 (6 points)
 
-**Answer.** (a) Does not fit — a jumble of noticing: she could not tell what she was hearing or seeing first. (b) ? — the card works, but the story does not say what she remembered, so line 3 is "?". (c) Does not fit — the story says she was expecting nothing.
+**Model answer.** does not fit, a jumble · ?, line 3 not told · does not fit, expecting nothing
+
+**Answer.** (a) Does not fit — a jumble of noticing: she could not tell what she noticed first. (b) ? — the card works, but the story does not say what she remembered, so line 3 is "?". (c) Does not fit — the story says she was expecting nothing.
 
 | Element | Points |
 |---|---|
@@ -149,7 +165,9 @@ Every item uses the reserved test case (Isla and the ice-cream van on Elm Road; 
 
 ### Item 8 (6 points)
 
-**Answer.** X: different but passes — lines 2 and 3 are different from Nell's hidden card, but the church clock and "seven o'clock means bedtime soon" are both in the story, and with "called in any minute" they build "Time to go in!" Z: fails — line 3 (the ice-cream van comes on Saturdays) is the wrong part: it is not in this story and would not help build "Time to go in!"
+**Model answer.** different but passes: uses the clock, which is in the story and builds line 5 · fails: line 3 (the van) doesn't build line 5
+
+**Answer.** X: different but passes — lines 2 and 3 are different from Nell's hidden card, but the church clock and "seven means bedtime" are both in the story, and with "called in soon" they build "Time to go in!" Z: fails — line 3 (the ice-cream van comes on Saturdays) is the wrong part: it is not in this story and would not help build "Time to go in!"
 
 | Element | Points |
 |---|---|
@@ -170,7 +188,7 @@ Every item uses the reserved test case (Isla and the ice-cream van on Elm Road; 
 
 ### Item 5
 
-**Strong (6/6).** (a) Noticed "a red scooter on the pavement by the van"; Remembered "the boy from number 4 rides a red scooter to the van every Saturday"; Expected "she'll have to queue". (b) "B. She didn't hear the hatch so A can't be what she noticed. She was staring at the scooter, and that's B."
+**Strong (6/6).** (a) Noticed "a red scooter on the pavement by the van"; Remembered "the boy at number 4 rides a red scooter to the van"; Expected "she'll have to queue". (b) "B. She didn't hear the hatch so A can't be what she noticed. She was staring at the scooter, and that's B."
 
 | Element | Score |
 |---|---|
@@ -186,7 +204,7 @@ Every item uses the reserved test case (Isla and the ice-cream van on Elm Road; 
 | Element | Score |
 |---|---|
 | (a) Line 2 scooter | 1 |
-| (a) Line 3 — "someone rides a scooter" does not say who or when | 0 |
+| (a) Line 3 — "someone rides a scooter" does not say who | 0 |
 | (a) Line 4 queue | 1 |
 | (b) Chooses B | 1 |
 | (b) Rules out A — not mentioned | 0 |
@@ -205,7 +223,7 @@ Every item uses the reserved test case (Isla and the ice-cream van on Elm Road; 
 
 This student believes there can be only one decomposition and does not use the later sentence (Lesson 13).
 
-**Revised after feedback (6/6).** After the teacher asks "What else could Isla have noticed? Now read the last sentence — what didn't she hear?": (a) Noticed "a red scooter lying by the van"; Remembered "the boy from number 4 brings his red scooter to the van every Saturday"; Expected "she'll have to queue". (b) "B — she never heard the hatch, so A's noticed line is out. She was staring at the scooter." All six elements earned.
+**Revised after feedback (6/6).** After the teacher asks "What else could Isla have noticed? Now read the last sentence — what didn't she hear?": (a) Noticed "a red scooter lying by the van"; Remembered "the boy at number 4 brings his red scooter to the van"; Expected "she'll have to queue". (b) "B — she never heard the hatch, so A's noticed line is out. She was staring at the scooter." All six elements earned.
 
 ### Item 8
 

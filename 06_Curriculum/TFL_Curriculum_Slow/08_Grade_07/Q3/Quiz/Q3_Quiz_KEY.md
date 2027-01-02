@@ -3,6 +3,8 @@
 
 Teacher only.
 
+**Administration.** Its own short period after Lesson 20: 20 points in 15 minutes (about three-quarters of a minute a point). Counted by script: the paper has 516 words to read outside the printed rules box (25.8 per point; the limit for Grades 6–8 is 30), and the model answers below total 136 words (6.8 per point; the limit is 7).
+
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) or classroom convention | What it assesses |
@@ -26,25 +28,23 @@ All cases (Heron Quay East, West and Boatyard sets, card W11) are new to this pa
 
 ### Item 1 (5 points)
 
-(a) (i) **genuine** — one accurate short-lived East card would show "every short-lived card is inaccurate" was wrong, and each card's run and label decide it. (ii) **vague** — "messier" names no result readers could agree on. (iii) **impossible** — a row rate is a count divided by a larger-or-equal count, so it can never be above 100%; the claim could never fail this.
-
-(b) Model: *In the West set, the long-running row rate is lower than the short-lived row rate.*
+**Model answer.** (a) (i) genuine: one accurate short card breaks "every". (ii) impossible: a rate cannot pass 100%. (iii) vague: "messier" names no result. (b) West: long-running rate lower than short-lived rate.
 
 | Element | Points |
 |---|---|
 | (a)(i) genuine, with a reason about one card being enough or being checkable | 1 |
-| (a)(ii) vague, with a reason about no agreed result | 1 |
-| (a)(iii) impossible, with a reason that a rate cannot exceed 100% | 1 |
+| (a)(ii) impossible, with a reason that a rate cannot exceed 100% | 1 |
+| (a)(iii) vague, with a reason about no agreed result | 1 |
 | (b) names a specific, checkable table result | 1 |
 | (b) the result is the opposite of "at least as often" (long strictly lower than short) | 1 |
 
-Acceptable alternatives: (a)(iii) "impossible because a row cannot have more accurate cards than cards". (b) "Short-lived cards are accurate more often than long-running cards in the West set." A counter-result of "long lower than or equal to short" earns the first (b) point but not the second, because an equal result does not count against "at least as often".
+Acceptable alternatives: (a)(ii) "impossible because a row cannot have more accurate cards than cards". (b) "Short-lived cards are accurate more often than long-running cards in the West set." A counter-result of "long lower than or equal to short" earns the first (b) point but not the second, because an equal result does not count against "at least as often".
 
-Common errors: labelling (iii) genuine because it "would disprove" the claim (it cannot turn up); writing a counter-result for the East claim in (b).
+Common errors: labelling (ii) genuine because it "would disprove" the claim (it cannot turn up); writing a counter-result for the East claim in (b).
 
 ### Item 2 (5 points)
 
-Pooled long-running: 4 + 0 = 4 accurate, 1 + 3 = 4 inaccurate, 8 cards. Pooled short-lived: 1 + 5 = 6 accurate, 4 + 2 = 6 inaccurate, 12 cards. Rates: long 4/8 = 50%; short 6/12 = 50%.
+**Model answer.** (a) Long: 4 accurate, 4 inaccurate (8). Short: 6 accurate, 6 inaccurate (12). (b) 4/8 = 50%; 6/12 = 50%. (c) The pool shows no difference, though East favoured long cards and West short ones.
 
 | Element | Points |
 |---|---|
@@ -60,9 +60,7 @@ Common errors: averaging percents (long (80 + 0) ÷ 2 = 40%; short (20 + 71) ÷ 
 
 ### Item 3 (5 points)
 
-(a) Model: *In the Boatyard set (20 invented cards, all kept), 8 of 10 long-running cards (80%) and 2 of 10 short-lived cards (20%) were accurate; the set does not show why, and only same-day jobs were included.*
-
-(b) Model: *Job type: 7 of the 10 long-running cards were set-time jobs but only 2 of the 10 short-lived cards were, and every set-time card was accurate (9 of 9) while other jobs were accurate only 1 time in 11 — that mix would produce the gap whatever the runs said.*
+**Model answer.** (a) All 20 kept: 8 of 10 long cards (80%) and 2 of 10 short (20%) were accurate; only same-day jobs were included. (b) Job type: set-time jobs were all accurate (9 of 9), others 1 of 11; most long cards were set-time jobs.
 
 | Element | Points |
 |---|---|
@@ -72,14 +70,15 @@ Common errors: averaging percents (long (80 + 0) ÷ 2 = 40%; short (20 + 71) ÷ 
 | (b) names an alternative explanation (job type, or selection: same-day jobs only) | 1 |
 | (b) supports it with numbers or a precise reason from the table or note | 1 |
 
+Teacher note: 7 of the 10 long-running cards were set-time jobs against 2 of the 10 short-lived cards; that mix would produce the gap whatever the runs said.
+
 Acceptable alternatives: (b) selection — "only jobs finished the same day were kept; if same-day jobs are mostly set-time jobs, the set is weighted towards cards that are accurate whatever their run" earns both points if it links the note to the result.
 
 Common errors: "the set proves long runs are accurate" (loses the third (a) element); "the boatyard is odd so the set should be left out" (loses the second (a) element).
 
 ### Item 4 (5 points)
 
-(a) (i) pattern, supported. (ii) case, not supported. (iii) pattern, supported. (iv) pattern (about cause, beyond the set), not supported.
-(b) W11's own outcome record.
+**Model answer.** (a) (i) pattern, supported. (ii) case, not supported. (iii) pattern, supported. (iv) pattern about cause, not supported. (b) W11's own outcome record.
 
 | Element | Points |
 |---|---|
@@ -106,10 +105,10 @@ Common errors: (ii) labelled pattern "because it uses the West pattern" — it i
 
 **Item 1 (5 points)**
 
-- **Strong.** (a) "(i) genuine — one accurate short card breaks 'every'. (ii) vague — 'messier' isn't a result. (iii) impossible — you can't have more than all the cards accurate." (b) "In the West set, the long-running row rate is lower than the short-lived row rate." — 1 + 1 + 1 + 1 + 1 = **5/5**.
-- **Partial.** (a) "(i) genuine. (ii) vague — no number. (iii) genuine — it would show the claim wrong." (b) "Long-running cards are accurate less often or the same." — (i) 0 (no reason); (ii) 1; (iii) 0; (b) specific 1; opposite 0 (an equal result does not count against "at least as often") = **2/5**.
+- **Strong.** (a) "(i) genuine — one accurate short card breaks 'every'. (ii) impossible — you can't have more than all the cards accurate. (iii) vague — 'messier' isn't a result." (b) "In the West set, the long-running row rate is lower than the short-lived row rate." — 1 + 1 + 1 + 1 + 1 = **5/5**.
+- **Partial.** (a) "(i) genuine. (ii) genuine — it would show the claim wrong. (iii) vague — no number." (b) "Long-running cards are accurate less often or the same." — (i) 0 (no reason); (ii) 0; (iii) 1; (b) specific 1; opposite 0 (an equal result does not count against "at least as often") = **2/5**.
 - **Misconception.** (a) "(i) vague, (ii) genuine, (iii) impossible because it's silly." (b) "If the West set doesn't work out." — (i) 0; (ii) 0; (iii) 0 (no valid reason); (b) 0; 0 = **0/5**.
-- **Revised after feedback** (the partial response, after the teacher asked "would 50% against 50% count against 'at least as often'?"). (a) "(i) genuine — any accurate short card shows 'every' was wrong. (iii) impossible — a rate can't be over 100%." (b) "The long-running row rate is lower than the short-lived row rate." — (i) 1; (ii) 1 (unchanged); (iii) 1; (b) 1; 1 = **5/5**.
+- **Revised after feedback** (the partial response, after the teacher asked "would 50% against 50% count against 'at least as often'?"). (a) "(i) genuine — any accurate short card shows 'every' was wrong. (ii) impossible — a rate can't be over 100%." (b) "The long-running row rate is lower than the short-lived row rate." — (i) 1; (ii) 1; (iii) 1 (unchanged); (b) 1; 1 = **5/5**.
 
 ## Use of results
 

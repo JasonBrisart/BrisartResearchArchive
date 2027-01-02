@@ -16,25 +16,25 @@ Answer all ten items alone, without notes; show the working for every number, na
 
 Quarry Lane coding scheme, built like the Lantern scheme (rules 1–7):
 
-1. A response naming one colour and one size gets the code colour + size ("four jade" is jade 4).
-2. An obvious misspelling of a colour counts as that colour.
-3. Anything else is "uncodeable".
-4. A hedge (maybe, probably, I think, I reckon) does not change the code: code the bead named.
-5. "Same as last time" (or "same again") gets the previous round's agreed code.
-6. A response naming a colour but no size, or a size but no colour, is uncodeable; coders do not fill in the missing part from earlier rounds.
-7. A response naming two or more beads is uncodeable.
+- Rule 1: A response naming one colour and one size gets the code colour + size ("four jade" is jade 4).
+- Rule 2: An obvious misspelling of a colour counts as that colour.
+- Rule 3: Anything else is "uncodeable".
+- Rule 4: A hedge (maybe, probably, I think, I reckon) does not change the code: code the bead named.
+- Rule 5: "Same as last time" (or "same again") gets the previous round's agreed code.
+- Rule 6: A response naming a colour but no size, or a size but no colour, is uncodeable; coders do not fill in the missing part from earlier rounds.
+- Rule 7: A response naming two or more beads is uncodeable.
 
-**3.** A draft Quarry Lane methods note says: ‘Core 5.1 gives the formula for simulation strength: add a player's persistence run to the number of bead choices that matched the prediction. By this formula QL04's simulation strength was 7.’ (a) Give what Core 5.1 and Exploratory 5.0 each say about simulation strength, in their exact wording. (b) Give one consequence of each wording for the Quarry Lane researchers. *(4 points)*
+**3.** A draft Quarry Lane methods note says: ‘Core 5.1 gives the formula for simulation strength: add a player's persistence run to the number of bead choices that matched the prediction. By this formula QL04's simulation strength was 7.’ (a) Evaluate the note against the exact wording of Core 5.1 and of Exploratory 5.0. (b) Justify what the Quarry Lane researchers may report about QL04 instead, first under the Core wording and then under the Exploratory wording. *(4 points)*
 
-**4.** The first Quarry Lane draft recorded intensity like this: ‘Each round is given an intensity score equal to the number of later rounds in which that round's bead is predicted again.’ (a) Name this kind of measure. (b) Why could a study that records intensity this way never produce evidence against the Core 4.1 persistence prediction? (c) Replace it with an intensity record that does not lean on the outcome. *(5 points)*
+**4.** The first Quarry Lane draft recorded intensity like this: ‘Each round is given an intensity score equal to the number of later rounds in which that round's bead is predicted again.’ (a) Name this kind of measure. (b) Why could a study that records intensity this way never produce evidence against the Core 4.1 persistence prediction? (c) Replace it with an intensity record that does not lean on the outcome, and say what manipulation-check result would show that your replacement changed intensity. *(5 points)*
 
 **5.** In the invented Weathervane Card game, players predict the next card: a wind direction (N, E, S, W) and a force (1–5), coded for example "N3". Player WV05's record over ten rounds: N3, N3, N3, N4, N3, S1, S1, W2, W2, N3. (a) Give the course-rule persistence run for N3, with the rounds it counts. (b) Why does round 4 not extend the run? (c) Why must the counting rule be written down before anyone sees the records? *(4 points)*
 
-**6.** Two rounds from a Quarry Lane rule-card exercise, with E given directly on the 0–10 scale of Convention 2 (grain = ambiguity level; earlier writes = how many earlier rounds had the same prediction): round a — E 6, grain 2, earlier writes 0; round b — E 1, grain 7, earlier writes 4. (a) Give all four rule-card outputs for each round (target, target + side, or none). (b) Does either round separate TFL from all three rivals? Explain. *(6 points)*
+**6.** Two rounds from a Quarry Lane rule-card exercise, with E given directly on the 0–10 scale of Convention 2 (grain = ambiguity level; earlier writes = how many earlier rounds had the same prediction): round a — E 6, grain 2, earlier writes 0; round b — E 1, grain 7, earlier writes 4. (a) Give all four rule-card outputs for each round (target, target + side, or none). (b) Justify which round, if either, separates TFL from all three rivals, and say what would have to change in the other round for it to do the same. *(6 points)*
 
 **7.** (a) State the habit-based account in its strongest form for the Quarry Lane Bead Task, with a definite prediction. (b) Episode from the main study: QL11, a 4-point round (E 7 by Convention 3), grain 2, a bead QL11 had already written in 4 earlier rounds; the prediction recurred for 2 rounds; the side bead did not recur. Give the verdict by the Lesson 15 verdict rule and the column or columns that decide it. *(5 points)*
 
-**8.** Quarry Lane pilot log (open play: players chose each round's value; table below). A *repeat* is a round whose coded prediction is written again, identically, in the next round. (a) Give the repeat rate in each cell. (b) Give the overall repeat rate for high-E and for low-E rounds, and the gap. (c) Give the high-E minus low-E gap within each grain level. (d) Write a conclusion using Convention 10. *(6 points)*
+**8.** Quarry Lane pilot log (open play: players chose each round's value; table below). A *repeat* is a round whose coded prediction is written again, identically, in the next round. (a) Give the repeat rate in each cell. (b) Give the overall repeat rate for high-E and for low-E rounds, and the gap. (c) Give the high-E minus low-E gap within each grain level. (d) Write a bounded conclusion using Convention 10, and say what design would let the value's own effect be tested. *(6 points)*
 
 | | High grain (5 or more) | Low grain (4 or less) |
 |---|---|---|

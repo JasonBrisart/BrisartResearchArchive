@@ -42,9 +42,9 @@ Answer stated: Bo put the hat on, nodded two times and said "Thank you" quietly.
 
 ### Non-example
 
-Gus says, "I'll tell it! Bo put the hat on and danced." He wiggles. Children shake their heads; ring the bell once: "That didn't happen."
+Gus says, "I'll tell it!" He puts the hat on, nods two times, says a quiet "Thank you" — and then dances. He wiggles. Children shake their heads; ring the bell once: "That didn't happen."
 
-Why it is wrong: Bo did not dance. Gus kept the hat and added a dance, and he left out the nods and the "Thank you". The scene was the same one we all watched; only Gus's retelling changed. "Gus is a bit muddled. Can we help Gus?" Children show him the four moves.
+Why it is wrong: Bo did not dance. Everything else Gus showed was exactly right: the hat, the two nods, the quiet "Thank you". The only change from the worked example is the added dance, and that one change makes Gus's retelling wrong. "Gus is a bit muddled. Can we help Gus?" Children show him the copy again with nothing added.
 
 ## Play (6 minutes)
 

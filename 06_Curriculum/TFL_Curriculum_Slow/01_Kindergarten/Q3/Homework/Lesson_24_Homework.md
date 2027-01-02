@@ -1,79 +1,20 @@
-# Lesson 24 Homework — The Before Review
+# Lesson 24 Home Play — The Teddy Picnic
 
-**Kindergarten** · Noticing and Remembering · **Quarter 3**
-**Follows:** Lesson 24 — The Before Review · **Points:** 5 · **Optional:** yes
+**Kindergarten** · Noticing and Remembering · **Quarter 3** · **5 minutes**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Optional. Not scored. Nothing to return.
 
-Name: ______________________   Date set: ________   Due: ________
+**What we learned in class.** A guess comes from something noticed or remembered. A **wish** is what someone wants to happen. We sort them with one question: "Where did it come from — a clue, remembering, or wanting?"
 
----
+**A game to play if you like (about 5 minutes).**
 
-## 1. Recall *(1 point)*
+1. Set up a pretend picnic for two soft toys.
+2. Make the toys say these sentences, one at a time:
+   - "The basket is heavy, so I think there's lots of food."
+   - "I wish there was cake."
+   - "I hope the sun stays out."
+   - "The ants are marching across the rug, so I think they'll reach the jam."
+3. After each one, the child shows a pointing finger for a guess or palms pressed together for a wish.
+4. Ask the question together: "Where did it come from — a clue, remembering, or wanting?"
 
-Write the sentence Lesson 24 ended on, from memory:
-
-> "Next time we break one on purpose."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Whole-group review with three deliberate after-the-fact claims to catch.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** the group catches at least two after-the-fact claims
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 25 is **The Sound That Stops**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Keep every sentence the toys' own: there is no need to ask the child what they wish for. There is nothing to write down or send back.

@@ -1,83 +1,77 @@
-# Lesson 11 Student Printout: A Role Is Not the Whole Person - Compare
+# Lesson 11 Printout — The Role Shapes the Response
 
-**06_Grade_05** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Grade 5** · Patterns Across Encounters · **Quarter 2** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What does a role describe?
+## Opening problem
 
-## What I think before the lesson
+> **Market Week 9. Information table, 8:00–9:00.** Map requests: 11. Questions about where the toilets are: 2. Questions about honey prices: 0.
+>
+> **Stall 3, 9:00–9:10.** Questions about honey prices: 5. Map requests: 0.
 
-A fictional character keeps score in one game and plays in another. Neither job exhausts the character’s identity.
-My first answer, before explanation: __________________________________
+Same boy, same morning. Why such different questions? Write one reason.
 
-## Words I need today
+______________________________________________
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+## Key idea
 
-## Follow-along notes
+- **Response:** the reply or action actually shown.
+- People come to a role for what the role offers. When a person changes role, the responses change with it.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**Explain with the role (classroom convention).** *When ___ was ___ at ___, people came to that role for ___, so they asked ___.* End with: *The difference comes from the roles, not from ___.*
 
-## Worked example : we do this together
+**Careful:** if the two times are different lengths, compare the **kinds** of response, not the totals.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example
 
-## Guided practice
+| Time and setting | Role | What people come to this role for | Responses recorded |
+|---|---|---|---|
+| 8:00–9:00, information table, Market Week 9 | Information-table helper | Maps and directions | 11 map requests; 2 toilet-direction questions; 0 honey-price questions |
+| 9:00–9:10, stall 3, Market Week 9 | Covering the honey stall for Mrs Odum | Honey and its prices | 5 honey-price questions; 0 map requests |
 
+When Cormac was the information-table helper at the information table, people came to that role for maps and directions, so they asked for maps and the toilets. When he was covering the honey stall at stall 3, people came for honey, so they asked honey prices. The difference comes from the roles, not from Cormac.
 
+**Not right:** "People asked Cormac about honey because Cormac loves honey." The story never says what Cormac loves. The role already explains the honey questions.
 
-### Example one
+## Practice
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+> **Market Week 9, Mr Kerrow.** From 7:30 to 8:00 Mr Kerrow is the car-park steward, in a yellow vest. The steward shows drivers where to park and tells stallholders where to unload. Drivers asked him 7 times where to park. Stallholders asked him 2 times where to unload. Nobody asked him about fudge. From 8:00 to 9:00 he sells fudge at stall 9. A fudge seller offers tastes, tells prices and sells fudge. Shoppers asked 12 times to taste the fudge and 5 times for a price. Nobody asked him where to park.
 
-### Example two : this one is different
+| Time and setting | Role | What people come to this role for | Responses recorded |
+|---|---|---|---|
+| | | | |
+| | | | |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Explain with the roles: ______________________________________________
 
-## My own work
+______________________________________________
 
-Give a fictional character two temporary roles, an expected response for each, and an unsupported whole-person conclusion. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## On your own
 
-### My work is complete when
+> **Coach Dunmore, two settings.** On the Tuesday after Market Week 9, Coach Dunmore ran the Otters' practice, 4:00 to 5:00. A coach runs the practice and starts and stops play with a whistle. She blew her whistle 15 times. Each time, the players stopped or started play. On the Saturday of Market Week 9, at about 11:00, she came to stall 3 as a customer to buy honey. She asked Mrs Odum 1 question about the honey, and Mrs Odum answered it. She blew her whistle 0 times.
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+| Time and setting | Role | What the role asks or offers | What happened |
+|---|---|---|---|
+| | | | |
+| | | | |
 
-## Compare with a partner
+(a) Explain with the roles why she blew her whistle 15 times on Tuesday and 0 times on Saturday.
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+______________________________________________
 
-## What my work showed
+(b) What did other people do after her whistle, and after her question? Why are these different?
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
-
-## Check myself
-
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+> **Market Week 9, Mr Yarrow.** At 8:00, as market manager by the opening bell, stallholders asked him 3 times where to put their rubbish. At 11:00 he took a turn at the information table, and 4 visitors asked him for a map.
 
-## Carry forward
+1. Explain with the roles why the questions were different.
 
-“We can now distinguish ____. Next we need to know ____.”
+______________________________________________
 
-## After this lesson, I can
+2. A reader says, "Mr Yarrow is more helpful at 11:00 — he got more questions." Give one reason this is not supported.
 
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+______________________________________________

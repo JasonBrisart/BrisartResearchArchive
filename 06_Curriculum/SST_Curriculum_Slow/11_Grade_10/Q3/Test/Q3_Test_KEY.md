@@ -3,14 +3,16 @@
 
 Teacher only.
 
+**Administration.** Its own 50-minute period after Lesson 24; individual; calculators, no notes. The student reads 1033 words (22.5 a point; limit 40) and a full-mark script needs about 452 words and numbers (9.8 a point; limit 10); item 8's three revisions are the longest writing, items 3 and 5 the shortest. Extra length earns nothing.
+
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) or convention | What it assesses |
 |---|---|---|---|
 | 1 | 17 (with 18) | SST Abstract | A persistence comparison with unequal retention intervals: naming the claim, the flaw and a fair comparison |
 | 2 | 18 | SST Appendix B.2; C5 (classroom convention) | Designing a persistence measurement without a template; what must be fixed in advance; B.2's flat prediction and what would contradict it |
-| 3 | 19 | SST Appendix B.2; SST 3.1; C3 (classroom convention) | Unrolling with α = 0.25; weight depends on age; what SST 3.1's "recursive update" does and does not amount to under B.2 |
-| 4 | 20 | SST Abstract; C9 (classroom convention) | Computing intensity-dependent decay; weighing buys against costs; a difference built into a model is not a finding, and the record that could test it |
+| 3 | 19 | SST Appendix B.2; C3 (classroom convention) | Unrolling with α = 0.25; recency weights and the check; weight depends on age |
+| 4 | 20 | SST Abstract; C9 (classroom convention) | Computing intensity-dependent decay; weighing buys against costs; a difference built into a model is not a finding |
 | 5 | 21 | SST Abstract; C11 (classroom convention) | Choosing the discriminating comparison; rejecting confounded and mismatched comparisons |
 | 6 | 22 | SST 5.4; SST Appendix B.2 | Applying state sufficiency; linking to the manuscript's named limitation; rivals |
 | 7 | 23 | SST Abstract; SST Appendix B.2; C10 (classroom convention) | Classifying outcomes by error, not valence; what that means for the Abstract's valence claim; the outcome B.2 cannot express and an addition that could |
@@ -30,7 +32,7 @@ Teacher only.
 
 ### Item 1 (4 points)
 
-(a) The persistence claim: "Affective intensity governs simulation persistence" (SST Abstract). (b) The two retention intervals differ: Nadia's change was measured after one week and Emil's after four. Emil's change had three more weeks in which to fade, so a smaller share is expected whatever the intensity; interval length travels with intensity, so the gap in shares (0.8 against 0.4) cannot be credited to intensity. That the stretches contained no feedback is necessary but not enough: the intervals must also be the same, and declared before measuring. (c) Measure both changes after the same declared interval (for example two weeks with no bouts for each, fixed in advance), and compare the shares retained; the changes are already of similar size (2 points each). Better still, several members per kind of change, since one fencer per condition cannot separate intensity from the person.
+**Model answer.** (a) The persistence claim: "Affective intensity governs simulation persistence" (SST Abstract). (b) The intervals differ, one week against four: the longer wait alone could explain Emil's smaller share. (c) Measure both changes after the same empty interval, declared in advance, and compare the shares kept.
 
 | Element | Points |
 |---|---|
@@ -39,26 +41,28 @@ Teacher only.
 | (b) why it matters: the longer interval alone could produce the smaller share, so interval length is confounded with intensity | 1 |
 | (c) same declared interval with the same (empty) contents for both, shares compared | 1 |
 
+Why: interval length travels with intensity, so the gap in shares (0.8 against 0.4) cannot be credited to intensity. That the stretches contained no feedback is necessary but not enough: the intervals must also be the same, and declared before measuring. The changes are already of similar size (2 points each); several members per kind of change would be better still, since one fencer per condition cannot separate intensity from the person.
 Acceptable alternatives: (a) a close paraphrase of the Abstract sentence without quotation marks earns the point only if it names the Abstract; the full Abstract sentence, which goes on "while feedback valence modulates whether projected roles are confirmed, revised, or rejected", is also accepted. (b) A student who notes in addition that each condition has one member earns nothing extra but loses nothing; one who names only the one-member problem earns neither (b) point. (c) Measuring both after four weeks, or both after one week, earns the point if the interval is stated before the measurement.
 Common errors: (a) "the weighting claim, because intense feedback is involved" (the conclusion is about how long a change lasts); (b) "the comparison is fair because neither stretch had feedback" (the contents match, the lengths do not); (b) "Nadia's change was bigger" (both were 2 points); (c) a later measurement after more bouts (the interval is no longer empty).
 
 ### Item 2 (5 points)
 
-(a) ε = 6, ΔS = 3, S_2 = 5. (b) Immediate measure: S_2 = 5, taken straight after the round-1 update. Retention interval: the three weeks of the refit (declared as, for example, three rounds), with nothing sampled because the club is not meeting. Delayed measure: Priya's state at the end of the declared interval (for example S_5 if the interval is rounds 2–4). The interval and the time of the delayed measure must be fixed before any data are seen: otherwise the interval could be chosen after looking, to give the hoped-for answer (Lesson 18). (c) B.2 with C5 predicts 5 at every point of the interval. Any delayed value other than 5 (for example a fall back toward 2) would be a mismatch B.2 cannot produce, because B.2 has no term that changes S without feedback.
+**Model answer.** (a) S_2 = 6. (b) Immediate measure: 6, just after the update. Interval: the three refit weeks, nothing sampled; delayed measure: her state at its end. Both are fixed before seeing any data, or they could be chosen to suit the result. (c) 6 throughout; any other delayed value is a mismatch.
 
 | Element | Points |
 |---|---|
-| (a) S_2 = 5 | 1 |
+| (a) S_2 = 6 | 1 |
 | (b) immediate measure: the state straight after the update | 1 |
 | (b) interval declared, with its contents (nothing sampled), and delayed measure at its end | 1 |
 | (b) interval (and delayed measurement time) fixed before the data are seen, with the reason | 1 |
-| (c) B.2 with C5 predicts 5 throughout; any other delayed value is a mismatch B.2 cannot produce | 1 |
+| (c) B.2 with C5 predicts 6 throughout; any other delayed value is a mismatch B.2 cannot produce | 1 |
 
-Acceptable alternatives: any declared length of interval, provided it is stated before the measurement and its contents are described. Common errors: an interval "until a difference appears" (chosen after the data): 0 for the fourth element; a delayed measure after the club reopens and new feedback arrives (the interval is not empty): 0 for the third element; (c) "B.2 predicts the state falls back to 2" (confuses B.2 with an added decay term).
+Why: B.2 has no term that changes S without feedback (Lesson 18); choosing the interval after looking could produce the hoped-for answer.
+Acceptable alternatives: any declared length of interval, provided it is stated before the measurement and its contents are described. Common errors: an interval "until a difference appears" (chosen after the data): 0 for the fourth element; a delayed measure after the club reopens and new feedback arrives (the interval is not empty): 0 for the third element; (c) "B.2 predicts the state drifts back to 9" (confuses B.2 with an added decay term).
 
-### Item 3 (6 points)
+### Item 3 (5 points)
 
-(a) S_2 = 8 + 0.25·(0 − 8) = 6; S_3 = 6 + 0.25·(4 − 6) = 5.5. (b) S_1 weight 0.75² = 0.5625; F_1 weight 0.25·0.75 = 0.1875; F_2 weight 0.25. Total 0.5625·8 + 0.1875·0 + 0.25·4 = 4.5 + 0 + 1 = 5.5; weights add to 1. (c) F_2 has the larger weight (0.25 against 0.1875) because it is more recent; F_1's weight has been multiplied by (1 − α) = 0.75 once more. Under fixed α weight depends only on age. (d) Under B.2, S_3 is a weighted combination of the starting state and every feedback value so far, so past feedback really is "incorporated": each past value stays inside the state with a weight that shrinks by 0.75 per round. But the weights are fixed by α and age alone; they are the rule's arithmetic, not a measurement, and they are the same for any feedback of the same age, so they cannot show that any one experience persists, still less that it persists because it was intense. That would need a delayed measure on a record (Lessons 17–18).
+**Model answer.** (a) S_2 = 6; S_3 = 5.5. (b) 0.5625·8 + 0.1875·0 + 0.25·4 = 5.5. (c) F_2 (0.25 against 0.1875): it is more recent, and under a fixed α weight depends only on age.
 
 | Element | Points |
 |---|---|
@@ -66,13 +70,14 @@ Acceptable alternatives: any declared length of interval, provided it is stated 
 | (b) the three weights | 2 |
 | (b) total 5.5 checked | 1 |
 | (c) F_2 larger, because more recent (one fewer factor of 0.75) | 1 |
-| (d) S_3 is a weighted combination of past values (the sense in which it "incorporates" them), but the weights depend only on age and α, so they cannot show that a particular experience persists | 1 |
 
-Acceptable alternatives: weights as fractions (9/16, 3/16, 1/4). One weight wrong earns 1 of the 2 weight points. (d) may cite SST 3.4's "producing a temporally cumulative identity model" in place of 3.1, or add that the starting state still carries 0.5625 of S_3 after two rounds; either is a strength. Common errors: weights 0.25 and 0.25 ("same α each round"); saying F_1 "contributes nothing, so it has no weight" (its contribution is 0 because its value is 0; its weight is 0.1875); (d) "F_2 persists more than F_1, as 3.1 says" (a weight set by age is not persistence, and 3.1 says nothing about which experiences last).
+Why: under B.2 each past value stays inside the state with a weight that shrinks by (1 − α) = 0.75 per round, and the weights add to 1. They are the rule's arithmetic, not a measurement, and the same for any feedback of the same age.
+
+Acceptable alternatives: weights as fractions (9/16, 3/16, 1/4). One weight wrong earns 1 of the 2 weight points. A student who adds that the starting state still carries 0.5625 of S_3 after two rounds shows strong understanding but needs no extra point. Common errors: weights 0.25 and 0.25 ("same α each round"); saying F_1 "contributes nothing, so it has no weight" (its contribution is 0 because its value is 0; its weight is 0.1875); "F_2 will last longer than F_1" (a weight set by age is not persistence).
 
 ### Item 4 (5 points)
 
-(a) H: gap 5, lose 1 → 6; gap 4, lose 0.8 → 5.2. L: gap 5, lose 2.5 → 4.5; gap 2.5, lose 1.25 → 3.25. (b) Buys (any one): fading can be expressed; the Abstract's claim can be stated in numbers; the model can now be told apart from B.2. Costs (any one): parameters not in the manuscript; easier fits, weaker evidence; a choice about which round's code governs a state built from many rounds; a choice of baseline. Decision: worth adding for testing the claim only if the form of the term and the baseline are declared before any record is seen and d_H and d_L are then estimated from delayed measures of H-caused and L-caused changes, so that any difference between them is found rather than assumed; with two d values free to be tuned after looking, the model can fit almost any fading pattern, so a fit would test nothing. (Either decision earns the point if it is justified by the trade-off.) (c) No. The shares left are 3.2 ÷ 5 = 0.64 (H) and 1.25 ÷ 5 = 0.25 (L), but they are just 0.8² and 0.5²: the difference was put into the model when d_H and d_L were chosen, and those values are classroom conventions (C9), not SST values. A test needs a record: H-caused and L-caused changes of similar size, measured straight after and again after the same declared empty interval, with the shares compared (or d_H and d_L estimated from that record, not chosen to differ).
+**Model answer.** (a) H: 6, 5.2. L: 4.5, 3.25. (b) Buys: fading can be expressed. Costs: two parameters SST never gives. Worth adding only if d_H and d_L are estimated from delayed measures, not chosen. (c) No: the gap follows from the d values we chose.
 
 | Element | Points |
 |---|---|
@@ -80,14 +85,16 @@ Acceptable alternatives: weights as fractions (9/16, 3/16, 1/4). One weight wron
 | (a) L path 4.5, 3.25 | 1 |
 | (b) one specific thing bought and one specific cost | 1 |
 | (b) a decision about adding the term, justified by the trade-off (for example only with its form declared in advance and d_H, d_L estimated from delayed measures, not assumed) | 1 |
-| (c) not a finding: the difference follows from the chosen d values (classroom conventions); the testing record described (H- and L-caused changes, same declared empty interval, shares compared) | 1 |
+| (c) not a finding: the difference follows from the d values chosen for the model (classroom conventions), not from any record | 1 |
 
-Acceptable alternatives: (c) earns the point without the shares if the reason and the record are given; the shares alone, with "so H lasts longer", earn 0. A decision in (b) that the term is not worth adding because SST does not contain it earns the point only with a reason drawn from the trade-off (for example "it would make B.2 say something the manuscript never specified, and any fit would then be a fit of our assumption").
+Why: C is the only comparison that holds repetition fixed, varies intensity and uses one measure on both sides.
+
+Acceptable alternatives: (c) earns the point without the shares if the reason is given; the shares alone, with "so H lasts longer", earn 0. A student who adds the record that could test it (H- and L-caused changes measured after the same declared empty interval, shares compared) shows strong understanding but needs no extra point. A decision in (b) that the term is not worth adding because SST does not contain it earns the point only with a reason drawn from the trade-off (for example "it would make B.2 say something the manuscript never specified, and any fit would then be a fit of our assumption").
 Common errors: subtracting d itself (6.8, 6.6); calling 0.64 against 0.25 evidence for the Abstract's claim; treating 0.2 and 0.5 as SST values; a decision with no reason ("yes, it is better").
 
 ### Item 5 (6 points)
 
-(a) C: both are single-round changes (repetition fixed at 1), one H and one L (intensity varies), and both sides use retention. (b) A: both intensity and repetition differ (a diagonal), and raw delayed states ignore that the changes started at different sizes. B: intensity is fixed (H) and repetition varies, so it tests repetition, not intensity. D: repetition is fixed (3) and intensity varies, but it compares a post-update state with a delayed state, two different measures, so it says nothing about how much was retained. (c) Equal retention for 1H and 1L (or lower retention for 1H) would count against the claim.
+**Model answer.** (a) C: repetition is fixed, intensity varies, and both sides use retention. (b) A: both factors vary. B: intensity is fixed, so it tests repetition. D: it sets a post-update state against a delayed one. (c) 1H retention equal to, or lower than, 1L retention.
 
 | Element | Points |
 |---|---|
@@ -98,11 +105,13 @@ Common errors: subtracting d itself (6.8, 6.6); calling 0.64 against 0.25 eviden
 | (b) D: mismatched measures | 1 |
 | (c) equal or lower H retention counts against | 1 |
 
+Why: C is the only comparison that holds repetition fixed, varies intensity and uses one measure on both sides.
+
 Acceptable alternatives: for D, "it compares a post-update value with a delayed value" is enough. The (a) justification must supply the criteria the item no longer states (repetition fixed, intensity varies, same measure on both sides); "only one thing differs" earns it if the student names what that one thing is and that both sides use retention. Common errors: choosing D because 3H and 3L hold repetition fixed (the measure mismatch is missed); choosing A because the difference "will be biggest".
 
 ### Item 6 (5 points)
 
-(a) Kit: 3, 3 → S_3 = 3. Lu: 0 + 0.5·(0 − 0) = 0, then 0 + 0.5·(6 − 0) = 3 → S_3 = 3. B.2: ε = 4, ΔS = 2, S_4 = 5 for both. (b) No: same state, same feedback, same intensity code, yet Lu's state moved by 3, not 2. Under state sufficiency their updates must be identical. (c) SST 5.4 says the theory "underrepresents the role of autobiographical memory in simulation persistence"; Lu's different history is the kind of thing a memory term might carry. (d) Any one, with an observation that separates it from history: Lu has a different α at round 3 (give both the same new run of identical feedback until their recent histories match, then the same round again: if Lu still moves more, the difference travels with Lu, not with the history); a difference in the round not captured by the L code, for example the source (record who gave each round and compare rounds from the same source); measurement error in the record (a second, independent recording of the round-3 states).
+**Model answer.** (a) Both S_3 = 3; B.2 predicts S_4 = 5 for both. (b) No: same state, feedback and code, yet Lu moved 3, not 2. (c) SST 5.4 says SST "underrepresents the role of autobiographical memory in simulation persistence"; Lu's history is that kind of memory. (d) Lu may have a larger α: repeat the round after identical fresh histories.
 
 | Element | Points |
 |---|---|
@@ -112,11 +121,13 @@ Acceptable alternatives: for D, "it compares a post-update value with a delayed 
 | (c) exact SST 5.4 quotation, linked to the case | 1 |
 | (d) a rival other than history, with the observation that would tell it apart from history | 1 |
 
+Why: other acceptable rivals, each with a separating observation: a difference in the round not captured by the L code, such as the source (record who gave each round and compare rounds from the same source); measurement error in the record (a second, independent recording of the round-3 states).
+
 Acceptable alternatives: (c) "may be incorporated into a future framework extension or hybrid model" (SST 5.4), if linked to the case. Common errors: (b) *consistent, because B.2 predicted 5 for Kit* (ignores Lu); (d) "intensity" (both coded L, so ruled out in this case).
 
 ### Item 7 (5 points)
 
-(a) Round 1: ε = 0.4, confirmed. Round 2: ε = −0.6, revised. Round 3: ε = 0, confirmed. Round 4: ε = 3, revised. (b) Under B.2 with the classroom confirm band (C10), the outcome depends on ε, not on valence: the cold feedback matched the cold prediction, so ε = 0 and the round falls inside the band. So in B.2 valence plays no part in deciding the outcome: the Abstract's claim that "feedback valence modulates whether projected roles are confirmed, revised, or rejected" is not expressed by the rule, which has no valence term (and, with C10, decides the outcome by the size of the error alone). (c) No: B.2 has one state and can only move it by α·ε; nothing in the rule drops a role. A model would need, for example, a variable saying whether the role is held, plus a declared rule for when it switches.
+**Model answer.** (a) Confirmed, revised, confirmed, revised (ε = 0.4, −0.6, 0, 3). (b) ε = 0 is inside the band: the error, not valence, decides, so B.2 does not express the Abstract's valence claim. (c) No: B.2 only moves S. Add a role-held variable with a declared switching rule.
 
 | Element | Points |
 |---|---|
@@ -125,15 +136,13 @@ Acceptable alternatives: (c) "may be incorporated into a future framework extens
 | (c) no, with the reason | 1 |
 | (c) an addition proposed (for example a role-held variable) with what it must declare (for example when it switches) | 1 |
 
+Why: B.2 has no valence term; with the classroom confirm band (C10) the outcome is set by |ε| alone.
+
 Partial credit in (a): three rounds correct earns 1 of the 2 points. Acceptable alternative in (b): "the rule and the Abstract disagree here: the Abstract says valence decides, B.2 lets only the error decide" earns the point if ε = 0 inside the band is also given. An answer that says SST as a whole holds that valence does not matter earns 0 for (b): the Abstract says the opposite, and only the rule is silent. In (c), a variable alone without a switching rule (or a switching rule with nothing for it to switch) earns 0. Common errors: round 2 marked confirmed (|−0.6| > 0.5); round 3 marked revised or "rejected" because the feedback was cold.
 
 ### Item 8 (6 points)
 
-Sentence 1, *SST predicts that an intense change will have halved within a month.* Goes beyond: SST gives no rate and no time course. The Abstract claims only that "Affective intensity governs simulation persistence"; B.2 has no term that changes S without feedback (with C5 a change stays until new feedback arrives); a halving time could only come from a decay term we add (C9) and a d fitted to some record. Revision: *SST's Abstract claims that "Affective intensity governs simulation persistence" but gives no rate; a halving time would come from a decay term added to B.2 (C9, a classroom convention) and fitted to a record, not from SST.*
-
-Sentence 2, *Our swim squad's record proves that repetition matters more than intensity for everyone.* Goes beyond: "proves" and "for everyone". One invented record, with one member per cell, can show only what happened in that record; in Lesson 21 one record favoured repetition and another favoured intensity, and rivals (the person in each cell, what happened in the interval, who gave the feedback) were not ruled out. Revision: *In this one invented record, repeated changes kept a larger share than single ones at both levels of intensity; another record could come out differently, and no record of this kind says anything about everyone.*
-
-Sentence 3, *As SST 5.1 itself says, the model is empirically grounded.* Goes beyond: wrong section and one-sided. "Empirically grounded" is SST 5.0's phrase; SST 5.1 says the model "has not yet been validated through direct neural tracing studies". Reporting 5.0's phrase alone, and under 5.1's name, hides the manuscript's own statement of its status (tension 9). Revision: *SST 5.0 calls the model "empirically grounded", while SST 5.1 says it "has not yet been validated through direct neural tracing studies"; the manuscript reports no test results.*
+**Model answer.** 1. SST gives no rate. Revision: *the Abstract says "Affective intensity governs simulation persistence" but gives no rate; a halving time would need an added decay term (C9) fitted to a record.* 2. One invented record proves nothing *for everyone*; Lesson 21 found another record that went the other way. Revision: *in this one record, repeated changes kept more at both intensities.* 3. Wrong section, and one-sided. Revision: *SST 5.0 says "empirically grounded"; SST 5.1 says it "has not yet been validated through direct neural tracing studies".*
 
 | Element | Points |
 |---|---|
@@ -144,19 +153,24 @@ Sentence 3, *As SST 5.1 itself says, the model is empirically grounded.* Goes be
 | Sentence 3: overreach named | 1 |
 | Sentence 3: bounded revision with source | 1 |
 
+Why: sentence 1: the Abstract's claim has no time course; with C5 a change stays until new feedback arrives, and a halving time needs a decay term we add and a d fitted to some record. Sentence 2: one record with one member per cell shows only what happened in that record; in Lesson 21 one record favoured repetition and another intensity, and rivals (the person in each cell, what happened in the interval, who gave the feedback) were not ruled out. Sentence 3: "empirically grounded" is SST 5.0's phrase; reporting it alone, and under 5.1's name, hides the manuscript's own statement of its status (tension 9).
+
 Acceptable alternatives: any revision that removes the overreach, attributes the claim, and cites a section or a named finding from Lessons 17–23. For sentence 1, naming Lesson 20 (the decay value was fitted to an invented record) earns the source. For sentence 3, the revision must report both 5.0 and 5.1 with their sections; 5.1's "the model remains theoretical until mapped via imaging, lesion, or stimulation methods" is accepted in place of the validation phrase (the same wording accepted in item 9). A revision that moves the phrase to 5.0 but leaves out 5.1 corrects the section but stays one-sided: 0 for that revision point. A status statement that goes beyond the source (*5.1 shows SST is wrong*) earns 0. A revision that only softens the verb earns 0 for that sentence's revision point. A revision that says SST is false, or that intensity never matters, earns 0 for that revision point.
 Common errors: accepting sentence 1 because "Lesson 20 found a decay rate" (that rate was fitted to an invented record with a term SST does not contain); accepting sentence 2 because "Lesson 21 showed it" (one of two invented records); accepting sentence 3 because "empirically grounded" really is in the manuscript (it is, but in 5.0, and 5.1 says the opposite about validation).
 
-### Item 9 (4 points)
+### Item 9 (5 points)
 
-SST 5.0: "a coherent and empirically grounded model of identity formation through affective feedback loops" (accept "empirically grounded" alone, with the section). SST 5.1: "it has not yet been validated through direct neural tracing studies" (accept "the model remains theoretical until mapped via imaging, lesion, or stimulation methods"). Evaluation: the summary reports only half of the manuscript's own account of its status, the half in 5.0, and leaves out 5.1. And even taken at its word, "empirically grounded" is the manuscript's description of itself, not a result: the manuscript reports no test of its persistence claim, and this quarter's records are invented and analysed with classroom conventions (C5, C9, C11), so they can illustrate what a test would look like but cannot confirm SST's claim. A bounded version: *SST 5.0 calls the model "empirically grounded", while SST 5.1 says it "has not yet been validated through direct neural tracing studies"; our invented records show how persistence could be measured, not that the Abstract's claim is true.*
+**Model answer.** SST 5.0: "empirically grounded"; SST 5.1: "has not yet been validated through direct neural tracing studies". The summary reports only 5.0. A self-description is not a test, and invented records analysed with classroom conventions cannot confirm the persistence claim.
 
 | Element | Points |
 |---|---|
 | SST 5.0 quoted exactly with section | 1 |
 | SST 5.1 quoted exactly with section | 1 |
 | Both reported (the tension stated, not resolved by choosing one) | 1 |
-| Evaluation: invented records under classroom conventions cannot confirm SST's persistence claim, and "empirically grounded" is the manuscript's self-description, not a reported test | 1 |
+| "Empirically grounded" is the manuscript's description of itself, not a reported test | 1 |
+| Invented records analysed with classroom conventions cannot confirm SST's persistence claim | 1 |
+
+Why: accept the fuller 5.0 phrase "a coherent and empirically grounded model of identity formation through affective feedback loops" and, for 5.1, "the model remains theoretical until mapped via imaging, lesion, or stimulation methods". The records use classroom conventions C5, C9 and C11: they show how persistence could be measured, not that the Abstract's claim is true.
 
 Common errors: quoting 5.0 alone; calling the author dishonest (no point for the third element); "the summary is wrong because SST is false" (the opposite overclaim: 0 for the evaluation).
 

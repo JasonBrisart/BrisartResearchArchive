@@ -9,7 +9,7 @@
 | **Before** | [Lesson 25 — The Five Column Trace](Lesson_25_The_Five_Column_Trace.md) |
 | **After** | [Lesson 27 — Same Content, Different Persistence](Lesson_27_Same_Content_Different_Persistence.md) |
 | **Student material** | [Printout](Printouts/Lesson_26_Printout.md) · [Homework](Homework/Lesson_26_Homework.md) |
-| **Materials** | Printout (Bram's eight-window semi-final trace; Tam's seven-window trace; Ines's nine-window trace; run-marking table); a highlighter per student; the board trace of Kerra from Lesson 25 |
+| **Materials** | Printout (Bram's eight-window semi-final trace; Tam's seven-window trace; Meraud's nine-window trace; run-marking table); a highlighter per student; the board trace of Kerra from Lesson 25 |
 | **Timing** | Opening Problem 6 · Mini-Lesson 10 · Workshop 18 · Discussion 7 · Exit and Close 4 = 45 minutes |
 
 ## The idea
@@ -106,19 +106,19 @@ Answers:
 
 ### Independent application
 
-Ines at the Corner Loaf, watching a loaf through the oven door (nine windows on the printout). Students mark the runs, decide on the reworded window, and give lengths.
+Meraud at the Harbourtown School science club, watching a balloon fill from a helium tank (nine windows on the printout). Students mark the runs, decide on the reworded window, and give lengths.
 
-The trace (as printed): Sim(1) and Sim(2) not given; Sim(3) "the crust will turn dark brown within the next minute"; Sim(4) same; Sim(5) "it'll be dark brown in under a minute"; Sim(6), Sim(7) same as window 3; Sim(8) "the crust will stay golden because the oven has cooled"; Sim(9) same as window 8. Input(8) is "the oven light flickers off". E(t) is medium in windows 3–9.
+The trace (as printed): Sim(1) and Sim(2) not given; Sim(3) "the balloon will burst within the next few seconds"; Sim(4) same; Sim(5) "it'll pop any second now"; Sim(6), Sim(7) same as window 3; Sim(8) "the balloon will stay this size because the tank is empty"; Sim(9) same as window 8. Input(8) is "the tank's hiss stops". E(t) is medium in windows 3–9.
 
 Expected answer:
-- Window 5 is the same content: the crust reaching dark brown within the minute makes both true.
+- Window 5 is the same content: the balloon bursting within a few seconds makes both true.
 - Run A: windows 3–7 = 5 windows = 1.0 s at 200 ms (0.4–1.4 s).
 - Run B: windows 8–9 = 2 windows = 0.4 s at 200 ms (1.4–1.8 s), at least 2 in this trace.
-- Run A ends at window 8 because the content changed (with new input, the light flickering off, and a new memory brought forward), not because E(t) changed: E(t) is medium from window 3 to window 9.
+- Run A ends at window 8 because the content changed (with new input, the hiss stopping, and a new memory brought forward), not because E(t) changed: E(t) is medium from window 3 to window 9.
 
 ## Discussion (7 minutes)
 
-1. "In Ines's trace E(t) stays medium from window 3 to window 9, but the simulation changes at window 8. What does that tell us about using E(t) to find runs?"
+1. "In Meraud's trace E(t) stays medium from window 3 to window 9, but the simulation changes at window 8. What does that tell us about using E(t) to find runs?"
    *Expected reasoning:* A run's end is read from the content. Content can change while E(t) stays the same (here, because new input arrived).
    *Common wrong answer:* "Then E(t) doesn't do anything."
    *Response:* Core 2.3 gives E(t) a job (whether content stays active); this trace shows content being *replaced* by new content, which Core 2.3 also names ("released, replaced, or allowed to decay").

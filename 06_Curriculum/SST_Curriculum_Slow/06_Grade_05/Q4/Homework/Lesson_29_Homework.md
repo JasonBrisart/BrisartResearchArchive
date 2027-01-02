@@ -1,37 +1,39 @@
-# Lesson 29 Homework: Stable Predictions and Favorable Predictions - Audit
+# Lesson 29 Homework — The Corran Square Bike Rack
 
-**06_Grade_05** · Quarter 4 · **Points: 5**
+**Grade 5** · Patterns Across Encounters · **Quarter 4** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+A **deciding clue** is a later piece of information that would come out differently for two reasons, so it could tell them apart.
 
-## 1. Recall *(1 point)*
+Mr Garrow runs the bike-hire rack in Corran Square. The rack has 8 bikes.
 
-Recall the distinction from memory: Does matching mean good? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+**Record:** all 8 bikes were hired before 9:00 on 5 out of 5 known weekdays, Monday to Friday (Tuesday was not written down).
 
-## 2. The task *(2 points)*
+A customer says, "Everyone hires from Mr Garrow because he is so friendly."
 
-Fill all four cells of a matched/mismatched by favorable/unfavorable grid. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
+The story says: the train station is across the square. A train arrives there at 8:30 every weekday.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 1 — The other reason (1 point)
 
-## 3. Explain it *(1 point)*
+What other reason does the story give for the pattern?
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+______________________________________________
 
-## 4. Carry forward *(1 point)*
+## Task 2 — A deciding clue (2 points)
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+Describe one day that could tell the two reasons apart. Say what each reason predicts for that day.
 
-## How this is marked
+The day: ______________________________________________
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+If the friendly reason is right: ______________________________
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+If the train reason is right: ______________________________
 
+## Task 3 — Not a deciding clue (2 points)
+
+Next Monday, all 8 bikes were hired before 9:00 again. Why does this **not** help us choose between the two reasons?
+
+______________________________________________
+
+______________________________________________

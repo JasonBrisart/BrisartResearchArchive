@@ -41,7 +41,7 @@ All from *Simulation Synchronization Theory* (Jason Brisart, June 2025).
 | 3.3 Simulation Branching and Divergence (Appendix B.4 named only) | 20 | A "may" claim |
 | 3.4 Temporal Integration of Role Feedback; 5.0 Limitations and Future Work; 5.1 Lack of Direct Neural Tracing | 21 | Integration across contexts; status of the neural claim |
 | 5.2 Temporal Resolution Constraints; 5.3 Ambiguity in Subjective Valence; 5.4 Role of Memory and Narrative Coherence; 5.6 Limited Cultural Modeling | 22 | Stated limitations as scope limits |
-| 4.0 Applications and Predictions; 4.1, 4.3, 4.5 (and 4.6 in homework) | 23 | The interpretation / prediction / example structure |
+| 4.0 Applications and Predictions; 4.1, 4.3, 4.5 (and 4.6 in the Lesson 23 extension) | 23 | The interpretation / prediction / example structure |
 | 4.1 Identity Stabilization through Repeated Synchrony; Abstract | 24 | Classifying records against a prediction; "falsifiable" |
 
 Classroom conventions used this quarter, labelled wherever they appear: the feedback scale −3 to +3; the variability score (range of weekly self-description codes, Lesson 24) with its 1–7 self-description code, the weeks 1–4 versus 9–12 comparison, and its rule that a block's score needs all four weekly codes. Any cut-off for "high" error is also a classroom choice.

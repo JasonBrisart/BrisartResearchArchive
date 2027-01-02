@@ -8,9 +8,10 @@ Listen to each item two times, then answer on your own sheet behind your folder;
 
 ## For the adult
 
-- **When.** After Lesson 16, in its own 25-minute lesson period. **Window:** the test period (items 1–7 for everyone; items 8–9 for children who finish early) and work time on the three school days after the test (items 8–9 for everyone else).
-- **Paper part, items 1–7 (about 17 minutes).** The whole group answers at once, each child with their own answer sheet inside a standing folder screen. Read the rules box once (1 minute). Read each item aloud two times, then wait; children circle, draw tally marks or write a number on their own sheet (about 2 minutes per item). Nobody answers aloud; a called-out answer is never scored, and the adult says only "Show me on your sheet." Collect (1 minute).
-- **Conference part, items 8–9 (about 3 minutes per child).** One child at a time at the conference table, away from the others. Show the item's picture card, read the item two times, and write the child's words exactly. Each child takes each conference item once; the picture cards stay at the table.
+- **When.** After Lesson 16, in its own 25-minute lesson period. **Window:** the test period (items 1–7 for everyone; items 8–9 for children who finish early) and work time on the four school days after the test (items 8–9 for everyone else).
+- **Paper part, items 1–7 (about 17 minutes).** The whole group answers at once, each child with their own answer sheet inside a standing folder screen. Read the rules box once (1 minute). Read each item aloud two times, then wait; children circle, draw tally marks or write a number on their own sheet (about 2 minutes per item). After item 4, everyone stands and stretches for one minute behind their screens, sheets face down, then sits for item 5. Nobody answers aloud; a called-out answer is never scored, and the adult says only "Show me on your sheet." Collect (1 minute).
+- **Conference part, items 8–9 (about 4 minutes per child: two items of about 2 minutes).** One child at a time at the conference table, away from the others. Show the item's picture card, read the item two times, and write the child's words exactly. Each child takes each conference item once; the picture cards stay at the table.
+- **Adult time (one assessing adult, class of 25).** 4 minutes + 1 minute changeover = 5 minutes a child; 25 × 5 = 125 adult minutes: one child in the last minutes of the test period, the rest over the four school days after it (about 30 minutes a day). No project session runs on those days.
 - **Have ready:** one answer sheet per child, pencils, folder screens, the picture cards for items 8 and 9, one recording grid per child.
 - **Reattempt (the same on every paper this year).** Any item that did not earn full marks may be taken once more, one-to-one, within the window. Re-read the item exactly, point to each picture in turn while naming it, and say only "Listen again and show me your answer." The better score counts.
 
@@ -24,9 +25,9 @@ Listen to each item two times, then answer on your own sheet behind your folder;
 
 **1.** Two parts *(5 points)*
 
-Adult reads (two times): "Acorn the Dormouse puts a card on the board: 'Zest will say yes and swing with me.' First circle: is the card about a thing, or about someone? Then here is what happened: Zest the Gazelle says, 'Yes!' and runs to the slide. Circle the part of the card that did not happen. Then circle the mark."
+Adult reads (two times): "Acorn the Dormouse asks Zest the Gazelle for the skipping rope. His card says, 'Zest will throw me the rope and smile.' First circle: is the card about a thing, or about someone? Then here is what happened: Zest throws Acorn the rope with a frown. Circle the part of the card that did not happen. Then circle the mark."
 
-Child's sheet: [the two "thing / someone" pictures] · Acorn's card in two boxes: [Picture: Zest nodding — "say yes"] [Picture: Zest and Acorn on the swings — "swing with me"] · [Picture: what happened — Zest saying "Yes!" and running to the slide] · [two socks the same] [two different socks] [closed box]
+Child's sheet: [the two "thing / someone" pictures] · Acorn's card in two boxes: [Picture: a skipping rope flying through the air — "throw me the rope"] [Picture: Zest's smiling face — "and smile"] · [Picture: what happened — Zest throwing the rope to Acorn, frowning] · [two socks the same] [two different socks] [closed box]
 
 Child does: circles thing or someone, circles one box of the card, then circles one mark.
 
@@ -56,9 +57,9 @@ Child does: circles one book in each row.
 
 **5.** Two places *(4 points)*
 
-Adult reads (two times): "Zest's card says, 'Acorn will shout "Wheee!" when he slides.' In the park, Acorn slides and shouts, 'Wheee!' In the library garden, where a sign says 'Quiet, please', Acorn slides with his mouth shut. Circle a mark for each place. Then circle why the marks are different."
+Adult reads (two times): "Zest's card says, 'Acorn's fur will stay dry when he slides.' On the little slide in the sandpit, Acorn lands in the sand, and his fur stays dry. At the pool, the slide ends in the water, and Acorn lands with a splash. Circle a mark for each place. Then circle why the marks are different."
 
-Child's sheet: [Picture: the park slide, Acorn shouting] [two socks the same] [two different socks] [closed box] · [Picture: the library garden slide, a "Quiet, please" sign, Acorn's mouth shut] [two socks the same] [two different socks] [closed box] · Why different? [Picture: the two places side by side — "the place was different"] [Picture: Acorn alone — "Acorn is a quiet dormouse"] [Picture: Zest holding a new card — "Zest changed her card"]
+Child's sheet: [Picture: the little sandpit slide, Acorn at the bottom in the sand, dry] [two socks the same] [two different socks] [closed box] · [Picture: the pool slide, Acorn splashing into the water] [two socks the same] [two different socks] [closed box] · Why different? [Picture: the two places side by side — "the place was different"] [Picture: Acorn alone — "Acorn is a messy dormouse"] [Picture: Zest holding a new card — "Zest changed her card"]
 
 Child does: circles one mark for each place, then one reason.
 
@@ -85,11 +86,11 @@ Child's sheet: three boxes numbered 1, 2, 3, each with a small picture of Mrs Pu
 
 Child does: circles one number and draws a box round one number.
 
-**8.** Conference: the folded note *(8 points)*
+**8.** Conference: straight away? *(8 points)*
 
-At the conference table. Picture card: [Picture: the hen at the edge of the playground with a folded note sticking out of her pocket, still folded; Acorn pointing at her and talking to Zest.]
+At the conference table. Picture card: [Picture 1: Zest's card in two boxes — Mrs Pumice nodding, "say yes"; a clock with a star on its hand, "straight away". Picture 2: Zest at the ladder; Mrs Pumice looking at the clock, its hand a long way round. Picture 3: Mrs Pumice saying "Yes."]
 
-Adult reads (two times): "Zest wrote the hen a note: 'Come and climb?' The note is in the hen's pocket, still folded, not read. Acorn says, 'The hen said no, so she doesn't like the climbing frame.' Tell me two things that are wrong with what Acorn said. Then tell me what we can say instead."
+Adult reads (two times): "Zest's card says, 'Mrs Pumice will say yes straight away.' Zest asks, 'Can I climb to the very top?' Mrs Pumice looks at the clock for a long time. Then she says, 'Yes.' How did Mrs Pumice reply? Is Zest's card a match? Tell me why."
 
 Child does: says the answer; the adult writes the child's words exactly.
 
@@ -109,7 +110,7 @@ Child does: says the answer; the adult writes the child's words exactly.
 | 2 | ways circled ___ · "Acorn is scared" ___ | /5 |
 | 3 | rabbit ___ goat ___ duck ___ · duck's reply ___ | /4 |
 | 4 | a ___ b ___ c ___ d ___ | /4 |
-| 5 | park ___ library garden ___ · reason ___ | /4 |
+| 5 | sandpit ___ pool ___ · reason ___ | /4 |
 | 6 | tallies ___ · match ___ not ___ can't tell ___ · all ___ | /6 |
 | 7 | circled ___ · boxed ___ | /3 |
 | 8 (conference) | the child's words: | /8 |

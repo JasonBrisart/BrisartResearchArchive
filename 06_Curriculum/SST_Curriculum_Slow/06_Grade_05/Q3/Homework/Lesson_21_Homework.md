@@ -1,37 +1,33 @@
-# Lesson 21 Homework: Carrying a Revised Expectation Forward - Audit
+# Lesson 21 Homework — The Cresswell Green Flower Stall
 
-**06_Grade_05** · Quarter 3 · **Points: 5**
+**Grade 5** · Patterns Across Encounters · **Quarter 3** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Try-out sentence (classroom convention):** "On the __ weeks at/with __, __; on the __ weeks at/with __, __." Then name at least one unknown. Write every count. Do not add them up.
 
-## 1. Recall *(1 point)*
+Lorna sells flowers on Cresswell Green on Saturdays. She tried two spots for her bucket of sunflowers. She counted the bunches sold before 11:00.
 
-Recall the distinction from memory: What persists into the next encounter? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+| Week | Spot | Sunflower bunches sold before 11:00 |
+|---|---|---|
+| 1 | by the gate | 7 |
+| 2 | by the café | 3 |
+| 3 | by the gate | 6 |
+| 4 | by the café | 4 |
 
-## 2. The task *(2 points)*
+## Task 1 — The try-out sentence (2 points)
 
-Specify immediate, delayed same-context, and delayed different-context measurement occasions. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
+______________________________________________
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+______________________________________________
 
-## 3. Explain it *(1 point)*
+## Task 2 — Two unknowns (2 points)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+1. ______________________________________________
+2. ______________________________________________
 
-## 4. Carry forward *(1 point)*
+## Task 3 — Check a claim (1 point)
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+Lorna says, "The gate is the best spot." Why does the record not show this?
 
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+______________________________________________

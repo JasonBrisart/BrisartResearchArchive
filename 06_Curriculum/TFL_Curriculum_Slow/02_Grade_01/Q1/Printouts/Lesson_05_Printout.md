@@ -39,12 +39,24 @@ Frame: "___ expects ___ because he/she remembers ___."
 
 | Adult reads | Child does |
 |---|---|
-| "Tess and Bruno both hear the kitchen timer go *ding*. Tess expects the cakes are ready. Bruno expects tidy-up time. Draw a line from each Expect card to its Remember card. Then circle the box that is the same for both." | Draws two lines; circles one box. |
+| Part 1. "Tess and Bruno both hear the kitchen timer go *ding*. Tess expects the cakes are ready. Bruno expects tidy-up time. Draw a line from each Expect card to the Remember card that helps it. Cross out the card that helps neither. Then circle the box that is the same for both." | Draws two lines; crosses out one card; circles one box. |
 
 | Notice | Remember cards | Expect |
 |---|---|---|
 | *Ding!* (both) | **C.** The ding meant tidy-up time. | Tess: the cakes are ready |
 | | **D.** The ding meant the cakes were done. | Bruno: tidy-up time |
+| | **E.** The timer sits on the shelf by the sink. | |
+
+| Adult reads | Child does |
+|---|---|
+| Part 2. "Nia comes in from the garden. She did not hear the ding. She sees the bubble wand by the door and expects bubble-blowing time. Bruno heard the ding and expects tidy-up time. Where does their difference start? Circle one." | Circles **Notice** or **Remember**. |
+
+| | Notice | Expect |
+|---|---|---|
+| Nia | [the bubble wand by the door] | bubble-blowing time |
+| Bruno | [the kitchen timer: *ding!*] | tidy-up time |
+
+Their difference starts in: **Notice** · **Remember**
 
 ## Exit ticket
 

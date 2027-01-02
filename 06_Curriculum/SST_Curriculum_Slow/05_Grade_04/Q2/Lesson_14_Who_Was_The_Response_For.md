@@ -43,21 +43,21 @@ Likely answers and what to do:
 
 Script: "When two things happen at once, a response could be for either. We look for target clues: the words, where they look or point, what they do. If there are none, we write 'can't tell'." Post the labels and target clues.
 
-> **Tuesday, 2:40 pm, the newsroom table.** Theo stood up and read his Issue 3 headline aloud: "Big Puddle Swallows Football". At that exact moment, Felix dropped a box of 200 paper clips. They scattered across the floor.
-> - Juniper laughed.
+> **Tuesday, 2:40 pm, the newsroom table.** Theo stood up and read his Issue 3 headline aloud: "Big Puddle Swallows Football". At that exact moment, Luca dropped a box of 200 paper clips. They scattered across the floor.
+> - Gita laughed.
 > - Amara laughed, pointing at the clips on the floor.
-> - Rosa said, "Not again!" She was looking at the floor.
+> - Yasmin said, "Not again!" She was looking at the floor.
 > - Mr Lindqvist said, "Good headline, Theo."
 
 ### Worked example
 
 **Mr Lindqvist — "Good headline, Theo."** Target clues: his words name the headline and Theo. → **For Theo's headline.** Clue: the words.
 
-**Juniper — laughed.** Target clues: the story gives no words, no looking, no pointing. Both events happened at that moment. → **Can't tell.** Clue: none.
+**Gita — laughed.** Target clues: the story gives no words, no looking, no pointing. Both events happened at that moment. → **Can't tell.** Clue: none.
 
 ### Non-example
 
-> Juniper laughed → *for Theo's headline, because she laughed straight after he read it.*
+> Gita laughed → *for Theo's headline, because she laughed straight after he read it.*
 
 The clips fell at the same moment. "Straight after" fits both events equally, so timing is not a target clue here. Without words, looking or pointing, the honest label is *can't tell*.
 
@@ -65,35 +65,35 @@ The clips fell at the same moment. "Straight after" fits both events equally, so
 
 ### Guided practice (8 minutes)
 
-Amara and Rosa, with the newsroom drawing. Pairs place a label card and write the clue.
+Amara and Yasmin, with the newsroom drawing. Pairs place a label card and write the clue.
 
 Expected:
 - **Amara** — laughed, pointing at the clips on the floor → **for something else: the paper clips.** Clue: pointing.
-- **Rosa** — "Not again!", looking at the floor → **for something else: the paper clips** (a fair guess). Clues: she was looking at the floor where the clips were; "again" fits something that has happened before, and nothing says the headline had been read before. Accept *can't tell* if the student explains that "Not again!" could be about something else entirely — the key point is not to label it *for Theo's headline*.
+- **Yasmin** — "Not again!", looking at the floor → **for something else: the paper clips** (a fair guess). Clues: she was looking at the floor where the clips were; "again" fits something that has happened before, and nothing says the headline had been read before. Accept *can't tell* if the student explains that "Not again!" could be about something else entirely — the key point is not to label it *for Theo's headline*.
 
 Record rows for the *To what* column:
 
 | Time | Who | To what | Exact words | Voice, face, actions, timing |
 |---|---|---|---|---|
 | 2:40 | Mr Lindqvist | Theo's headline | "Good headline, Theo." | not recorded |
-| 2:40 | Juniper | can't tell (the headline or the paper clips) | none — laughed | actions: laughed |
+| 2:40 | Gita | can't tell (the headline or the paper clips) | none — laughed | actions: laughed |
 | 2:40 | Amara | the paper clips | none — laughed | actions: laughed, pointed at the clips on the floor |
-| 2:40 | Rosa | probably the paper clips (she was looking at the floor) | "Not again!" | face: looking at the floor |
+| 2:40 | Yasmin | probably the paper clips (she was looking at the floor) | "Not again!" | face: looking at the floor |
 
 ### Independent application (9 minutes)
 
-> **Friday, 12:20, Felix's photo wall outside Room 4B.** Felix pinned up a new photo of a snail on the school garden wall. At that moment, the dinner trolley rolled past, full of trays.
+> **Friday, 12:20, Luca's photo wall outside Room 4B.** Luca pinned up a new photo of a snail on the school garden wall. At that moment, the dinner trolley rolled past, full of trays.
 > - Lena pointed at the photo and said, "Look at its shell!"
-> - Ollie said, "Chips today!"
-> - Sami turned his head and smiled.
+> - Seb said, "Chips today!"
+> - Umar turned his head and smiled.
 > - Ms Varga said, "Mind out!" and pulled her bag out of the trolley's way.
 
 Task: label each response *for the photo*, *for something else (name it)* or *can't tell*, and write the clue.
 
 Expected answer:
 - **Lena** → for the photo. Clues: pointed at the photo; "its shell" names the snail.
-- **Ollie** → for something else: the dinner trolley. Clue: "Chips today!" names food.
-- **Sami** → can't tell. He turned his head and smiled, but the story doesn't say which way he turned.
+- **Seb** → for something else: the dinner trolley. Clue: "Chips today!" names food.
+- **Umar** → can't tell. He turned his head and smiled, but the story doesn't say which way he turned.
 - **Ms Varga** → for something else: the dinner trolley. Clue: she pulled her bag out of the trolley's way.
 
 Tally: for the photo 1 · for something else 2 · can't tell 1.
@@ -101,14 +101,14 @@ Tally: for the photo 1 · for something else 2 · can't tell 1.
 ## Discussion (6 minutes)
 
 1. "Theo says: 'Two people laughed when I read my headline. It was funny!' What does the story actually show?"
-   *Expected reasoning:* Two people laughed at that moment. Amara's laugh was for the clips (she pointed at them). Juniper's laugh has no target clue, so we can't tell. The only response the story ties to the headline is Mr Lindqvist's "Good headline, Theo."
+   *Expected reasoning:* Two people laughed at that moment. Amara's laugh was for the clips (she pointed at them). Gita's laugh has no target clue, so we can't tell. The only response the story ties to the headline is Mr Lindqvist's "Good headline, Theo."
    *Common wrong answer:* "Theo's right — they laughed when he read it."
    *Response:* "When else did something happen at 2:40? Check each laugh for a target clue. Which ones are for the headline?"
 
-2. "Is Rosa's 'Not again!' a comment about Felix?"
-   *Expected reasoning:* The story shows she was looking at the floor, where the clips were. The words name no one. It is probably for the clips falling (a fair guess). Whether she meant anything about Felix the story doesn't tell us — and turning it into "Rosa thinks Felix is clumsy" would be a person label with no clue (Lesson 13).
-   *Common wrong answer:* "Yes — she's annoyed with Felix."
-   *Response:* "Point to the word in 'Not again!' that names Felix. If there isn't one, which is honest: 'for the clips' or 'about Felix'?"
+2. "Is Yasmin's 'Not again!' a comment about Luca?"
+   *Expected reasoning:* The story shows she was looking at the floor, where the clips were. The words name no one. It is probably for the clips falling (a fair guess). Whether she meant anything about Luca the story doesn't tell us — and turning it into "Yasmin thinks Luca is clumsy" would be a person label with no clue (Lesson 13).
+   *Common wrong answer:* "Yes — she's annoyed with Luca."
+   *Response:* "Point to the word in 'Not again!' that names Luca. If there isn't one, which is honest: 'for the clips' or 'about Luca'?"
 
 3. "Why can't we just write the time and leave *To what* empty?"
    *Expected reasoning:* A record needs to say what a response was to, so someone checking it knows what it can be used for. Writing *can't tell* is different from leaving it blank: it says we looked and the story gave no target.
@@ -119,15 +119,15 @@ Tally: for the photo 1 · for something else 2 · can't tell 1.
 
 **Exit ticket**
 
-> Juniper held up her finished crossword. At that moment, the window blind fell down with a bang.
-> - Felix said, "Wow!" He was looking at the window.
-> - Rosa said, "Ten clues — perfect!"
+> Gita held up her finished crossword. At that moment, the window blind fell down with a bang.
+> - Luca said, "Wow!" He was looking at the window.
+> - Yasmin said, "Ten clues — perfect!"
 
 Label each response and give the clue.
 
 **Answers**
 
-Felix → for something else: the blind (he was looking at the window). Rosa → for Juniper's crossword (her words name the clues).
+Luca → for something else: the blind (he was looking at the window). Yasmin → for Gita's crossword (her words name the clues).
 
 Close: "So far we've asked what a response is about and who it was for. Next lesson: when someone tells us what a response *meant*, whose meaning is it?"
 
@@ -135,7 +135,7 @@ Close: "So far we've asked what a response is about and who it was for. Next les
 
 - Support: before labelling, students draw an arrow on the newsroom drawing from each character to what they looked at or pointed at. No arrow → *can't tell*.
 - Support: highlight words that name a person or thing in each response in one colour; actions that touch or point in another.
-- Extension: "Rewrite Juniper's line in the story so that it becomes *for Theo's headline* — change only one detail." Then: "Rewrite it so it becomes *for the clips*." Students learn exactly which detail carries the target.
+- Extension: "Rewrite Gita's line in the story so that it becomes *for Theo's headline* — change only one detail." Then: "Rewrite it so it becomes *for the clips*." Students learn exactly which detail carries the target.
 
 ## Homework notes
 

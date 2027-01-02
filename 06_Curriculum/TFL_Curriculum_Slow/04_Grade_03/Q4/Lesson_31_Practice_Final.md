@@ -29,7 +29,7 @@ The moment card is our classroom recording format; the manuscripts do not give i
 
 The last minute is for collection. That is 33 working minutes for 50 points, about two thirds of a minute a point; every point is one short decision, and nothing is copied out of a story.
 
-**The practice paper** is the final in miniature: the same four sections in the same order, each with its rules at its head, 15 points in 10 minutes (A 3 points in 2 minutes, B 4 in 3, C 5 in 3, D 3 in 2) — the final's pace exactly. Items 1–4 (7 points) are self-marked inside the Workshop's last 4 minutes with the element tables on the printout; the teacher marks items 5–7 afterwards. The practice paper's cases (Polly at the station, Arlo at the fishing pond) appear nowhere else.
+**The practice paper** is the final in miniature: the same four sections in the same order, each with its rules at its head, 15 points in 10 minutes (A 3 points in 2 minutes, B 4 in 3, C 5 in 3, D 3 in 2) — the final's pace exactly — and inside the final's word budgets: 235 words to read outside the rule boxes (15.7 a point, the same as the final) and about 35 words of writing (2.3 a point). Items 1–4 (7 points) are self-marked inside the Workshop's last 4 minutes with the element tables on the printout; the teacher marks items 5–7 afterwards. The practice paper's cases (Polly at the station, Arlo at the fishing pond) appear nowhere else.
 
 **Nothing on the practice paper counts towards a grade.** Its only use is to point each student at the right reteaching routine.
 
@@ -91,11 +91,11 @@ The practice paper (printed in full on the printout):
 
 Answers for the teacher:
 
-1. (b) "Train's coming in — stand back, then hop on!" (1); reason: (a) is the parts joined by "and"; (b) is one combined thing (1).
+1. (b) "Train's coming — stand back, then hop on!" (1); reason: (a) is the parts joined by "and"; (b) is one combined thing (1).
 2. "a bit excited" — medium ("a bit" → medium on the printed word list) (1). A student who writes the feeling as an expected line ("she expects to be excited") earns 0.
-3. Fail (1); reason: the lines are about the heron, so read in order they would not build "A bite — reel in slowly!" (1). Accept also "the noticed line should be the float bobbing under". "Fail, because herons don't eat fish" earns 1 only: the story says Arlo knows herons eat fish, so the lines match the story; the problem is that they do not build line 5.
+3. Fail (1); reason: the lines are about the heron, so read in order they would not build "A bite — reel in!" (1). Accept also "the noticed line should be the float bobbing under". "Fail, because herons don't eat fish" earns 1 only: the story says Arlo knows herons eat fish, so the lines match the story; the problem is that they do not build line 5.
 4. (i) does not fit — the story says the noticing was a jumble (1); (ii) ? — line 3 is not told, and a part the story does not mention is "?", not "does not fit" (1).
-5. (i) weak — glancing at the sky only hints at it; (ii) ? — nothing in the story to point at; (iii) strong — the notebook is a record that says it (1 each).
+5. (i) weak — glancing at the sky only hints at it; (ii) ? — nothing in the story mentions his last catch; (iii) strong — the notebook is a record that says it (1 each).
 6. 3 of 4 days, strong — 3 is more than half of 4 (1 for the count, 1 for "strong" with the half reason).
 7. (a) Line 4, expected (1). (b) A new line 5 that uses the five-minute delay and is one combined thing (1 + 1), for example "Five minutes late — sit down and wait." Not accepted: a line 5 that ignores the delay, or one that rewrites line 4 as well.
 
@@ -108,17 +108,17 @@ Circulate while students self-mark. Check one item per student against the table
 ## Discussion (5 minutes)
 
 1. "On item 3, someone wrote 'Fail, because herons don't eat fish.' What mark, and why?"
-   *Expected reasoning:* 1 out of 2. "Fail" is right. The reason is wrong: the story says herons eat fish, so the lines are true. They fail because they are about the heron and would not build "A bite — reel in slowly!"
+   *Expected reasoning:* 1 out of 2. "Fail" is right. The reason is wrong: the story says herons eat fish, so the lines are true. They fail because they are about the heron and would not build "A bite — reel in!"
    *Common wrong answer:* "2, because they got fail."
    *Response:* Read the element table aloud: "Reason: the lines would not build line 5." "Did the answer say that?" (No.) Link it to the routine "Read it forwards" in Reteaching.
 2. "On item 2, someone wrote 'expected: she will be excited'. What went wrong?"
    *Expected reasoning:* The feeling was used as one of the parts. "A bit excited" says how strong her feeling was; it goes in the feeling box as medium, not in lines 2–4 and not in line 5.
    *Common wrong answer:* "It could be E if you say 'expects'."
    *Response:* "Is it about what will happen next, or about how strong her feeling was right then?" (How strong.) Link it to the routine "Same card, different box".
-3. "On item 5, someone wrote 'strong' for 'Arlo expected a bite soon as the light fades', because the notebook says tench bite best at dusk. Are they right?"
+3. "On item 5, someone wrote 'strong' for 'Expected: a bite soon', because the notebook says tench bite best at dusk. Are they right?"
    *Expected reasoning:* No. The notebook supports the *remembered* line strongly. For the *expected* line the story only shows Arlo glancing at the sky — a hint, so weak. Support is judged for each line separately.
    *Common wrong answer:* "Yes, because the notebook proves it."
-   *Response:* "What does the notebook say? 'Tench bite best at dusk.' Does it say what Arlo expected? Point to the words for line (ii)." Link it to the routine "Point or question mark".
+   *Response:* "What does the notebook say? 'Tench bite best at dusk.' Does it say what Arlo expected? Point to the words for line (i)." Link it to the routine "Point or question mark".
 
 ## Exit and Close (3 minutes)
 

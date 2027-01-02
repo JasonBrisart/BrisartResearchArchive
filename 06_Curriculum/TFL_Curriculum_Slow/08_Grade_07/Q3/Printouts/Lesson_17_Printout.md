@@ -48,9 +48,9 @@ Claim (b): *In the Quayside Deck, a long run guarantees accuracy.*
 
 | Proposed counter-result | Label | Reason |
 |---|---|---|
-| (i) The long-running row rate is equal to or lower than the short-lived row rate. | genuine | It can be checked from the two row rates, and it is the opposite of ______________. |
-| (ii) The results for long-running cards look a bit disappointing. | ______ | ____________________________________ |
-| (iii) A long-running card in the deck has a run of 2 windows. | ______ | Under the cut-off, a run of 2 is ______________, so ____________________. |
+| (i) A long-running card in the deck has a run of 2 windows. | ______ | Under the cut-off, a run of 2 is ______________, so ____________________. |
+| (ii) The long-running row rate is equal to or lower than the short-lived row rate. | genuine | It can be checked from the two row rates, and it is the opposite of ______________. |
+| (iii) The results for long-running cards look a bit disappointing. | ______ | ____________________________________ |
 
 ## Practice
 
@@ -95,6 +95,6 @@ Claim: *In Marisol's March gauge notebook, every prospective entry about wind di
 
 Label each proposed counter-result **genuine**, **vague** or **impossible**, and give a reason.
 
-1. At least one prospective wind-direction entry in the March notebook is inaccurate. ______ because ______________________
-2. Marisol seems a bit unreliable about wind. ______ because ______________________
-3. A prospective wind-direction entry in the March notebook is written after its outcome. ______ because ______________________
+1. Marisol seems a bit unreliable about wind. ______ because ______________________
+2. A prospective wind-direction entry in the March notebook is written after its outcome. ______ because ______________________
+3. At least one prospective wind-direction entry in the March notebook is inaccurate. ______ because ______________________

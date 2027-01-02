@@ -13,7 +13,7 @@ In Quarter 2 children learned where an expectation comes from and how to test a 
 | [17 — Who Will Be Surprised?](Lesson_17_Who_Will_Be_Surprised.md) | Before anything happens, can we tell which puppet a result would surprise? | The surprise grid: two results × two puppets, each cell decided from a traced source with the break test |
 | [18 — Wrong But Well Traced](Lesson_18_Wrong_But_Well_Traced.md) | When an expectation turns out wrong, which of several becauses is a good one? | The because check: four source tests used together on three becauses, kept apart from "did it come true?" |
 | [19 — Which Remember Card?](Lesson_19_Which_Remember_Card.md) | After a surprise, which Remember card is a puppet using? | Old card, new card and an after-card; behaviour clues that fit one card only |
-| [20 — Sticks Or Fades](Lesson_20_Sticks_Or_Fades.md) | Across several days, which expectations keep coming back? | A day grid with three expectations; clues assigned to the right one; look-alike clues. Terms: sticks, fades |
+| [20 — Sticks Or Fades](Lesson_20_Sticks_Or_Fades.md) | Across several days, which expectations keep coming back? | A day grid with three expectations; clues assigned to the right one; look-alike clues; an expectation that mattered a lot can still fade, because only clues decide. Terms: sticks, fades |
 | [21 — Three Questions About One Expectation](Lesson_21_Three_Questions_About_One_Expectation.md) | Came true? Good because? Sticks? | Three separate questions on four expectations; every combination appears; claim repair |
 | [22 — Which Reminder Brings It Back?](Lesson_22_Which_Reminder_Brings_It_Back.md) | Which noticed thing brings which old expectation back? | Two quiet expectations, three cues matched by likeness; brand-new versus coming back. Term: reminder |
 | [23 — Change Only One Thing](Lesson_23_Change_Only_One_Thing.md) | Which of four changes would show one particular expectation? | Designing the test: a change that shows must surprise and alter only one thing |
@@ -21,13 +21,13 @@ In Quarter 2 children learned where an expectation comes from and how to test a 
 
 ## Assessments
 
-Every paper is given the same way: a **paper part**, with each child's own sheet behind a standing folder screen, every item read aloud twice and answered only on the sheet (about 2 minutes an item, inside the paper's own period); and a **conference part**, where the items that need an explanation are answered one-to-one at the conference table and the adult writes the child's words exactly (about 1 minute per item per child, in work time on the days after). One supported reattempt per item is given at the conference table. Projects are done in supported class slots, each child on their own sheet, with spoken parts taken one-to-one. Every paper states its own window and times.
+Every paper is given the same way: a **paper part**, with each child's own sheet behind a standing folder screen, every item read aloud twice and answered only on the sheet (about 2 minutes an item, reading included, inside the paper's own period; each key states the words read aloud, counted by script); and a **conference part**, where the items that need an explanation are answered one-to-one at the conference table and the adult writes the child's words exactly. Each conference window is planned for one assessing adult and 25 children at 30–40 minutes a day: every item is budgeted at its real length, with 1 minute per child to change over, and each paper states its total adult minutes and days. One supported reattempt per item: a conference item's in the same turn, and one missed paper item's at the child's conference turn; the higher score stands. The project has one conference turn, in the week of Lesson 23 (100 adult minutes over 3 days), when no quiz or test conference runs.
 
 | Assessment | When | Length | Points | Paper | Teacher file |
 |---|---|---|---|---|---|
-| Quiz — Rocco's Jack-in-the-Box | its own short period after Lesson 20; conference item in the next two days | 15 minutes (paper part); about 1½ minutes per child at the conference table | 20 | [Q3 Quiz](Quiz/Q3_Quiz.md) | [Q3 Quiz key](Quiz/Q3_Quiz_KEY.md) |
-| Test — Flick and Pim at Bell Lane Station | its own period after Lesson 24; conference items in the next three days | 25 minutes (paper part); about 3 minutes per child at the conference table | 46 | [Q3 Test](Test/Q3_Test.md) | [Q3 Test key](Test/Q3_Test_KEY.md) |
-| Project — Sunny the Sparrow's Bird Table | set in Lesson 17; due at the Q3 test | about 10 minutes a week in a supported class slot | 25 | [Q3 Project](Project/Q3_Project.md) | [Q3 Project rubric](Project/Q3_Project_RUBRIC.md) |
+| Quiz — Rocco's Jack-in-the-Box | its own short period after Lesson 20; conference item in the next three days | 15 minutes (paper part); about 4 minutes per child at the conference table (100 adult minutes over 3 days) | 20 | [Q3 Quiz](Quiz/Q3_Quiz.md) | [Q3 Quiz key](Quiz/Q3_Quiz_KEY.md) |
+| Test — Flick and Pim at Bell Lane Station | its own period after Lesson 24; conference items in the next five days | 25 minutes (paper part); about 6 minutes per child at the conference table (150 adult minutes over 5 days) | 46 | [Q3 Test](Test/Q3_Test.md) | [Q3 Test key](Test/Q3_Test_KEY.md) |
+| Project — Sunny the Sparrow's Bird Table | set in Lesson 17; due at the Q3 test | about 10 minutes a week in a supported class slot; one conference turn in the week of Lesson 23 (100 adult minutes over 3 days) | 25 | [Q3 Project](Project/Q3_Project.md) | [Q3 Project rubric](Project/Q3_Project_RUBRIC.md) |
 
 Each quiz and test item this quarter needs two rules at once (for example, the surprise grid with the break test; the because check with "did it come true?"; a clue with the expectation it belongs to), so both papers ask more than the Quarter 2 papers.
 
@@ -57,7 +57,7 @@ Classroom conventions this quarter (each labelled "a classroom tool, not part of
 
 - Puppets: Pip (hedgehog), Lulu (duck), Bruno (bear), Tess (tortoise), Mr Fennel (badger), Nia (rabbit). Card colours: Notice yellow, Remember blue, Expect green.
 - Lesson 17: a shell; the puppet-theatre box with curtain, a three-bears poster, a dragon puppet and a bear puppet; a red paint pot and a two-shelf cupboard; the sandpit picture with a lift-up cover flap. Q3 project sheets.
-- Lesson 18: paddling-pool pictures (full and empty), a toy clock, a flour-sack picture; the four because-check cards and tick/cross counters per pair.
+- Lesson 18: paddling-pool pictures (full and empty), a toy clock, a garden-sprinkler picture; the four because-check cards (enlarged for the board and on each printout) and tick/cross counters per child.
 - Lesson 19: a cushion and "window" / "door" cards; milk-bottle pictures with front-step and back-door cards; a glue-stick pot; blue cards A, B, C.
 - Lesson 20: clue cards (eye, question mark, speech bubble, closed eye); a sticky note and a feather; the day grid on the board.
 - Lesson 21: a relay baton, an egg and spoon, a medal; the because-check cards; a masking-tape four-box floor mat.

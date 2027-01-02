@@ -30,7 +30,7 @@ The misunderstanding this lesson exists to prevent: treating every gap as "does 
 
 Read Tomas's story aloud (printout):
 
-> At the Brookfield summer fair, Tomas was standing by the cake tent when the brass band struck up, the fire engine on show sounded its siren, and the first fireworks banged over the field — all at the same moment. So much was happening at once that Tomas could not tell what he was hearing or seeing first.
+> Tomas was standing by the cake tent at the Brookfield summer fair. The brass band struck up. The fire engine on show sounded its siren. The first fireworks banged over the field. It all happened at the same moment. So much was happening at once that Tomas could not tell what he was hearing or seeing first.
 
 Ask: "Fill line 2 for Tomas." Pairs try. Some write "the brass band"; some "fireworks"; some all three. Ask: "Which one did Tomas notice?" The story says he could not tell. "Then which do we write?" Let the class sit with the problem: none of the answers is the story's.
 
@@ -62,7 +62,7 @@ A pretend student labels this "does not fit": *"Coach Bell was very, very excite
 Four mini-story cards (printout); groups place each card in a hoop and give the reason, using the sentence starter: "It is ___ because the story says ___."
 
 1. **Sam backstage.** At a Tuesday rehearsal the smoke machine, the thunder sound and the flashing lights all started at once, too early. Sam could not tell what was happening first. → **does not fit** (jumble).
-2. **Priya on the bus home.** Priya sat on the number 7 home, looking out at the fields. The story says she was not thinking about what would happen next at all; she was just watching the fields go by. → **does not fit** (expecting nothing).
+2. **Priya on the bus home.** Priya sat on the number 7 home, looking out at the fields. The story says she was not thinking about what would happen next at all. She was just watching the fields go by. → **does not fit** (expecting nothing).
 3. **Mr Okafor.** At 7:00 on Friday he saw that the flour sack by the back door was empty. He remembered that the miller delivers on Friday mornings. He was sure the new sacks would come before noon. "Empty — but the miller's due." → **fits**.
 4. **Lily.** Lily saw a brown tail sticking out from behind the garden shed. She was sure Biscuit would come out if she rattled his lead. "Tail by the shed — Biscuit, walkies!" → **?** (line 3 is "?"; the story doesn't say what she remembered).
 
@@ -72,7 +72,7 @@ If a group puts Lily in DOES NOT FIT: "Does the story say she remembered nothing
 
 Four new mini-stories (printout). Students write the answer and the reason in the sorting table.
 
-1. **Rafi** at the end-of-term party in the school hall: the music, the balloon drop and the party poppers all went off at once, and Rafi could not tell what he was seeing or hearing first.
+1. **Rafi** at the end-of-term party in the school hall. The music, the balloon drop and the party poppers all went off at once. Rafi could not tell what he was seeing or hearing first.
 2. **Hazel** sitting on the garden bench after a morning's digging: "She wasn't expecting anything; she was just resting."
 3. **Mei** at chess club: she saw Dev's rook slide across to the end of the board. She was sure he would take her bishop next. "Bishop in danger — move it!"
 4. **Ava** at Brookfield Library: she saw Nora hold up a new book with a dragon on the cover. She remembered that new books go on the "New" shelf on Mondays. She was sure the dragon book would be on that shelf next Monday. "Dragon book — Monday, then!"

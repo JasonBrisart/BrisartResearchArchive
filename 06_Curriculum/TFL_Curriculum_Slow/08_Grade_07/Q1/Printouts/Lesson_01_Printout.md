@@ -58,15 +58,20 @@ The first Core 2.1 table marks E(t) "Persistence control only — not an integra
 
 **Watch out:** *The rule says Arlo's simulation lasted because the points were set left.* This is **silent**, not consistent. The rule names E(t) as what persistence depends on; it does not link lasting to being right.
 
-## Practice (with your partner) — Otto's crossing
+## Worked example — partly completed: Otto's crossing, card 1 (done aloud with the teacher)
 
 > *Otto Lind is a deckhand on the Gull Island ferry. On a foggy morning crossing he watches for the pontoon light. Through the fog he sees a faint glow somewhere ahead. He remembers that on the last foggy crossing the light first showed to the left of the bow. He expects "the pontoon light will appear to the left of the bow". His E(t) is described as high: a tight, sharp alertness. He moves to the left rail with the rope ready.*
 
-Cut out the eight cards at the bottom of this page. Sort cards 1–4 together.
+Cut out the eight cards at the bottom of this page.
 
 | Card | Bin | Decided by (sentence or section) |
 |---|---|---|
-| 1 | | |
+| 1 Otto's high E(t) made the simulation say "left". | ______________ | Where did "left" come from? The account says he remembers ______________________. Core 2.3: E(t) "does not contribute ______________________". So E(t) cannot be where "left" came from. |
+
+## Practice (with your partner) — cards 2–4
+
+| Card | Bin | Decided by (sentence or section) |
+|---|---|---|
 | 2 | | |
 | 3 | | |
 | 4 | | |

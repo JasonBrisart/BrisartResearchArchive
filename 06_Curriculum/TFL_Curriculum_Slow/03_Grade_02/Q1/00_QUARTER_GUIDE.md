@@ -23,8 +23,8 @@ In Grade 1 children traced one character's expectation back to what it noticed a
 
 | Assessment | When | Length | Points | Paper | Teacher file |
 |---|---|---|---|---|---|
-| Quiz — The Lunch Trolley | Its own short period after Lesson 4 | 15 minutes; own sheet behind a folder screen, every item read aloud twice; items 4(b), 5(b) one-to-one at the conference table, about 4 minutes per child, 100 adult minutes over 3 days | 20 | [Q1 Quiz](Quiz/Q1_Quiz.md) | [Key](Quiz/Q1_Quiz_KEY.md) |
-| Test — Ivy, Ben and Rhea | Its own period after Lesson 8 | 30 minutes; own sheet behind a folder screen, every item read aloud twice; items 9–10 one-to-one at the conference table, about 6 minutes per child, 150 adult minutes over 5 days | 46 | [Q1 Test](Test/Q1_Test.md) | [Key](Test/Q1_Test_KEY.md) |
+| Quiz — The Lunch Trolley | Its own short period after Lesson 4 | 15 minutes; own sheet behind a folder screen, every item read aloud twice; items 4(b), 5(b) one-to-one at the conference table, about 4½ minutes per child, 113 adult minutes over 3 days | 20 | [Q1 Quiz](Quiz/Q1_Quiz.md) | [Key](Quiz/Q1_Quiz_KEY.md) |
+| Test — Ivy, Ben and Rhea | Its own period after Lesson 8 | 30 minutes; own sheet behind a folder screen, every item read aloud twice; items 9–10 one-to-one at the conference table, about 7 minutes per child, 175 adult minutes over 5 days | 46 | [Q1 Test](Test/Q1_Test.md) | [Key](Test/Q1_Test_KEY.md) |
 | Project — Picnic at Willow Meadow | Set in Lesson 1; due at the Q1 test | Centre time and short independent slots in class; nothing goes home | 25 | [Project](Project/Q1_Project.md) | [Rubric](Project/Q1_Project_RUBRIC.md) |
 | Homework | After each lesson | About 10 minutes; an adult reads | 5 each | In `Homework/` | Answers in each lesson's Homework notes |
 

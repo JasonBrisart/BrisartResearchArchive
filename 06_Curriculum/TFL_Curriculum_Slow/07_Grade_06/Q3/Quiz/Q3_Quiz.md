@@ -40,7 +40,12 @@ ______________________
 
 (b) Sharpen the draft entry under the sharpening rule printed below.
 
-> **Sharpening rule (Lesson 18).** Sharpen only to an outcome the account gives as the character's own expectation, on the same topic as the draft entry, keeping only the details the account gives. Same topic: the expectation is about the thing, place or event the entry is about. A line credited to someone else ("Coastguard board:", "Ferry office:") is something the character read, not their own expectation. A changed entry that still fails the identifiability rule has not been sharpened.
+> **Sharpening rule (Lesson 18).**
+> 1. Use only an expectation that the account gives as the character's own.
+> 2. A line credited to someone else ("Coastguard board:", "Ferry office:") is something the character read, not their own expectation.
+> 3. The expectation must be on the same topic as the entry: about the same thing, place or event.
+> 4. Keep only the details the account gives with it.
+> 5. A rewrite that still fails the identifiability rule has not been sharpened.
 
 ______________________________________________________________________
 

@@ -1,210 +1,73 @@
-# Lesson 23 Student Printout — The Before Chart
+# Lesson 23 Printout — Lucky Guess Or Clue Guess
 
-**Kindergarten** · Noticing and Remembering · **Quarter 3**
+**Kindergarten** · Noticing and Remembering · **Quarter 3** · **20 minutes**
 
-Name: ______________________________    Date: ______________________
+Child: ______  Adult: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## For the adult
 
----
+Every card for Lesson 23 is on this page. The adult tells every story and says every puppet's words; children place "where from" cards and tokens, point and say. No child reads or writes.
 
-## Today's question
+The class question (classroom convention): **"Where did the guess come from — a clue, remembering, or wanting?"** A clue guess comes from something noticed or remembered. A lucky guess matched but was made "just because". Nobody earns anything for a guess turning out right.
 
-**The Before Chart: children see the record of before-guesses across the quarter?**
+## Opening problem
 
-## What I think before the lesson
+Ask: "Pip's blue fish didn't stick. What did Pip notice? What did he guess next?"
 
-Answer this **before** your teacher explains anything.
+## Key idea
 
-My first answer to today's question:
+Adult says: "Two questions, one at a time. Where did the guess come from? And how did it turn out? A guess can match and still have no clue. A guess can have good clues and still not match."
 
-____________________________________________________________
+## Worked example — Bramble Park picture cards
 
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**notice** — what I see, hear, or feel right now.
-
-My own example: ____________________________________________________________
-
-**remember** — what comes back from before.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "You guessed about a person. Sometimes right, sometimes not."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Twenty before-guesses tallied, right and wrong together.
-
-| Step | What I write |
+| Card | Picture |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Pond morning | a child at the edge of the Bramble Park pond holding a bag of bread; ducks far off by a little island |
+| Ducks come | the ducks swimming over to the child with the bread |
+| Ducks stay | the ducks still by the little island; the child waiting |
 
-Why this is a valid example:
+Guess card (two copies, one for each puppet): *ducks swim over* (ducks with little arrows pointing towards the pond edge).
 
-____________________________________________________________
+Pip: notices the bag of bread, remembers the ducks swim over when bread comes out → *ducks swim over*. Molly: *ducks swim over*, "just because". Ending 1: ducks come (both match). Ending 2 (replay): ducks stay (both no match).
 
-## Guided practice
+## Practice — the windy morning
 
-### Example one
+| Card | Picture |
+|---|---|
+| Windy morning | the tall trees in Bramble Park bending, leaves blowing across the path, the swings beside them |
+| Still afternoon | the swings hanging still, the trees upright |
 
-The case: A child insists a wrong one still counts.
+Guess cards: *swings swaying* (Pip) · *swings still* (Molly, "just because").
 
-What was there before: ____________________________________________________________
+**"Where from" cards** (cut out three sets):
 
-What happened: ____________________________________________________________
+| Clue | Remembering | Just because |
+|---|---|---|
+| the Looking Hand (cupped hand by an eye) | the Thumb Back (thumb over a shoulder) | a puppet shrugging |
 
-How they relate: ____________________________________________________________
+Keep the table in two halves: "where from" cards on the left, tokens on the right.
 
-### Example two — this one is different
+## On your own — at the park gate (one set of three per group)
 
-The case: A tally that excludes the wrong guesses.
+Hand the sets out in the order 3, 1, 2.
 
-Is this an example of today's idea?    YES  /  NO
+| Set | Guess card (adult says the words) | Outcome card |
+|---|---|---|
+| 1 | Pip beside a park keeper's van at the gate: "The gate will open." | the gate swung open |
+| 2 | Molly shrugging: "A dog will run past the bench. Just because." | a dog running past a park bench |
+| 3 | Pip looking at wet paths: "The paths will be dry at lunch." | a lunchbox and the paths still shiny and wet |
 
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Tally how many before-guesses were made, and how many were checked.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Questions: "Which one was a lucky guess?" · "Which clue guess did not match?"
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. "Molly says, 'A red leaf will fall, just because.' A red leaf falls. Lucky guess or clue guess?"
+2. "Pip notices his paint pot is full to the top and guesses it will spill when he dips his brush. It doesn't spill. Was his guess made from a clue?"
 
-____________________________________________________________
+## Adult notes
 
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Noticing means anything I can think of" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Every one of those was said before. That is what makes it a guess."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name something noticed right now and something remembered
-- [ ] Complete 'I remember ___ so I guess ___' with a connected pair
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Kindergarten | Lesson 23 | Student Printout
+| What to note | Notes |
+|---|---|
+| Children who called Molly's matching guess a clue guess | |
+| Children who said Pip's no-match guess was "bad" | |
+| Groups that mixed up sets 2 and 3 | |

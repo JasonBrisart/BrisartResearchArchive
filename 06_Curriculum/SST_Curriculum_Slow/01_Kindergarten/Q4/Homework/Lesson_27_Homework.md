@@ -10,5 +10,6 @@ Nothing to return. A play idea for a grown-up at home and a child.
 1. Tell three pretend days. "Day 1: Sam's boat floats." Put down a dark button. "Day 2: Sam's boat sinks." A light button. "Day 3: it floats." A dark button.
 2. Sam says: "My boat ALWAYS floats!"
 3. Ask: "Is that right? Which button shows a day it didn't float?" (Day 2.) "So — not always."
+4. Now Teddy says: "Sam's boat never floats!" Ask: "Which button shows that isn't right?" (Day 1 or Day 3.) "So — not never, either."
 
-In class: **always** means every time, with no time different. One day that was different means "not always". One day alone is one time.
+In class: **always** means every time, with no time different. One day it sank means "not always", and one day it floated means "not never". One day alone is one time.

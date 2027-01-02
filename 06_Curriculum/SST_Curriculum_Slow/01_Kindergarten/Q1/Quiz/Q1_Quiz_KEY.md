@@ -4,7 +4,7 @@
 
 Teacher only.
 
-**Administration:** one-to-one — one assessing adult, one child, objects behind a low screen until each item starts; window: the play-time blocks of the four school days after Lesson 4; about 8½ minutes per child (five items of about 1½ minutes, plus 1 minute changeover); a class of 16 takes about 136 adult minutes — four children a day, about 34 assessing minutes a day, for four days. Nothing is scored from group or in-turn answers.
+**Administration:** one-to-one — one assessing adult, one child, objects behind a low screen until each item starts; window: the play-time blocks of the four school days after Lesson 4; about 8½ minutes per child (five items of about 1½ minutes, plus 1 minute changeover); a class of 16 takes about 136 adult minutes — four children a day, about 34 assessing minutes a day, for four days. Nothing is scored from group or in-turn answers. Words (counted by script): the adult reads about 230 words aloud in all — 38 to 56 per item, about a minute of slow reading or less in every item — and the child reads and writes nothing: every answer is placed, pointed or said, and the adult scribes it.
 
 ## Alignment and source
 
@@ -42,15 +42,15 @@ Teacher only.
 
 ### Item 2 (4 points)
 
-**Answer:** cloud on the cherries; eye on the grapes; "It was a guess because Dot said it before the lid came off."
+**Answer:** cloud on the snail; eye on the ladybird; "It was a guess because Dot said it before the pot was lifted."
 
 | Element | Points |
 |---|---|
-| Cloud card on the cherries picture | 1 |
-| Eye card on the grapes picture | 1 |
-| Reason names the time: said before the lid came off / before she could see | 2 |
+| Cloud card on the snail picture | 1 |
+| Eye card on the ladybird picture | 1 |
+| Reason names the time: said before the pot was lifted / before she could see | 2 |
 
-**Acceptable alternatives:** "She didn't see yet"; "the lid was on"; tapping the closed tin and saying "before". A reason that only says "she said 'I think'" earns 1 of the 2 reason points (true, but the lesson's rule is about *when*, not the words). **Common errors:** eye card on the cherries ("she said cherries"); "it was a guess because it was wrong" (0 for the reason — a guess is a guess whether or not it matches). The spoon picture is a distractor; a card on it earns nothing for that element.
+**Acceptable alternatives:** "She didn't see yet"; "the pot was still down"; tapping the upturned pot and saying "before". A reason that only says "she said 'I think'" earns 1 of the 2 reason points (true, but the lesson's rule is about *when*, not the words). **Common errors:** eye card on the snail ("she said snail"); "it was a guess because it was wrong" (0 for the reason — a guess is a guess whether or not it matches). The worm picture is a distractor; a card on it earns nothing for that element.
 
 ### Item 3 (4 points)
 
@@ -67,7 +67,7 @@ Teacher only.
 
 ### Item 4 (4 points)
 
-**Answer:** (a) eye card, page 1. (b) question card: the page that would show how the boat crossed is missing. Frame: "We know Hopper put his boat on the pond (or: the boat is on the far bank). We don't know yet how it got across."
+**Answer:** (a) eye card, page 1. (b) question card: the page that would show how the ball got into the pond is missing. Frame: "We know Hopper kicked the ball (or: the ball is in the pond). We don't know yet how it got in."
 
 | Element | Points |
 |---|---|
@@ -76,7 +76,7 @@ Teacher only.
 | (b) why: the page is missing / no page shows the duck pushing | 1 |
 | Says both halves: a shown "we know" part and an unshown "we don't know yet" part | 1 |
 
-**Acceptable alternatives:** for the reason, touching the torn edge and saying "gone" or "no page"; for the frame, any shown part (the boat went on the pond; the boat is over there) with any unshown part (how it got there; if the duck pushed it). **Common errors:** eye card on (b) "because the duck is right there" (fills the missing page from the page after — the lesson's non-example; 0 for both (b) elements); "We don't know anything" (0 for the frame element: the "we know" half is missing).
+**Acceptable alternatives:** for the reason, touching the torn edge and saying "gone" or "no page"; for the frame, any shown part (Hopper kicked the ball; the ball is in the pond) with any unshown part (how it got in; if the duck pushed it). **Common errors:** eye card on (b) "because the duck is right there" (fills the missing page from the page after — the lesson's non-example; 0 for both (b) elements); "We don't know anything" (0 for the frame element: the "we know" half is missing).
 
 ### Item 5 (4 points)
 
@@ -96,10 +96,10 @@ Teacher only.
 *Illustrative, not real student work.* Each is one child's one-to-one response.
 
 **Item 4 (4 points)**
-- **Strong.** Places the eye card on page 1 and touches the boat; places the question card on the torn page: "That page is gone, so we don't know." Frame: "We know the boat is over there. We don't know yet how it got there." Score: 1 + 1 + 1 + 1 = **4**.
-- **Partial.** Eye on page 1 (touches it); question card on (b) but, asked why, says "I don't know." Frame: "We know he put the boat in." — stops. Score: 1 + 1 + 0 + 0 = **2** (no reason; only one half of the frame).
+- **Strong.** Places the eye card on page 1 and touches the kick; places the question card on the torn page: "That page is gone, so we don't know." Frame: "We know the ball is in the pond. We don't know yet how it got in." Score: 1 + 1 + 1 + 1 = **4**.
+- **Partial.** Eye on page 1 (touches it); question card on (b) but, asked why, says "I don't know." Frame: "We know he kicked it." — stops. Score: 1 + 1 + 0 + 0 = **2** (no reason; only one half of the frame).
 - **Misconception.** Eye on page 1 (touches it); eye on (b): "The duck pushed it — look, it's there!" Frame: "We know the duck pushed it." Score: 1 + 0 + 0 + 0 = **1**. The child has filled the missing page from page 3 (M2/M3); revisit Lesson 4 and Reteaching routine M2.
-- **Revised after feedback.** The first answer was the misconception response above. The adult says, "Show me again," and reads the item's words again exactly. The child runs a finger along the pages, stops at the torn edge, swaps the eye card for the question card: "No page." Frame: "We know Hopper put it on the pond. We don't know yet how it went over there." Score on the better answer: 1 + 1 + 1 + 1 = **4**.
+- **Revised after feedback.** The first answer was the misconception response above. The adult says, "Show me again," and reads the item's words again exactly. The child runs a finger along the pages, stops at the torn edge, swaps the eye card for the question card: "No page." Frame: "We know Hopper kicked the ball. We don't know yet how it went in the pond." Score on the better answer: 1 + 1 + 1 + 1 = **4**.
 
 **Item 5 (4 points)**
 - **Strong.** Cloud on Hopper's words: "He said it before they ran." Question card on the last page. "We know Dot asked to race. We don't know yet who won." Score: 1 + 1 + 1 + 1 = **4**.

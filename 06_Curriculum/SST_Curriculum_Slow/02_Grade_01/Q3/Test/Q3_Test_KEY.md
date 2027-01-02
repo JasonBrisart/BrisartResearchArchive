@@ -4,13 +4,13 @@
 
 Teacher only.
 
-**Administration.** Items 1–7 are a private written response: each child circles or writes numbers on their own sheet behind a folder screen while the adult reads each item two times (about 2 minutes per item, about 17 minutes in all, inside the test period). Items 8–9 are conference items: one child at a time at the conference table, about 3 minutes per child for both, in the test period for early finishers and in work time on the three school days after the test. Every score is one child's own sheet or words.
+**Administration.** Items 1–7 are a private written response: each child circles or writes numbers on their own sheet behind a folder screen while the adult reads each item two times (about 2 minutes per item, about 17 minutes in all, inside the test period). Items 8–9 are conference items: one child at a time at the conference table, about 4 minutes per child for both (about 2 minutes each), in the test period for early finishers and in work time on the four school days after the test. **Adult time:** one assessing adult, class of 25: (4 minutes + 1 minute changeover) × 25 = 125 adult minutes, over the four school days after the test (about 30 minutes a day; one child can start in the test period); no project session runs on those days. **Words read aloud, counted by script:** rules box 103 (read once); items 1–7: 73, 72, 79, 59, 56, 74, 52 (each read two times, about 8 minutes of reading); items 8–9: 56, 60. Every score is one child's own sheet or words.
 
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) or classroom convention | What it assesses |
 |---|---|---|---|
-| 1 | 18, 17, 5 | Teacher background SST 3.1; keep both (Convention 4); checking at the named time (Convention 14) | Marking three kept cards at the times they name; changed; seeing that rubbing out can lose a match, not only a mistake |
+| 1 | 18, 17, 5 | Teacher background SST 3.1; keep both (Convention 4); checking at the named time (Convention 14) | Marking three kept cards at the times they name; changed; sorting the kept cards by the time each one names |
 | 2 | 19, 17 | Teacher background SST 2.1 | One clue, two characters: one changed, one stayed; the story doesn't tell why the second stayed |
 | 3 | 21 | Teacher background SST 3.4; halves (Convention 9) | Counting matches in each half and choosing the careful sentence |
 | 4 | 22 | Teacher background SST 3.4 | Finding the other reason a guess matched every time, and that the record cannot decide between the reasons |
@@ -33,7 +33,7 @@ Teacher only.
 
 ### Item 1 (5 points)
 
-**Answer:** Monday card match; Wednesday card not a match; Thursday card can't tell yet; Monday to Wednesday changed; we would lose that Crumpet's first card matched.
+**Answer:** Monday card match; Wednesday card not a match; Thursday card can't tell yet; Monday to Wednesday changed; 2 cards are about Friday.
 
 | Element | Points |
 |---|---|
@@ -41,9 +41,9 @@ Teacher only.
 | Wednesday card ("still green on Friday"; red on Friday): not a match | 1 |
 | Thursday card ("pick them on Saturday"; the story ends Friday night): can't tell yet | 1 |
 | Monday card to Wednesday card: changed | 1 |
-| Lost if the Monday card were rubbed out: that Crumpet's first card matched | 1 |
+| Cards about Friday: 2 (Monday's and Wednesday's; Thursday's names Saturday) | 1 |
 
-**Acceptable alternatives:** none needed. **Common errors:** Monday card not a match because "on Wednesday they were green" (checked at the wrong time); Thursday card not a match (M3); choosing the strawberry colour (the Friday picture still shows it).
+**Acceptable alternatives:** none needed. **Common errors:** Monday card not a match because "on Wednesday they were green" (checked at the wrong time); Thursday card not a match (M3); writing 3 for the Friday cards (Thursday's card names Saturday, so it is checked on Saturday).
 
 ### Item 2 (4 points)
 
@@ -124,16 +124,16 @@ Teacher only.
 
 ### Item 8 (7 points)
 
-**Answer:** The record shows more matches in the last four mornings (4) than in the first four (2). Another reason: in the last four mornings Mr Nettle opened the left window first every day, because of the stiff latch, so Crumpet's same "left" card matched every time. The record cannot tell us which reason is true, and we do not call Crumpet better.
+**Answer:** The record shows more matches in the last four mornings (4) than in the first four (2). Another reason: the right window had a stiff latch, so in the last four mornings Mr Nettle opened the left window first every day, and Crumpet's same "left" card matched every time. The record cannot tell us which reason is true, and we do not call Crumpet better.
 
 | Element | Points |
 |---|---|
 | What the record shows: more matches in the last half (or 2 and 4) | 1 |
-| Another reason: Mr Nettle opened the left window first every one of those mornings (the stiff latch), so the same guess matched each time | 3 |
+| Another reason, joined up by the child: the stiff latch, so Mr Nettle opened the left window first every one of those mornings, so the same "left" card matched each time | 3 |
 | The record cannot tell which reason is true | 2 |
 | No judging word about Crumpet ("better", "clever") in the child's own answer | 1 |
 
-**Acceptable alternatives:** "The left window always opened first then, so 'left' always matched" earns the 3 reason points; "the latch made him do left" earns 2 of the 3 (the latch named, but not that the same guess then matches every time). "We don't know if she got better or if it was the window" earns the 2 points for the record not deciding. **Common errors:** "She got better at guessing" with no other reason (record 1, reason 0, decision 0, judging 0).
+**Acceptable alternatives:** "The latch was stuck, so he always opened the left one, so 'left' always matched" earns the 3 reason points; "the left window always opened first then, so 'left' always matched" or "the latch made him open the left one" earns 2 of the 3 (one link of the chain missing); "there was a latch" alone earns 1 (the script names the latch; the child has not said what it did). "We don't know if she got better or if it was the window" earns the 2 points for the record not deciding. **Common errors:** "She got better at guessing" with no other reason (record 1, reason 0, decision 0, judging 0).
 
 ### Item 9 (7 points)
 
@@ -155,20 +155,20 @@ Teacher only.
 **Item 8 (7 points)**
 
 - **Strong** — "More matched at the end, two and then four. But the right window was stiff, so he always opened the left one, and her card said left. So it would match anyway. We can't tell which reason it is." Record 1/1; other reason 3/3; cannot decide 2/2; no judging 1/1. **7/7.**
-- **Partial** — "There were more matches at the end. Maybe because of the stiff window." Record 1/1; other reason 2/3 (the latch named, but not that the same guess then always matches); cannot decide 0/2; no judging 1/1. **4/7.**
+- **Partial** — "There were more matches at the end. Maybe because of the stiff window." Record 1/1; other reason 1/3 (the stiff window named, but not what it made Mr Nettle do or why that makes the same card match); cannot decide 0/2; no judging 1/1. **3/7.**
 - **Misconception** — "Yes, she got better, she's a good guesser now." Record 0/1 (no comparison of the halves); other reason 0/3; cannot decide 0/2; no judging 0/1. **0/7.**
-- **Revised after feedback** — first as the partial response (4/7). On the reattempt the adult re-reads the item, points to each picture of the item in turn, naming it, and says only "Listen again and show me your answer." The child: "Two and four. He always opened the left one because the right was stiff, so 'left' matched every time. We can't tell if she got better or if it's the window." Record 1/1; other reason 3/3; cannot decide 2/2; no judging 1/1. **7/7** (the better score).
+- **Revised after feedback** — first as the partial response (3/7). On the reattempt the adult re-reads the item, points to each picture of the item in turn, naming it, and says only "Listen again and show me your answer." The child: "Two and four. He always opened the left one because the right was stiff, so 'left' matched every time. We can't tell if she got better or if it's the window." Record 1/1; other reason 3/3; cannot decide 2/2; no judging 1/1. **7/7** (the better score).
 
 **Item 9 (7 points)**
 
 - **Strong** — "Her card stayed the same. He gave her a bulb, not seeds. The tin was empty — that's the clue." Guess stayed 2/2; what he did changed 2/2; clue 2/2; no made-up reason 1/1. **7/7.**
 - **Partial** — "Mr Nettle gave something different, a bulb. Because there were no seeds." Guess stayed 0/2 (not said); what he did changed 2/2; clue 2/2; no made-up reason 1/1. **5/7.**
 - **Misconception** — "Crumpet changed her guess. He was cross with her." Guess stayed 0/2; what he did changed 0/2; clue 0/2; no made-up reason 0/1. **0/7.**
-- **Revised after feedback** — first as the partial response (5/7). On the reattempt the adult re-reads the item, points to each picture of the item in turn, naming it, and says only "Listen again and show me your answer." The child adds: "Her card was the same every day." Guess stayed 2/2; what he did changed 2/2; clue 2/2; no made-up reason 1/1. **7/7.**
+- **Revised after feedback** — first as the partial response (5/7). On the reattempt the adult re-reads the item, points to each picture of the item in turn, naming it, and says only "Listen again and show me your answer." The child adds: "Her card was the same every day." Guess stayed 2/2; what he did changed 2/2; clue 2/2; no made-up reason 1/1. **7/7** (the better score).
 
 ## Use of results
 
-- Item 1 a card marked at the wrong time → Lesson 5 time-picture support and Lesson 18's note on marks; the lost-match element missed → Lesson 18 Discussion prompt 1 and Reteaching M6 "Two cards".
+- Item 1 a card marked at the wrong time → Lesson 5 time-picture support and Lesson 18's note on marks; Thursday's card counted as a Friday card → Lesson 18 (each card is checked at the time it names).
 - Item 2 the cloud given as Yoyo's reason → Lesson 19 non-example (inventing a reason) and the closed-book routine.
 - Item 3 sentence 2 or 3, or item 8 "she got better" with no other reason → Lesson 21 careful sentence, Lesson 22 two reason cards, and Reteaching M8 "Stop at the last page".
 - Item 4 the binoculars chosen → Lesson 22 worked example.

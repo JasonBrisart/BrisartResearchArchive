@@ -1,210 +1,72 @@
-# Lesson 24 Student Printout — The Before Review
+# Lesson 24 Printout — Guess Or Wish
 
-**Kindergarten** · Noticing and Remembering · **Quarter 3**
+**Kindergarten** · Noticing and Remembering · **Quarter 3** · **20 minutes**
 
-Name: ______________________________    Date: ______________________
+Child: ______  Adult: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## For the adult
 
----
+Every card for Lesson 24 is on this page. Each sentence card has a picture on the front for the children and the words on the back for the adult, who reads them in the puppet's voice. Children show signs, place cards on the mats and point to "where from" cards. No child reads or writes, and no child is asked what they themselves want or wish.
 
-## Today's question
+The class question (classroom convention): **"Where did it come from — a clue, remembering, or wanting?"** From a clue or remembering: a guess. From wanting: a wish. Signs for this lesson: Finger Forward = guess; palms pressed together = wish.
 
-**The Before Review: children consolidate the before rule?**
+## Opening problem
 
-## What I think before the lesson
+Ask: "Molly said 'the ducks will swim over, just because', and they did. Was it a clue guess? Where did Pip's duck guess come from?"
 
-Answer this **before** your teacher explains anything.
+## Key idea
 
-My first answer to today's question:
+Adult says: "A guess comes from something noticed or remembered. A wish comes from wanting. Ask: where did it come from?"
 
-____________________________________________________________
+## Worked example — at the Bramble Park swings
 
-____________________________________________________________
+**The swings card:** two swings, one empty and one with a child on it.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+| Card | Front (picture) | Back (adult reads) |
+|---|---|---|
+| W1 | Pip pointing at the empty swing | Pip: "The swing is empty, so I think I'll get a turn." |
+| W2 | Pip hugging himself, looking at the swing | Pip: "I want a turn on the swing." |
+| Non-example | Pip pointing at the swing with a big grin | Pip: "I want a turn on the swing, so I'll get one!" |
 
-Why:
+**The mats:** Guess mat — the Finger Forward sign. Wish mat — a wishing star.
 
-____________________________________________________________
+**"Where from" cards** (cut out one set for the adult and one per group):
 
-## Words I need today
+| Clue | Remembering | Wanting |
+|---|---|---|
+| the Looking Hand | the Thumb Back | two hands reaching out |
 
-**notice** — what I see, hear, or feel right now.
+## Practice — six swing sentence cards (hand out in the order 3, 5, 2, 6, 4, 1)
 
-My own example: ____________________________________________________________
+| Card | Front (picture) | Back (adult reads) |
+|---|---|---|
+| 1 | Molly beside a shiny wet slide | Molly: "The slide is wet, so I think it will be slippery." |
+| 2 | Pip on a swing, looking up at the clouds | Pip: "I want the swing to go up to the sky." |
+| 3 | Pip with an ice-cream van picture in a thought cloud | Pip: "Last time the ice-cream van came at home time, so I think it will come at home time." |
+| 4 | Molly looking at a kitten picture | Molly: "I wish I had a kitten." |
+| 5 | Pip looking at the evening sky | Pip: "I hope it never gets dark." |
+| 6 | Molly looking at the park keeper ringing a hand bell | Molly: "The park keeper is ringing his bell, so I think the park will close soon." |
 
-**remember** — what comes back from before.
+## On your own — four bandstand cards (one set per group of three; hand out in the order a, c, b, d)
 
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Every one of those was said before. That is what makes it a guess."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A child objects to I knew that all along.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: A child asks when the guess was said.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A child who accepts any claim of foreknowledge.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Whole-group review with three deliberate after-the-fact claims to catch.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+| Card | Front (picture) | Back (adult reads) |
+|---|---|---|
+| a | Molly by the bandstand, eyes closed | Molly: "I hope the band plays my song." |
+| b | Pip looking at a drummer sitting down at the drums | Pip: "The drummer is sitting down at the drums, so I think the music will start." |
+| c | Molly with a picture of the band holding drinks in a thought cloud | Molly: "Last time the band stopped for a drink after two songs, so I think they'll stop soon." |
+| d | Pip looking at a shiny guitar | Pip: "I want a guitar of my own." |
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+The adult reads each sentence once; children show the sign.
 
-____________________________________________________________
+1. Pip: "I hope I get the red crayon."
+2. Molly: "The lift has stopped at our floor, so I think the doors will open."
 
-2. Give one example of your own.
+## Adult notes
 
-____________________________________________________________
-
-3. Somebody says: "Noticing means anything I can think of" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Next time we break one on purpose."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name something noticed right now and something remembered
-- [ ] Complete 'I remember ___ so I guess ___' with a connected pair
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Kindergarten | Lesson 24 | Student Printout
+| What to note | Notes |
+|---|---|
+| Children who put the "so I'll get one!" card on the Guess mat | |
+| Cards a group placed by the first word only | |
+| Children who answered by sign only | |

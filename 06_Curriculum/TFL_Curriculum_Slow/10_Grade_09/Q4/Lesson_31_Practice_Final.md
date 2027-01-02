@@ -31,9 +31,9 @@ Error patterns are routed to the routines in Reteaching.md in Student_Activities
 
 One mixed retrieval item, on the board:
 
-> Invented student Kit writes: ‘Under weights (0.2, 0.3, 0.5), Tamsin's F is 5.8, so TFL says her simulation dominates.’ (Input 2, Minfo 8, Sim 6.) Find two errors.
+> Invented student Kit writes about Rhodri, an invented boatman at the Harbour Town slipway: ‘Under weights (0.2, 0.3, 0.5), Rhodri's F is 5.6, so TFL says his simulation dominates.’ (Input 3, Minfo 5, Sim 7.) Find two errors.
 
-Answer: (1) The weights are a classroom convention; "TFL says" is wrong — Core 2.5 names "relative integration weights" with no values. (2) Contributions are 0.4, 2.4, 3.0, so Sim(t) is the dominant contribution *in this run of the classroom model*; it is a fact about the run, not about Tamsin, and not something TFL says. Accept also: F = 5.8 is correct, so the arithmetic is not one of the errors.
+Answer: (1) The weights are a classroom convention; "TFL says" is wrong — Core 2.5 names "relative integration weights" with no values. (2) Contributions are 0.6, 1.5, 3.5, so Sim(t) is the dominant contribution *in this run of the classroom model*; it is a fact about the run, not about Rhodri, and not something TFL says. Accept also: F = 5.6 is correct, so the arithmetic is not one of the errors.
 
 Likely responses: students who find only "F is wrong" — check the arithmetic together (it is right), then look for errors of status rather than of number. That distinction is the whole Mini-Lesson.
 
@@ -67,14 +67,16 @@ First minute, together: read the paper's instructions and plan time. 17 points i
 
 17 minutes, timed, alone: the practice paper on the printout. Then, still inside the Workshop, **2 minutes of self-marking**: project the key rows for P1 and P2 only; students mark those two items in a second colour against the element lists and write any lost element beside each item on the marking sheet. Expected answers (the practice key; the P1–P2 rows are shown at minute 18 of the Workshop, the rest only in the Discussion):
 
-| Item | Points | Answer and elements |
-|---|---|---|
-| P1 | 2 | (a) dark cloud overhead now → Input(t), integration input; (b) Noor recalls that yesterday afternoon's dark cloud brought rain within the hour → Minfo(t), integration input: one remembered item brought forward now (1 for both). (c) how intensely the moment registers → E(t), persistence control, not an argument of integration, with strip passage A, "Affective state is deliberately absent from this relation." (Core 2.5), or the first Core 2.1 table (1). |
-| P2 | 3 | Contributions 0.5·3 = 1.5, 0.3·9 = 2.7, 0.2·4 = 0.8 and F = **5.0** (1); dominant contribution Minfo(t), 2.7 (1); ‘w1 is largest so Input dominates’ is wrong because dominance is weight × value — Input's 1.5 is less than Minfo's 2.7 — with the weights labelled as a classroom convention: strip passage B names relative integration weights but gives no values (1). |
-| P3 | 4 | Noor, weights (0.5, 0.3, 0.2), Sim(1) = 4, θ = 5. c1: 1.0 + 1.8 + 0.8 = **3.6**, E = 6 → persist, Sim(2) = 4. c2: 3.0 + 1.8 + 0.8 = **5.6**, E = 4 → release, Sim(3) = 6. 1 per F, 1 per decision with Sim(t+1); error carried forward. |
-| P4 | 3 | Ivo's records A (8, 2, 6, F 5.4), B (4, 6, 2, F 3.8). Substitute w3 = 1 − w1 − w2: A → 2·w1 − 4·w2 = −0.6; B → 2·w1 + 4·w2 = 1.8 (1 for both equations). Add: 4·w1 = 1.2, so w1 = 0.3, w2 = 0.3, w3 = 0.4 (1). Check A: 2.4 + 0.6 + 2.4 = 5.4 (1). Accept any correct method. |
-| P5 | 3 | ‘A cycle lasts 200 ms’ → silence, no passage (tension 2); ‘Affect is an argument of integration’ → denial, passage A (Core 2.5; the same section adds "It is not an argument of integration"); ‘TFL explains collective cognition’ → scope exclusion, passage E (Core 5.4). 1 each. Passage C (Core 3.3) settles none of the three. |
-| P6 | 2 | Proposal ‘code E(t) on 0–5, keep θ = 5’. Permitted level: "coding labels", passage D (Core 4.6) — or "parameter values" for θ (1). Consequence and bounded conclusion: with θ = 5 on a 0–5 scale a simulation persists only at the very top of the scale (old E = 6 persisted; re-coded as 3 it is released), so the change is permitted only with θ re-stated as about 2.5; this is a point about the classroom model and shows nothing about any person (1). |
+| Item | Points | Model answer (what a full-mark answer needs) | Elements |
+|---|---|---|---|
+| P1 | 2 | (a) `Input(t)`, integration input; (b) `Minfo(t)`, integration input; (c) `E(t)`, persistence control — not an argument of integration (A). | (a) and (b) both right: 1 — (b) is one remembered afternoon brought forward now. (c) role and passage A, or the first Core 2.1 table: 1. |
+| P2 | 3 | 1.5, 2.7, 0.8; F = 5.0. `Minfo(t)` dominates (2.7): dominance is weight × value, not weight alone, and the weights are a classroom convention (B gives no values). | Contributions and F: 1. Dominant `Minfo(t)`: 1. Why ‘w1 is largest’ fails (1.5 < 2.7), with the weights labelled a convention: 1. |
+| P3 | 4 | 3.6, persist, 4; 5.6, release, 6. | 1 per F (c1: 1.0 + 1.8 + 0.8; c2: 3.0 + 1.8 + 0.8); 1 per decision with `Sim(t+1)`; error carried forward. |
+| P4 | 3 | A: 2·w1 − 4·w2 = −0.6; B: 2·w1 + 4·w2 = 1.8; w1 = 0.3, w2 = 0.3, w3 = 0.4. Check A: 2.4 + 0.6 + 2.4 = 5.4. | Both equations (after substituting w3 = 1 − w1 − w2): 1. Weights: 1. Check: 1. Any correct method. |
+| P5 | 3 | (a) Silence. (b) Denial, A. (c) Scope exclusion, E. | 1 each. (a) has no passage (tension 2); for (b) Core 2.5 also says "It is not an argument of integration"; passage C (Core 3.3) settles none of the three. |
+| P6 | 2 | Permitted as "coding labels" (D), but with θ = 5 on a 0–5 scale a simulation persists only at the very top, so θ must be re-stated (about 2.5). This is a point about the classroom model, not about any person. | Permitted level with passage D ("parameter values" for θ also accepted): 1. Consequence for persistence (old E = 6 persisted; re-coded as 3 it is released) with a bounded conclusion: 1. |
+
+Budgets, counted by script: the practice paper has 410 words to read (24 per point; the final has 22) and its model answers total 117 words (7 per point; the final's total 9.5), so students rehearse the final's pace with room to spare.
 
 ## Discussion (8 minutes)
 
@@ -91,11 +93,11 @@ Project the rest of the key. Students mark P3–P6 in a second colour and write 
 
 Prompts:
 
-1. "Which pattern cost you the most marks — and was it a pattern of knowledge or of time?" (Ask for hands per pattern row.)
-*Expected reasoning:* Commonly P2's dominance and P6's consequence. A strong answer names the pattern, not the item ("I judged by weight, not weight × value"). Common wrong answer: "I ran out of time." Respond: at one point a minute this paper runs at the final's pace, so time is a pattern too — which item did you over-spend on, and what was its point value?
+1. Invented student Bo's marking sheet reads: P1 2/2; P2 1/3 (dominance read from the largest weight; weights not labelled); P3 4/4; P4 1/3 (one equation set up, then ten minutes spent on it); P5 and P6 blank. "Which of Bo's lost marks are a pattern of knowledge, which a pattern of time, and which routine should Bo do first?"
+*Expected reasoning:* P2 and P4 are knowledge patterns (M3, contribution table; M6, two records); the blank P5 and P6 (5 points) are a time pattern, because P4's 3 points were worth about 3 minutes, not 10. Bo's first routine is M3 or M6, together with the one-point-a-minute plan; P5 and P6 say nothing yet about Bo's knowledge of silence or bounding. Common wrong answer: "Bo should do M8, because P5 scored 0." Respond: P5 was left blank, not answered wrongly — what does a blank item tell us, and what would the minute checkpoints have changed?
 
-2. "Which of your lost elements would error carried forward have saved if you had kept going?"
-*Expected reasoning:* A strong answer points to a specific place: a P3 decision lost in cycle 1 still lets the cycle 2 F earn its point if it is computed from the student's own `Sim(2)`, and a wrong w1 in P4 still lets the check earn its point if it is done with the student's own weights. Only steps left blank, or values changed to match a guess, lose more than one element. Common wrong answer: "None — once I made a mistake the rest was wrong anyway." Respond: point to the worked example's cycle 3, where 6.2 earned its point although the correct value is 6.4, because it was right from the student's own `Sim(3)` = 5; then ask which of their own items stopped after a slip.
+2. "Bo stopped P4 after one equation. Which of P4's points could Bo still have earned by keeping going, even with a slip on the way — and why?"
+*Expected reasoning:* All three were still available. The equations point needs the second equation, which does not depend on the first; a slip in solving costs the weights point only, and the check earns its point if it is done correctly with Bo's own weights (error carried forward). Only steps left blank, or values changed to match a guess, lose more than one element. Common wrong answer: "None — once one step is wrong the rest is wrong anyway." Respond: point to the worked example's cycle 3, where 6.2 earned its point although the correct value is 6.4, because it was right from the student's own `Sim(3)` = 5.
 
 ## Exit and Close (4 minutes)
 

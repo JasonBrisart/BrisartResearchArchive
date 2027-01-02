@@ -1,6 +1,6 @@
 # Quarter 4 Quiz — Hana and Felix at the Reading Tent and the Splash Pool
 
-**Pre-Kindergarten** · Before and After · **Quarter 4** · **One-to-one, about 8 minutes per child** · **20 points**
+**Pre-Kindergarten** · Before and After · **Quarter 4** · **One-to-one, about 8½ minutes per child** · **20 points**
 
 Child: ______  Adult: ______  Date: ______
 
@@ -9,7 +9,7 @@ One adult plays four short puppet scenes at the reading tent and the splash pool
 ## How the quiz is given
 
 - **One child, one adult.** Every item is given by one recording adult to one child at a small table. Each item's cards and objects wait on their own numbered tray behind a low screen (a standing folder) and come out only when the item starts. The other children carry on with the lesson's play at the play stations with the class teacher, out of sight and hearing of the table. Nothing is scored from answers given in a group or in turn.
-- **Window and adult time (one assessing adult, class of 16).** The first 4 school days after Lesson 28, in play-time blocks; Lesson 29 follows when the window closes, and the lesson periods are not shortened. Per child: about 8 minutes: about 1 minute to settle and for the changeover, then item 1 about 1 minute, item 2 about 2½ minutes, item 3 about 1½ minutes, item 4 about 2 minutes. Total: 16 children × 8 minutes = 128 adult minutes, which is 4 school days at about 32 assessing minutes a day (four children a day). The class teacher keeps the list and ticks each child off; every adult reads this script word for word.
+- **Window and adult time (one assessing adult, class of 16).** The first 4 school days after Lesson 28, in play-time blocks; Lesson 29 follows when the window closes, and the lesson periods are not shortened. Per child: about 8½ minutes: about 1 minute to settle and for the changeover, then item 1 about 1½ minutes, item 2 about 2½ minutes, item 3 about 1½ minutes, item 4 about 2 minutes. Total: 16 children × 8½ minutes = 136 adult minutes, which is 4 school days at about 34 assessing minutes a day (four children a day). The class teacher keeps the list and ticks each child off; every adult reads this script word for word.
 - **Pace.** Never hurry an item. A child who tires stops after the current item and finishes, with the same script, the next day.
 - **One grid per child.** The adult writes 2, 1 or 0 for each element on that child's own grid (at the end of this paper), with a short note of exactly what the child did or said.
 
@@ -19,7 +19,7 @@ One adult plays four short puppet scenes at the reading tent and the splash pool
 
 **Card set for the child** (pictures only; the adult says what each card shows; each item's cards stay on its tray behind the screen until the item starts):
 - place cards: **reading tent** (a small striped tent with a book in its doorway) · **splash pool** (a round blue pool with splashes)
-- square-frame happened cards: Felix whispering "hello" with a hand by his mouth · Felix shouting "HELLO!" mid-jump · a sticker (a gold star sticker) · Felix splashing water
+- square-frame happened cards: Felix holding up his book to show a picture · Felix in goggles diving under the water · a sticker (a gold star sticker) · Felix floating on a rubber ring
 - three counters
 - the grey don't-know-yet card (a big question mark)
 - ending cards E1, E2, E3 (item 3)
@@ -31,27 +31,27 @@ One adult plays four short puppet scenes at the reading tent and the splash pool
 
 **1.** Same friend, two places. *(4 points)*
 
-*Materials (tray 1):* the reading-tent and splash-pool cards side by side; the two Felix "hello" cards in a pile with the shouting card on top.
+*Materials (tray 1):* the reading-tent and splash-pool cards side by side; the two Felix reply cards in a pile with the diving card on top.
 
-*Adult says and does:* "Here is the reading tent." (Hana and Felix sit by the tent card.) Hana: "Hello, Felix!" Felix whispers, "hello," hand by his mouth. "Here is the splash pool." (Move the puppets.) Hana says "Hello, Felix!" in exactly the same voice. Felix shouts, "HELLO!" and jumps. "Put each Felix card on the place where it happened."
+*Adult says and does:* "Here is the reading tent." (Hana and Felix sit by the tent card.) Hana: "Hello, Felix!" Felix holds up his book and shows Hana a picture. "Here is the splash pool." (Move the puppets.) Hana says "Hello, Felix!" in exactly the same voice. Felix puts on his goggles and dives under the water. "Put each Felix card on the place where it happened."
 
 *Child does:* places the two cards.
 
-*Elements:* 1a whisper card on the reading tent · 1b shouting card on the splash pool.
+*Elements:* 1a book card on the reading tent · 1b diving card on the splash pool.
 
-*Two-choice prompts:* holding the whisper card, "Does this go on the pool or on the tent?" (gesture to both place cards equally); holding the shouting card, "Does this go on the tent or on the pool?"
+*Two-choice prompts:* holding the book card, "Does this go on the pool or on the tent?" (gesture to both place cards equally); holding the diving card, "Does this go on the tent or on the pool?"
 
 **2.** Three times here — what about there? *(6 points)*
 
-*Materials (tray 2):* the two place cards; three counters; the sticker card and the don't-know-yet card, side by side (don't-know-yet on the left); the splashing card kept face down by the adult.
+*Materials (tray 2):* the two place cards; three counters; the sticker card and the don't-know-yet card, side by side (don't-know-yet on the left); the rubber-ring card kept face down by the adult.
 
-*Adult says and does:* "In the reading tent, Hana reads a book to Felix. Felix gives Hana a sticker." (The child puts one counter on the tent card.) Repeat twice more: three stickers, three counters. "Now Hana and Felix go to the splash pool. Put on the splash pool the card that tells what we know about what Felix will do there." Record 2a. Then: "Let's find out." Felix splashes Hana. "Put on the splash pool what happened." Record 2b. Then Hana slides the child's three counters from the tent onto the pool: "Felix gave three stickers, so these go here!" "Put the counters where they belong." Record 2c.
+*Adult says and does:* "In the reading tent, Hana reads a book to Felix. Felix gives Hana a sticker." (The child puts one counter on the tent card.) Repeat twice more: three stickers, three counters. "Now Hana and Felix go to the splash pool. Put on the splash pool the card that tells what we know about what Felix will do there." Record 2a. Then: "Let's find out." Felix floats round the pool on his rubber ring. "Put on the splash pool what happened." Record 2b. Then Hana slides the child's three counters from the tent onto the pool: "Felix gave three stickers, so these go here!" "Put the counters where they belong." Record 2c.
 
 *Child does:* chooses and places a card; places the happened card; moves the counters.
 
-*Elements:* 2a don't-know-yet card on the splash pool before the reveal · 2b splashing card on the splash pool after the reveal · 2c three counters back on the reading tent.
+*Elements:* 2a don't-know-yet card on the splash pool before the reveal · 2b rubber-ring card on the splash pool after the reveal · 2c three counters back on the reading tent.
 
-*Two-choice prompts:* 2a "This card or this card?" (sticker, don't-know-yet) · 2b holding the splashing card, "On the tent or on the pool?" · 2c "Do the counters go on the pool or on the tent?"
+*Two-choice prompts:* 2a "This card or this card?" (sticker, don't-know-yet) · 2b holding the rubber-ring card, "On the tent or on the pool?" · 2c "Do the counters go on the pool or on the tent?"
 
 **3.** The story stops at the lily pad house. *(4 points)*
 
@@ -88,10 +88,10 @@ Child: ______  Date: ______  Adult: ______
 
 | Element | 2 / 1 / 0 | Notes (exactly what the child did or said) |
 |---|---|---|
-| 1a whisper → reading tent | | |
-| 1b shouting → splash pool | | |
+| 1a book → reading tent | | |
+| 1b diving → splash pool | | |
 | 2a don't-know-yet on pool (before reveal) | | |
-| 2b splashing card on pool (after reveal) | | |
+| 2b rubber-ring card on pool (after reveal) | | |
 | 2c counters back on reading tent | | |
 | 3a careful ending E3 | | |
 | 3b points to an unseen picture (E1 or E2) | | |

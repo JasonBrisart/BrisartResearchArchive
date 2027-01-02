@@ -8,10 +8,10 @@ Name: ______  Date: ______
 
 A **role** is the job or part a character has in one setting. A **setting** is where and when something happens.
 
-Lola is a llama. Read her week.
+Lola is a llama. Read her week. Each line says where and when. Then find her job in each place.
 
-1. Monday, 9:00 am, Elmfield Garden Centre: Lola watered the tomato plants and filled the watering cans.
-2. Wednesday, 4:00 pm, Elmfield Hill: Lola walked at the front of the Hill Walkers and showed the others the path.
+1. Monday, 9:00 am, Elmfield Garden Centre: Lola watered the plants. She filled the cans.
+2. Wednesday, 4:00 pm, Elmfield Hill: Lola walked at the front of the Hill Walkers. She showed the others the path.
 3. Wednesday: Lola held up a flag when it was time to turn.
 4. Friday, 5:00 pm, Elmfield Hall: the Puppet Club leader said, "Welcome, Lola, our newest member!"
 5. Friday: Lola watched the others move their puppets.

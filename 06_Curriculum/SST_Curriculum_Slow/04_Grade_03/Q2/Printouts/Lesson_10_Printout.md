@@ -20,7 +20,7 @@ Juniper says, "Both of these didn't happen." Is she right about both?
 Go in order:
 1. Same thing? **No → ?**
 2. Does the record say? **No → ?**
-3. Happened as expected → **✓**. Happened differently, or did not happen → **✗**.
+3. It happened as the card says → **✓**. It happened another way, or it did not happen → **✗**.
 
 A ✗ needs a line you can put your finger on.
 
@@ -58,8 +58,12 @@ Count all six of Juniper's cards (1–6): ✓ ___  ✗ ___  ? ___
 
 ## Exit ticket
 
-1. **Saturday 4.** Marisol's card: "When I ring the noon bell, the pigeons will fly up." Record: "12:00 The pigeons stayed on the roof." Mark: ______
+1. **Saturday 4.** Marisol's card: "When I ring the noon bell, the pigeons will fly up."
+   Record: "12:00 The pigeons stayed on the roof."
+   Mark: ______
 
-2. **Saturday 4.** Tobias's card: "Mrs Plum will pick up a blue stone." Record: "Mrs Plum's visit to the stone table is not written." Mark: ______
+2. **Saturday 4.** Tobias's card: "Mrs Plum will pick up a blue stone."
+   Record: "Mrs Plum's visit to the stone table is not written."
+   Mark: ______
 
 Why is it not ✗? ________________________________________________

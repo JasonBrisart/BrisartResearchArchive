@@ -37,19 +37,23 @@ Not this: "I hope it doesn't rain." is about later, but "hope" makes it a ❤ wi
 
 Frame: "It goes on ___ because I heard ___."
 
-## On your own
+## On your own — Bruno and Lulu talk about the plums
 
 | Adult reads | Child does |
 |---|---|
-| "I hear the stall bell." · "I had plums last week." | Draws a line from each bubble to a picture. |
+| Bruno: "I hope there are plums today, …" (pause) "… but the plums will be gone by 10." | Draws a line from each half to a picture. |
+| Lulu: "Last week the plums were gone by 10, …" (pause) "… so I want to go early." | Draws a line from each half to a picture. |
+| Whose words tell what will happen next? | Circles **Bruno** / **Lulu** / **both** / **neither** |
 
-"I hear the stall bell." ○ &nbsp;&nbsp;&nbsp; 👁 &nbsp; 💭⬅ &nbsp; ➡ &nbsp; ❤
+Bruno, first half ○ &nbsp;&nbsp; Bruno, second half ○ &nbsp;&nbsp;&nbsp; 👁 &nbsp; 💭⬅ &nbsp; ➡ &nbsp; ❤
 
-"I had plums last week." ○ &nbsp;&nbsp;&nbsp; 👁 &nbsp; 💭⬅ &nbsp; ➡ &nbsp; ❤
+Lulu, first half ○ &nbsp;&nbsp; Lulu, second half ○ &nbsp;&nbsp;&nbsp; 👁 &nbsp; 💭⬅ &nbsp; ➡ &nbsp; ❤
+
+For three or four children only (a different few each lesson), the adult writes which word decided Bruno's second half: ______________________________________
 
 ## Bubble cards to cut out (print on white card)
 
-1 "The apple stall will open at 9." · 2 "I want a red apple." · 3 "The apples are shiny." · 4 "Last Saturday the apples were sold out by 10." · 5 "The stall man will ring the bell when the stall opens." · 6 "I hear the stall bell." · 7 "I had plums last week." · "I hope it doesn't rain."
+1 "The apple stall will open at 9." · 2 "I want a red apple." · 3 "The apples are shiny." · 4 "Last Saturday the apples were sold out by 10." · 5 "The stall man will ring the bell when the stall opens." · 6 Bruno: "I hope there are plums today, | but the plums will be gone by 10." · 7 Lulu: "Last week the plums were gone by 10, | so I want to go early." · "I hope it doesn't rain."
 
 ## Exit ticket
 

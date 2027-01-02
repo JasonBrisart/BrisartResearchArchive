@@ -1,6 +1,6 @@
 # Quarter 1 Project Rubric — The Seaside Bucket Guess Book
 
-**Grade 1** · Different Guesses · **Quarter 1** · **25 points**
+**Grade 1** · Different Guesses · **Quarter 1** · **Set in Lesson 1, due after Lesson 8** · **25 points**
 
 Teacher only.
 
@@ -37,5 +37,5 @@ Accepted sentences also include: "Sandy and Finn both guessed a starfish. What h
 - Green bucket marked "not a match" → Lesson 5 and Reteaching M3 "The closed box".
 - Judging sentences → Lesson 4 and Reteaching M1 "Describe it".
 - "I knew it!" accepted as a guess → Lesson 7 and Reteaching M2 "Check the board".
-- Blue bucket marked "match" because both said the same thing → Lesson 3 Discussion prompt 1.
+- Blue bucket marked "match" because both said the same thing → Lesson 2 Discussion prompt 1.
 - The book goes in the child's Grade 1 portfolio, reviewed for reasoning only.

@@ -5,7 +5,7 @@ Name: ______________________  Date: ______________
 
 ## Opening problem
 
-> **C1.** Nell Ashby, lock-keeper at Fernmouth Lock. `Sim(t)`: 'the barge Kittiwake will reach the lock before 10:00'. Run: 4 windows. Outcome record: Kittiwake entered the lock at 10:25.
+> **C1.** Nell Ashby, lock-keeper at Fernmouth Lock. `Sim(t)`: 'the barge Dunlin will reach the lock before 10:00'. Run: 4 windows. Outcome record: Dunlin entered the lock at 10:25.
 
 Was Nell's simulation accurate? What exactly did you look at to decide?
 

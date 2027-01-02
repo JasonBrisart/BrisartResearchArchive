@@ -5,11 +5,11 @@
 |---|---|
 | **Question** | What would C.3 show if it were run, and what has it shown? |
 | **By the end** | Students separate C.3 into goal, design, measures and hypothesis; classify statements about it as proposal, result or misreading; state accurately, with sections, the manuscript's two status statements (SST 5.0 and 5.1); and explain what a completed C.3 study could and could not show. |
-| **Source** | SST Appendix C: Experimental Testing Paradigms — C.3 Emotional Feedback Learning Rate Calibration; SST 5.0 Limitations and Future Work; SST 5.1 Lack of Direct Neural Tracing; SST 4.2 Social Anxiety as Amplified Prediction Error (named only) |
+| **Source** | SST Appendix C: Experimental Testing Paradigms — C.3 Emotional Feedback Learning Rate Calibration; SST 5.0 Limitations and Future Work; SST 5.1 Lack of Direct Neural Tracing |
 | **Before** | [Lesson 25 — Estimating Alpha from a Record](Lesson_25_Estimating_Alpha_From_A_Record.md) |
 | **After** | [Lesson 27 — Circular Definitions of Intensity](Lesson_27_Circular_Definitions_Of_Intensity.md) |
 | **Student material** | [Printout](Printouts/Lesson_26_Printout.md) · [Homework](Homework/Lesson_26_Homework.md) |
-| **Materials** | Printout (C.3 parse table, six statement cards, status note frame); one printed copy per pair of SST Appendix C (C.3 only) and SST 5.0–5.1 from the manuscript, with the measurement heading line and the comment marker line removed; highlighters in two colours |
+| **Materials** | Printout (C.3 parse table, six statement cards, status note frame); one copy per pair of the C.3 reading sheet (below) and of SST 5.0–5.1 from the manuscript; highlighters in two colours |
 | **Timing** | Opening Problem 7 · Mini-Lesson 11 · Workshop 20 · Discussion 8 · Exit and Close 4 = 50 minutes |
 
 ## The idea
@@ -25,16 +25,18 @@ Lesson 25 estimated α from invented records. SST Appendix C.3 proposes doing th
 | Goal | "Quantify the affective learning rate" (followed in the manuscript by the symbol α) |
 | Design (paraphrase) | Participants receive feedback on their performance or likability over many repeated rounds of a task; the feedback is skewed positive, negative or neutral. |
 | Measures (paraphrase) | Round-by-round change in participants' self-evaluation scores; a delta-rule model fitted to each participant's rounds to estimate that participant's α. |
-| Hypothesis | "Higher emotional sensitivity (e.g., trait anxiety) will correlate with higher" α, "leading to faster and more volatile simulation updates" |
+| Hypothesis | A sensitivity measure that C.3 names is predicted to correlate with higher α (paraphrase), "leading to faster and more volatile simulation updates" |
+
+**The C.3 reading sheet.** Prepare it from the manuscript: the opening sentence of Appendix C; C.3's heading, goal and design line; its two measurement bullets (without the measurement heading line and the comment-marker line); and its hypothesis, with the first half replaced by the bracketed note *[The hypothesis first names a sensitivity measure that it predicts will correlate with higher α. It ends:]* followed by the quoted ending. At Grade 10 the class reads and discusses only the hypothesis's ending; the first half is referred to only as "a sensitivity measure that C.3 names" and is never the subject of a scored item.
 
 **Two things a careful reader notices.**
 
 1. *C.3 estimates one α per participant.* The measures fit one learning rate to each person's rounds, and the design varies the *direction* of feedback (positive, negative, neutral), not its intensity. As written, C.3 would not test SST 3.2's claim that "emotionally intense or unexpected feedback carries greater weight and leads to stronger recalibration of the simulation engine". It is a fixed-α-per-person design. This is tension 8 (Lesson 11) appearing inside the manuscript's own test plan.
-2. *The hypothesis links α to a trait measure.* "Trait anxiety" is a clinical-adjacent measure. In this course it is studied only as a claim in the manuscript. No character in any case is given anxiety or any similar label, and no estimate is ever used to describe a real person. Name SST 4.2 Social Anxiety as Amplified Prediction Error once, as another clinical claim in the manuscript that this course does not study.
+2. *The hypothesis is a correlation across participants.* It predicts that people with higher scores on a sensitivity measure will have higher fitted α. Testing it needs two separate measurements for each participant, taken independently of each other, and even a clear correlation would show only that the two numbers go together in that sample, not why. In this course no character is given a trait label, and no estimate is ever used to describe a real person.
 
 **The status statements (tension 9).** SST 5.0 says the manuscript "presents a coherent and empirically grounded model of identity formation through affective feedback loops". SST 5.1 says it "has not yet been validated through direct neural tracing studies" and that "the model remains theoretical until mapped via imaging, lesion, or stimulation methods". Students report both, with sections. They do not choose one and drop the other, and they do not resolve the tension by guessing what the author meant.
 
-**What a completed C.3 study could show.** An estimated α for each participant under a declared delta-rule model, and whether those estimates go up with a sensitivity measure. **What it could not show on its own:** that α is "affective" rather than any learning rate (Lesson 16: a weather app fits the same rule), that intensity weighting happens within a person (the design does not vary intensity), anything neural (5.1 names imaging, lesion or stimulation), or anything that diagnoses a person.
+**What a completed C.3 study could show.** An estimated α for each participant under a declared delta-rule model, and whether those estimates go up with the sensitivity measure. **What it could not show on its own:** that α is "affective" rather than any learning rate (Lesson 16: a weather app fits the same rule), that intensity weighting happens within a person (the design does not vary intensity), anything neural (5.1 names imaging, lesion or stimulation), or anything about a particular person.
 
 **The misunderstanding this lesson prevents (M3, M6):** reading a proposed hypothesis as a reported finding, and treating an α estimate as a fact about a person.
 
@@ -42,20 +44,20 @@ Lesson 25 estimated α from invented records. SST Appendix C.3 proposes doing th
 
 Project this invented headline (it is printed on the printout in italics):
 
-> *New SST study: anxious students learn faster from criticism.*
+> *New SST study: emotionally sensitive students learn fastest from criticism.*
 
 Ask pairs: *What would have to exist for this headline to be accurate? Write a list.*
 
 Likely answers and responses:
 - *A study with participants, measurements and results.* Correct. Ask: where would we look in the manuscript? (Appendix C.)
 - *It is in Appendix C, so it is true.* Hold this; the mini-lesson tests it.
-- *You would need to know who is anxious.* Note it and flag it: that would require a clinical-adjacent measure; this course studies such claims as claims and never applies them to anyone.
+- *You would need to know who is emotionally sensitive.* Note it: that needs a separate measure, taken independently of the learning rate (Lesson 27 returns to this); in this course such a claim stays a claim and is never applied to anyone.
 
 Collect three items for the board: participants, a measurement procedure, reported numbers.
 
 ## Mini-Lesson (11 minutes)
 
-Script: "Open your copy of C.3. Highlight in one colour every sentence that says what the researchers *plan to do*. Highlight in the other colour every sentence that says what they *found*." (Pause 90 seconds.) "How many of the second colour? None. Every line is a plan or a prediction. The appendix's own opening says it 'outlines experimental designs'."
+Script: "Open your C.3 reading sheet. Highlight in one colour every sentence that says what the researchers *plan to do*. Highlight in the other colour every sentence that says what they *found*." (Pause 90 seconds.) "How many of the second colour? None. Every line is a plan or a prediction. The appendix's own opening says it 'outlines experimental designs'."
 
 Then build the four-part table on the board, quoting only the goal and hypothesis and paraphrasing the measures.
 
@@ -68,7 +70,7 @@ Parse of C.3, with a status column:
 | Goal | "Quantify the affective learning rate" (then α) | A stated aim |
 | Design | Repeated rounds, feedback on performance or likability, skewed positive, negative or neutral (paraphrase) | A plan; no participants reported |
 | Measures | Round-by-round change in self-evaluation scores; a delta-rule fit giving each participant an α (paraphrase) | A plan; no values reported |
-| Hypothesis | "Higher emotional sensitivity (e.g., trait anxiety) will correlate with higher" α, "leading to faster and more volatile simulation updates" | A prediction; untested in the manuscript |
+| Hypothesis | A sensitivity measure C.3 names will correlate with higher α (paraphrase), "leading to faster and more volatile simulation updates" | A prediction; untested in the manuscript |
 
 Stated answer: C.3 is a proposal. It has produced no results. The headline in the opening problem reports a finding that does not exist in SST.
 
@@ -76,9 +78,9 @@ Link to Lesson 25: our fit on Table A (α = 0.4) *is* a result, but only about a
 
 ### Non-example
 
-A student's parse puts this in a fifth row, *Results: anxious participants had higher α, so updates were faster and more volatile.*
+A student's parse puts this in a fifth row, *Results: participants with high sensitivity scores had higher α, so their updates were faster and more volatile.*
 
-Why it is wrong: it moves the hypothesis into a results row. The manuscript's hypothesis is in the future tense (will correlate); no numbers, participants or comparisons appear anywhere in Appendix C. The row also changes "higher emotional sensitivity" into a group of people, which the text does not do.
+Why it is wrong: it moves the hypothesis into a results row. The manuscript's hypothesis is in the future tense (will correlate); no numbers, participants or comparisons appear anywhere in Appendix C. The row also turns a predicted correlation into a reported finding about a group of people, which the text does not do.
 
 ## Workshop (20 minutes)
 
@@ -95,8 +97,8 @@ Sentence starter: *This is a __ because the text of C.3 __ / because the number 
 | Card | Statement | Answer and reason |
 |---|---|---|
 | 1 | C.3 plans to give participants feedback over repeated rounds, skewed positively, negatively or neutrally. | Proposal: matches the design. |
-| 2 | C.3 showed that α is higher in people with trait anxiety. | Misreading: turns the hypothesis into a finding; no results exist. |
-| 3 | C.3 predicts that higher emotional sensitivity will go with a higher α. | Proposal: accurate paraphrase of the hypothesis. |
+| 2 | C.3 showed that α is higher in people who score high on its sensitivity measure. | Misreading: turns the hypothesis into a finding; no results exist. |
+| 3 | C.3 predicts that a higher score on its sensitivity measure will go with a higher α. | Proposal: accurate paraphrase of the hypothesis. |
 | 4 | In C.3, the intensity of feedback is varied from round to round. | Misreading: the design varies the direction of the skew; intensity is not mentioned. |
 | 5 | On the invented Table A from Lesson 25, α = 0.4 had the smallest SSE of the three grid values. | Result: a calculation on an invented classroom record (and only about it). |
 | 6 | Because SST 5.0 calls the model "empirically grounded", C.3 must already have been carried out. | Misreading: 5.0's phrase does not report any C.3 data; 5.1 says the model "has not yet been validated through direct neural tracing studies", and Appendix C presents designs. |
@@ -111,7 +113,7 @@ Each student writes a three-sentence status note on C.3 using the printout frame
 2. *As reported in the manuscript, C.3 has …*
 3. *If it were run, it could show … but not …*
 
-Expected answer (any accurate wording earns full credit): (1) C.3 proposes estimating each participant's α by fitting a delta-rule model to round-by-round self-evaluation changes under feedback skewed positive, negative or neutral, and predicts that higher emotional sensitivity goes with higher α. (2) As reported, C.3 has no participants, data or results; Appendix C "outlines experimental designs", and SST 5.1 says the model "has not yet been validated through direct neural tracing studies". (3) If run, it could show whether fitted α values rise with a sensitivity measure under the declared model, but not that α is specifically affective, not that intensity changes the weight within a person, nothing neural, and nothing that diagnoses anyone.
+Expected answer (any accurate wording earns full credit): (1) C.3 proposes estimating each participant's α by fitting a delta-rule model to round-by-round self-evaluation changes under feedback skewed positive, negative or neutral, and predicts that a higher score on a sensitivity measure goes with higher α, "leading to faster and more volatile simulation updates". (2) As reported, C.3 has no participants, data or results; Appendix C "outlines experimental designs", and SST 5.1 says the model "has not yet been validated through direct neural tracing studies". (3) If run, it could show whether fitted α values rise with a sensitivity measure under the declared model, but not that α is specifically affective, not that intensity changes the weight within a person, nothing neural, and nothing about any particular person.
 
 ## Discussion (8 minutes)
 
@@ -131,13 +133,13 @@ Expected answer (any accurate wording earns full credit): (1) C.3 proposes estim
 
    *Response:* We report what each section says; calling it a lie is a claim about the author we cannot support.
 
-3. *Why does this course never give a character a trait like anxiety, even in invented cases?*
+3. *Suppose C.3 were run and the fitted α values rose with the sensitivity scores. Would that show that α is "affective sensitivity", as SST Appendix B.1 describes it?*
 
-   *Expected reasoning:* Because SST 4.2 and C.3's trait link are clinical-adjacent claims the manuscript has not tested; using them on characters would rehearse labelling people with an untested model. We study the claim, not anyone's traits.
+   *Expected reasoning:* No. It would show that two measurements go together in that sample. The delta rule fits learning with no affect in it (Lesson 16), the sensitivity score might track something else (for example how people use rating scales), and a correlation across people says nothing about intensity weighting within a person. At most the result would be consistent with B.1's description.
 
-   *Common wrong answer:* *because it is rude.*
+   *Common wrong answer:* *Yes, that is exactly what "affective sensitivity" means.*
 
-   *Response:* It is also a matter of evidence: the manuscript itself gives these claims no results.
+   *Response:* Ask for one other reason both numbers could rise together, and what design would rule it out.
 
 ## Exit and Close (4 minutes)
 
@@ -151,13 +153,13 @@ Expected answer (any accurate wording earns full credit): (1) C.3 proposes estim
 2. Misreading (no results; the text proposes estimating α, it does not prove anything about traits).
 3. For example: *SST 5.0 calls the model "empirically grounded", while SST 5.1 says it "has not yet been validated through direct neural tracing studies".* Both quotes exact, both sections.
 
-Close: "C.3 needs a measure of something it calls emotional sensitivity, and SST 3.2 needs a measure of intensity. Next lesson: how could intensity be measured without assuming the answer?"
+Close: "C.3 needs a separate sensitivity measure, and SST 3.2 needs a measure of intensity. Next lesson: how could intensity be measured without assuming the answer?"
 
 ## Support and extension
 
 **Support.** For students who struggle to tell proposal from result, add a tense column to the parse table: underline every *will*, *are asked to*, *fit … to estimate*. A result needs past tense plus numbers.
 
-**Extension.** Redesign C.3 so that it could bear on SST 3.2's intensity claim as well as on a per-person α, without any clinical measure: what would vary round to round, how would intensity be coded, and what pattern of update ratios would count against 3.2? (Strong answers cross intensity with feedback direction inside each participant and compare the update ratio for H- and L-coded rounds; a pattern of equal ratios would count against the weighting claim.)
+**Extension.** Redesign C.3 so that it could bear on SST 3.2's intensity claim as well as on a per-person α, without measuring any trait of the participants: what would vary round to round, how would intensity be coded, and what pattern of update ratios would count against 3.2? (Strong answers cross intensity with feedback direction inside each participant and compare the update ratio for H- and L-coded rounds; a pattern of equal ratios would count against the weighting claim.)
 
 ## Homework notes
 

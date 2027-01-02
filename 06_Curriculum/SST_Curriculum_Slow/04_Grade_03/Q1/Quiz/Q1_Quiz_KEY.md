@@ -4,6 +4,12 @@
 
 Teacher only.
 
+Administration: one paper per student, sat alone in its own 15-minute period after Lesson 4. Writing runs from minute 1 to minute 14 (13 minutes for 20 points). Any item, story line or printed rule is read aloud word for word on request; reading is not what is assessed.
+
+Budget, counted word by word: the paper has 319 words to read outside the rule boxes (16.0 a point; the Grade 3 limit is 16). The lean full-mark answers below total 43 words (2.2 a point; the limit is 3).
+
+The case is new: Hilltop Kite Day (Bram the goat, Lula the lamb, Mr Hob the sheepdog) appears in no lesson, printout, homework, practice set, reteaching routine, extension task or other paper in Grade 3.
+
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) or classroom convention | What it assesses |
@@ -26,7 +32,7 @@ Teacher only.
 
 ### Item 1 (4 points)
 
-**Answer:** a Expect · b Hope · c Neither · d Expect.
+**Lean full-mark answer:** Expect · Hope · Neither · Expect
 
 | Element | Points |
 |---|---|
@@ -39,7 +45,7 @@ Teacher only.
 
 ### Item 2 (4 points)
 
-**Answer (one of many):** "Mr Hob will clap when Bram's kite goes up at 11:00."
+**Lean full-mark answer (one of many):** Mr Hob · clap for Bram's kite · at 11:00
 
 | Element | Points |
 |---|---|
@@ -52,7 +58,7 @@ Teacher only.
 
 ### Item 3 (3 points)
 
-**Answer:** a Card A. b Card B does not answer **When**. c e.g. "Lula's kite will get stuck in the oak tree during the 11:00 contest."
+**Lean full-mark answer:** A · When · Lula's kite will get stuck in the oak tree at 11:00.
 
 | Element | Points |
 |---|---|
@@ -64,7 +70,9 @@ Teacher only.
 
 ### Item 4 (5 points)
 
-**Answer:** 10:30 Before · 10:50 Before · 11:20 Not an expectation · 11:40 Said afterwards. Reason: Lula said it at 11:40, after Mr Hob had already judged at 11:15 (and given her kite the most points at 11:20), so she already knew.
+**Lean full-mark answer:** Before · Before · Not an expectation · Said afterwards · after the judging
+
+Why: Lula said it at 11:40, after Mr Hob had judged at 11:15 and given her kite the most points at 11:20, so she already knew.
 
 | Element | Points |
 |---|---|
@@ -74,20 +82,22 @@ Teacher only.
 | 11:40 — Said afterwards | 1 |
 | Reason: said after the judging / she already knew the result | 1 |
 
-**Acceptable alternatives:** reason "11:40 is after 11:15" or "after 11:20" or "she knew because it already happened". **Common errors:** 11:20 marked Before because its time is before 11:40 (it is not an expectation at all — Lesson 3 non-example); 11:40 marked Before "because she says she knew" (M2); reason "because she was showing off" (a reason about the character, not the time: 0).
+**Acceptable alternatives:** the blank finished with "after 11:15", "after the points were given" or "when she already knew". **Common errors:** 11:20 marked Before because its time is before 11:40 (it is not an expectation at all — Lesson 3 non-example); 11:40 marked Before "because she says she knew" (M2); reason "because she was showing off" (a reason about the character, not the time: 0).
 
 ### Item 5 (4 points)
 
-**Answer:** a reader's guess (line 1 shows only an action) · b character's words (line 3). Sentence b goes on the card, because the story shows Lula saying it (line 3); sentence a is the reader's idea from line 1, so it goes in the My guess box.
+**Lean full-mark answer:** Guess · Words · b · It is Lula's own words.
+
+Why: line 1 shows only an action, so a is the reader's guess; line 2 shows Lula saying b, so b goes on the card.
 
 | Element | Points |
 |---|---|
 | a. Reader's guess | 1 |
 | b. Character's words | 1 |
 | c. Chooses sentence b for the card | 1 |
-| c. Reason: the story shows Lula saying it / line 3 has her words; a is only worked out from what she did | 1 |
+| c. Reason: the story shows Lula saying it / line 2 has her words; a is only worked out from what she did | 1 |
 
-**Acceptable alternatives:** reason "because of the speech marks in line 3"; "because a is just my guess". **Common errors:** a marked character's words "because she smoothed it, so she wanted to win" (the obvious-guess error, Lesson 4 Discussion 1); choosing a for the card "because winning is what matters" (0 for choice; the reason point can still be earned if the student says the card holds only what Lula said).
+**Acceptable alternatives:** reason "because of the speech marks in line 2"; "because a is just my guess". **Common errors:** a marked character's words "because she smoothed it, so she wanted to win" (the obvious-guess error, Lesson 4 Discussion 1); choosing a for the card "because winning is what matters" (0 for choice; the reason point can still be earned if the student says the card holds only what Lula said).
 
 ## Illustrative responses
 
@@ -105,7 +115,7 @@ Teacher only.
 - **Strong** — "Mr Hob will clap when Bram's kite goes up at 11:00." Who 1 · What 1 · When 1 · idea 1. **4/4.**
 - **Partial** — "Lula will like my kite at the contest." Who 1 (Lula) · What 0 ("like") · When 1 ("at the contest", a named moment) · idea 1. **3/4.**
 - **Misconception** — "Everyone will be happy inside when they see it." Who 0 ("everyone") · What 0 (happy inside) · When 1 ("when they see it" names a moment) · idea 1. **2/4.**
-- **Revised after feedback** — first writes the misconception response; on the reattempt ("Check your card against the three questions printed above the table") the student writes "Mr Hob will smile at Bram's kite at 11:00." Who 1 · What 1 · When 1 · idea 1. **4/4.**
+- **Revised after feedback** — first writes the misconception response; on the reattempt ("Check your table against the three questions printed above the item") the student writes "Mr Hob will smile at Bram's kite at 11:00." Who 1 · What 1 · When 1 · idea 1. **4/4.**
 
 ## Use of results
 

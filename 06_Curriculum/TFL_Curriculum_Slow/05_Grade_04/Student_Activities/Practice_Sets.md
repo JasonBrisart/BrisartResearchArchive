@@ -65,7 +65,7 @@ Fill in the empty cells. Where the story is silent, the honest entry is "?".
 
 ### Task 4 — the wrong-or-broken task
 
-Otis, a fictional pupil, wrote this trace of Bryony watering her beans.
+Digby, a fictional pupil, wrote this trace of Bryony watering her beans.
 
 | Moment | Handed on | Notices | Remembers | Expects next | Right now |
 |---|---|---|---|---|---|
@@ -116,7 +116,7 @@ Here are rows 1–3. Extend the trace to six rows (9:30, 9:40, the new bag), usi
 
 ### Task 3 — the touch-point task
 
-Otis also wrote a trace of Mr Vance. His row 1 Right now says: "The counter's free — I'll post my long box." His row 2 says: Handed on "Clive says 2.5 kg"; Notices "?".
+Digby also wrote a trace of Mr Vance. Its row 1 Right now says: "The counter's free — I'll post my long box." Its row 2 says: Handed on "Clive says 2.5 kg"; Notices "?".
 
 1. What is the touch point from Clive's chain into Mr Vance's chain?
 2. Which column should it be in? Rewrite Mr Vance's row 2 Handed on and Notices.
@@ -151,7 +151,7 @@ Trace two rows: Saturday at 12:00, and Monday at 9:00. Draw the gap line, and fi
 
 ### Task 5 — the audit task
 
-Otis wrote this trace of Clive's Monday, starting at 9:00. Audit it: mark each broken row ✗ with its reason and circle the first break.
+Digby wrote this trace of Clive's Monday, starting at 9:00. Audit it: mark each broken row ✗ with its reason and circle the first break.
 
 | Moment | Handed on | Notices | Remembers | Expects next | Right now |
 |---|---|---|---|---|---|
@@ -204,7 +204,7 @@ A pupil wrote ten row-starts for the story:
 
 ### Task 2 — the audit-and-repair task
 
-Otis wrote this eight-row trace. He skipped one moment of the story.
+Digby wrote this eight-row trace. He skipped one moment of the story.
 
 | Moment | Handed on | Notices | Remembers | Expects next | Right now |
 |---|---|---|---|---|---|
@@ -234,7 +234,7 @@ A conveyor belt in a biscuit factory: each biscuit rides along the belt, and at 
 
 ### Task 4 — the bounded statements task
 
-Write two different bounded statements about Otis's repaired trace of Saffron. Each "does not show" half must name a different thing and give a reason.
+Write two different bounded statements about Digby's repaired trace of Saffron. Each "does not show" half must name a different thing and give a reason.
 
 ---
 

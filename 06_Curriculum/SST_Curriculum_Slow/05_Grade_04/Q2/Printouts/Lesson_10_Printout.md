@@ -6,7 +6,7 @@ Name: ______  Date: ______
 
 ## Opening problem
 
-> **Thursday.** Amara's cartoon for Issue 3 came back from Rosa. At the top Rosa had written "See me" and drawn a smiley face.
+> **Thursday.** Amara's cartoon for Issue 3 came back from Yasmin. At the top Yasmin had written "See me" and drawn a smiley face.
 
 Meaning A: ______________________________ because ______________________________
 
@@ -29,21 +29,21 @@ Clues are not votes.
 
 ## Worked example
 
-**Meaning A:** Rosa wants a change to the cartoon. **Meaning B:** Rosa has good news about the cartoon.
+**Meaning A:** Yasmin wants a change to the cartoon. **Meaning B:** Yasmin has good news about the cartoon.
 
 The details:
-1. Rosa drew a smiley face next to "See me".
-2. This week Rosa wrote "See me" on 3 other items. Two of them needed changes. One got good news.
-3. Rosa's planning board says: "Front page: cartoon?"
+1. Yasmin drew a smiley face next to "See me".
+2. This week Yasmin wrote "See me" on 3 other items. Two of them needed changes. One got good news.
+3. Yasmin's planning board says: "Front page: cartoon?"
 4. The cartoon is 2 cm too wide for its box on page 3.
 5. Amara's pencil is blunt.
 
 | Clue | Fits meaning A | Fits meaning B | No help (fits both or neither) | Reason |
 |---|---|---|---|---|
 | 1 smiley face | | ✓ | | A smiley is more likely next to good news. |
-| 2 "See me" on 3 other items | | | ✓ | Rosa has used "See me" for changes **and** for good news. It fits both. |
+| 2 "See me" on 3 other items | | | ✓ | Yasmin has used "See me" for changes **and** for good news. It fits both. |
 
-**Not right:** "Clue 2 fits A, because two out of three were changes." That counts votes. Rosa used "See me" for good news too.
+**Not right:** "Clue 2 fits A, because two out of three were changes." That counts votes. Yasmin used "See me" for good news too.
 
 ## Practice
 
@@ -59,16 +59,16 @@ ______________________________________________________________
 
 ## On your own
 
-> **Monday.** Juniper gave Rosa a word search she had made, as well as her Issue 3 crossword. Rosa looked at the word search for a minute. She put it in a tray on her desk and said, "Maybe next time."
+> **Monday.** Gita gave Yasmin a word search she had made, as well as her Issue 3 crossword. Yasmin looked at the word search for a minute. She put it in a tray on her desk and said, "Maybe next time."
 
-**Meaning A:** Rosa wants to use the word search in a later issue.
-**Meaning B:** Rosa does not want to use the word search at all.
+**Meaning A:** Yasmin wants to use the word search in a later issue.
+**Meaning B:** Yasmin does not want to use the word search at all.
 
 - (a) The tray is labelled "Ideas for Issue 4".
 - (b) The puzzle page for Issue 3 is already full: the crossword fills it.
-- (c) Last week Rosa said "Maybe next time" about Felix's extra photo. That photo was in the next issue.
+- (c) Last week Yasmin said "Maybe next time" about Luca's extra photo. That photo was in the next issue.
 - (d) The word search is about birds.
-- (e) Rosa's desk is messy.
+- (e) Yasmin's desk is messy.
 
 | Clue | Fits meaning A | Fits meaning B | No help (fits both or neither) | Reason |
 |---|---|---|---|---|
@@ -82,11 +82,11 @@ Conclusion: ______________________________________________________________
 
 ## Exit ticket
 
-Theo's first headline for his puddle story came back from Rosa with the word "Hmm" on it.
-**Meaning A:** Rosa wants a different headline. **Meaning B:** Rosa is still deciding about the headline.
+Theo's first headline for his puddle story came back from Yasmin with the word "Hmm" on it.
+**Meaning A:** Yasmin wants a different headline. **Meaning B:** Yasmin is still deciding about the headline.
 
 Write **A**, **B** or **no help**.
 
-1. Rosa writes "Hmm" on things she likes and on things she doesn't. ______
-2. Rosa had already written a different headline for the story in her page plan. ______
+1. Yasmin writes "Hmm" on things she likes and on things she doesn't. ______
+2. Yasmin had already written a different headline for the story in her page plan. ______
 3. It was raining that day. ______

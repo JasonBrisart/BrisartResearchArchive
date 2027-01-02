@@ -4,73 +4,68 @@
 
 Name: ______  Date: ______
 
-Answer every item about the scarecrow contest; your teacher will read any item aloud if you ask.
+Use only the story and rules. Your teacher reads any item aloud if you ask.
 
-**The story.** Linden Park holds a scarecrow contest on two Saturdays. Mr Quayle is the judge. Elsie and Jonah each build a scarecrow.
+**The story.** Elsie and Jonah make scarecrows for the Linden Park contest. Mr Ogden is the judge.
 
-**1.** Look at Elsie's scarecrow on the two Saturdays. Fill the table. *(5 points)*
+**Rules (classroom conventions)**
+- **Before/after table:** Feature | Try 1 | Try 2 | Changed or stayed. Only features of the try go in. If one try is not recorded, write "can't tell". Never write "better" or "worse".
+- **Reason rule:** "Coming before a change does not make something the reason. The story gives a reason only when a line says so — and then it is that character's account."
+- **Known and unknown:** known means a record or a character's own words shows it; unknown means the story does not show it. Numbers that fit are not a record.
+- **Kinds of question:** a *record question* can be answered by a count, a list, a time or a note. An *ask-the-character question* can only be answered by that character's own words. A *what-if question* is about something that did not happen.
 
-**Before/after table (classroom convention):** Feature | Try 1 | Try 2 | Changed or stayed. Only features of the try go in. If one try is not recorded, write "can't tell". Never write "better" or "worse".
+**1.** Elsie's scarecrow. *(4 points)*
 
-> **Saturday 1:** Elsie's scarecrow had a straw hat. Its coat had 3 buttons. It was 1 metre tall. It had no scarf. Its face was drawn with a black pen.
-> **Saturday 2:** Elsie's scarecrow had a straw hat. Its coat had 5 buttons. It was 1 metre tall. It had a red scarf. Nobody wrote down how its face was made.
+> **Saturday 1:** 3 buttons; no scarf; a face drawn in black pen.
+> **Saturday 2:** 5 buttons; a red scarf. Its face was not recorded.
 
-| Feature | Saturday 1 | Saturday 2 | Changed, stayed or can't tell |
+| (a) Feature | Saturday 1 | Saturday 2 | Changed, stayed or can't tell |
 |---|---|---|---|
-| Hat | | | |
 | Buttons | | | |
-| Height | | | |
 | Scarf | | | |
 | Face | | | |
 
-**2.** Read what happened before Elsie changed her scarecrow's pole. *(5 points)*
+(b) Jonah wrote "better" for the scarf. Explain the problem.
 
-**Reason rule (classroom convention):** "Coming before a change does not make something the reason. The story gives a reason only when a line says so — and then it is that character's account."
+______________________________________________
 
-> - **Saturday 1, 2:00 pm** — Elsie's scarecrow leaned to one side. Mr Quayle said, "A strong pole would stop it leaning."
-> - **Saturday 1, 3:00 pm** — the wind blew hard. Elsie's thin pole snapped.
-> - **Saturday 1** — Jonah's scarecrow, next to Elsie's, stood on a thick pole.
-> - **Saturday 2** — Elsie's scarecrow stood on a thick pole.
+**2.** Before Elsie changed her pole: *(6 points)*
 
-(a) Apart from Mr Quayle's words, name **two** other things that came before the change and could explain it. For each, say which line of the story it comes from.
+> - Saturday 1, 2:00 — Elsie's scarecrow leaned. Mr Ogden said, "A thicker pole would help."
+> - 3:00 — In a strong wind, Elsie's thin pole snapped.
+> - Jonah's scarecrow, next to hers, had a thick pole.
+> - Saturday 2 — Elsie's scarecrow had a thick pole.
 
-1. ______________________________________________
-2. ______________________________________________
+(a) Give **two** other things, not his words, that could explain the change.
 
-(b) Does the story say why Elsie changed her pole? ______________________________________________
+______________________________________________
 
-**3.** Write **true**, **false** or **the story doesn't say**. *(4 points)*
+(b) Decide whether the story says why she changed it. What kind of line would tell us?
 
-> At 3:00 pm on Saturday 2, Mr Quayle said "Add some colour" to Elsie and to Jonah. Elsie tied 12 paper flowers to her scarecrow's coat. Jonah asked, "Which colour?" Mr Quayle had already walked away. Time ran out before Jonah added anything.
+______________________________________________
 
-| Statement | True, false or the story doesn't say? |
-|---|---|
-| (a) Jonah did nothing after Mr Quayle spoke. | |
-| (b) Mr Quayle said the same words to Elsie and to Jonah. | |
-| (c) Jonah asked "Which colour?" because he did not like Mr Quayle. | |
-| (d) Elsie's next step was the right one and Jonah's was the wrong one. | |
+(c) What question would find her reason? Which kind is it?
 
-**4.** Read about the prize ribbons. *(6 points)*
+______________________________________________
 
-**Known and unknown (classroom convention):** known means a record or a character's own words shows it; unknown means the story does not show it. Numbers that fit are not a record.
-**Kinds of question (classroom convention):** a **record question** can be answered by a count, a list, a time or a note. An **ask-the-character question** can only be answered by that character's own words. A **what-if question** is about something that did not happen.
+**3.** On Saturday 2 Mr Ogden told both, "Add some colour." Elsie tied 12 paper flowers on. Jonah asked, "Which colour?", but Mr Ogden had gone. Time ran out. *(4 points)*
 
-> - **Saturday 2, 3:30 pm** — Mr Quayle put 3 prize ribbons on the judging table.
-> - **3:45 pm** — he gave out 2 ribbons.
-> - **4:00 pm** — the judging table was packed away.
-> - **Monday** — a prize ribbon was found in the park shed.
+(a) What was each builder's next step? (b) Judge this claim: "Elsie's step was right; Jonah's was wrong."
 
-Write **known** or **unknown**.
+______________________________________________
+
+**4.** Ribbons. *(6 points)*
+
+> At 3:30 Mr Ogden put 3 ribbons on the judging table. At 3:45 he gave out 2. At 4:00 the table was packed away. On Monday a ribbon was found in the park shed.
 
 | Statement | Known or unknown? |
 |---|---|
-| (a) Mr Quayle gave out 2 ribbons. | |
-| (b) The ribbon in the shed is the third ribbon from the judging table. | |
-| (c) Mr Quayle packed away the judging table. | |
-| (d) 3 ribbons were put on the judging table at 3:30 pm. | |
+| (a) Mr Ogden gave out 2 ribbons. | |
+| (b) The shed ribbon is the third one from the table. | |
+| (c) Mr Ogden packed away the table. | |
 
-(e) Write one question that could find out something the story does not tell us. Is it a record question or an ask-the-character question?
+(d) Explain why (b) is unknown, even though the numbers fit.
 
-Question: ______________________________________________
+(e) Decide whether a record could answer: "Would all 3 have gone if the table stayed out longer?" Why?
 
-Kind: ______________________
+______________________________________________

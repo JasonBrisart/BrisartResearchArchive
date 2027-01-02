@@ -10,7 +10,7 @@
 | **Before** | [Lesson 26 — Did the Response Cause the Change?](Lesson_26_Did_The_Response_Cause_The_Change.md) |
 | **After** | [Lesson 28 — What We Know and What We Do Not](Lesson_28_What_We_Know_And_What_We_Do_Not.md) |
 | **Student material** | [Printout](Printouts/Lesson_27_Printout.md) · [Homework](Homework/Lesson_27_Homework.md) |
-| **Materials** | Printout; three draft sheets drawn large (Juniper's word search, Felix's photo, Amara's cartoon), each with Rosa's note "Needs a title" in the same red pen; a five-column branch table on the board |
+| **Materials** | Printout; three draft sheets drawn large (Gita's word search, Luca's photo, Amara's cartoon), each with Yasmin's note "Needs a title" in the same red pen; a five-column branch table on the board |
 | **Timing** | Opening Problem 5 · Mini-Lesson 9 · Workshop 17 · Discussion 6 · Exit and Close 3 = 40 minutes |
 
 ## The idea
@@ -23,7 +23,7 @@ Two checks come first:
 
 **Branch table (used in this lesson):** `Who | The response (exact words) | Their task | What they did or said next | What else the story shows`.
 
-What the table does not do: it does not pick the right next step, and it does not explain *why* each character chose theirs unless a line gives their account (Lesson 26). Amara's written reply is her account; Juniper and Felix give none.
+What the table does not do: it does not pick the right next step, and it does not explain *why* each character chose theirs unless a line gives their account (Lesson 26). Amara's written reply is her account; Gita and Luca give none.
 
 Teacher background. SST 5.3 says: "Emotional responses to feedback are context-dependent and idiosyncratic." The lesson does not touch emotions. It practises the outward version of the same point: one response, several next steps, each recorded.
 
@@ -32,39 +32,39 @@ Teacher background. SST 5.3 says: "Emotional responses to feedback are context-d
 ## Opening Problem (5 minutes)
 
 > At 2:55 pm on Tuesday, Mr Lindqvist said to the whole Post team, "Five minutes left."
-> Theo kept writing. Rosa started taking sticky notes off the planning board. Felix asked, "Five minutes until what?"
+> Theo kept writing. Yasmin started taking sticky notes off the planning board. Luca asked, "Five minutes until what?"
 
 Ask: "Same words to everyone. Did anyone do it wrong?"
 
 Likely answers and what to do:
 - "Theo, because he didn't stop." "Did Mr Lindqvist say stop? Read his words again."
-- "Felix, because he asked a question." "Is asking a next step? What did his question show he needed to know?"
+- "Luca, because he asked a question." "Is asking a next step? What did his question show he needed to know?"
 - "Nobody — they just did different things." "Let's learn to record that properly."
 
 ## Mini-Lesson (9 minutes)
 
 Script: "When the same response goes to several people, we first check it really was the same. Then we record each person's next step. Then we find what differs between them in the story. We do not choose a winner."
 
-> On Monday Rosa wrote **"Needs a title"** in red pen on three Issue 6 drafts.
-> - **Juniper's word search:** On Tuesday Juniper wrote the title "Space Search" at the top.
-> - **Felix's photo of the new bike shed:** Felix asked Rosa, "Do photos need titles or captions?" Rosa said, "Captions." On Wednesday Felix added a caption under the photo.
+> On Monday Yasmin wrote **"Needs a title"** in red pen on three Issue 6 drafts.
+> - **Gita's word search:** On Tuesday Gita wrote the title "Space Search" at the top.
+> - **Luca's photo of the new bike shed:** Luca asked Yasmin, "Do photos need titles or captions?" Yasmin said, "Captions." On Wednesday Luca added a caption under the photo.
 > - **Amara's cartoon:** Amara wrote back on the draft, "Cartoons in the Post never have titles." She left the cartoon without a title.
 
 ### Worked example
 
 Check: same words ("Needs a title"), same channel (written, red pen, on the draft), same day. Yes — the same response.
 
-Juniper's row, built aloud:
+Gita's row, built aloud:
 
 | Who | The response (exact words) | Their task | What they did or said next | What else the story shows |
 |---|---|---|---|---|
-| Juniper | "Needs a title" | word search | wrote the title "Space Search" at the top | gives no reason |
+| Gita | "Needs a title" | word search | wrote the title "Space Search" at the top | gives no reason |
 
-"Did Juniper do what the note asked? Yes. Is that *the right* next step? That is not a question this record can answer. It shows what she did."
+"Did Gita do what the note asked? Yes. Is that *the right* next step? That is not a question this record can answer. It shows what she did."
 
 ### Non-example
 
-> "Amara ignored Rosa's note."
+> "Amara ignored Yasmin's note."
 
 Amara did not ignore it: she wrote a reply on the draft. "Ignored" replaces a recorded action with a judgement. A fair row: "wrote back 'Cartoons in the Post never have titles'; left it untitled."
 
@@ -72,14 +72,14 @@ Amara did not ignore it: she wrote a reply on the draft. "Ignored" replaces a re
 
 ### Guided practice (8 minutes)
 
-Fill Felix's and Amara's rows together. Support: the *Who*, response and task cells are printed.
+Fill Luca's and Amara's rows together. Support: the *Who*, response and task cells are printed.
 
 | Who | The response (exact words) | Their task | What they did or said next | What else the story shows |
 |---|---|---|---|---|
-| Felix | "Needs a title" | photo | asked "Do photos need titles or captions?"; then added a caption | Rosa answered "Captions." |
+| Luca | "Needs a title" | photo | asked "Do photos need titles or captions?"; then added a caption | Yasmin answered "Captions." |
 | Amara | "Needs a title" | cartoon | wrote back "Cartoons in the Post never have titles."; left it untitled | her reply gives her account |
 
-Then answer together: "What differs between the three?" — the task (word search, photo, cartoon); what each asked or said (Felix asked a question; Amara gave a reason; Juniper said nothing recorded); what each did (title, caption, no title).
+Then answer together: "What differs between the three?" — the task (word search, photo, cartoon); what each asked or said (Luca asked a question; Amara gave a reason; Gita said nothing recorded); what each did (title, caption, no title).
 
 ### Independent application (9 minutes)
 
@@ -87,8 +87,8 @@ On the printout:
 
 > On Thursday Mr Lindqvist wrote **"Check the spelling"** on three drafts.
 > - **Theo's report on the school garden:** Theo took the class dictionary and corrected 2 words.
-> - **Rosa's editor's note:** Rosa wrote back, "I checked twice. Which word?"
-> - **Juniper's word search:** Juniper said, "There are no sentences — only words." Then she checked the word list against the grid. She changed nothing.
+> - **Yasmin's editor's note:** Yasmin wrote back, "I checked twice. Which word?"
+> - **Gita's word search:** Gita said, "There are no sentences — only words." Then she checked the word list against the grid. She changed nothing.
 
 Students: (1) say whether the response was the same for all three and how they know; (2) fill the branch table; (3) write two sentences: one naming something that differs between the characters, one saying why the record does not show a "right" next step.
 
@@ -97,22 +97,22 @@ Expected answer: (1) same — the same written words from Mr Lindqvist on each d
 | Who | The response (exact words) | Their task | What they did or said next | What else the story shows |
 |---|---|---|---|---|
 | Theo | "Check the spelling" | report | used the class dictionary; corrected 2 words | gives no reason |
-| Rosa | "Check the spelling" | editor's note | wrote back "I checked twice. Which word?" | says she had already checked twice |
-| Juniper | "Check the spelling" | word search | said "There are no sentences — only words."; checked the word list against the grid; changed nothing | her words point to her task: a word search has no sentences |
+| Yasmin | "Check the spelling" | editor's note | wrote back "I checked twice. Which word?" | says she had already checked twice |
+| Gita | "Check the spelling" | word search | said "There are no sentences — only words."; checked the word list against the grid; changed nothing | her words point to her task: a word search has no sentences |
 
-(3) e.g. "Their tasks were different: a report, a note and a word search." "The record shows what each one did, not which next step was right." Accept any difference the story shows (task, what was said, what was done). Not accepted: "Rosa was rude", "Juniper was lazy" (judgements about the person, Lesson 13).
+(3) e.g. "Their tasks were different: a report, a note and a word search." "The record shows what each one did, not which next step was right." Accept any difference the story shows (task, what was said, what was done). Not accepted: "Yasmin was rude", "Gita was lazy" (judgements about the person, Lesson 13).
 
 ## Discussion (6 minutes)
 
 1. "Which of the three did the right thing with 'Needs a title'?"
    *Expected reasoning:* The record cannot say. It shows three different next steps after the same words, with different tasks and different things said. Choosing a 'right' one is a judgement the story does not make.
-   *Common wrong answer:* "Juniper, because she did what Rosa asked."
-   *Response:* "Juniper did add a title. Felix asked first and added a caption; Amara gave a reason. Our job today is to record each step. Who in the story says one of them was wrong?" (Nobody.)
+   *Common wrong answer:* "Gita, because she did what Yasmin asked."
+   *Response:* "Gita did add a title. Luca asked first and added a caption; Amara gave a reason. Our job today is to record each step. Who in the story says one of them was wrong?" (Nobody.)
 
-2. "Felix asked a question before doing anything. Does that count as a next step?"
+2. "Luca asked a question before doing anything. Does that count as a next step?"
    *Expected reasoning:* Yes. Asking is something he did after the response, and it is recorded. It also shows something the story tells us: he did not know whether photos need titles or captions.
    *Common wrong answer:* "No — he didn't change anything yet."
-   *Response:* "Look at the column heading: what they did *or said* next. Felix said something. Write it."
+   *Response:* "Look at the column heading: what they did *or said* next. Luca said something. Write it."
 
 3. "If a fourth team member got 'Needs a title', which of the three things would they do?"
    *Expected reasoning:* We can't tell. Three characters already did three different things. The record of these three does not tell us what a different character with a different task would do.
@@ -123,15 +123,15 @@ Expected answer: (1) same — the same written words from Mr Lindqvist on each d
 
 **Exit ticket**
 
-> Ms Varga said "Thank you!" to Lena and to Sami when each took a copy of Issue 6. Lena said, "You're welcome!" Sami walked away reading.
+> Ms Varga said "Thank you!" to Lena and to Umar when each took a copy of Issue 6. Lena said, "You're welcome!" Umar walked away reading.
 
 1. Was the response the same for both? How do you know?
-2. Write Sami's next step as a record, not a judgement.
+2. Write Umar's next step as a record, not a judgement.
 
 **Answers**
 
 1. Yes — the same words, "Thank you!", from Ms Varga to each as they took a copy.
-2. "Walked away reading." Not accepted: "Sami was rude" or "Sami didn't care".
+2. "Walked away reading." Not accepted: "Umar was rude" or "Umar didn't care".
 
 Close: "Different next steps are recorded, not ranked. Next lesson: what do we actually know in a story — and what questions could find out the rest?"
 
@@ -139,10 +139,10 @@ Close: "Different next steps are recorded, not ranked. Next lesson: what do we a
 
 - Support: the "same response?" check as three tick boxes: same words · same channel · same time or day.
 - Support: give students the branch table with the *Who*, response and task cells filled, as in the guided practice.
-- Extension: "Change one thing in the response so it is *not* the same for Felix (for example, Rosa says it aloud, laughing). Explain why the three rows could then no longer be compared as 'same response, different next steps'." This applies Lesson 25's one-change thinking to the response itself.
+- Extension: "Change one thing in the response so it is *not* the same for Luca (for example, Yasmin says it aloud, laughing). Explain why the three rows could then no longer be compared as 'same response, different next steps'." This applies Lesson 25's one-change thinking to the response itself.
 
 ## Homework notes
 
 Mrs Wynn's art class (5 points).
-- Task 1 (3 points; 1 per row: next step recorded with no judgement): Ari — added a red roof to his house painting. May — asked "Can it be a colour I mix myself?"; mixed purple and painted the door. Ned — said "It's a night picture, so it's black on purpose."; added nothing. For May, both the question and the painting are needed for the point.
-- Task 2 (2 points): "Ned did it wrong" is a judgement the record does not make (1); a fair sentence records his step, e.g. "Ned said it is a night picture, so it is black on purpose, and he added no colour" (1).
+- Task 1 (3 points; 1 per row: next step recorded with no judgement): Ari — added a red roof to his house painting. May — asked "Can it be a colour I mix myself?"; mixed purple and painted the door. Obi — said "It's a night picture, so it's black on purpose."; added nothing. For May, both the question and the painting are needed for the point.
+- Task 2 (2 points): "Obi did it wrong" is a judgement the record does not make (1); a fair sentence records his step, e.g. "Obi said it is a night picture, so it is black on purpose, and he added no colour" (1).

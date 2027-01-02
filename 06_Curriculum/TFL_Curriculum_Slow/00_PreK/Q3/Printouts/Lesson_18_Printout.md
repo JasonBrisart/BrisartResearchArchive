@@ -6,7 +6,7 @@ Child: ______  Adult: ______
 
 ## For the adult
 
-1. Cut out the six guess bubbles. Lay each tower mat flat on the table under the cubes.
+1. Cut out the six guess bubbles and the two exit-ticket bubbles. Lay each tower mat flat on the table under the cubes.
 2. Worked example: act Bumble's Picnic (four turns) and add one cube each turn Pip or Dot still says the guess.
 3. Practice: the pudding game (three turns) with Bumble and Dot.
 4. On your own: the park game (three turns) with Dot and Pip; each child builds one tower.
@@ -30,6 +30,8 @@ One cube on the tower for every turn the puppet still says the guess. The taller
 | Grapes | a bubble with a bunch of green grapes |
 | A swing ride | a bubble with a swing on a frame |
 | A slide | a bubble with a slide and steps |
+| A harmonica (exit ticket) | a bubble with a small silver harmonica |
+| A xylophone (exit ticket) | a bubble with a rainbow xylophone and a beater |
 
 ## Tower mat (one per puppet; print twice)
 
@@ -72,8 +74,10 @@ Point to the taller tower: [ Dot's tower ]  [ Pip's tower ]
 
 ## Exit ticket
 
-1. Point to the guess that stuck longer: [ Pip — jam sandwiches ]  [ Dot — cheese ]
-2. How many turns did Dot say "cheese"? (fingers or words)
+Two ready-built towers: Bumble's harmonica, 4 cubes (blue); Dot's xylophone, 2 cubes (yellow).
+
+1. Point to the guess that stuck longer: [ Bumble — harmonica ]  [ Dot — xylophone ]
+2. How many turns did Dot say "xylophone"? (fingers or words)
 
 ## Adult notes
 

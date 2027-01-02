@@ -19,7 +19,7 @@ Lessons 25–27 kept running into the same wall: "the story does not say". Today
 
 **Known** means a record in the story, or a character's own words, shows it. This is Lesson 12's *the story shows it*. **Unknown** covers both *fair guess* and *the story doesn't tell us*: a fair guess is still unknown.
 
-The trap this lesson is built around: **numbers that fit are not a record.** In "The Missing Issue 6", 40 copies were printed and Rosa handed out 28, so 40 − 28 = 12. Later 12 copies turn up in the music room. It is very tempting to write "the 12 copies left in the box are the 12 found in the music room". But nobody counted the box, and nobody saw the copies move. The arithmetic makes it a fair guess, not a known fact.
+The trap this lesson is built around: **numbers that fit are not a record.** In "The Missing Issue 6", 40 copies were printed and Yasmin handed out 28, so 40 − 28 = 12. Later 12 copies turn up in the music room. It is very tempting to write "the 12 copies left in the box are the 12 found in the music room". But nobody counted the box, and nobody saw the copies move. The arithmetic makes it a fair guess, not a known fact.
 
 An **answerable question** is *a question that a record, or a character's own words, could answer*.
 
@@ -53,8 +53,8 @@ Peg up the timeline:
 
 > **The Missing Issue 6**
 > - **Thursday 3:00 pm** — 40 copies of Issue 6 are printed.
-> - **Friday 8:40 am** — Felix carries the box of copies to the Room 4B door.
-> - **Friday 8:45–8:55 am** — Rosa hands out copies. She counts 28.
+> - **Friday 8:40 am** — Luca carries the box of copies to the Room 4B door.
+> - **Friday 8:45–8:55 am** — Yasmin hands out copies. She counts 28.
 > - **Friday 8:55 am** — the bell rings.
 > - **Friday 8:56 am** — the box is left by the door.
 > - **Friday 3:00 pm** — Mr Pike says he moved "some boxes" to the music room.
@@ -67,7 +67,7 @@ Sort six statements aloud.
 | Statement | Known or unknown? | Why |
 |---|---|---|
 | 40 copies were printed. | known | the Thursday record |
-| Rosa handed out 28 copies. | known | her count |
+| Yasmin handed out 28 copies. | known | her count |
 | The box by the door had 12 copies in it at 8:56. | unknown | 40 − 28 = 12, but nobody counted the box — a fair guess |
 | Mr Pike moved the box with the copies in it. | unknown | he said "some boxes"; the story does not say which |
 | 12 copies were found behind the drum on Monday. | known | the Monday record |
@@ -103,29 +103,29 @@ Then sort three questions with the cards:
 On the printout:
 
 > **The Post's stapler**
-> - **Tuesday 2:30 pm** — Rosa's planning sheet says: "stapler — on the newsroom table".
-> - **Tuesday 2:40 pm** — Rosa staples the Issue 6 drafts.
+> - **Tuesday 2:30 pm** — Yasmin's planning sheet says: "stapler — on the newsroom table".
+> - **Tuesday 2:40 pm** — Yasmin staples the Issue 6 drafts.
 > - **Wednesday 9:00 am** — Theo writes in the newsroom notebook: "No stapler on the table."
-> - **Wednesday 12:30 pm** — Juniper finds a stapler in the art cupboard.
+> - **Wednesday 12:30 pm** — Gita finds a stapler in the art cupboard.
 
 Students: (1) sort four statements known or unknown, with a reason; (2) write one record question and one ask-the-character question; (3) circle the what-if question among three.
 
 Statements and answers:
-- (a) The stapler was on the newsroom table at 2:30 pm on Tuesday. — known (Rosa's planning sheet).
+- (a) The stapler was on the newsroom table at 2:30 pm on Tuesday. — known (Yasmin's planning sheet).
 - (b) Someone took the stapler to the art cupboard on purpose. — unknown (no record of who or why; "on purpose" adds a meaning).
-- (c) A stapler was found in the art cupboard at 12:30 pm on Wednesday. — known (Juniper found it).
+- (c) A stapler was found in the art cupboard at 12:30 pm on Wednesday. — known (Gita found it).
 - (d) The stapler in the art cupboard is the Post's stapler. — unknown (a fair guess; nothing in the story says it is the same one).
 
-(2) e.g. record question: "Who used the newsroom table after 2:40 pm on Tuesday?"; ask-the-character question: "Rosa, where did you put the stapler after 2:40?" Accept any question about an unknown that a record or a character's own words could answer.
+(2) e.g. record question: "Who used the newsroom table after 2:40 pm on Tuesday?"; ask-the-character question: "Yasmin, where did you put the stapler after 2:40?" Accept any question about an unknown that a record or a character's own words could answer.
 
-(3) Questions: "Who signed out the art cupboard key on Tuesday?" (record) · "If the stapler had been in a drawer, would it have gone missing?" (what-if — circle) · "Juniper, does the stapler you found have the Post's name on it?" (ask-the-character).
+(3) Questions: "Who signed out the art cupboard key on Tuesday?" (record) · "If the stapler had been in a drawer, would it have gone missing?" (what-if — circle) · "Gita, does the stapler you found have the Post's name on it?" (ask-the-character).
 
 ## Discussion (6 minutes)
 
 1. "40 − 28 = 12, and 12 copies were found. Why isn't that enough to say we *know* they are the same copies?"
    *Expected reasoning:* The subtraction tells us how many copies *should* have been left if nothing else happened. Nobody counted the box, and nobody saw the copies go to the music room. The numbers make a fair guess; they are not a record of the copies' journey.
    *Common wrong answer:* "The numbers match, so it's proved."
-   *Response:* "Imagine Rosa dropped two copies on the way and a reader handed two back. The numbers would still say 12. What would we need to *know*? A count of the box, or someone who saw it moved."
+   *Response:* "Imagine Yasmin dropped two copies on the way and a reader handed two back. The numbers would still say 12. What would we need to *know*? A count of the box, or someone who saw it moved."
 
 2. "Why do we leave ask-the-character questions unanswered instead of guessing the answer?"
    *Expected reasoning:* Only the character's own words can answer them. If we fill them in, we put our guess into the character's mouth — the same mistake as writing a taken meaning as the speaker's meaning (Lesson 15).
@@ -143,8 +143,8 @@ Statements and answers:
 
 Write R (record question), A (ask-the-character question) or W (what-if question).
 
-1. "How many copies did Rosa count at the door?"
-2. "Felix, why did you carry the box at 8:40?"
+1. "How many copies did Yasmin count at the door?"
+2. "Luca, why did you carry the box at 8:40?"
 3. "Would Issue 6 have been read more if it had a red cover?"
 
 **Answers**
@@ -157,7 +157,7 @@ Close: "Next lesson puts the whole year together in a four-box story map — and
 
 - Support: a *Known* check card: "Can I point to the record or the character's own words?" If not, it goes under *Unknown*.
 - Support: for the questions, students start from a frame and underline the word that shows the kind (How many → record; "Mr Pike, why …" → ask-the-character; "If … would …" → what-if).
-- Extension: "Write the shortest extra record that would turn the box statement (row 3 of the worked example) into a known one." (For example, "8:56 am — Felix counts 12 copies in the box.") Then: "Would that also tell us the music-room copies are the same ones?" (No — a second record would be needed.)
+- Extension: "Write the shortest extra record that would turn the box statement (row 3 of the worked example) into a known one." (For example, "8:56 am — Luca counts 12 copies in the box.") Then: "Would that also tell us the music-room copies are the same ones?" (No — a second record would be needed.)
 
 ## Homework notes
 

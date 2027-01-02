@@ -25,7 +25,7 @@ This lesson is the administration plan for the final. The paper and its key live
 | Checking and collection | 3 (37–40) | — | — | — |
 | | | Total | 50 | |
 
-The pace is close to the minute a point practised in Lesson 31. The paper's reading load is kept down: each section prints only the rules its items need, and the cases are short.
+The pace is close to the minute a point practised in Lesson 31. The paper's reading and writing load is kept to the same per-point budget as the practice paper: about 780 words to read outside the section rule boxes (about 15 a point) and model answers of about 140 words (under 3 a point). Each section prints only the rules its items need, and the cases are short.
 
 What the final samples: every exit outcome of the year, each on a case no pupil has seen. Section A, twin stories and handed on versus brought back (Lessons 1, 5); Section B, specific versus generic, wrong versus broken and the touch point (Lessons 3, 7, 11); Section C, a four-row trace across a gap, an audit with both kinds of repair, and genuine moments (Lessons 6, 9, 12, 13–15, 17); Section D, a what-if, a bounded statement and an analogy tested against a fresh-start case (Lessons 20, 21, 27, 28, 29). Every class rule an item needs is printed on the paper.
 
@@ -69,8 +69,8 @@ The whole of Section C is independent work. Item 6 (the trace across the gap) ca
 
 No discussion happens during the final. The prompts below are for the lesson when marked papers are returned.
 
-1. "Item 9 changed row 1 of Marigold's trace. Why did some answers lose a point for row 3's Notices?"
-   *Expected reasoning:* By the what-if rule, Notices stays the same in every later row: the things that happen in the story do not change. Only Handed on, Expects next and Right now may change.
+1. "Item 9 changed row 1 of Marigold's trace. Why did some answers lose the point for the new row 1 Right now?"
+   *Expected reasoning:* By the what-if rule, Notices stays the same: the 16 kg pumpkin is still what she notices, so the new Right now must keep it and add the new Handed on. Only Handed on, Expects next and Right now may change.
    *Common wrong answer:* "If the first row changes, the pumpkin would weigh something different, so Notices should change."
    *Response:* "That might happen in real life. Our rule keeps the story's events fixed so that we all follow one change. Read the rule on the paper aloud." Then show a full-mark answer.
 2. "Item 10 asked for a bounded statement about Bram's trace. What made the strongest answers strong?"
@@ -78,7 +78,7 @@ No discussion happens during the final. The prompts below are for the lesson whe
    *Common wrong answer:* "They were the longest."
    *Response:* Put two answers side by side, one long and one short, with the same score. "Which elements did each earn?"
 3. "Item 11 compared a new day to wiping a whiteboard clean. Was it possible to get full marks while saying the comparison fits?"
-   *Expected reasoning:* Yes, for the part that fits (for example, the day starts at a new place and time), as long as the answer also gives the place where it fails, using Marigold's Saturday row (what she remembers from Friday is brought back, so not everything is wiped).
+   *Expected reasoning:* Yes, for the part that fits (the trace starts again after the gap line, with "?" in row 2's Handed on), as long as the answer also gives the place where it fails, using Marigold's Saturday row (she brings back Friday's 18 kg, so not everything is wiped; "?" means not traced, not zero).
    *Common wrong answer:* "No, because TFL says nothing starts from zero, so it's just wrong."
    *Response:* "We never score agreeing with TFL. An analogy fits in some ways and not in others. Where did it fit?"
 

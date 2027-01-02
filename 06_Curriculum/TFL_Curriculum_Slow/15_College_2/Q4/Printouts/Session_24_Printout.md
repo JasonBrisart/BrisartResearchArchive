@@ -28,6 +28,7 @@ List each open problem that the first paragraph of Exploratory 5.0 names.
 - Core 2.2: "At each cycle, sensory evidence is sampled, relevant memory is brought forward, affective intensity is registered, a predictive simulation is formed, and these elements are integrated into the current state."
 - Core 2.1 table, belief prior: "Cross-cycle constraint, not a momentary variable"
 - Exploratory Abstract: "TFL treats this recursive integration as the generative substrate of felt experience itself."
+- Exploratory Abstract: "The continuity of conscious experience across time is one of the deepest open problems in the study of mind." TFL "proposes that this continuity is not given, but generated".
 - Exploratory 5.0: "It does not explain why awareness exists or how subjectivity arises"
 - Core 5.4: "It does not explain what consciousness is, why awareness exists, or how subjectivity arises"
 
@@ -38,7 +39,7 @@ List each open problem that the first paragraph of Exploratory 5.0 names.
 3. **Belief prior strength.** How strongly does a stabilized prior pull interpretation under ambiguity?
 4. **E(t) across very different contexts.** Is the intensity behind a brief mix-up at a ticket barrier the same kind of quantity, on the same scale, as the intensity behind a long-running worry about a family business?
 5. **Within-cycle order.** Within one cycle, is intensity registered before the simulation is formed?
-6. **Felt experience.** *The loop is what makes a clip feel like anything at all.*
+6. **Felt continuity.** *Watching a clip feels like one unbroken stream rather than a string of separate moments, and the loop is what joins the moments up.*
 
 ## Worked example — the record behind card 1 (invented)
 
@@ -47,7 +48,7 @@ List each open problem that the first paragraph of Exploratory 5.0 names.
 | Code (blind coder) | N | N | N | N | N | N | M |
 
 - Card 1: **measurement limit**. The day-3 M shows the loop was not resolved at probe 6. If the day-3 code had been N, the loop might still be dormant. Absence never shows resolution.
-- Card 6: **scope limit** (Core 5.4). The Exploratory Abstract's claim is that edition's; Exploratory 5.0 disclaims explaining awareness and subjectivity.
+- Card 6: **scope limit** (Core 5.4). The Exploratory Abstract's claim that the continuity of conscious experience is "not given, but generated" is that edition's; Exploratory 5.0 disclaims explaining awareness and subjectivity.
 
 **Non-example.** *E(t) is unmeasurable: Exploratory 5.0 says so.* What does Exploratory 5.0 actually say? ____________________
 

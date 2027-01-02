@@ -10,7 +10,7 @@
 | **Before** | [Lesson 4 — What Happened Before](Lesson_04_What_Happened_Before.md) |
 | **After** | [Lesson 6 — Guessing By Touch](Lesson_06_Guessing_By_Touch.md) |
 | **Student material** | [Printout](Printouts/Lesson_05_Printout.md) · [Homework](Homework/Lesson_05_Homework.md) |
-| **Materials** | Pip, Dot and Bumble; the Little House (a shoebox house with a blue door) with a low shelf (a strip of card) and Pip's green cup (any small green cup); the blue Pond cloth and the stepping-cloth (a tea towel) beside it; Bumble's stool (a small box); Pip's toy box (a small box) and his red scarf; action cards I–L (Printout); the thought-bubble card |
+| **Materials** | Pip, Dot and Bumble; the Little House (a shoebox house with a blue door) with a low shelf (a strip of card) and Pip's green cup (any small green cup); the blue Pond cloth and the stepping-cloth (a tea towel) beside it; Bumble's stool (a small box); Pip's toy box (a small box) and his red scarf; action cards I–L (Printout); the thought-bubble card; for the exit ticket, a slipper (or a doll's shoe) for Bumble and a glove for Dot |
 | **Timing** | Gather 2 · Show 3 · Play 6 · Talk 2 · Goodbye 2 = 15 minutes |
 
 ## The idea
@@ -83,13 +83,13 @@ Action cards I–L on the printout show each puppet's move so the child can poin
 
 ## Goodbye (2 minutes)
 
-**Exit ticket** (each child answers one, by saying or pointing)
-1. Pip reaches back to the low shelf without looking. What did Pip guess? What showed it?
-2. Dot looks down, sees the stepping-cloth, then steps on it. Did Dot need a guess?
+**Exit ticket** (each child answers one, by saying or pointing; two new ten-second scenes, acted by the adult)
+1. Bumble, still singing to the children, slides one foot back into his slipper without looking down. "What did Bumble guess? What showed it?"
+2. Dot turns, looks at the shelf, sees her glove, then picks it up. "Did Dot need a guess?"
 
 **Answers**
-1. That his green cup was there; his reach without looking.
-2. No — she looked first.
+1. That his slipper was there; his foot went straight in without looking.
+2. No — she looked first, so she found out the glove was there.
 
 Closing sentence: "A puppet can guess without saying a word — we can see it in what it does." Next lesson Pip guesses with his paw inside a sock, using touch only.
 
@@ -100,4 +100,4 @@ Closing sentence: "A puppet can guess without saying a word — we can see it in
 
 ## Homework notes
 
-Home play (optional, about 5 minutes, nothing to mark): a soft toy holds out its paws to catch the ball a grown-up always rolls on "ready, steady, go!"; once, the grown-up says "go!" and rolls nothing, and the toy's paws stay waiting. The child says what the toy guessed was coming and what showed it (the waiting paws). No answer is collected.
+Home play (optional, about 5 minutes, nothing to mark): a soft toy twice hops straight to a small box for its snack when a grown-up claps "snack time!"; then, while the toy naps, the snack is moved, and on the next clap the toy hops straight to the box anyway. The child says what the toy guessed (the snack was in the box) and what showed it (it hopped straight there without looking around). No answer is collected.

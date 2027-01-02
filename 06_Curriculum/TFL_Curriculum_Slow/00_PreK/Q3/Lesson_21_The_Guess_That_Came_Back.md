@@ -94,4 +94,4 @@ Closing sentence: "A faded guess can come back when something looks the same as 
 
 ## Homework notes
 
-Home play: a soft toy hears a jingle of keys out of sight and guesses "the door is opening!"; after two short games, the child decides which sound will bring the guess back (the jingle again or a spoon tap), and a grown-up at home tries both. The child says what brought the guess back (the same jingle). Optional, about 5 minutes. Not scored; nothing to mark and nothing to return.
+Home play: a soft toy sees a round yellow jar lid and says "A lemon!"; the lid is put away and the guess fades. Then the child becomes the helper and hunts the room for something that will bring the toy's guess back, showing the toy one thing at a time; the toy says "A lemon!" again only for the lid or something round and yellow like it. The child says why that one brought the guess back (it looks the same as before). Optional, about 5 minutes. Not scored; nothing to mark and nothing to return.

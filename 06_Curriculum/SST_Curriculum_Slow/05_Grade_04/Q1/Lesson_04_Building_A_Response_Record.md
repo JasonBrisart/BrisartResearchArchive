@@ -22,23 +22,23 @@ Lessons 1–3 dealt with one response at a time. A newspaper team, a teacher or 
 What each column is for:
 - **Time** — so responses can be put in order and checked against other records (Lesson 7).
 - **Who** — the person who responded, named as the passage names them.
-- **To what** — what the response was aimed at or followed: the copy held out, the headline being read, a question. The same words can be about different things; Ms Varga's laugh is at the headline, not at Rosa. This column is new this year.
+- **To what** — what the response was aimed at or followed: the copy held out, the headline being read, a question. The same words can be about different things; Ms Varga's laugh is at the headline, not at Yasmin. This column is new this year.
 - **Exact words** — Lesson 1's rule; "none — said nothing" when the passage says so.
 - **Voice, face, actions, timing** — Lesson 2's channels, each named, with "not recorded" for any the passage does not give.
 
-Every response gets a row, including one with no words and no copy taken. Ollie walking past with a box of recorders in both hands is a response to the copy held out, and the box is part of what was seen. Leaving him out would hide it; writing "didn't like the paper" would add a meaning (and ignore the box).
+Every response gets a row, including one with no words and no copy taken. Seb walking past with a box of recorders in both hands is a response to the copy held out, and the box is part of what was seen. Leaving him out would hide it; writing "didn't like the paper" would add a meaning (and ignore the box).
 
 Teacher background. SST lists cues — "tone, expression, timing, and behavior" (SST 2.2) — as things taken in "as interaction occurs" (SST 2.2). A cue always happens at a time and in reply to something. The *To what* and *Time* columns are the classroom's way of keeping that on paper; the table is a classroom convention.
 
-**The misunderstanding this lesson prevents (M2, in a new form):** filling a table cell with a meaning because the cell "needs something" — "Ollie didn't like the paper".
+**The misunderstanding this lesson prevents (M2, in a new form):** filling a table cell with a meaning because the cell "needs something" — "Seb didn't like the paper".
 
 ## Opening Problem (5 minutes)
 
-Show Rosa's sticky note, found in the Post's box:
+Show Yasmin's sticky note, found in the Post's box:
 
 > "Can I have one?" — smiled.
 
-Ask: "Rosa wants Mr Lindqvist to check this later. What can't he tell from it?"
+Ask: "Yasmin wants Mr Lindqvist to check this later. What can't he tell from it?"
 
 Likely answers and what to do:
 - "Who said it." Yes. Write **Who** on the board.
@@ -50,12 +50,12 @@ Likely answers and what to do:
 
 Script: "A response record has five columns. Time. Who. To what. Exact words. And one column for the other four channels, each with its name. Meanings never go in. Here is the morning Issue 1 came out."
 
-> Issue 1 of *The Pebble Bay Post* came out on a Friday. Rosa handed out copies at the Room 4B door from 8:45 to 8:55.
+> Issue 1 of *The Pebble Bay Post* came out on a Friday. Yasmin handed out copies at the Room 4B door from 8:45 to 8:55.
 > 1. At 8:46 Lena from Room 4A took a copy. She read the front page as she walked. She said loudly, "Who took the lunchbox?!"
-> 2. At 8:48 Rosa gave Mr Pike, the caretaker, a copy. He said, "I'll read it at break," and folded it into his pocket.
-> 3. At 8:50 Sami from Room 3C took two copies. He said, "One's for my brother."
+> 2. At 8:48 Yasmin gave Mr Pike, the caretaker, a copy. He said, "I'll read it at break," and folded it into his pocket.
+> 3. At 8:50 Umar from Room 3C took two copies. He said, "One's for my brother."
 > 4. At 8:52 Ms Varga read the headline. She laughed and said, "Theo, you'll have to tell me the ending."
-> 5. At 8:54 Rosa held out a copy to Ollie from Room 5A. He was carrying a box of recorders in both hands. He walked past without taking one. He said nothing.
+> 5. At 8:54 Yasmin held out a copy to Seb from Room 5A. He was carrying a box of recorders in both hands. He walked past without taking one. He said nothing.
 
 ### Worked example
 
@@ -71,7 +71,7 @@ Think aloud: "'Loud' — the passage says loudly, a microphone hears it. Face �
 
 | Time | Who | To what | Exact words | Voice, face, actions, timing |
 |---|---|---|---|---|
-| 8:54 | Ollie | Issue 1 | — | didn't like the paper |
+| 8:54 | Seb | Issue 1 | — | didn't like the paper |
 
 Three problems: "didn't like the paper" is a meaning (camera-and-microphone test fails); the words cell should say "none — said nothing"; and the box of recorders, which a camera would catch, is missing.
 
@@ -79,48 +79,48 @@ Three problems: "didn't like the paper" is a meaning (camera-and-microphone test
 
 ### Guided practice (9 minutes)
 
-Build Mr Pike's and Sami's rows together. Students highlight in the passage each detail before it goes in the table.
+Build Mr Pike's and Umar's rows together. Students highlight in the passage each detail before it goes in the table.
 
 | Time | Who | To what | Exact words | Voice, face, actions, timing |
 |---|---|---|---|---|
-| 8:48 | Mr Pike (caretaker) | Rosa giving him a copy | "I'll read it at break." | actions: folded it into his pocket · voice, face, timing: not recorded |
-| 8:50 | Sami (Room 3C) | the copies at the door | "One's for my brother." | actions: took two copies · voice, face, timing: not recorded |
+| 8:48 | Mr Pike (caretaker) | Yasmin giving him a copy | "I'll read it at break." | actions: folded it into his pocket · voice, face, timing: not recorded |
+| 8:50 | Umar (Room 3C) | the copies at the door | "One's for my brother." | actions: took two copies · voice, face, timing: not recorded |
 
-If a pair writes for Sami "took two because he liked it", ask: "What reason did Sami give, in his own words?" His words are already in the Exact words column; the row adds no other reason.
+If a pair writes for Umar "took two because he liked it", ask: "What reason did Umar give, in his own words?" His words are already in the Exact words column; the row adds no other reason.
 
 ### Independent application (8 minutes)
 
-Students build Ms Varga's and Ollie's rows alone.
+Students build Ms Varga's and Seb's rows alone.
 
 | Time | Who | To what | Exact words | Voice, face, actions, timing |
 |---|---|---|---|---|
 | 8:52 | Ms Varga | the headline of Issue 1 | "Theo, you'll have to tell me the ending." | voice: laughed · actions: read the headline · timing: spoke after reading the headline · face: not recorded |
-| 8:54 | Ollie (Room 5A) | Rosa holding out a copy | none — said nothing | actions: walked past without taking one, carrying a box of recorders in both hands · voice, face, timing: not recorded |
+| 8:54 | Seb (Room 5A) | Yasmin holding out a copy | none — said nothing | actions: walked past without taking one, carrying a box of recorders in both hands · voice, face, timing: not recorded |
 
 Accept "laughed" under voice or face (a laugh is heard and seen). Accept "To what: Issue 1" for Ms Varga only if the headline is named somewhere in the row. Not accepted: any feeling word in any column.
 
 ## Discussion (6 minutes)
 
-1. "Ollie said nothing and took no copy. Should he be in the record at all?"
-   *Expected reasoning:* Yes. Rosa held out a copy and he walked past: that is a response, shown in his actions. And the record shows his hands were full, which anyone reading it later will need.
+1. "Seb said nothing and took no copy. Should he be in the record at all?"
+   *Expected reasoning:* Yes. Yasmin held out a copy and he walked past: that is a response, shown in his actions. And the record shows his hands were full, which anyone reading it later will need.
    *Common wrong answer:* "No — he didn't respond."
    *Response:* "Cover his row and read the record. Would Mr Lindqvist know that someone was offered a copy and walked past with full hands? A missing row hides that."
 
 2. "Why does a record need a *To what* column? Lena's words are clear enough."
-   *Expected reasoning:* The same words or laugh can be about different things. Ms Varga laughed after reading the headline; without *To what*, a reader might think she laughed at Rosa or at something in the corridor.
+   *Expected reasoning:* The same words or laugh can be about different things. Ms Varga laughed after reading the headline; without *To what*, a reader might think she laughed at Yasmin or at something in the corridor.
    *Common wrong answer:* "It's obvious what they were responding to."
    *Response:* "It's obvious to us because we read the passage. The record is for someone who didn't. What would they guess Ms Varga laughed at?"
 
-3. "Sami took two copies. Can we write 'Sami liked it so much he took two'?"
-   *Expected reasoning:* No. That is a meaning. Sami gave his own words — "One's for my brother." The record keeps his words and the action; it adds no other reason.
+3. "Umar took two copies. Can we write 'Umar liked it so much he took two'?"
+   *Expected reasoning:* No. That is a meaning. Umar gave his own words — "One's for my brother." The record keeps his words and the action; it adds no other reason.
    *Common wrong answer:* "Yes, people only take two if they like it."
-   *Response:* "What did Sami say? Read it from the Exact words column. Our row already holds his own reason, in his own words."
+   *Response:* "What did Umar say? Read it from the Exact words column. Our row already holds his own reason, in his own words."
 
 ## Exit and Close (3 minutes)
 
 **Exit ticket**
 
-Rosa's helper wrote this row:
+Yasmin's helper wrote this row:
 
 | Time | Who | To what | Exact words | Voice, face, actions, timing |
 |---|---|---|---|---|

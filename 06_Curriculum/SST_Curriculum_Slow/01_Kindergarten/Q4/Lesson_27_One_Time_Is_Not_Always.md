@@ -106,7 +106,7 @@ Check the string before counting: the child's bead order should match the five d
 
 Close: "One day is one time. Always needs every bead green; never needs every bead white. Next time we choose an ending that says only what the story showed."
 
-**Project play session 1 (after this lesson, about 10 minutes, a small group at centre time; nothing scored):** see [the project](Project/Q4_Project.md) — the group makes the first three pages of Gigi and Pablo's book (two places, and the bead string).
+**Project play session 1 (after this lesson, about 10 minutes, a small group at centre time; nothing scored):** see [the project](Project/Q4_Project.md) — the group makes the first three pages of Ginger and Pablo's book (two places, and the bead string).
 
 ## Support and extension
 
@@ -116,4 +116,4 @@ Close: "One day is one time. Always needs every bead green; never needs every be
 
 ## Homework notes
 
-Home play (optional, about 5 minutes, not scored, nothing to return): three buttons (or coloured paper scraps) for three pretend days — "Did Sam's toy boat float?" Day 1 floats (green/dark button), day 2 sinks (white/light button), day 3 floats. Sam says "My boat always floats!" The child points to the day-2 button: not always. Nothing is written down.
+Home play (optional, about 5 minutes, not scored, nothing to return): three buttons (or coloured paper scraps) for three pretend days — "Did Sam's toy boat float?" Day 1 floats (green/dark button), day 2 sinks (white/light button), day 3 floats. Sam says "My boat always floats!" The child points to the day-2 button: not always. Then Teddy says "Sam's boat never floats!" and the child points to a floating day: not never. Nothing is written down.

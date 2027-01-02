@@ -27,7 +27,7 @@ ____________________________________________________________
 
 ____________________________________________________________
 
-**3.** Team Garganey's extended Gate Box (classroom convention: stored E is the run's start E; reentry at a cue if stored E + overlap + die ≥ 13; low overlap 2, high overlap 5; a run with a hidden *resolved* card never re-enters). The cue dice are rolled behind a screen, so the log records only whether each cue brought the simulation back. Run 4 has stored E 5 and has had no cue yet. Setting up a high-overlap cue takes three times as long as a low one, so for this item a low cue costs 1 token and a high cue 3 tokens (classroom convention). *(4 points)*
+**3.** Team Garganey's extended Gate Box (classroom convention: stored E is the run's start E; reentry at a cue if stored E + overlap + die ≥ 13; low overlap 2, high overlap 5; a run with a hidden *resolved* card never re-enters). The cue dice are rolled behind a screen, so the log records only whether each cue brought the simulation back. Run 4 started at E 6, was released on roll 3 with E at 2, and has had no cue since. Setting up a high-overlap cue takes three times as long as a low one, so for this item a low cue costs 1 token and a high cue 3 tokens (classroom convention). *(4 points)*
 
 (a) If run 4 is dormant, what is the chance that one low cue misses? That one high cue misses?
 

@@ -24,15 +24,15 @@ Two steps: **underline the point** → **reply to that point** (defend it, or co
 
 ## Worked example — a challenge to Cass's argument
 
-Cass's argument: dropping the rounding step at release (so `Sim(t+1)` = F(t) to one decimal) changes only a classroom convention, so it is permitted and costs no testability.
+Cass's argument: code `E(t)` only in steps of 2 (0, 2, 4, 6, 8 or 10), because two coders agree more often with fewer steps; this changes only a coding label, so it is permitted (Core 4.6) and costs no testability.
 
-Challenge: ‘Without rounding, `Sim(t)` can take values like 6.6, which <u>the 0–10 coding scale was never meant to hold</u>.’
+Challenge: ‘With steps of 2 no moment can be coded 5, so for a moment on the edge <u>the coder, not the record, decides which side of θ = 5 it falls</u>.’
 
 | Reply | Type | Why |
 |---|---|---|
-| ‘Rounding is a classroom convention, not a Core rule, so dropping it is allowed.’ | Restating | Does not touch the scale point. |
-| ‘The 0–10 scale is a classroom convention too (C1), and F(t) already takes one-decimal values such as 4.6 on it. A `Sim(t)` of 6.6 is a point on the same scale, read the same way.’ | Engaging | Answers the scale point with a fact about the scale. |
-| ‘Agreed: our coders write `Sim(1)` only as whole numbers. My conclusion holds only if the scale is re-stated to allow one decimal for `Sim(t)`.’ | Conceding and bounding | Accepts the point and narrows the claim. |
+| ‘Coding in steps is a coding label, and Core 4.6 permits coding labels.’ | Restating | Does not touch the edge point. |
+| ‘My proposal comes with an edge rule fixed before any run: a moment between two steps takes the higher one, as halves do on release. So a written rule, not the coder, places it, and θ = 5 still sits between 4 and 6.’ | Engaging | Answers the edge point with a rule fixed in advance. |
+| ‘Agreed: a moment a coder would have put at 5 must now go to 4 or 6, and that decides persist or release. My conclusion holds only with an edge rule written before the run.’ | Conceding and bounding | Accepts the point and narrows the claim. |
 
 **Not engaging:** to a challenge about *content* (C1 below), a reply about how big the gap in F is answers a different point.
 

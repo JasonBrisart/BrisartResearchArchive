@@ -4,7 +4,7 @@
 
 Child: ______  Adult: ______
 
-**Set:** Lesson 25. **Worked on:** in small groups with an adult, in three short play-time sessions during the quarter (practice; not scored). **Shown and scored:** in a short one-to-one showing (about 5 minutes) during the Quarter 4 test window after Lesson 30, in its own sitting, not inside the test.
+**Set:** Lesson 25. **Worked on:** in small groups with an adult, in three short play-time sessions during the quarter (practice; not scored). **Shown and scored:** at a one-to-one showing of about 5 minutes, in its own sitting, on days 1–3 of the Quarter 4 test window after Lesson 30 (not inside the test). With 1 minute to change over, that is 16 × 6 = 96 adult minutes for a class of 16, at about 35 assessing minutes a day.
 
 ## The task in plain words
 
@@ -20,9 +20,9 @@ The table circle mat (one copy per lap, or one mat used lap by lap); a puppet au
 
 | Card | Lap | Border | Picture | Stop |
 |---|---|---|---|---|
-| Z1 | 1 | cloud | Ziggy thinking of a bowl of porridge for breakfast | Guess |
-| Z2 | 1 | square | a bowl of porridge on Ziggy's table | Find out |
-| Z3 | 1 | cloud | Ziggy thinking of porridge tomorrow too | Guess again |
+| Z1 | 1 | cloud | Ziggy at his breakfast table, with the morning sun in the window, thinking of a bowl of porridge | Guess |
+| Z2 | 1 | square | a bowl of porridge on Ziggy's table, the morning sun in the window | Find out |
+| Z3 | 1 | cloud | Ziggy in bed under the moon, thinking of a bowl of porridge beside a rising sun (tomorrow morning) | Guess again |
 | Z4 | 2 | cloud | Ziggy thinking of the field gate standing open | Guess |
 | Z5 | 2 | square | the field gate, shut | Find out |
 | Z6 | 2 | cloud | Ziggy thinking: he needs the key | Guess again |
@@ -40,7 +40,10 @@ Ziggy's day, as the adult tells it (copy exactly):
 1. **Session 1 (after Lesson 25).** The adult tells lap 1. The child places Z1, Z2 and Z3 on the star, door and arrow. The adult photographs the mat.
 2. **Session 2 (after Lesson 26).** The adult tells lap 2. The child places Z4, Z5 and Z6. The adult asks: "Ziggy guessed the gate was open. What did he find out? Why does he guess he needs the key?" The adult writes what the child says.
 3. **Session 3 (after Lesson 28).** The adult tells lap 3. The child places Z7, Z8 and Z9, then practises telling the three laps once to the adult.
-4. **Showing (test window, one-to-one).** No other child is listening. The adult hands the child the nine cards in three piles, one per lap, each pile mixed up. The child places each lap on the mat and tells all three laps round the mat to the puppet audience. The adult asks the session 2 question again ("Why does Ziggy guess he needs the key?") and then asks: "Ziggy has just guessed the gate will open. Is Ziggy's guessing finished? What might he guess next?"
+4. **Showing (test window, one-to-one, about 5 minutes).** No other child is listening. The adult hands the child the nine cards in three piles, one per lap, each pile mixed up. The child places each lap on the mat and tells it round the mat to the puppet audience, lap after lap. Then the adult asks three questions, question first (two cards to choose from are offered only after one repeat):
+   - "What was Ziggy's surprise? What did he guess then?"
+   - "Ziggy found the key on its hook. Why does he guess the gate will open now?"
+   - "Ziggy has just guessed the gate will open. Is Ziggy's guessing finished?" Only if the child does not say it is finished, ask: "What might he guess next?"
 
 ## What to hand in
 

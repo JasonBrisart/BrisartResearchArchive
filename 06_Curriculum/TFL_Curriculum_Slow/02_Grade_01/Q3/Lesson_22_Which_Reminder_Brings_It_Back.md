@@ -50,7 +50,7 @@ Script: "A **reminder** is something noticed now that is like something from bef
 
 Pip's week (printed in the printout). Read aloud:
 
-> **Monday.** Pip sees a poster at the bus stop: a drum parade on Saturday. He expects drums at the parade. Later Lulu tells him the library van will bring a pirate book on Friday. He expects a pirate book.
+> **Monday.** Pip sees a poster at the bus stop: a drum parade on Saturday. He expects drums at the parade. Later Lulu tells him Mr Fennel will read a pirate book at Friday's story time. He expects a pirate book.
 > **Tuesday and Wednesday.** Pip does not think about the parade or the pirate book.
 > **Thursday.** Pip notices three things: Mr Fennel tapping a biscuit tin with a spoon, rat-a-tat, like a drum; a toy boat with a pirate flag in the water tray; and the Number 4 bus going *beep beep*. When Pip hears the rat-a-tat, he says: "The drum parade is on Saturday!"
 
@@ -88,7 +88,7 @@ Bruno's week (printed in the printout; the adult reads it twice):
 > **Tuesday and Wednesday.** Bruno does not think about either.
 > **Thursday.** Bruno notices three things: a yellow lemon on Lulu's lunch tray; Pip jumping up and down on a cushion, *boing, boing*; a red toy car. When Bruno sees Pip bouncing, he says: "The bouncy castle is on Sunday!"
 
-Child does: draws a line from each Thursday thing to the old expectation it is like, or to "neither"; circles the reminder that brought an expectation back in the story; says what the lemon might bring back; and circles "comes back / brand-new" for a last line: "Bruno sees a snail and says, 'That snail will go slowly.'"
+Child does, by drawing lines and circling only: draws a line from each Thursday thing to the old expectation it is like, or to "neither"; circles the reminder that brought an expectation back in the story; circles the expectation the lemon might bring back; and circles "comes back / brand-new" for a last line: "Bruno sees a snail and says, 'That snail will go slowly.'" While the class works, the adult asks three or four children (a different few each lesson) why the red car goes to "neither", and writes their words down.
 
 Expected answer: lemon → lemon buns; Pip bouncing → bouncy castle; red car → neither. The reminder in the story: Pip bouncing on the cushion (noticed now, like the bouncing castle). The lemon might bring back the lemon-buns expectation. The snail line: brand-new (Bruno had no snail expectation before).
 

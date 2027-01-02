@@ -59,10 +59,10 @@ Does Pip expect the train to come out of the far end of the tunnel?
 | Adult reads | Child does |
 |---|---|
 | Which change would show it? | Circles **A** · **B** · **C** · **D** |
-| Why can't C show it? | Says why. |
-| "If Pip is surprised by ___, it shows he expected ___." | Says it. |
+| Which change changes two things? | Crosses **A** · **B** · **C** · **D** |
+| "If Pip is surprised by your change, it shows he expected ___." | Circles one: [the train coming out of the far end] · [the lights going off] · [a green tunnel] |
 
-Adult writes the child's words: ______________________________________
+For three or four children only (a different few each lesson), the adult writes why the child says C cannot show it: ______________________________________
 
 ## Exit ticket
 

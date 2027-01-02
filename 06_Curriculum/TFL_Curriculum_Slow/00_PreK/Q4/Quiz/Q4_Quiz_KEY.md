@@ -15,8 +15,10 @@ Teacher only.
 
 ## Marking rules
 
-- **Administration.** One-to-one: one adult and one child at a small table beside the floor spots, each item's cards behind a low screen until the item starts, no other child at the table or within earshot, the other children at play stations with a second adult. Window: the four play-time blocks after Lesson 28. Time per child: about 5½ minutes (about a minute per item, a little more for walking the floor spots), in one sitting. Each child's answers go on that child's own grid.
-- **Own answer.** Score only answers the child gave in their own sitting. If another child heard the item or answered aloud, write "heard" beside the item, do not score that answer, and give the item again later in the window (it counts as the child's one supported reattempt for that item).
+- **Administration.** One-to-one: one adult and one child at a small table beside the floor spots, each item's cards behind a low screen until the item starts, no other child at the table or within earshot, the other children at play stations with a second adult. Time per child: about 5½ minutes in one sitting (items 1, 2 and 4 a minute each, item 3 a minute and a half for walking the floor spots, each at its real length including setup; hello and goodbye). Each child's answers go on that child's own grid.
+- **Window and adult minutes.** Class of 16, one assessing adult, about 35 assessing minutes a day. The play-time blocks of the four days after Lesson 28: days 1–3 the sittings (16 × 6½ = 104 adult minutes, including 1 minute per child to change over), day 4 spare. Total 104 of 140 available adult minutes.
+- **Paper budget (SPEC §12, words counted by script).** The child reads 0 words and writes 0 words: the adult reads every line aloud and scribes every answer, so the reading and writing budgets are met at 0 words per point. The adult's item script is about 270 words, of which about 140 are spoken to the child (about 7.0 words per point).
+- **Own answer.** Score only answers the child gave in their own sitting. If another child heard the item or answered aloud, write "heard" beside the item, do not score that answer, and give the item again later in the window. A re-given item keeps its supported reattempt: the child is not charged for another child's intrusion.
 - **Observation scoring (classroom convention, applied to every item).** (a) Answers by saying, pointing, moving, gesturing or placing a card count equally. (b) The adult may repeat a question once and may offer the item's two printed picture choices once; supported answers earn the same points. (c) One supported reattempt per item after re-showing the scene; score the better attempt. (d) No point ever depends on whether Fern's guess or the child's guess turned out right. (e) "Says why" elements are met by any reason that names what just happened or the card that shows it; a pointed-to card counts.
 - **Next-guess rule (classroom convention, Lesson 26).** After a match, the next guess keeps the same guess; after a surprise, it changes to fit what was found out. The rule is about guessing again about the same thing; a story may move on to guess about the next thing, and what just happened still feeds that guess (Lesson 30). Any next guess the child links to what just happened earns the reason points even if the other card is picked, provided the link is stated.
 - Elements are scored separately; a child can earn the reason points without the card points and the reverse.
@@ -67,16 +69,16 @@ Common errors: walking star → arrow, skipping the door (1 of the 2 walking poi
 
 ### Item 4 (5 points)
 
-Answer: the door space is empty; Q4-choice 1 (the train going into the tunnel) goes there, because Fern changed her guess to the tunnel, so the tunnel is what she found out.
+Answer: the door space is empty; Q4-choice 1 (the train going into the tunnel) goes there. Fern changed her guess from the hill to the tunnel, and a guess changes after a surprise, so what she found out was the train going into the tunnel. If the train had gone over the hill, that would have matched her guess and she would have kept guessing the hill (the next-guess rule).
 
 | Element | Points |
 |---|---|
 | Points to the door (Find out) space as the empty one | 1 |
 | Places Q4-choice 1 (the train going into the tunnel) on the door | 2 |
-| Says or shows how the cards next to the gap tell (points to the arrow card, or says "she guessed tunnel next because it went in the tunnel", or "the sandwich isn't about the train") | 2 |
+| Says or shows how the cards next to the gap tell: she changed her guess to the tunnel, so the tunnel is what she found out (e.g. "she said tunnel next because it went in the tunnel", "if it went over the hill she'd say hill again", or points from the arrow card to the tunnel card) | 2 |
 
-Acceptable alternatives: pointing to the tunnel card on the arrow as the reason; "the train went in there" while pointing at the tunnel. A child who explains why the sandwich does not fit ("Fern's guess was about the train") has met the reason element.
-Common errors: choosing the sandwich (0 for the card; the reason element is scored separately and is usually 0); pointing to the arrow as empty (0 for the first element).
+Acceptable alternatives: pointing to the tunnel picture on the arrow card as the reason; "it didn't go over the hill, it went in the tunnel" while placing the tunnel card. A child who places the tunnel card and explains why the hill card does not fit ("the hill is what she guessed, not what happened") has met the reason element.
+Common errors: choosing the hill card "because it's the same as Fern's guess" (0 for the card and 0 for the reason: the child matches pictures instead of reading the circle, Lesson 28); choosing the hill card with "it went over the hill, then she wanted the tunnel" (0 for the card; 0 for the reason: after a match the next-guess rule keeps the guess, and the adult said she changed it); pointing to the arrow as empty (0 for the first element).
 
 ## Illustrative responses
 
@@ -89,15 +91,15 @@ Common errors: choosing the sandwich (0 for the card; the reason element is scor
 - **Revised after feedback.** The same child as the partial record. The adult re-shows the scene (supported reattempt): "Fern guessed — the bridge. Then she found out." The child swaps Q1-a and Q1-c and says again, "The tunnel is where it really went." Score on the reattempt: 2 + 1 + 1 + 2 = **6/6**.
 
 **Item 4 (5 points).**
-- **Strong.** The child taps the door space, places the tunnel card and points to Q4-arrow: "She said tunnel next time, 'cause it went in the tunnel." Score: gap 1 + card 2 + reason 2 = **5/5**.
-- **Partial.** The child taps the door space and places the tunnel card but, asked how they knew, says "I like trains." Score: gap 1 + card 2 + reason 0 = **3/5**.
-- **Misconception.** Asked where the missing card goes, the child points to the door. Then the child places the sandwich: "Fern is hungry." Score: gap 1 (pointed to the door) + card 0 + reason 0 = **1/5**. Any card is being treated as able to fill the gap: Lesson 28.
-- **Revised after feedback.** The same child as the misconception record. The adult re-shows the two laid cards (reattempt) and reads them: "Over the hill … into the tunnel next time." The child moves the tunnel card in: "It went in the tunnel." Score on the reattempt: 1 + 2 + 2 = **5/5**.
+- **Strong.** The child taps the door space, places the tunnel card and points to Q4-arrow: "She said tunnel next time, 'cause it went in the tunnel. If it went over the hill she'd say hill again." Score: gap 1 + card 2 + reason 2 = **5/5**.
+- **Partial.** The child taps the door space and places the tunnel card but, asked how they knew, says "I like tunnels." Score: gap 1 + card 2 + reason 0 = **3/5**.
+- **Misconception.** The child points to the door, then places the hill card: "It's the same as Fern's one." Score: gap 1 (pointed to the door) + card 0 + reason 0 = **1/5**. The child matches the picture on the star instead of using the changed guess on the arrow: Lesson 28.
+- **Revised after feedback.** The same child as the misconception record. The adult re-reads the two laid cards (reattempt): "Over the hill … then she changed: the tunnel next time." The child swaps in the tunnel card: "It went in the tunnel! That's why she changed." Score on the reattempt: 1 + 2 + 2 = **5/5**.
 
 ## Use of results
 
 - Find-out card on the star, or the two guesses swapped (item 1): Lesson 25 again with Bumble's Button Game; the "Eyes-Shut Puppet" routine if the child puts find-out first (Student_Activities, Reteaching file).
 - "Blue, because you always change" or no reason (item 2): Lesson 26's same and changed mats; the "One More Turn" routine.
 - Skipping the door, or no guess carried to the next lap (item 3): Lesson 27's non-example, walked again; "One More Turn".
-- Sandwich chosen, or a reason that is a preference (item 4): Lesson 28's independent sets A–D, one at a time with the "Same picture or different picture?" support.
+- Hill card chosen (the picture that matches Fern's first guess), or a reason that is a preference (item 4): Lesson 28's independent sets A–D, one at a time, and Lesson 26's same and changed mats (a changed guess means a surprise).
 - A child who scored mostly through pointing has answered fully; note it only to keep pointing room on the table for the Q4 test.

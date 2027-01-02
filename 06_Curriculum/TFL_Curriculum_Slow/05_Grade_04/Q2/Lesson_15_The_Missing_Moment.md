@@ -48,7 +48,7 @@ Ask: "Audit row 3." (✗ not in the row above — row 2 says nothing about a sig
 
 ## Mini-Lesson (9 minutes)
 
-Script: "When a Handed on entry names something that isn't in the row above, look in the story. Sometimes the trace skipped a moment. A **missing moment** is a moment the story describes but the trace skipped. Then we **repair by inserting**: fixing a broken row by adding the missing moment above it. We number it with a b — 2b comes between 2 and 3 — and we keep the entry. But if the story has no such moment, the entry was made up. Then it is invented, and we repair by naming, as yesterday. That's our class rule (repair), both halves."
+Script: "When a Handed on entry names something that isn't in the row above, look in the story. Sometimes the trace skipped a moment. A **missing moment** is a moment the story describes but the trace skipped. Then we **repair by inserting**: fixing a broken row by adding the missing moment above it. We number it with a b — 2b comes between 2 and 3 — and we keep the entry. But if the story has no such moment, the entry does not belong in Handed on: either it was made up (invented), or it is true but belongs in this row's own Notices. Either way we repair by naming, as yesterday. That's our class rule (repair), both halves."
 
 Draw the decision on the board:
 

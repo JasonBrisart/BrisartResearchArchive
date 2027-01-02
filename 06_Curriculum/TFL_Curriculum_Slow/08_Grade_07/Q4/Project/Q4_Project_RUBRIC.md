@@ -18,13 +18,13 @@ Students build an argument outline from the invented Saltings Deck (20 cards, ru
 ## Reference values
 
 Cut-off 4 (long-running = run of 4 or more):
-- Long-running: S1 A, S2 I, S3 A, S4 I, S5 I, S6 A, S7 I, S8 I, S9 A → 9 cards, 4 accurate → 4/9 = 44%.
-- Short-lived: S10 A, S11 I, S12 A, S13 I, S14 A, S15 I, S16 A, S17 I, S18 A, S19 I, S20 A → 11 cards, 6 accurate → 6/11 = 55%.
+- Long-running: SA1 A, SA2 I, SA3 A, SA4 I, SA5 I, SA6 A, SA7 I, SA8 I, SA9 A → 9 cards, 4 accurate → 4/9 = 44%.
+- Short-lived: SA10 A, SA11 I, SA12 A, SA13 I, SA14 A, SA15 I, SA16 A, SA17 I, SA18 A, SA19 I, SA20 A → 11 cards, 6 accurate → 6/11 = 55%.
 - Four boxes: long-accurate 4, long-inaccurate 5, short-accurate 6, short-inaccurate 5.
 
-Cut-off 3: long-running adds S12 A, S13 I, S16 A, S18 A → 13 cards, 7 accurate → 7/13 = 54%; short-lived S10 A, S11 I, S14 A, S15 I, S17 I, S19 I, S20 A → 7 cards, 3 accurate → 3/7 = 43%.
+Cut-off 3: long-running adds SA12 A, SA13 I, SA16 A, SA18 A → 13 cards, 7 accurate → 7/13 = 54%; short-lived SA10 A, SA11 I, SA14 A, SA15 I, SA17 I, SA19 I, SA20 A → 7 cards, 3 accurate → 3/7 = 43%.
 
-Cut-off 5: long-running S3 A, S4 I, S5 I, S7 I, S9 A → 5 cards, 2 accurate → 2/5 = 40%; short-lived 15 cards, 8 accurate → 8/15 = 53%.
+Cut-off 5: long-running SA3 A, SA4 I, SA5 I, SA7 I, SA9 A → 5 cards, 2 accurate → 2/5 = 40%; short-lived 15 cards, 8 accurate → 8/15 = 53%.
 
 Counter-result (every long-running card accurate, every short-lived card inaccurate): not met at any cut-off (at cut-off 4: 5 long-running inaccurate, 6 short-lived accurate).
 

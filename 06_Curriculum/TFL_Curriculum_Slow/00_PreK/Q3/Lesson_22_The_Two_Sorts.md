@@ -10,7 +10,7 @@
 | **Before** | [Lesson 21 — The Guess That Came Back](Lesson_21_The_Guess_That_Came_Back.md) |
 | **After** | [Lesson 23 — A Surprise Ends A Sticky Guess](Lesson_23_A_Surprise_Ends_A_Sticky_Guess.md) |
 | **Student material** | [Printout](Printouts/Lesson_22_Printout.md) · [Homework](Homework/Lesson_22_Homework.md) |
-| **Materials** | Pip, Dot and Bumble puppets; the six "Bumble's Week" guess cards from the printout; the stick/fade mat (left half: fist picture; right half: wiggle picture); the right/not-right mat (left half: a tick made of two craft sticks; right half: a cross made of two craft sticks); linking cubes for any child who wants to rebuild a tower |
+| **Materials** | Pip, Dot and Bumble puppets; the six "Bumble's Week" guess cards and the two exit-ticket cards (7 and 8) from the printout; the stick/fade mat (left half: fist picture; right half: wiggle picture); the right/not-right mat (left half: a tick made of two craft sticks; right half: a cross made of two craft sticks); linking cubes for any child who wants to rebuild a tower |
 | **Timing** | Gather 2 · Show 3 · Play 6 · Talk 2 · Goodbye 2 = 15 minutes |
 
 ## The idea
@@ -87,11 +87,11 @@ Expected: card 5 — stick (2 cubes: more than one turn), right (honey); card 6 
 
 ## Goodbye (2 minutes)
 
-**Exit ticket** (one card each from 1–6, both mats on the floor):
+**Exit ticket** (each child gets one of the two new printout cards, 7 or 8, both mats on the floor): card 7, Dot "strawberries", tower of 3, under the flap a cupcake; card 8, Pip "a tricycle", tower of 1, under the flap a tricycle.
 1. "Put your card on the stick/fade mat."
 2. "Now put it on the right/not-right mat."
 
-**Answers** — follow the card table in The idea: 1 stick/right; 2 fade/right; 3 stick/not right; 4 fade/not right; 5 stick/right; 6 fade/not right.
+**Answers** — card 7: stick (3 cubes, more than one turn), then not right (a cupcake, not strawberries); card 8: fade (1 cube), then right (a tricycle).
 
 Closing sentence: "'Did it stick?' and 'was it right?' are two different questions." Next lesson, Bumble's music basket from Music Day is opened at last, and we see what a puppet can do when a sticking guess meets a surprise.
 

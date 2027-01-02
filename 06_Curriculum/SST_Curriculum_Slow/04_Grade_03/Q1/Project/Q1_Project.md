@@ -8,7 +8,7 @@ Name: ______  Date: ______
 
 ## The task
 
-Benji the squirrel helps Rosa the fox put on a puppet show at Fernwood Library. Before the show, Benji wrote eight lines in his notebook. Some are good expectations, some are not. Your job is to sort Benji's lines, make the useful ones clear, record two moments from the show, and keep what happened apart from what it meant — writing "not told" wherever the story is silent.
+Benji the squirrel helps Rosa the fox put on a puppet show at Fernwood Library. Before the show, Benji wrote eight lines in his notebook. Some are good expectations, some are not. Your job has three parts. Sort Benji's lines and make the useful ones clear. Record two moments from the show. Keep what happened apart from what it meant, and write "not told" where the story is silent.
 
 Everything you need is on these pages. You can do Part A after Lesson 4 and Parts B and C after Lesson 7.
 
@@ -61,8 +61,13 @@ These are classroom conventions, not from SST.
 ## Steps
 
 **Part A — Sort Benji's lines and make clear cards (after Lesson 4)**
-1. For each of Benji's eight lines, write one label: **Usable expectation** (clear, said before, in a character's own words) · **Vague expectation** (needs repair) · **Hope** · **Said afterwards** · **Reader's guess**. Give the story line number that shows why.
-2. Make four clear expectation cards: copy the two usable expectations, and repair the two vague ones so they answer Who, What and When and keep Benji's idea.
+1. Give each of Benji's eight lines one label. Then give the story line that shows why. The labels are:
+   - **Usable expectation**: clear, said before, in a character's own words
+   - **Vague expectation**: it needs repair
+   - **Hope**
+   - **Said afterwards**
+   - **Reader's guess**
+2. Make four clear cards. Copy the two usable expectations. Repair the two vague ones. Each repair must answer Who, What and When, and keep Benji's idea.
 
 | Benji's line | Label | Story line that shows it |
 |---|---|---|
@@ -106,4 +111,8 @@ These are classroom conventions, not from SST.
 
 ## What is never scored
 
-Whether you think the show was good, whether any of Rosa's or Benji's expectations came true, and anything about your own expectations, feelings or experiences. Only your reasoning about Benji's notebook and the story is marked.
+- Whether you think the show was good.
+- Whether any of Rosa's or Benji's expectations came true.
+- Anything about you, your own expectations or your feelings.
+
+We mark only your thinking about Benji's notebook and the story.

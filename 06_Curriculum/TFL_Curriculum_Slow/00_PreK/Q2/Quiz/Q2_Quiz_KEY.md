@@ -1,6 +1,6 @@
 # Quarter 2 Quiz Key — Fern at Lily Pond
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 2** · **About 5 minutes per child** · **20 points**
+**Pre-Kindergarten** · Guessing Games · **Quarter 2** · **About 6 minutes per child** · **20 points**
 
 Teacher only.
 
@@ -15,8 +15,10 @@ Teacher only.
 
 ## Marking rules
 
-- **Administration.** One-to-one: one adult and one child at a small table, each item's cards behind a low screen until the item starts, no other child at the table or within earshot, the other children at play stations with a second adult. Window: the four play-time blocks after Lesson 12. Time per child: about 5 minutes (about a minute per item, including setup), in one sitting. Each child's answers go on that child's own grid.
-- **Own answer.** Score only answers the child gave in their own sitting. If another child heard the item or answered aloud, write "heard" beside the item, do not score that answer, and give the item again later in the window (it counts as the child's one supported reattempt for that item).
+- **Administration.** One-to-one: one adult and one child at a small table, each item's cards behind a low screen until the item starts, no other child at the table or within earshot, the other children at play stations with a second adult. Time per child: about 6 minutes in one sitting, each item at its real length (a minute for items 1 and 2; a minute and a half for the multi-turn items 3 and 4), plus hello and goodbye. Each child's answers go on that child's own grid.
+- **Window and adult minutes.** Class of 16, one assessing adult, about 35 assessing minutes a day. The play-time blocks of the five days after Lesson 12: days 1–4 the sittings (16 × 7 = 112 adult minutes, including 1 minute per child to change over), day 5 spare. Total 112 of 175 available adult minutes.
+- **Paper budget (SPEC §12, words counted by script).** The child reads 0 words and writes 0 words: the adult reads every line aloud and scribes every answer, so the reading and writing budgets are met at 0 words per point. The adult's item script is about 260 words, of which about 90 are spoken to the child (about 4.7 words per point).
+- **Own answer.** Score only answers the child gave in their own sitting. If another child heard the item or answered aloud, write "heard" beside the item, do not score that answer, and give the item again later in the window. A re-given item keeps its supported reattempt: the child is not charged for another child's intrusion.
 - Scoring rules (classroom convention, as printed on the paper): saying, pointing, moving, gesturing or placing a card count equally; the adult may repeat a question once and offer the two printed picture choices once, and supported answers earn the same points; one supported reattempt per item after re-showing the scene; no point depends on whether a puppet's or a child's guess turned out right; a "why" is met by any reason that names what the item asks for, and a pointed-to card counts.
 - The surprise frame (classroom convention): any wording that names both the guess and what happened earns the frame's points; the exact words are not required.
 - Partial credit is given element by element as in each table. Where an element depends on an earlier one (item 4: the frame uses Fern's guess), carry the child's own choice forward: a child who chose the blue peg and says "Fern thought blue, but it was a leaf" earns the frame points.

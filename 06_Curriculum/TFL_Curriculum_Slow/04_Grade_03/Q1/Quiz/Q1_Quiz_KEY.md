@@ -3,6 +3,8 @@
 
 Teacher only.
 
+**Administration.** Own 15-minute period after Lesson 4; 20 points, about three quarters of a minute a point. Words to read: 319 outside the rule box (15.9 a point). Expected writing: about 49 words (2.5 a point), counted from the model answers below.
+
 ## Alignment and source
 
 | Item | Lesson(s) | Source (teacher background) | What it assesses |
@@ -27,6 +29,8 @@ Ruby and Noah are reserved for this quiz; no lesson, printout or homework uses t
 
 ### Item 1 (5 points)
 
+**Model answer.** ONE THING · LIST · LIST · "Two whistles — out we get!"
+
 Answer: (a) ONE THING. (b) LIST. (c) LIST. Rewrite (b) or (c) as one combined thing, for example "Two whistles — out we get, swim for the steps!" or "That's the out whistle — head for the side!"
 
 | Element | Points |
@@ -34,14 +38,16 @@ Answer: (a) ONE THING. (b) LIST. (c) LIST. Rewrite (b) or (c) as one combined th
 | (a) ONE THING | 1 |
 | (b) LIST | 1 |
 | (c) LIST | 1 |
-| Rewrite is one combined thing: not the parts joined by "and" or commas, and not only one part (for example not "The lifeguard blew the whistle twice.") | 1 |
+| Rewrite turns list (b) or (c) into one combined thing: not the parts joined by "and" or commas, not only one part (for example not "The lifeguard blew the whistle twice."), and not (a) copied | 1 |
 | Rewrite still fits Ruby's moment: two whistles meaning getting out of the pool | 1 |
 
-Acceptable alternatives: (c) marked "LIST — commas" or "fails". A rewrite that copies (a) word for word earns the fourth element but not the fifth; the item asks for a rewrite of a list, and copying (a) does not show the student can do it.
+Acceptable alternatives: (c) marked "LIST — commas" or "fails". A rewrite that copies (a) word for word earns the fifth element (it fits Ruby's moment) but not the fourth: the item asks for a list to be rewritten, and copying (a) does not show the student can do it.
 
 Common errors: marking (c) ONE THING because it has no "and" (commas also join parts); a rewrite that keeps "and I think" (still a list).
 
 ### Item 2 (4 points)
+
+**Model answer.** R · RN · N · E
 
 Answer: (a) R. (b) RN. (c) N. (d) E.
 
@@ -58,6 +64,8 @@ Common errors: (a) marked N because the flag is there now (what a red flag *mean
 
 ### Item 3 (3 points)
 
+**Model answer.** "Seven seconds faster — Coach will be pleased!"
+
 Answer: any one combined line that fits, for example "Seven seconds faster — Coach will be so pleased!" or "Faster than last time — wait till Coach hears!" (65 − 58 = 7 seconds faster, if the student uses the number.)
 
 | Element | Points |
@@ -71,6 +79,8 @@ Common errors: "The clock says 58 and last time was 65 and Coach will say I'm fa
 
 ### Item 4 (4 points)
 
+**Model answer.** 2 · 3 · They remember the bell differently, so they expect different things.
+
 Answer: (a) line 2, noticed. (b) line 3, remembered. (c) They heard the same bell, but they remembered different things about the 4:00 bell (lane change / end of session), so they expected different things (moving to lane 3 / getting out), and that made different right nows.
 
 | Element | Points |
@@ -82,9 +92,11 @@ Answer: (a) line 2, noticed. (b) line 3, remembered. (c) They heard the same bel
 
 Acceptable alternatives: (a) "noticed" or "the bell"; (b) "remembered". In (c), "Noah remembered last term" with "so he expected everyone to get out" earns both (c) elements.
 
-Common errors: (b) "line 1" (0: the item says to read down from line 2, because line 1 names a different person on every pair of cards); (c) "Noah didn't hear properly" (line 2 is the same: 0 for both (c) elements).
+Common errors: (b) "line 4" (0: line 3 already differs, and line 4 differs because of it); (c) "Noah didn't hear properly" (line 2 is the same: 0 for both (c) elements).
 
 ### Item 5 (4 points)
+
+**Model answer.** It could be goggles or a leaf, so memory decided. Only goggles now, so memory stopped mattering.
 
 Answer: (a) The shape could be goggles or a leaf (the noticing was unclear), so what each remembered decided what they expected: Ruby the lost goggles, Noah the leaves. (b) Once it was lifted out, the noticing was clear: it could only be goggles. Their different memories no longer had to choose, so they expected the same thing.
 
@@ -124,7 +136,7 @@ Scoring: (a) 1 (unchanged) · (b) 1 · (c) remembering difference, 1 · (c) link
 **Strong (4/4).** "(a) You couldn't tell if it was goggles or a leaf, so they used what they remembered. Ruby remembered the lost goggles and Noah remembered the leaves. (b) When it came out you could see it was goggles, so it didn't matter what they remembered any more."
 Scoring: (a) could be two things, 1 · (a) remembering decided, 1 · (b) clear: only goggles, 1 · (b) memories no longer decide, 1. Total 4.
 
-**Partial (2/4).** "(a) Ruby remembered goggles and Noah remembered leaves. (b) Because it was goggles."
+**Partial (2/4).** "(a) Ruby remembered goggles so she expected goggles, and Noah remembered leaves so he expected a leaf. (b) Because it was goggles."
 Scoring: (a) does not say the shape could be either, 0 · (a) each one's remembering gave the expectation, 1 · (b) "it was goggles" is accepted as the noticing becoming clear, 1 · (b) nothing about the memories no longer deciding, 0. Total 2.
 
 **Misconception (1/4).** "(a) Because Noah is wrong and Ruby is right. (b) Noah learned it was goggles so he changed his mind."
@@ -139,8 +151,8 @@ Scoring: 1 · 1 · 1 · 1. Total 4.
 |---|---|
 | Item 1 or 3: a list or a one-part line accepted as right now | Lesson 1 (the cover test); Reteaching routine M2, "Give me the one thing" (Student_Activities, Reteaching file) |
 | Item 2: remembered phrases put on the noticed line | Lesson 2, the three-colour highlight routine |
-| Item 4: "didn't hear properly", or comparison started at line 1 | Lesson 3, Discussion prompt 1; Reteaching routine M1, "Same window, two moments" |
+| Item 4: "didn't hear properly", or line 4 named as the first difference | Lesson 3, Discussion prompt 1; Reteaching routine M1, "Same window, two moments" |
 | Item 5: right/wrong instead of clear/unclear | Lesson 4, the Worked example and Discussion prompt 1 |
 | Item 5 (b): no mention of the noticing becoming clear | Lesson 4, the two-picture strip support |
 
-Students who lose 2 or more points on items 4–5 together should redo the Lesson 4 independent application (the bus stop) before Lesson 5.
+Students who lose 2 or more points on items 4–5 together should redo the Lesson 4 independent application (Hazel and Nora at bed 4) before Lesson 5.

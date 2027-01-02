@@ -85,7 +85,7 @@ Point out that Tess's source is something she **noticed now**, while Lulu's was 
 
 The Puppet Corner lights. "The lights in Puppet Corner always stay on at lunchtime. Today at lunchtime they switch off. Bruno jumps and says 'Oh!' Pip keeps eating his sandwich. The story says: before lunch, Pip saw a man carry a ladder in to change the light bulb."
 
-Each child says or draws what Bruno expected, what Pip expected, and why they are different, and circles "silly / not silly" for each. Then the adult reads Lulu's claim: "Pip just knew the lights would go off." The child says what is wrong with it and names Pip's real source, and circles whether Bruno's because ("the lights always stay on at lunchtime") passes the because check.
+Each child circles what Bruno expected and what Pip expected (lights on · lights off), circles what Pip noticed that Bruno did not (the man with the ladder · the sandwich · the clock), and circles "silly / not silly" for each. Then the adult reads Lulu's claim: "Pip just knew the lights would go off." The child circles whether "just knew" is a because, circles Pip's real source, and circles whether Bruno's because ("the lights always stay on at lunchtime") passes the because check. While the class works, the adult asks three or four children (a different few each lesson) what is wrong with "just knew", and writes their words down.
 
 Expected answer: Bruno expected the lights to stay on (they always do at lunchtime). Pip expected the lights to go off / might go off, because he saw the man with the ladder come to change the bulb. They differ because Pip noticed the ladder and Bruno did not. Neither is silly. A child who says "Pip didn't expect anything" gets the break test: "If the lights had stayed on, would Pip be a bit surprised?" Lulu's claim: "just knew" is not a because (Lesson 10); Pip's source is that he saw the man carry in the ladder to change the bulb. Bruno's because passes all four checks: he remembers the lights staying on at lunchtime, the story gives it, it came before, and it connects.
 
@@ -127,7 +127,7 @@ Closing: "When one puppet is surprised and one is not, they expected different t
 
 **Support.** Lay out the two strips with the same Notice card, and give the child the two Remember cards to place. Ask: "Which Remember card goes with jumping? Which one goes with staying calm?" Placing earns the same as saying.
 
-**Extension.** Change the bakery story: "This morning Mr Fennel told Pip *and* Lulu he would test the bell." Ask: would both stay calm now? (Probably: both have the same source.) Then ask what would happen if Mr Fennel *forgot* to test the bell and real bread came out: who would be surprised now? (Lulu, a little; Pip, no.)
+**Extension.** Change the bakery story: "This morning Mr Fennel told Pip *and* Lulu he would test the bell." Ask: would both stay calm now? (Probably: both have the same source.) Then ask what would happen if Mr Fennel *forgot* to test the bell and real bread came out: who would be surprised now? (Both: each was told about the test, so each expected no bread. The same source gives the same surprise.)
 
 ## Homework notes
 

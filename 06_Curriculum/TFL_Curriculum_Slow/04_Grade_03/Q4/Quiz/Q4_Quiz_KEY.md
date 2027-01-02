@@ -1,7 +1,10 @@
 # Quarter 4 Quiz — Key
 **Grade 3** · Right Now · **Quarter 4** · **15 minutes** · **20 points**
 
-Teacher only. The quiz is sat in its own short period after Lesson 28. Ana and Kai, and their settings (the sports-hall drinks machine, the cress pot), are reserved for this quiz: no lesson, printout, homework, practice set or other paper uses these people or these situations.
+Teacher only. The quiz is sat in its own short period after Lesson 28.
+
+**Administration.** Own 15-minute period after Lesson 28; 20 points, about three quarters of a minute a point. Words to read: 318 outside the rule box (15.9 a point). Expected writing: about 55 words (2.8 a point), counted from the model answers below.
+ Ana and Kai, and their settings (the sticker machine, the cress pot), are reserved for this quiz: no lesson, printout, homework, practice set or other paper uses these people or these situations.
 
 ## Alignment and source
 
@@ -25,20 +28,24 @@ Teacher only. The quiz is sat in its own short period after Lesson 28. Ana and K
 
 ### Item 1 (4 points)
 
-**Answer.** (a) Line 4, expected (a carton of apple juice will drop into the flap). (b) Because card 1 records what Ana noticed, remembered and expected at the instant she pressed B4; lines 2 and 3 are still true, and only the match between line 4 and what happened went wrong. (c) Her 50p dropping back into the coin tray (accept "the machine clicking and her coin coming back"). (d) Not very sure: line 4 is only weakly supported (she bends down to the flap, which hints that she expected a drink to drop), so the mismatch is only as sure as that one-step guess.
+**Model answer.** 4 · it recorded that instant · her 20p dropping back out · not sure: line 4 is weak
+
+**Answer.** (a) Line 4, expected (a cat sticker will drop out). (b) Because card 1 records what Ana noticed, remembered and expected at the instant she pressed C2; lines 2 and 3 are still true, and only the match between line 4 and what happened went wrong. (c) Her 20p dropping back out (accept "her coin coming back"). (d) Not very sure: line 4 is only weakly supported (she bends down to the flap, which hints that she expected a sticker to drop), so the mismatch is only as sure as that one-step guess.
 
 | Element | Points |
 |---|---|
 | (a) names line 4 / expected | 1 |
 | (b) card 1 records what she expected at that instant (a true record), so only the match with what happened failed | 1 |
-| (c) the coin dropping back into the tray (or the click with the coin coming back) | 1 |
+| (c) the coin dropping back out | 1 |
 | (d) less sure / only as sure as line 4's weak support, because line 4 is a one-step guess from a hint | 1 |
 
-**Acceptable alternatives.** (a) "the expected line", "she expected juice to drop". (b) "lines 1, 2 and 3 are still true and line 4 is what she expected". (d) "Quite sure it's line 4, but not certain, because the story only hints she expected juice."
+**Acceptable alternatives.** (a) "the expected line", "she expected a sticker to drop". (b) "lines 1, 2 and 3 are still true and line 4 is what she expected". (d) "Quite sure it's line 4, but not certain, because the story only hints she expected a sticker."
 
-**Common errors.** (a) "Line 2, because the button lit but nothing came" — line 2 is still true (0). (b) "Because she was right" (0). (c) "the machine is broken" or "no juice" (0): that is what she might make of it, not what she takes in; "Try another button" is a right-now line, not a noticed line (0). (d) "Very sure, because the coin came back" (0): the coin shows what happened, not what Ana expected; the doubt is about line 4 itself (M5 pattern applied to Quarter 4).
+**Common errors.** (a) "Line 2, because the button lit but nothing came" — line 2 is still true (0). (b) "Because she was right" (0). (c) "the machine is broken" or "no sticker" (0): that is what she might make of it, not what she takes in; "Try another button" is a right-now line, not a noticed line (0). (d) "Very sure, because the coin came back" (0): the coin shows what happened, not what Ana expected; the doubt is about line 4 itself (M5 pattern applied to Quarter 4).
 
 ### Item 2 (5 points)
+
+**Model answer.** 1, 2, 4 · "Shoots up — no cress till Saturday!"
 
 **Answer.** (a) Lines 1, 2 and 4. (b) A line 5 that uses the 5 days: the shoots came up on Monday, so 5 days later is Saturday — no cress for the class sandwiches this week. For example "Shoots up — but no cress sandwiches till next week."
 
@@ -56,6 +63,8 @@ Teacher only. The quiz is sat in its own short period after Lesson 28. Ana and K
 
 ### Item 3 (3 points)
 
+**Model answer.** 2 and 3 both changed, so we can't tell; change one.
+
 **Answer.** Two lines changed at once — line 2 (noticed) and line 3 (remembered) — so line 5 could be different because of the bare soil, because of the 5 days, or both; we cannot tell which. They should have changed one line at a time and compared each what-if card with the base card.
 
 | Element | Points |
@@ -70,7 +79,9 @@ Teacher only. The quiz is sat in its own short period after Lesson 28. Ana and K
 
 ### Item 4 (4 points)
 
-**Answer.** Any two of: the tiny shoots (card 2 line 3) from base card line 2; the Wednesday sandwiches (card 2 line 5) from base card line 5 (accept line 4, "cress for the class sandwiches").
+**Model answer.** shoots, line 2 · sandwiches, line 5
+
+**Answer.** Any two of: the shoots (card 2 line 3) from base card line 2; the Wednesday sandwiches (card 2 line 5) from base card line 5 (accept line 4, "cress for the class sandwiches").
 
 | Element | Points |
 |---|---|
@@ -85,7 +96,9 @@ Teacher only. The quiz is sat in its own short period after Lesson 28. Ana and K
 
 ### Item 5 (4 points)
 
-**Answer.** (a) Card 2's remembered line has "the tiny shoots he has just seen", which was in the base card's noticed line, so not "none of it" — it fits B. (Accept the Wednesday sandwiches in card 2's line 5, from the base card.) (b) The cards show that *some* of the first moment is in the second, but not what happened to the rest of it (for example, the base card's right now is not in card 2), and one pair of cards about one pot is not enough to answer a question about every moment; we need more evidence, so we keep it open instead of guessing.
+**Model answer.** the shoots, from card 1 · shows part, not the rest; need more cards
+
+**Answer.** (a) Card 2's remembered line has "the shoots he has just seen", which was in the base card's noticed line, so not "none of it" — it fits B. (Accept the Wednesday sandwiches in card 2's line 5, from the base card.) (b) The cards show that *some* of the first moment is in the second, but not what happened to the rest of it (for example, the packet's "2 days" is nowhere in card 2), and one pair of cards about one pot is not enough to answer a question about every moment; we need more evidence, so we keep it open instead of guessing.
 
 | Element | Points |
 |---|---|

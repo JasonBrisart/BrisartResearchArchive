@@ -1,83 +1,99 @@
-# Lesson 25 Student Printout: Repeated Congruence and Proposed Stabilization - Record
+# Lesson 25 Printout — The Pattern Sentence
 
-**06_Grade_05** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Grade 5** · Patterns Across Encounters · **Quarter 4** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-When might a pattern count as stable?
+## Opening problem
 
-## What I think before the lesson
+Marmalade is the market's ginger cat. Every Saturday at 10:00, Mrs Odum writes in her notebook where Marmalade is asleep.
 
-Four invented encounters have matching predicted and observed acknowledgment ratings but no identity measure.
-My first answer, before explanation: __________________________________
+| Market Week | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 |
+|---|---|---|---|---|---|---|---|---|
+| Where Marmalade was asleep at 10:00 | stall 3 | stall 3 | bread stall | stall 3 | stall 3 | (line left blank) | stall 3 | stall 3 |
 
-## Words I need today
+Mr Yarrow wants one sentence about Marmalade for the Market Notes. Write the most accurate sentence you can.
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+______________________________________________
 
-## Follow-along notes
+## Key idea
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+A **pattern** is something that happens again and again in a record.
 
-## Worked example : we do this together
+A **pattern sentence** says what happened, in how many out of how many known encounters, in which setting and over what period, and nothing more.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+**Pattern sentence frame (classroom convention):** "In __ out of __ known [encounters] at [setting], from [first] to [last], [what happened] ([unknowns named])."
 
-## Guided practice
+- An unknown week is **not** a "no". Leave it out of "out of". Name it in the brackets.
+- If no week is unknown, write "(no weeks unknown)".
+- Say only what happened. No reasons. No feelings.
 
+## Worked example
 
+| Step | Question | Marmalade |
+|---|---|---|
+| 1 | How many weeks does the record cover? | 8 (Weeks 17–24) |
+| 2 | Which are unknown? Take them out. | Week 22 → 7 known |
+| 3 | In how many known weeks did it happen? | 6 (Weeks 17, 18, 20, 21, 23, 24) |
+| 4 | Where? | at the market |
+| 5 | From when to when? | Market Week 17 to Market Week 24 |
+| 6 | What happened? | Marmalade slept on stall 3 |
 
-### Example one
+**In 6 out of 7 known Saturdays at the market, from Market Week 17 to Market Week 24, Marmalade slept on stall 3 (Week 22 unknown).**
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+**Not a pattern sentence:** *Marmalade always sleeps on stall 3.*
+- Week 19 she slept on the bread stall.
+- Nobody knows about Week 22.
+- The notebook says nothing about weeks before 17 or after 24.
 
-### Example two : this one is different
+## Practice
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Cormac writes the time of the closing bell in his notepad.
 
-## My own work
+| Market Week | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 |
+|---|---|---|---|---|---|---|---|---|
+| Closing bell rang at | 1:00 | (blank) | 1:00 | 1:00 | 1:00 | 1:20 | (blank) | 1:00 |
 
-Propose a stability measure and a separate identity indicator. Explain why agreement alone is insufficient. Preserve a first response before discussion; mark the exact story statements used.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+**Count kit.** Shade the blank weeks grey. Tick the weeks when the bell rang at 1:00.
 
-### My work is complete when
+| Week | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 |
+|---|---|---|---|---|---|---|---|---|
+| Shade or tick | | | | | | | | |
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+Known weeks: ____  Weeks at 1:00: ____
 
-## Compare with a partner
+In ____ out of ____ known Saturdays at ____________, from Market Week ____ to Market Week ____, the closing bell rang at 1:00 (______________________).
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+## On your own
 
-## What my work showed
+Mrs Odum chalks on the stall board which colour of bookmark sold first.
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+| Market Week | 17 | 18 | 19 | 20 | 21 | 22 |
+|---|---|---|---|---|---|---|
+| First colour sold | green | green | red | green | blue | green |
 
-## Check myself
+(a) Write the pattern sentence for green selling first.
 
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+______________________________________________
+
+______________________________________________
+
+(b) A shopper says, "Green always sells first at Page Corner." Give one week that shows this says more than the record.
+
+Week ____ , because ______________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+At 8:00 each Saturday, Cormac looks at the river path by the west gate.
 
-## Carry forward
+| Market Week | 17 | 18 | 19 | 20 | 21 |
+|---|---|---|---|---|---|
+| Ducks on the river path at 8:00? | yes | yes | no | fog — could not see | yes |
 
-“We can now distinguish ____. Next we need to know ____.”
+1. Write the pattern sentence for ducks being on the river path at 8:00.
 
-## After this lesson, I can
+______________________________________________
 
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+2. A reader wrote "In 3 out of 5 Saturdays …". What is wrong with "out of 5"?
+
+______________________________________________

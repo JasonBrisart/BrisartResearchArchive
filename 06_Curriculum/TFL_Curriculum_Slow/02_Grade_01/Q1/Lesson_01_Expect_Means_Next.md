@@ -7,7 +7,7 @@
 | **Question** | What is the word for thinking something will happen next? |
 | **By the end** | Children say the meaning of *expect* and *expectation*, and sort a puppet's speech bubbles into "about what will happen next" and "about now or before", pointing to the word that tells them (will, soon, after, is, was, yesterday). |
 | **Source** | Teacher background: Core 2.1 Core Variables (the predictive simulation bullet) |
-| **Before** | [Kindergarten Lesson 32 — Show What You Know](../../01_Kindergarten/Q4/Lesson_32_Show_What_You_Know.md) |
+| **Before** | [Kindergarten Lesson 32 — Final Assessment](../../01_Kindergarten/Q4/Lesson_32_Final_Assessment.md), the last lesson of Kindergarten; what Kindergarten secures is checked in this lesson's Opening Problem |
 | **After** | [Lesson 2 — Notice, Remember, Expect](Lesson_02_Notice_Remember_Expect.md) |
 | **Student material** | [Printout](Printouts/Lesson_01_Printout.md) · [Homework](Homework/Lesson_01_Homework.md) |
 | **Materials** | Pip (hedgehog puppet); the green wind-up toy car; a low table with a clear edge; the button tin (12 buttons inside); six speech-bubble cards (a)–(f) cut from the printout; one large green arrow card ("next") and one large white card with a clock face ("now or before") as sorting headers; the non-example bubble "The car fell off the table yesterday." |

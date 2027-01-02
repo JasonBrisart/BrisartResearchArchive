@@ -8,7 +8,7 @@ Name: ______  Date: ______
 
 ## The task
 
-Mr Crumb the raccoon is the baker at the Moonlight Bakery. Every night at about 10:00 pm, Mrs Hoot the owl comes in. Before she comes, Mr Crumb writes a card about what he expects her to do. You will build the whole record of his six nights: his cards, the records, a mark for every part, a tally, whether each new card changed or stayed the same, and whether the story tells why.
+Mr Crumb the raccoon is the baker at the Moonlight Bakery. Every night at about 10:00 pm, Mrs Hoot the owl comes in. Before she comes, Mr Crumb writes a card about what he expects her to do. You will build the whole record of his six nights: his cards, the records, a mark for every part, a tally, whether each new card changed or stayed the same, and whether the story tells why. Then you will check Mr Crumb's own summary against your record.
 
 You can do each step after the lesson that teaches it:
 
@@ -20,7 +20,7 @@ You can do each step after the lesson that teaches it:
 | 4 | Tally all the marks and write the tally sentence | 12 |
 | 5 | Say whether each night's card changed or stayed the same | 13 |
 | 6 | Say whether the reason for each change is told or not told | 14 |
-| 7 | Write your three-sentence summary | 16 |
+| 7 | Check Mr Crumb's summary and repair it | 16 |
 
 ## Rules you need (classroom conventions, not from SST)
 
@@ -79,10 +79,15 @@ You can do each step after the lesson that teaches it:
 
 **2. The tally.** ✓ ___  ✗ ___  ? ___ · Tries that could be checked: ___
 
-**3. Your three-sentence summary.**
-- Sentence 1 (the tally): "Mr Crumb's cards matched ___ out of the ___ tries that could be checked; ___ try can't tell."
-- Sentence 2 (the cards): which nights' cards changed and which stayed the same.
-- Sentence 3 (the reasons): for which change the story tells the reason, and what that reason was.
+**3. Check Mr Crumb's summary.** Mr Crumb wrote three sentences about his six nights.
+
+| | Mr Crumb's sentence | Right or wrong? | Your repair (only if wrong) |
+|---|---|---|---|
+| 1 | "Mrs Hoot matched 4 out of 7 tries." | | |
+| 2 | "My card stayed the same on Night 5." | | |
+| 3 | "I changed my card on Night 6 because Mrs Hoot loves pears." | | |
+
+Decide whether each sentence is right. Use your table. If a sentence is wrong, rewrite it so it says only what your record shows.
 
 ## Never scored
 

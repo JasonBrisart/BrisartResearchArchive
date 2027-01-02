@@ -21,7 +21,7 @@ The deciding clue can come first, in the middle or last. The three cases in this
 
 **One rule, used the same way all year:** if a guess changes more than once, each change has its own deciding clue (the clue marked → for that change). In this quarter's stories the guess changes once.
 
-Teacher background. SST names the moment where expected and observed come apart: "When the observed emotional feedback deviates from the predicted simulation, an affective prediction error is generated." (SST 2.3). For Grade 2 the plain version is object-level: the deciding clue is the place where the guess and the new information stop fitting together. Children are not told about SST.
+Teacher background. SST names the moment where expected and observed come apart: "When the observed emotional feedback deviates from the predicted simulation, an affective prediction error is generated." (SST 2.3). For Grade 2 the plain version is object-level: the deciding clue is the place where the guess and the new information stop fitting together.
 
 **Classroom convention, not from the manuscript:** the → and = marks (C10).
 

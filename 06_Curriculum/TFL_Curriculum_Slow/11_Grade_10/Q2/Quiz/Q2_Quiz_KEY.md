@@ -3,6 +3,8 @@
 
 Teacher only.
 
+**Administration.** 15 minutes in its own short period after Lesson 12, for 20 points: about a minute a point, reading included. Counted by script (words and numbers): about 428 words to read, 21.4 a point; the model answers total 119 words, 6.0 a point. The model answer is the italic *Model answer* line under each item, worded as a full-credit student would write it; the paragraph after it explains the answer for the teacher. Grade 9–12 limits: 40 words to read and 10 to write per point.
+
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) or classroom convention | What it assesses |
@@ -24,19 +26,23 @@ Teacher only.
 
 ### Item 1 (4 points)
 
-**Answer.** Line (i) breaks **C3** (contradiction redirects the loop through revision or suppression): contradicting reports are removed before they enter the loop, so contradiction can never revise or suppress the forecast. Line (ii) breaks **C4** (the dynamics arise from the declared variables, not unspecified latent stages): the alertness clock is a quantity outside the declared variables, runs on its own and changes Sim(t).
+*Model answer (32 words):* (i) C3: disagreeing reports never reach the loop, so contradiction cannot revise or suppress the forecast. (ii) C4: the drift is an undeclared quantity from an unstated table that changes F(t).
+
+**Answer.** Line (i) breaks **C3** (contradiction redirects the loop through revision or suppression): contradicting reports are removed before they enter the loop, so contradiction can never revise or suppress the forecast. Line (ii) breaks **C4** (the dynamics arise from the declared variables, not unspecified latent stages): the drift value is a quantity outside the declared variables, produced by an unstated table, and it changes the integrated state F(t).
 
 | Element | Points |
 |---|---|
 | (i) C3 named (or its wording) | 1 |
 | (i) reason: contradiction is filtered out, so it can never redirect the forecast | 1 |
 | (ii) C4 named (or its wording) | 1 |
-| (ii) reason: an undeclared, self-running quantity drives Sim(t) | 1 |
+| (ii) reason: an undeclared quantity from an unstated source changes F(t) | 1 |
 
 **Alternatives.** For (i), *loses the Core 3.4 defining condition "the possibility of contradiction-driven revision or release"* earns the reason point and, with C3's idea in words, the commitment point. For (ii), *breaks variable closure (Core 3.4)* earns the reason point; the commitment point needs C4.
-**Common errors.** Calling (i) a permitted "signal-processing setting": a filter that removes every disagreeing report removes contradiction itself (Core 4.6's second list). Naming C1 for (ii) because Sim(t) is raised: the clock does not decide persistence; it adds content from outside the variable set.
+**Common errors.** Calling (i) a permitted "signal-processing setting": a filter that removes every disagreeing report removes contradiction itself (Core 4.6's second list). Naming C1 for (ii) because the drift comes "before carry-over": E(t) still decides carry-over against the threshold; the drift changes the integrated state from outside the variable set. Calling (ii) a permitted "signal-processing setting": smoothing a recorded trace processes data about the model, whereas an unexplained quantity added to F(t) changes the model itself.
 
 ### Item 2 (5 points)
+
+*Model answer (37 words):* (a) Exploratory-only. (b) Shared. (c) Exploratory-only; it meets the consciousness exclusion. Rewrite: The Exploratory Edition claims absorption is the loop running with little contradiction-checking input (Exploratory 4.7); the Core says TFL does not explain consciousness (Core 5.4).
 
 **Answer.** (a) **Exploratory-only** (Exploratory 2.6: the same dynamics "whether that system is biological or artificial"; the Core makes no such claim). (b) **shared** (Core 2.1: F(t) serves "as the prior for what follows"; Exploratory 1.0: the representation "becomes the prior for the next cycle"). (c) **Exploratory-only** (Exploratory 4.7; also 2.6 on "deep absorption, and imagination"). Core 5.4 exclusion met by (c): **consciousness** — TFL "does not explain what consciousness is" (Core 5.4). Rewrite, for example: *The Exploratory Edition claims that states such as deep absorption are the loop running with reduced contradiction-checking input (Exploratory 4.7); the Core makes no such claim and says TFL does not explain what consciousness is (Core 5.4).*
 
@@ -53,6 +59,8 @@ Teacher only.
 
 ### Item 3 (5 points)
 
+*Model answer (36 words):* It loses distinguishable simulation content (Simulation coding): a formation time is not content, and a returning expectation gets a new time. Not TFL: Core 3.4 says removing a defining condition means it no longer preserves TFL.
+
 **Answer.** Condition lost: **distinguishable simulation content**. A time of formation is a label for an event, not for what was expected; when the same expectation returns it gets a new time, so a later cycle cannot recognise it. Structural requirement: **Simulation coding** ("Active content must remain distinguishable at the conceptual level"). **Not TFL**: Core 3.4 says that if the defining conditions are removed "the resulting account no longer preserves TFL as described here."
 
 | Element | Points |
@@ -66,6 +74,8 @@ Teacher only.
 **Common errors.** "Still TFL — each simulation has a unique identifier": a unique tag per formation is the opposite of identifying the same content when it recurs. Naming bounded cycles because times are recorded.
 
 ### Item 4 (6 points)
+
+*Model answer (14 words):* (a) Permitted, coding labels. (b) Not permitted: removes contradiction-driven updating. (c) Permitted, feature mappings.
 
 **Answer.** (a) **Permitted**, coding labels: OT and SS still keep the two expectations distinct, so the content stays identifiable. (b) **Not permitted**, eliminates contradiction-driven updating: contradiction no longer revises or releases the forecast; it only resets a parameter so that the forecast survives. (c) **Permitted**, feature mappings (the divisor 15, the rounding and the cap are classroom conventions; 84 ÷ 15 = 5.6, which rounds to 6).
 
@@ -101,7 +111,7 @@ Teacher only.
 
 ## Use of results
 
-- Item 1 errors (a filter read as harmless; a clock read as a parameter) → Lesson 9's "forbids" column; Reteaching routine for misconception 5.
+- Item 1 errors (a filter read as harmless; an unexplained quantity read as a setting) → Lesson 9's "forbids" column; Reteaching routine for misconception 5.
 - Item 2 errors (Exploratory claims labelled shared; *TFL claims* rewrites) → Lesson 10 crosswalk; misconception 5 routine.
 - Item 3 errors (a tag mistaken for content; "still TFL because most conditions remain") → Lesson 11 condition-finder strip.
 - Item 4 errors on (b) → Lesson 12 three-step ruling, especially step 2; errors on (a) → compare a code for content with a tag for an event.

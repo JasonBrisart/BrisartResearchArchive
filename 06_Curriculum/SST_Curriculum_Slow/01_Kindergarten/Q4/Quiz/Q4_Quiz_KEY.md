@@ -4,7 +4,7 @@
 
 Teacher only.
 
-**Administration:** one-to-one — one assessing adult, one child, objects behind a low screen until each item starts; window: the play-time blocks of the four school days after Lesson 28; about 9 minutes per child (four items of about 2 minutes, plus 1 minute changeover); a class of 16 takes about 144 adult minutes — four children a day, about 36 assessing minutes a day, for four days. Nothing is scored from group or in-turn answers.
+**Administration:** one-to-one — one assessing adult, one child, objects behind a low screen until each item starts; window: the play-time blocks of the four school days after Lesson 28; about 9 minutes per child (four items of about 2 minutes, plus 1 minute changeover); a class of 16 takes about 144 adult minutes — four children a day, about 36 assessing minutes a day, for four days. Nothing is scored from group or in-turn answers. Words (counted by script): the adult reads about 180 words aloud in all — 16 to 72 per item, about a minute of slow reading or less in every item — and the child reads and writes nothing: every answer is placed, pointed or said, and the adult scribes it.
 
 ## Alignment and source
 

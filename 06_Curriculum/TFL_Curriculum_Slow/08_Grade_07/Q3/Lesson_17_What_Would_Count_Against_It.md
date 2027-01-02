@@ -92,13 +92,13 @@ Claim (a): *In the Quayside Deck, long-running cards are accurate more often tha
 
 | Proposed counter-result | Label | Reason |
 |---|---|---|
-| (i) The long-running row rate is equal to or lower than the short-lived row rate. | genuine | It can turn up in a four-box table, anyone can check it from the two row rates, and it is the exact opposite of "more often". |
-| (ii) The results for long-running cards look a bit disappointing. | vague | "Disappointing" has no number; two readers could disagree. |
-| (iii) A long-running card in the deck has a run of 2 windows. | impossible | Under the cut-off (C10) a card with a run of 2 is short-lived, so this can never turn up. |
+| (i) A long-running card in the deck has a run of 2 windows. | impossible | Under the cut-off (C10) a card with a run of 2 is short-lived, so this can never turn up. |
+| (ii) The long-running row rate is equal to or lower than the short-lived row rate. | genuine | It can turn up in a four-box table, anyone can check it from the two row rates, and it is the exact opposite of "more often". |
+| (iii) The results for long-running cards look a bit disappointing. | vague | "Disappointing" has no number; two readers could disagree. |
 
-Support written on the board for (i): *The claim says ______. The opposite result would be ______. We could check it by comparing ______.*
+Support written on the board for (ii): *The claim says ______. The opposite result would be ______. We could check it by comparing ______.*
 
-Then each pair writes **its own** counter-result for (a) on the sealing slip. Accept any genuine one; the most common good versions are (i) above, or "the short-lived row rate is higher than or equal to the long-running row rate". If a pair writes "the long row rate is not 100%", ask: *would 90% long against 30% short count against "more often"?* (No.) That result would not count against the claim, so it is not a counter-result for (a).
+Then each pair writes **its own** counter-result for (a) on the sealing slip. Accept any genuine one; the most common good versions are (ii) above, or "the short-lived row rate is higher than or equal to the long-running row rate". If a pair writes "the long row rate is not 100%", ask: *would 90% long against 30% short count against "more often"?* (No.) That result would not count against the claim, so it is not a counter-result for (a).
 
 ### Independent application
 
@@ -136,14 +136,14 @@ Pairs put their slips for (a), (b), (c rewritten) and (d) in their small envelop
 ## Exit and Close (4 minutes)
 
 **Exit ticket**. Claim: *In Marisol's March gauge notebook, every prospective entry about wind direction was accurate.* Label each proposed counter-result and give a reason.
-1. At least one prospective wind-direction entry in the March notebook is inaccurate.
-2. Marisol seems a bit unreliable about wind.
-3. A prospective wind-direction entry in the March notebook is written after its outcome.
+1. Marisol seems a bit unreliable about wind.
+2. A prospective wind-direction entry in the March notebook is written after its outcome.
+3. At least one prospective wind-direction entry in the March notebook is inaccurate.
 
 **Answers**.
-1. Genuine — one such entry would show "every" was wrong, and each entry's label decides it.
-2. Vague — "a bit unreliable" names no result anyone could check.
-3. Impossible — under the prospective rule an entry written after its outcome is back-filled, so a *prospective* entry can never be written after its outcome.
+1. Vague — "a bit unreliable" names no result anyone could check.
+2. Impossible — under the prospective rule an entry written after its outcome is back-filled, so a *prospective* entry can never be written after its outcome.
+3. Genuine — one such entry would show "every" was wrong, and each entry's label decides it.
 
 Close: "Our slips are sealed. Next lesson we learn what happens to row rates when small records are added together. In Lesson 19 we open the Quayside envelope and check every slip, whatever it shows."
 
@@ -160,8 +160,8 @@ Project: hand out the Quarter 3 project brief, "The Pilot Boat Report". Step 1 (
 Homework 17 uses Iris Cole's bean-row cards at the Fernmouth Allotments (5 points).
 
 - **Task 1 (3 points, 1 each).** Claim: *In Iris's bean-row cards, long-running cards are accurate more often than short-lived ones.*
-  (a) "The long-running row rate is the same as or lower than the short-lived row rate" — **genuine** (checkable from the two rates; the opposite of "more often").
-  (b) "The cards turn out disappointing for Iris" — **vague** (no result named).
+  (a) "The two rows come out roughly level, give or take a bit" — **vague** (no margin is named, so two readers could disagree about whether, say, 55% against 50% is "roughly level").
+  (b) "The long-running row rate is the same as or lower than the short-lived row rate" — **genuine** (checkable from the two rates; the opposite of "more often").
   (c) "A card turns out both accurate and inaccurate" — **impossible** (the accuracy rule gives each judged card one label).
   The label alone earns the point only with a reason that matches it.
 - **Task 2 (2 points).** Claim: *Every one of Iris's frost cards written before the morning frost check is accurate.* 1 point for a genuine counter-result (at least one such frost card is inaccurate); 1 point for saying it must be written before the frost cards are examined. A counter-result naming an impossible or vague result earns 0 for the first point.

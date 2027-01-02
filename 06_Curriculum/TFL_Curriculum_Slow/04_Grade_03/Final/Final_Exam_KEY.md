@@ -1,7 +1,9 @@
 # Grade 3 Final — Key
 **Grade 3** · Right Now · **Quarter 4** · **35 minutes** · **50 points**
 
-Teacher only. The final is sat in Lesson 32 after the Lesson 31 practice final; the administration plan, section timings and access arrangements are in [Lesson 32](../Q4/Lesson_32_Final_Assessment.md). Fergus, Enid, Kofi, Mr Pike, Bryn, Seren, Lorcan, Hester, Ines and Corin, and their settings (the crazy-golf course, the water park, the canal, the harbour, the Seaview aquarium, the Brookfield Museum ticket hall, the pottery class), are used only on this paper.
+Teacher only. The final is sat in Lesson 32 after the Lesson 31 practice final; the administration plan, section timings and access arrangements are in [Lesson 32](../Q4/Lesson_32_Final_Assessment.md). Fergus, Enid, Kofi, Mr Pike, Bryn, Seren, Lorcan, Hester, Ines and Corin, and their settings (the crazy-golf course, the water park, the canal, the harbour, the aquarium, the Brookfield Museum ticket hall, the pottery class), are used only on this paper.
+
+**Administration.** Lesson 32's whole period: 1 minute of instructions, Sections A–D in 33 working minutes, 1 minute to collect; 50 points, about two thirds of a minute a point. Words to read: 786 outside the rule boxes (15.7 a point, no more than the Quarter 4 test's 15.8). Expected writing: about 127 words (2.5 a point, no more than the Quarter 4 test), counted from the model answers below. Support is underlined, never copied out.
 
 | Section | Items | Points | Time | Pace |
 |---|---|---|---|---|
@@ -10,7 +12,7 @@ Teacher only. The final is sat in Lesson 32 after the Lesson 31 practice final; 
 | C | 7–9 | 18 | 11 minutes | 0.61 minutes a point |
 | D | 10–11 | 12 | 8 minutes | 0.67 minutes a point |
 
-33 working minutes for 50 points: every point is one short decision (a line number, a label, a grade or one short line), and nothing is copied out of a story. Lesson 31's practice paper runs at the same pace (15 points in 10 minutes). Each section prints the rules its items need at its top.
+33 working minutes for 50 points: every point is one short decision (a line number, a label, a grade or a few words), and nothing is copied out of a story. The final is the year's most demanding paper because its items join quarters (support grades on a mismatch, a what-if card on a supported card, a photo judged as support for one account), not because it asks for more reading or writing. Lesson 31's practice paper runs at the same pace and word budgets (15 points in 10 minutes). Each section prints the rules its items need at its top.
 
 Coverage: Quarter 1 (items 1–4), Quarter 2 (items 5–6), Quarter 3 (items 7–9 and 11(a)–(d)), Quarter 4 with Quarter 3's support grades (items 10 and 11(e)). Items 7, 8 and 11 also use Quarter 2's "?" and forward check.
 
@@ -45,7 +47,9 @@ All manuscript sections are teacher background (Core Edition); students see none
 
 ### Item 1 (2 points)
 
-**Answer.** (a). (b) only repeats line 2 (the mouth starting to shut): one part, not the combined moment. (a) combines the shutting mouth, the chin bounce and the reopening into one thing.
+**Model answer.** a · b is just line 2
+
+**Answer.** (a). (b) only repeats line 2 (the mouth starting to shut): one part, not the combined moment. (a) combines the shutting mouth, the bounce and the reopening into one thing.
 
 | Element | Points |
 |---|---|
@@ -58,6 +62,8 @@ All manuscript sections are teacher background (Core Edition); students see none
 
 ### Item 2 (4 points)
 
+**Model answer.** 4 · 5 · 2 · 3
+
 **Answer.** (i) 4 · (ii) 5 · (iii) 2 · (iv) 3.
 
 | Element | Points |
@@ -69,22 +75,26 @@ All manuscript sections are teacher background (Core Edition); students see none
 
 **Acceptable alternatives.** The line names (expected, right now, noticed, remembered) instead of numbers.
 
-**Common errors.** (iv) on line 4 because it says what *will* happen to a ball ("rolls back"): it is what Fergus knows about this hill from before ("He knows…"), so it is remembered. (i) on line 5: it is a part, not the combined moment. The story gives the thought before the noticing; the order of the sentences is not the order of the lines.
+**Common errors.** (iv) on line 4 because it says what *will* happen to a ball ("rolls back"): it is what Fergus knows about this hill from before ("He knows…"), so it is remembered. (i) on line 5: it is a part, not the combined moment. (ii) on line 4 because it says what will happen: it is his combined thought, in his own words, so it is line 5.
 
 ### Item 3 (2 points)
 
-**Answer.** (b) "a bit fed up", value **medium** ("a bit" → medium on the printed word list). It says how strong his feeling was; the feeling box is not used to build line 5, and the feeling is not one of the parts that make the moment.
+**Model answer.** medium · the feeling doesn't build line 5
+
+**Answer.** **Medium** ("a bit fed up": "a bit" → medium on the printed word list). It says how strong his feeling was; the feeling box is not used to build line 5, and the feeling is not one of the parts that make the moment.
 
 | Element | Points |
 |---|---|
-| Chooses (b) and gives the value medium | 1 |
+| Gives the value medium | 1 |
 | Reason: it says how strong the feeling was, and the feeling is not used to build line 5 (not one of the parts) | 1 |
 
 **Acceptable alternatives.** "Because line 5 is made from noticed, remembered and expected, and the feeling isn't one of them." "Because the box goes beside the card, not inside line 5."
 
-**Common errors.** (b) with "low" or "high" (0 for the first row: "a bit" is medium on the list printed at the top of Section A). "Because it is a bad feeling" (0 for the reason). Choosing (c) because "harder" sounds like a feeling (0/2): (c) is about what will happen next — an expectation.
+**Common errors.** "Low" or "high" (0 for the first row: "a bit" is medium on the list printed at the top of Section A). "Because it is a bad feeling" (0 for the reason). "It goes in line 4: he expects to be fed up" (0/2): the feeling is used as a part (M4).
 
 ### Item 4 (4 points)
+
+**Model answer.** 2 · different places · 4, 5 · Enid saw it out, so expects the hole
 
 **Answer.** (a) Line 2, noticed. It differs because they stand in different places: from the front Fergus sees the mouth shut but not the chute; from behind the clown Enid sees the chute but not the mouth. (b) Lines 4 and 5. For example: Enid saw the ball already out of the chute, so she expects it to roll into the hole and her right now is about the hole; Fergus saw only the mouth shut, so he expects it to come out and his right now is still waiting for the chute.
 
@@ -101,23 +111,27 @@ All manuscript sections are teacher background (Core Edition); students see none
 
 ### Item 5 (5 points)
 
-**Answer.** Line 2: the shark swimming straight at the glass in front of him. Line 3: twice before, a shark that swam at the glass bumped its nose. Line 4: the shark will bump the glass by his face. Forward check: pass — read in order, a shark coming at the glass, sharks bumping the glass before, and this one bumping by his face build "Heading for the glass — step back!"
+**Model answer.** shark at the glass · sharks bumped before · bump by his face · pass: builds line 5
+
+**Answer.** Line 2: the shark swimming straight at the glass in front of him. Line 3: twice before, he saw a shark bump the glass. Line 4: the shark will bump the glass by his face. Forward check: pass — read in order, a shark coming at the glass, sharks bumping the glass before, and this one bumping by his face build "Heading for the glass — step back!"
 
 | Element | Points |
 |---|---|
 | Line 2: the shark swimming straight at the glass in front of him | 1 |
-| Line 3: on earlier visits a shark that swam at the glass bumped its nose | 1 |
+| Line 3: twice before, a shark bumped the glass | 1 |
 | Line 4: the shark will bump the glass by his face | 1 |
 | Forward check: pass | 1 |
 | Reason: read in order, the three lines build line 5 (each also matches the story) | 1 |
 
 **Acceptable alternatives.** Line 4 "it'll bump the glass where he is standing". Reason: "coming at the glass + they bump the glass + it'll bump here = step back."
 
-**Common errors.** Line 2 "a sign saying feeding time 12:00" — true, but it would not build "step back" (0 for line 2; the forward check is then marked under error carried forward). Copying line 5 into line 2 ("heading for the glass") earns line 2 only if it names the shark swimming at the glass in front of him. "Pass" with the reason "every line is in the story" (1/2: being true is not enough — the lines must build line 5).
+**Common errors.** Line 2 "a sign saying Feeding 12:00" — true, but it would not build "step back" (0 for line 2; the forward check is then marked under error carried forward). Copying line 5 into line 2 ("heading for the glass") earns line 2 only if it names the shark swimming at the glass in front of him. "Pass" with the reason "every line is in the story" (1/2: being true is not enough — the lines must build line 5).
 
 ### Item 6 (3 points)
 
-**Answer.** (i) Hester: does not fit — the story says it was a jumble, so there is no telling what she noticed. (ii) Ines: fits — the story gives what she noticed (the plunk), remembered (boys throwing stones yesterday) and expected (rings on the water); "very startled" goes in the feeling box and is no reason for "does not fit". (iii) Corin: ? — the story never says what he remembered, so line 3 is "?"; his noticing is clear and he expected something, so it is not "does not fit".
+**Model answer.** does not fit, jumble · fits, all told · ?, no remembering
+
+**Answer.** (i) Hester: does not fit — a bell, a splash and shrieks at once, and the story says she cannot tell what she noticed: a jumble. (ii) Ines: fits — the story gives what she noticed (the plunk), remembered (boys throwing stones there) and expected (rings on the water), and line 5 can be built from them; "very startled" goes in the feeling box and is no reason for "does not fit". (iii) Corin: ? — the story never says what he remembered, so line 3 is "?"; his noticing is clear and he expected something, so it is not "does not fit".
 
 | Element | Points |
 |---|---|
@@ -131,13 +145,15 @@ All manuscript sections are teacher background (Core Edition); students see none
 
 ### Item 7 (6 points)
 
+**Model answer.** ? · served at counter 2 · strong ? weak strong · not complete — line 3 is ?
+
 **Answer.**
 
 | Moment card | Seren's line | Strong, weak or ? |
 |---|---|---|
 | 2 Noticed | (printed) | strong — "She sees a woman lift the 'Closed' sign off counter 2 and switch on its lamp." |
 | 3 Remembered | ? | ? — nothing to point at |
-| 4 Expected | she will be served at counter 2 soon | weak — underlined: "Seren takes out her purse and moves towards counter 2." |
+| 4 Expected | she will be served at counter 2 soon | weak — underlined: "Seren takes out her purse and moves to counter 2." |
 | 5 Right now | (printed) | strong — "'Lamp's on — purse out!' she thinks." |
 
 Forward check: "forward check: not complete — line 3 is ?"
@@ -146,7 +162,7 @@ Forward check: "forward check: not complete — line 3 is ?"
 |---|---|
 | Line 3: ? with no guess beside it (graded ?) | 1 |
 | Line 4: an expectation about being served or getting her ticket soon (counter 2 may be named) | 1 |
-| Line 4 support: the purse words and/or the moving-towards-counter-2 words underlined | 1 |
+| Line 4 support: the purse words and/or the moving-to-counter-2 words underlined | 1 |
 | Line 4 graded weak | 1 |
 | Lines 2 and 5 both graded strong | 1 |
 | Forward check: not complete — line 3 is ? | 1 |
@@ -157,7 +173,9 @@ Forward check: "forward check: not complete — line 3 is ?"
 
 ### Item 8 (6 points)
 
-**Answer.** (a) (i) weak — holding her other hand out flat only hints that she expects change; we guess one step. (ii) ? — Story B says nothing about last month or a sticker. (iii) strong — "She reads the sign: 'Child ticket £2'" says it. (b) Line: **?** Support column: her words, "I thought counter 1 would be the one for me" (point to counter 1); her action, she walks straight past counter 1 to counter 2 (points to counter 2).
+**Model answer.** weak · ? · strong · 1 · 2 · ?
+
+**Answer.** (a) (i) weak — holding her other hand out flat only hints that she expects change; we guess one step. (ii) ? — Story B says nothing about a sticker. (iii) strong — "The sign says 'Child ticket £2'" says it. (b) Words: counter 1 ("I thought counter 1 would be mine"). Action: counter 2 (she walks past counter 1 to counter 2). Expected line: **?** (the words-and-actions rule keeps both).
 
 | Element | Points |
 |---|---|
@@ -173,6 +191,8 @@ Forward check: "forward check: not complete — line 3 is ?"
 **Common errors.** (a)(i) "?" — there is something to point at (the flat hand), so it is weak (0). (a)(i) "strong" — the story never says she expected change (0). (b) "Expected: counter 1, because she said so" (0 for the line; M7) or "Expected: counter 2, because actions speak louder" (0 for the line: the rule keeps both and writes "?"). Leaving one side out of the support column loses that row.
 
 ### Item 9 (6 points)
+
+**Model answer.** 5 of 6 · strong, more than half · not supported, Thursday · weak
 
 **Answer.** (a) Open on 5 of 6 days (closed Thursday). (b) Strong: 5 of 6 is more than half (half of 6 is 3, and 5 is more than 3). (c) Not supported: on Thursday counter 2 was not open, and "always" needs every day. (d) Weak: there is only one Saturday in the table, and one day is never enough for "always" about that weekday.
 
@@ -191,13 +211,15 @@ Forward check: "forward check: not complete — line 3 is ?"
 
 ### Item 10 (6 points)
 
-**Answer.** (a) Line 4, expected; the words "Come and find your own" show the teacher did not call out names. (b) Less sure than if line 4 were strong: the story only hints that Lorcan expected names to be called (he sits up and faces the teacher), so we guessed one step about line 4; the mismatch can be no surer than that guess. (c) Copy lines 1, 2 and 4. New line 5, for example: "Names coming — but not on mine! Look for the blue one." (d) Line 3, because it is the only line that changed; lines 1, 2 and 4 were copied word for word.
+**Model answer.** 4: "find your own" · not sure: line 4 weak · 1, 2, 4 · "Names — not mine! Find blue." · 3: only change
+
+**Answer.** (a) Line 4, expected; the words "Come and find your own" show the teacher did not call out names. (b) Less sure than if line 4 were strong: the story only hints that Lorcan expected names to be called (he sits up and faces the teacher), so we guessed one step about line 4; the mismatch can be no surer than that guess. (c) Copy lines 2 and 4 (and line 1, which is not printed; "1, 2 and 4" is right too). New line 5, for example: "Names coming — but not on mine! Look for the blue one." (d) Line 3, because it is the only line that changed; the other lines were copied word for word.
 
 | Element | Points |
 |---|---|
 | (a) line 4 / expected, with "Come and find your own" (or the tray put down without names) as what shows it | 1 |
 | (b) less sure / only as sure as line 4's support, because line 4 was a one-step guess from a hint | 1 |
-| (c) copies lines 1, 2 and 4 (all three, no others) | 1 |
+| (c) copies lines 2 and 4 (line 1 may be added; not 3 or 5) | 1 |
 | (c) new line 5 uses the change (no name on his mug) | 1 |
 | (c) new line 5 is one combined thing that still fits lines 2 and 4 | 1 |
 | (d) line 3, because it is the only line that changed | 1 |
@@ -208,7 +230,9 @@ Forward check: "forward check: not complete — line 3 is ?"
 
 ### Item 11 (6 points)
 
-**Answer.** (a) Line 2, noticed. (b) **2 Noticed: ?** (both accounts may be noted beside it). (c) For example: "If the aquarium's camera shows the arm coming out at the corner of the lid at 11:40, that fits Mr Pike's account. If it shows the arm round the feeding tube, that fits Bryn's account." (d) It is a reason to trust a person, not something anyone could look at or check, so it cannot show which account is right. (e) Weak: the photo is a record, but it shows only water dripping from the corner, not the arm; we guess one step that an arm came out there.
+**Model answer.** 2 · ? · arm at lid on camera: Pike; at tube: Bryn · trust isn't a check · weak: water, not the arm
+
+**Answer.** (a) Line 2, noticed. (b) **2 Noticed: ?** (both accounts may be noted beside it). (c) For example: "If the aquarium's camera shows the arm coming out at the corner of the lid at 11:40, that fits Mr Pike's account. If it shows the arm round the feeding tube, that fits Bryn's account." (d) It is a reason to trust a person, not something anyone could look at or check, so it cannot show which account is right. (e) Weak: the photo (taken at 11:40) is a record, but it shows only water dripping from the corner, not the arm; we guess one step that an arm came out there.
 
 | Element | Points |
 |---|---|
@@ -219,9 +243,9 @@ Forward check: "forward check: not complete — line 3 is ?"
 | (d) it is about trusting a person, not something to look at or check | 1 |
 | (e) weak, because the photo shows water, not the arm (one step of guessing) | 1 |
 
-**Acceptable alternatives.** (c) "If there are wet drips on top of the lid at the corner, that fits Mr Pike. If the lid is dry and the arm is still round the tube, that fits Bryn." (e) "Weak — water could drip for another reason; it doesn't show the arm." A student who writes "strong, because it is a photo" with no reason about what the photo shows earns 0; a student who argues "strong, because water only drips from the corner if something lifted the lid there" has argued a step but still guessed it, so 0 — the row asks whether the record *shows* the line.
+**Acceptable alternatives.** (c) "If there are wet drips on top of the lid at the corner, that fits Mr Pike. If the lid is dry and the arm is still round the tube, that fits Bryn." (e) "Weak — water could drip for another reason; it doesn't show the arm." "Weak — we are not even told the photo was taken at 11:40." A student who writes "strong, because it is a photo" with no reason about what the photo shows earns 0; a student who argues "strong, because water only drips from the corner if something lifted the lid there" has argued a step but still guessed it, so 0 — the row asks whether the record *shows* the line.
 
-**Common errors.** (c) "Check whether Kofi said 'It's up to something'" (0 on the splitting row: both accounts already agree on it). (c) "Ask Bryn if he's sure" (0 on the checkable row: it is the account again). Writing "Mr Pike" or "Bryn" on line 2 instead of "?" (0 for (b)). (e) "?" (0: there is something to point at).
+**Common errors.** (c) "Check that it was 11:40" (0 on the splitting row: both accounts already agree on it). (c) "Ask Bryn if he's sure" (0 on the checkable row: it is the account again). Writing "Mr Pike" or "Bryn" on line 2 instead of "?" (0 for (b)). (e) "?" (0: there is something to point at).
 
 ## Illustrative responses
 
@@ -229,10 +253,10 @@ Forward check: "forward check: not complete — line 3 is ?"
 
 ### Illustrative: item 7 (6 points)
 
-- **Strong.** "3 ? — ? · 4 she'll be served at counter 2 next — underlined 'takes out her purse and moves towards counter 2' — weak · 2 strong · 5 strong · Forward check: not complete — line 3 is ?" Rows: line 3 ✓ 1; line 4 ✓ 1; underline ✓ 1; weak ✓ 1; lines 2 and 5 strong ✓ 1; forward check ✓ 1. **6/6.**
-- **Partial.** "3 ? · 4 counter 2 will serve her — underlined 'moves towards counter 2' — strong · 2 strong · 5 strong · Forward check: pass." Rows: line 3 ✓ 1; line 4 ✓ 1; underline ✓ 1; weak ✗ 0 ("moves towards" only hints, so it is weak, not strong); lines 2 and 5 ✓ 1; forward check ✗ 0 ("pass" with a "?" line). **4/6.**
+- **Strong.** "3 ? — ? · 4 she'll be served at counter 2 next — underlined 'takes out her purse and moves to counter 2' — weak · 2 strong · 5 strong · Forward check: not complete — line 3 is ?" Rows: line 3 ✓ 1; line 4 ✓ 1; underline ✓ 1; weak ✓ 1; lines 2 and 5 strong ✓ 1; forward check ✓ 1. **6/6.**
+- **Partial.** "3 ? · 4 counter 2 will serve her — underlined 'moves to counter 2' — strong · 2 strong · 5 strong · Forward check: pass." Rows: line 3 ✓ 1; line 4 ✓ 1; underline ✓ 1; weak ✗ 0 ("moves towards" only hints, so it is weak, not strong); lines 2 and 5 ✓ 1; forward check ✗ 0 ("pass" with a "?" line). **4/6.**
 - **Misconception.** "3 she remembered the museum opens at 10:00 — strong · 4 she will get her ticket — underlined 'purse out' — strong · 2 strong · 5 strong · Forward check: pass." Rows: line 3 ✗ 0 (an invented line with no support — a hidden gap); line 4 ✓ 1 (an expectation about being served); underline ✓ 1 (the purse words); weak ✗ 0; lines 2 and 5 ✓ 1; forward check ✗ 0. **3/6.** Every line has been filled and every grade is "strong": the M5 pattern ("a good card fills every line").
-- **Revised after feedback** (the misconception response, after Reteaching routine M5 "Point or question mark" and rereading the support rule): "3 ? — ? · 4 she will get her ticket at counter 2 — underlined 'takes out her purse and moves towards counter 2' — weak · 2 strong · 5 strong · Forward check: not complete — line 3 is ?" Rows: ✓ 1; ✓ 1; ✓ 1; ✓ 1; ✓ 1; ✓ 1. **6/6.**
+- **Revised after feedback** (the misconception response, after Reteaching routine M5 "Point or question mark" and rereading the support rule): "3 ? — ? · 4 she will get her ticket at counter 2 — underlined 'takes out her purse and moves to counter 2' — weak · 2 strong · 5 strong · Forward check: not complete — line 3 is ?" Rows: ✓ 1; ✓ 1; ✓ 1; ✓ 1; ✓ 1; ✓ 1. **6/6.**
 
 ### Illustrative: item 10 (6 points)
 

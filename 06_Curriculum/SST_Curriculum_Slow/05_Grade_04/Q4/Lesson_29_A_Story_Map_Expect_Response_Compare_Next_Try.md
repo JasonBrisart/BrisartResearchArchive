@@ -48,11 +48,11 @@ Script: "Four boxes. We fill each one only from the story. If the story leaves a
 
 ### Worked example
 
-Juniper's strand, Issue 3 → Issue 4 (on the printout):
+Gita's strand, Issue 3 → Issue 4 (on the printout):
 
-> - **Wednesday before Issue 3:** Juniper says, "Most answer cards will be wrong — this one's hard."
+> - **Wednesday before Issue 3:** Gita says, "Most answer cards will be wrong — this one's hard."
 > - **Issue 3:** 14 answer cards come back; 13 are correct. One unsigned card says, "Too easy! Make it harder."
-> - **Issue 4:** Juniper's crossword has 12 clues and a hard bonus clue.
+> - **Issue 4:** Gita's crossword has 12 clues and a hard bonus clue.
 
 | Box | Entry |
 |---|---|
@@ -65,31 +65,31 @@ Think aloud at Compare: "'Most' is not one number, so there is no gap of exactly
 
 ### Non-example
 
-Felix's map with this Expect box:
+Luca's map with this Expect box:
 
 | Box | Entry |
 |---|---|
 | Expect | He expected his photo to be printed. |
 
-Nothing in the story has Felix saying or writing this. It is a reader's guess. It then forces a fake Compare ("mismatch — it wasn't printed"). Correct: Expect "not stated in the story"; Compare "cannot compare — no stated expectation".
+Nothing in the story has Luca saying or writing this. It is a reader's guess. It then forces a fake Compare ("mismatch — it wasn't printed"). Correct: Expect "not stated in the story"; Compare "cannot compare — no stated expectation".
 
 ## Workshop (17 minutes)
 
 ### Guided practice (7 minutes)
 
-Felix's pond-duck photo, Issue 3 (on the printout):
+Luca's pond-duck photo, Issue 3 (on the printout):
 
-> - Felix's pond-duck photo was not printed in Issue 3.
-> - Rosa's planning sheet says: "Photo → Issue 4 (no room)".
-> - The story gives no line where Felix says what he expected.
-> - The story does not show Felix taking a new photo or changing this one.
+> - Luca's pond-duck photo was not printed in Issue 3.
+> - Yasmin's planning sheet says: "Photo → Issue 4 (no room)".
+> - The story gives no line where Luca says what he expected.
+> - The story does not show Luca taking a new photo or changing this one.
 
 Together:
 
 | Box | Entry |
 |---|---|
 | Expect | not stated in the story |
-| Response | Rosa's planning sheet: "Photo → Issue 4 (no room)" |
+| Response | Yasmin's planning sheet: "Photo → Issue 4 (no room)" |
 | Compare | cannot compare — no stated expectation |
 | Next try | not stated in the story |
 
@@ -118,15 +118,15 @@ Accept a Response box that lists all nine notes *if* the four Amara read are mar
 
 ## Discussion (6 minutes)
 
-1. "Juniper's Next try box: should it say 'made it harder because of the card'?"
+1. "Gita's Next try box: should it say 'made it harder because of the card'?"
    *Expected reasoning:* No. The box records what changed: 12 clues and a bonus clue. No line says why she changed it, so the 'because' goes beyond the story (Lesson 26). "Harder" is also a judgement (Lesson 25).
    *Common wrong answer:* "Yes — the card said make it harder and she did."
    *Response:* "The card came before. Does any line say it was the reason? Then the box holds the change, and nothing more."
 
-2. "Felix's map has three boxes not filled from the story. Should we leave it out of our display?"
-   *Expected reasoning:* No. It is an accurate map. The blank boxes tell a reader something true: the story does not give Felix's expectation or a next try, so no comparison can be made.
+2. "Luca's map has three boxes not filled from the story. Should we leave it out of our display?"
+   *Expected reasoning:* No. It is an accurate map. The blank boxes tell a reader something true: the story does not give Luca's expectation or a next try, so no comparison can be made.
    *Common wrong answer:* "Yes, it's an empty map."
-   *Response:* "Put Felix's honest map next to the non-example. Which one tells a reader the truth about the story?"
+   *Response:* "Put Luca's honest map next to the non-example. Which one tells a reader the truth about the story?"
 
 3. "Amara's Response box: why do the four notes by the door matter more for this map than the other five?"
    *Expected reasoning:* The map leads to her next try. Only responses she noticed could explain a next step (Lesson 6). Two of the four she read are about word size; the 'name' note was not read.
@@ -137,10 +137,10 @@ Accept a Response box that lists all nine notes *if* the four Amara read are mar
 
 **Exit ticket**
 
-> Rosa wrote on Thursday: "We'll hand out 35 copies of Issue 6." On Friday she counted 28.
+> Yasmin wrote on Thursday: "We'll hand out 35 copies of Issue 6." On Friday she counted 28.
 > The story does not show a next try.
 
-1. Fill Rosa's four boxes.
+1. Fill Yasmin's four boxes.
 2. Which box says "not stated in the story"?
 
 **Answers**
@@ -154,10 +154,10 @@ Close: "The story map lets us say a lot and claim nothing extra. Next lesson: we
 
 - Support: the four box cards on the desk; students place a finger on the story line before writing in a box. No line, no entry: stamp "not stated in the story".
 - Support: the comparison rule printed beside the Compare box with the three labels to circle.
-- Extension: "Map Juniper's Issue 4 → next crossword strand from what you know so far. Which boxes can you fill? Which question (Lesson 28) would you need answered to fill the rest?"
+- Extension: "Map Gita's Issue 4 → next crossword strand from what you know so far. Which boxes can you fill? Which question (Lesson 28) would you need answered to fill the rest?"
 
 ## Homework notes
 
-Hazel at the school plant sale (5 points).
+Tova at the school plant sale (5 points).
 - Task 1 (4 points; 1 per box): Expect "We will sell all 20 tomato plants by lunch." (Friday) · Response: 14 tomato plants sold by lunch; a customer asked, "Can you put prices on the pots?" (either part earns the point; the 14 is needed for Compare) · Compare: mismatch — fewer than expected by 6 · Next try: the next Saturday, a price label on every pot. A Next try with "because the customer asked" loses that box's point.
 - Task 2 (1 point): "cannot compare — no stated expectation".

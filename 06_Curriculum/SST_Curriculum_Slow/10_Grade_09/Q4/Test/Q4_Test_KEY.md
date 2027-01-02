@@ -3,16 +3,18 @@
 
 Teacher only.
 
+**Administration.** Own period after Lesson 30, before Lesson 31 · 50 minutes · 46 points (about a minute a point). Counted by script: about 1,000 words to read on the paper (21.7 a point; budget 40) and about 340 words of writing in a compact full-mark answer (7.3 a point; budget 10).
+
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) or classroom convention | What it assesses |
 |---|---|---|---|
 | 1 | 25 | SST 2.2, Appendix A (Affective Prediction Error; Feedback Synchronization), Appendix B.2, B.5 | Judging a study guide's formal counterparts for two passages Lesson 25 did not tabulate and one it did (2.2); B.5 named without a rule (disclosure only) |
 | 2 | 26 | SST Appendix B.3; the congruent run is a classroom convention | Applying a labelled threshold; why a finite record cannot show B.3 (tension 10) |
-| 3 | 27 | SST Appendix C.3, Appendix C closing sentence | Status of a clinical proposal; claims about the text (tension 9) |
+| 3 | 27 (with 8) | SST Appendix C.1, Appendix C closing sentence | Status of a proposed design, and what it does and does not propose, against an app's description (tension 9) |
 | 4 | 28 | SST 2.1–2.5, Appendix B.1, B.2; scale, f(S) = S and α are classroom conventions | Loop rebuild on a new log, with a pre-headed table: conventions, audit and classification |
-| 5 | 29 | SST 3.4, Appendix B.1, B.2 | Rival model on identical numbers; a discriminating observation (with Lesson 29's design strategy printed as a hint); labelling an inference (two-column expectation table given) |
-| 6 | 30 (with 24) | SST 4.1, 5.0, 5.1, Appendix B.3, B.5, Appendix C.5; the variability score is a classroom convention | A five-part bounded verdict |
+| 5 | 29 | SST 2.1, 3.4, Appendix B.1, B.2 | Rival model on identical numbers; choosing the discriminating observation from four and saying why the other three cannot discriminate; labelling an inference (two-column expectation table given) |
+| 6 | 30 (with 24) | SST 2.4, 5.0, 5.1, Appendix B.2, B.3, B.5, Appendix C; the variability score is a classroom convention | A five-part bounded verdict on a claim no lesson judges, using a two-line invented record |
 
 ## Marking rules
 
@@ -21,7 +23,7 @@ Teacher only.
 - Exact decimals or equivalent fractions are accepted.
 - Agreement with SST earns nothing. On items 5 and 6 a well-argued answer that judges SST's claim weak, vague or poorly formalised earns full marks if every element is present and accurate. No point is given because an expectation or prediction ‘came true’.
 - Quotations must be word for word with a section; paraphrase without quotation marks is accepted wherever an element asks for ‘what it proposes’.
-- Any answer that applies SST to a real person, or attaches a clinical label to anyone (including invented characters), loses the element concerned with scope or status on that item.
+- Any answer that applies SST to a real person, or states an SST claim as a fact about anyone (including invented characters), loses the element concerned with scope or status on that item.
 
 ## Item-by-item key
 
@@ -67,21 +69,21 @@ Common errors: ending the run at step 2 because step 3 is negative (lose the end
 
 ### Item 3 (5 points)
 
-(a) C.3 proposes an experiment in which participants get feedback over repeated rounds of a task, a learning model is fitted to estimate each participant's α, and the hypothesis is that higher emotional sensitivity, such as "trait anxiety", goes with a higher α. The app differs: it turns a proposed study into a finished test that gives individuals results (and it uses questions, where C.3 fits a model to repeated feedback rounds).
-(b) It is a proposed paradigm with no results reported. The status is shown by Appendix C itself: C.3 is written as a design (goal, task, hypothesis) and reports no data, and the Appendix C closing sentence calls the paradigms "a foundation for empirical validation of SST". (SST 5.1, that the model "has not yet been validated through direct neural tracing studies", and SST 5.5 may be cited as general context, but neither section speaks to C.3 or to a trait-anxiety paradigm, so neither earns the section point on its own.)
-(c) Any one: it is an untested hypothesis; α is a parameter in a model, not something we measure in anyone; it uses a clinical measure we study only as a feature of the design; the class never applies SST to any person.
+(a) C.1 proposes a study, not a test of individuals: participants present short video or text self-descriptions and receive randomized positive, negative or neutral feedback from simulated peers, so that researchers can "Measure real-time identity simulation updating in response to varying emotional feedback". Its hypothesis is that "Larger deviations from predicted feedback yield higher affective prediction error and stronger neural responses; repeated congruent feedback leads to simulation stabilization." The app differs: it turns a proposed study into a finished product that gives each user a result; its reactions come from real members, not randomized feedback from simulated peers; and C.1 gives no way to compute one person's "speed" of updating.
+(b) A proposed paradigm with no results. The status is shown by Appendix C itself: C.1 is written as a design (goal, design, hypothesis) and reports no data, and the Appendix C closing sentence calls the paradigms "a foundation for empirical validation of SST". (SST 5.1, that the model "has not yet been validated through direct neural tracing studies", may be added as context, but it is about the whole model, not C.1, so it does not earn the section point on its own; Lesson 27.)
+(c) Any one: C.1 is an untested proposal; a study design is not a test of any individual; the class never applies SST to any person; real members' reactions to a video could be about anything in it, so they are not C.1's randomized feedback.
 
 | Element | Points |
 |---|---|
-| (a) Estimating α from repeated feedback, with the hypothesised link between higher α and trait anxiety | 1 |
-| (a) One accurate difference between the app and C.3 (finished test versus proposed study; results for individuals; questions versus fitted model) | 1 |
-| (b) Proposed only, no results | 1 |
-| (b) Status located in Appendix C (C.3's own design form, or the Appendix C closing sentence) | 1 |
-| (c) One valid reason | 1 |
+| (a) C.1 as a proposed study: self-descriptions get randomized feedback from simulated peers, to measure updating | 1 |
+| (a) one accurate difference from the app | 1 |
+| (b) proposed only, no results | 1 |
+| (b) located in Appendix C (C.1's design form or the closing sentence) | 1 |
+| (c) one valid reason | 1 |
 
-Acceptable alternatives: in (a), ‘a study to measure how fast people update, to see if it links to trait anxiety’ earns the first point.
+Acceptable alternatives: in (a), ‘a study that gives people random good, bad or neutral comments on a self-description and tracks how their self-view changes’ earns the first point.
 
-Common errors: ‘C.3 found that anxious people have a higher α’ (loses both (b) points); citing only SST 5.1 or 5.5 as the status source (loses the second (b) point: those sections do not mention C.3); describing what a high α would mean for a person (loses (c)).
+Common errors: ‘C.1 found that people's identities update after feedback’ (loses both (b) points); citing only SST 5.1 as the status source (loses the second (b) point); describing what the app's result would mean for a user (loses (c)).
 
 ### Item 4 (10 points)
 
@@ -92,7 +94,7 @@ Common errors: ‘C.3 found that anxious people have a higher α’ (loses both 
 | 3 | 0.75 | 0.75 | 0 | −0.75 | −0.375 | 0.375 |
 
 (b) Conventions box: feedback scale −3 to +3, coded by the owner; f(S) = S; α = 0.5; each a classroom convention, not a manuscript value.
-(c) Any one, with a reason from the log: sampling (2.2), since the log never says what Bryony noticed of customers' responses; the 2.3 encoding "in physiological and emotional responses", since nothing of the kind is recorded; recalibration (2.4), since no change in Bryony's statements or actions is recorded (only the rule's computed S values, which are our model, not a record of her); stabilization (2.5) only with the reason that nothing in the log records the "emotional coherence" or experienced "alignment" 2.5 describes. ‘Stabilization, because three steps with no congruent run cannot show it’ does not earn the (c) points: the codes do bear on congruence, so 2.5's congruence side is *not shown* (inferred at most), not unmeasured (Lesson 17: unmeasured means nothing in the record bears on it).
+(c) Any one, with a reason from the log: sampling (2.2), since the log never says what Bryony noticed of customers' responses; the 2.3 encoding "in physiological and emotional responses", since nothing of the kind is recorded; recalibration (2.4), since no change in Bryony's statements or actions is recorded (only the rule's computed S values, which are our model, not a record of her); stabilization (2.5), either because the log records no repeated match (three days, each coded below Bryony's stated expectation: the reason Lesson 17's audits give, ‘no recorded match’) or because nothing in the log records the "emotional coherence" or experienced "alignment" 2.5 describes.
 (d) Indeterminate: the log records neither what the note said nor whether Bryony read it.
 
 | Element | Points |
@@ -116,45 +118,45 @@ Common errors: F̂_2 = 2 kept from the stated expectation; ‘Bryony recalibrate
 ### Item 5 (10 points)
 
 (a) SST's reading: S_t is Bryony's internal identity simulation as counter supervisor (B.1). Customer-taste model: S_t is only her estimate of how much customers like the current bread range; it is about the bread, not about her.
-(b) For example: the bakery replaces its bread range entirely while Bryony stays supervisor; before the first day with the new range the owner asks Bryony what response she expects and codes it on the feedback scale. The owner also records whether Bryony was told anything about how the new range had sold elsewhere.
-(c) The table, filled: Customer-taste model — expects no carry-over: her estimate was about the old range, so her stated expectation for the new range need not be near 0.375; the expectation comes from the model's own meaning of S_t. SST's reading — expects carry-over: the simulation is about Bryony as supervisor, so her expectation should stay near 0.375; this is an inference from SST 3.4, "feedback from one context is integrated across time, producing a temporally cumulative identity model", not a stated SST prediction. Can settle: which of these two models the result favours. Cannot settle: whether SST's mechanism is real; another rival (for example, a general habit of expecting good days) could also expect carry-over, and SST 2.1's "expected emotional outcomes based on context" supports a second reading of SST that also expects a fresh forecast, so a fresh start counts against the 3.4 carry-over reading, not against SST as a whole (Lesson 29).
+(b) R. Only R changes something the two meanings of S_t disagree about (the bread range) while Bryony's job stays the same, and it records what S_t is about in both models: her stated expectation. P cannot: both models compute identical rows from the same codes, so more days fit both equally. Q cannot: it measures customers' liking of the bread, not Bryony's expectation. S cannot: nothing is recorded.
+(c) Customer-taste model: expects no carry-over; her estimate was about the old range, so her stated expectation for the new range need not be near 0.375; this comes from the model's own meaning of S_t. SST's reading: expects carry-over; the simulation is about Bryony as supervisor, so her expectation should stay near 0.375; this is an inference from SST 3.4, "feedback from one context is integrated across time, producing a temporally cumulative identity model", not a stated SST prediction. Can settle: which of these two models the result favours. Cannot settle: whether SST's mechanism is real; another rival (for example, a habit of expecting ordinary days) could also expect carry-over, and SST 2.1's "expected emotional outcomes based on context" supports a second reading of SST that also expects a fresh forecast, so a fresh start counts against the 3.4 carry-over reading, not against SST as a whole (Lesson 29).
 
 | Element | Points |
 |---|---|
 | (a) SST meaning of S_t | 1 |
-| (a) Customer-taste meaning of S_t | 1 |
-| (b) Observation changes what the two meanings disagree about (the bread range, with Bryony's role fixed; or her role, with the range fixed, argued) | 2 |
-| (b) Specific: what is recorded (her stated expectation) and by whom | 1 |
-| (b) Names one other factor to record or hold fixed (as asked) | 1 |
-| (c) Customer-taste expectation | 1 |
-| (c) SST-reading expectation | 1 |
-| (c) SST side labelled an inference, with SST 3.4 named | 1 |
-| (c) Says what the observation can settle (it separates these two models, or the taste model from SST's 3.4 carry-over reading) and what it cannot (it proves neither; other rivals or other readings of SST remain) | 1 |
+| (a) customer-taste meaning of S_t | 1 |
+| (b) R chosen | 2 |
+| (b) P, Q and S each rejected with a correct reason | 1 |
+| (c) taste model: no carry-over | 1 |
+| (c) SST reading: carry-over near 0.375 | 1 |
+| (c) SST side labelled an inference from SST 3.4 | 1 |
+| (c) what it can settle | 1 |
+| (c) what it cannot settle | 1 |
 
-Acceptable alternatives: in (c), pointing out that SST 2.1's "based on context" can be read as expecting a context-specific (fresh) forecast, so the observation tests only the 3.4 carry-over reading, earns the ‘can and cannot settle’ point; a student who labels the SST side as drawn from 2.1 instead of 3.4 and argues that SST also expects a fresh start earns the labelling point but loses one (b) design point, since the observation then no longer separates the models they have written down. In (b), the other factor may be any plausible confound: whether Bryony was told how the new range sold elsewhere, a change of staff or opening hours, or a holiday week. Bryony covering the counter at a sister shop with a different bread range is accepted. Bryony supervising a different counter *with the same bread range* earns the (b) design points only if the student argues why the models would differ there; most such designs do not discriminate, since the taste model also expects carry-over for the same bread.
+Acceptable alternatives: in (c), pointing out that SST 2.1's "based on context" can be read as expecting a fresh forecast, so that R tests only the 3.4 carry-over reading, earns the ‘cannot settle’ point. A student who labels the SST side as drawn from 2.1 and argues that SST also expects a fresh start earns the labelling point, and earns the ‘can settle’ point only by saying that R then separates the taste model from the 3.4 reading, not from SST. A student who chooses P, Q or S loses the two choice points; (c) is then marked on what is written, and the expectation points are earned only where the two models' expectations really differ (for P they cannot).
 
-Common errors: ‘record more days at the counter’ (both models compute identical rows; 0 for the first (b) element); writing ‘SST predicts’ without labelling the inference.
+Common errors: choosing P (‘more data’: both models compute identical rows, M6); choosing Q because it ‘asks about the bread’ (it measures customers, not Bryony's expectation); writing ‘SST predicts’ without labelling the inference.
 
 ### Item 6 (10 points)
 
-Reference verdict (wording varies; the variability score and its weeks 1–4 versus weeks 9–12 comparison are the Lesson 24 classroom conventions): *SST 4.1 predicts that "Individuals exposed to environments with stable, affirming feedback will show reduced variability in self-concept over time and increased affective coherence during social tasks". Appendix B has no symbol for variability in self-concept or affective coherence; the nearest are B.3's error approaching zero and B.5's unspecified compression, so the formal model does not express this prediction directly. The manuscript reports no test: SST 5.0 calls it "a coherent and empirically grounded model" while SST 5.1 says it "has not yet been validated through direct neural tracing studies", and Appendix C.5 proposes a diary study without results. Tobin's record is compatible with the prediction, since his feedback was steady and approving and his variability score fell from 4 to 2; a contrary record would show steady affirming feedback with variability that did not fall. This is one invented guide, the variability score is a classroom indicator rather than self-concept itself, other explanations (for example, growing used to writing newsletter entries) are not ruled out, and the verdict concerns the text and an invented record, not any person.*
+Reference verdict (wording and order vary; the variability score is the Lesson 24 classroom convention): *SST 2.4 proposes that "Successful minimization of prediction error over time leads to the stabilization of a perceived social identity." Appendix B has no symbol for a perceived social identity: B.2 moves predictions toward feedback and B.3 names errors approaching zero, but B.5's S\* has no rule. The manuscript reports no test: Appendix C proposes designs only (and SST 5.1 says the model "has not yet been validated through direct neural tracing studies"). Orla's errors fell, so the condition is met, but her variability rose from 3 to 5: contrary under our conventions, not a refutation; many such records, with the measures declared in advance, would count against the claim. This is one invented caller, the score is an indicator, not her perceived identity, and the verdict concerns the text, not any person.*
 
 | Element | Points |
 |---|---|
-| (a) The prediction quoted or accurately stated with section | 1 |
-| (a) Its condition ("stable, affirming feedback") and outcome (reduced variability) both identified | 1 |
-| (b) No direct counterpart for variability in self-concept | 1 |
-| (b) Nearest symbols named and limited (B.3 and/or B.5), or a clear reason why B.2 alone cannot express it | 1 |
-| (c) No test reported | 1 |
-| (c) Sections: 5.0 versus 5.1, or 5.1 with Appendix C as proposals | 1 |
-| (d) A contrary record described (steady affirming feedback, variability not falling) | 1 |
-| (d) Tobin's record classified as compatible (condition met; variability 4 → 2 fell), not as confirmation | 1 |
-| (e) A limit of the record or indicator (one case; indicator is not construct; rival explanation) | 1 |
-| (e) Scope: concerns the text and an invented record, not any person; or conventions named | 1 |
+| (a) claim stated, with section | 1 |
+| (a) condition and outcome identified | 1 |
+| (b) no symbol for a perceived social identity | 1 |
+| (b) nearest symbols named and limited (B.2 or B.3; B.5's S\* has no rule) | 1 |
+| (c) no test reported | 1 |
+| (c) Appendix C (designs only), or 5.0 against 5.1 | 1 |
+| (d) contrary (errors fell, variability rose 3 → 5); not a refutation | 1 |
+| (d) a pattern of records that would count against the claim | 1 |
+| (e) a limit of the record or indicator | 1 |
+| (e) scope: the text and an invented record, not any person; or conventions named | 1 |
 
-Acceptable alternatives: (b) ‘B.3 is the nearest, as it describes stabilization, but it is about error, not self-concept’ earns both (b) points. A verdict that the prediction is ‘too vague to be a strong test because 'variability in self-concept' has no stated measure’ earns full marks with all elements present.
+Acceptable alternatives: for the (e) limit, any one earns the point: one invented case; the variability score is an indicator, not the perceived identity itself; a possible rival for the rise (for example, a change in what the newsletter asks, offered as a possibility, since the record does not say so). (d) ‘indeterminate’ earns the classification point only if the student names something in this record that leaves the condition or the outcome unmeasured; nothing does here (both error lists and both block scores are complete), so ‘indeterminate, because an indicator is not the construct’ earns the (e) limit point instead. A verdict concluding that 2.4's claim is too loosely worded to test well ("perceived social identity" has no stated measure) earns full marks if every element is present.
 
-Common errors: ‘the record proves 4.1’ (loses the classification point and usually (c)); omitting 5.1 and keeping only "empirically grounded" (M8); treating the variability score as self-concept itself.
+Common errors: ‘compatible, because the errors fell’ (that is the condition, not the outcome); ‘the record proves SST wrong’ (the classification point is lost: contrary is not refutation); quoting only 5.0's "empirically grounded" as the status (M8); treating the variability score as Orla's identity itself.
 
 ## Illustrative responses
 
@@ -162,17 +164,17 @@ Common errors: ‘the record proves 4.1’ (loses the classification point and u
 
 **Item 5 (10 points)**
 
-- **Strong (10/10).** ‘(a) SST: S_t is Bryony's identity simulation as supervisor. Taste model: S_t is her estimate of how customers like the current bread. (b) The bakery switches to a completely new bread range; Bryony stays supervisor. Before the first new-range day the owner asks Bryony what response she expects and codes it. The owner also notes whether anyone told Bryony how the range sold elsewhere. (c) Taste model: no carry-over, her expectation can be anywhere. SST reading: near 0.375 — but this is my inference from SST 3.4's 'temporally cumulative identity model'; SST says nothing about bakeries. Whichever happens only separates these two models; another rival could still fit.’ All elements.
-- **Partial (6/10).** ‘(a) SST: her identity. Taste: her idea of the bread. (b) Give the bakery a new bread range and see what Bryony expects. (c) Taste: it resets. SST predicts it stays at 0.375.’ (a) 2; (b) observation 2, not specific about who records what (0), no other factor named although (b) asks for one (0); (c) both expectations 2, inference not labelled (0), nothing on what the observation can and cannot settle although (c) asks (0). Total 6.
-- **Misconception (1/10).** ‘(a) In SST S_t is her identity; the other one is basically the same thing. (b) Keep recording customer codes for another week; whichever model fits better wins. (c) SST will fit better because it explains Bryony's identity.’ (a) earns 1 for the SST meaning; the rival's meaning is not stated (0). (b) earns 0: both models compute identical rows from the same codes, so fit cannot separate them (M6). (c) earns 0: no expectation about an observation is stated for either model, and the claim that SST ‘will fit better’ is the misconception itself.
-- **Revised after feedback (9/10).** After the comment ‘More weeks give the same numbers in both models — what would differ?’, the student states the customer-taste meaning of S_t in (a), rewrites (b) as the new-bread-range observation with Bryony's stated expectation coded by the owner, gives both expectations in (c), labels the SST side ‘inference from 3.4’, and adds that the result would separate only these two models and could not show that SST's mechanism is real. The (b) ‘other factor’ element is still missing.
+- **Strong (10/10).** ‘(a) SST: S_t is Bryony's identity simulation as supervisor. Taste model: S_t is her estimate of how customers like the current bread. (b) R. P can't: both models give the same rows from the same codes. Q measures customers, not Bryony; S records nothing. (c) Taste model: no carry-over, a fresh estimate for the new range. SST reading: her expectation stays near 0.375 — my inference from SST 3.4's "temporally cumulative identity model", not something SST states. R can separate these two models; it can't show SST's mechanism is real, and another rival could also expect carry-over.’ (a) 2; (b) R (2) and P, Q and S rejected with the right reasons (1); (c) both expectations (2), the inference labelled with 3.4 (1), can settle (1), cannot settle (1). Total 10.
+- **Partial (6/10).** ‘(a) SST: her identity. Taste: her idea of the bread. (b) R, because it changes the bread. (c) Taste: it resets. SST predicts it stays at 0.375.’ (a) 2; (b) R chosen (2), no other option rejected (0); (c) both expectations (2), inference not labelled (0), nothing on what the observation can or cannot settle although (c) asks (0, 0). Total 6.
+- **Misconception (1/10).** ‘(a) In SST S_t is her identity; the other one is basically the same thing. (b) P: whichever model fits the extra days better wins. (c) SST will fit better because it explains Bryony's identity.’ (a) 1 for the SST meaning; the rival's meaning is not stated (0). (b) 0: P cannot separate the models, since both compute identical rows from the same codes (M6), and no other option is rejected. (c) 0: no expectation about an observation is stated for either model, nothing is labelled, and the claim that SST ‘will fit better’ is the misconception itself. Total 1.
+- **Revised after feedback (9/10).** After the comment ‘More days give the same numbers in both models — which option changes what they disagree about?’, the student states the taste meaning in (a), chooses R and says why P, Q and S cannot separate the models (identical rows; customers, not Bryony; nothing recorded), gives both expectations, labels the SST side ‘inference from 3.4’, and adds that R ‘separates only these two models’. (a) 2; (b) 3; (c) expectations 2, label 1, can settle 1; what it cannot settle is still missing (0). Total 9.
 
 **Item 6 (10 points)**
 
 - **Strong (10/10).** The reference verdict above, or an equivalent with all ten elements.
-- **Partial (5/10).** ‘SST 4.1 says steady approving feedback makes self-concept less variable. There's no symbol for this in Appendix B. The manuscript says it is empirically grounded (5.0) but not validated (5.1). Tobin's score fell from 4 to 2 so his record agrees with 4.1.’ (a) prediction accurately stated with section (1), condition and outcome identified (1); (b) ‘no symbol’ (1), nearest symbols not discussed (0); (c) ‘No test reported’ is not said: "not validated (5.1)" is a status word about the whole model, not a statement that no test of this prediction is reported (0); sections 5.0 against 5.1 given (1); (d) ‘agrees’ is accepted as compatible because it is not called proof (1), contrary record not described (0); (e) nothing (0). Total 5.
-- **Misconception (1/10).** ‘Tobin's variability went down, which proves SST 4.1 is right. SST is empirically grounded (5.0) and uses the B.2 formula, so it is a strong theory.’ (a) 1 for the outcome with section; the condition is not identified (0). (b) 0: B.2 is offered as if it expressed the prediction. (c) 0: no test status is reported and 5.0 alone misstates it. (d) 0: no contrary record, and the record is called proof. (e) 0. The response shows M8 (5.0 alone as status) and M6 (formula as support).
-- **Revised after feedback (9/10).** After the comments ‘Compatible or proof?’ and ‘What does 5.1 say?’, the student writes: ‘SST 4.1 predicts that stable, affirming feedback is followed by reduced variability in self-concept. Tobin's record is compatible with 4.1 but doesn't prove it: one invented guide, and the variability score isn't self-concept. 5.0 calls SST empirically grounded, but 5.1 says it 'has not yet been validated through direct neural tracing studies'. There is no symbol for self-concept variability in Appendix B. If a guide had steady +2 codes and variability rose, that would count against 4.1. This is about the text and an invented record.’ Nine elements; the nearest-symbol discussion in (b) is still missing.
+- **Partial (6/10).** ‘SST 2.4 says that when prediction errors shrink over time, a person's social identity stabilizes. Appendix B has no symbol for a perceived identity. The manuscript calls SST empirically grounded (5.0) but not validated (5.1). Orla's errors fell but her variability went from 3 to 5, so her record is contrary to 2.4, though that doesn't disprove it.’ (a) the claim accurately stated with its section (1); condition and outcome identified (1). (b) ‘no symbol’ (1); nearest symbols not discussed (0). (c) ‘No test reported’ is not said: "not validated (5.1)" is a status word about the whole model, not a statement that no test of this claim is reported (0); sections 5.0 against 5.1 given (1). (d) contrary, not a refutation (1); no pattern that would count against the claim (0). (e) nothing (0, 0). Total 6.
+- **Misconception (1/10).** ‘Orla's errors went down to 0, which proves SST 2.4 is right: her identity stabilized. SST is empirically grounded (5.0) and the B.2 formula shows errors shrinking, so it is a strong theory.’ (a) 1 for the claim's outcome with its section; the condition is not separated from the outcome (0). (b) 0: B.2 is offered as if it expressed the claim. (c) 0: no test status is reported and 5.0 alone misstates it (M8). (d) 0: the variability score is ignored, the record is called proof, and nothing would count against the claim. (e) 0. Total 1. The response shows M8 (5.0 alone as status) and M6 (formula as support).
+- **Revised after feedback (9/10).** After the comments ‘What happened to her variability score?’ and ‘Where does the manuscript report a test?’, the student writes: ‘SST 2.4 proposes that "Successful minimization of prediction error over time leads to the stabilization of a perceived social identity." Orla's errors fell, so the condition is met, but her variability rose from 3 to 5: under our conventions the record is contrary, not a refutation. Many records like this would count against 2.4. Appendix B has no symbol for a perceived identity. The manuscript reports no test: Appendix C gives designs only. This is one invented caller, and it concerns the text, not any person.’ (a) 1 and 1; (b) ‘no symbol’ 1, nearest symbols still not discussed 0; (c) no test reported 1, Appendix C 1; (d) contrary 1, the pattern of records 1; (e) one invented caller 1, the text and not any person 1. Total 9.
 
 ## Use of results
 
@@ -181,8 +183,8 @@ Common errors: ‘the record proves 4.1’ (loses the classification point and u
 | Item 1: a counterpart accepted in full when the formula expresses only part of the passage (affective resonance; 2.2's "especially") | Lesson 25 guided practice and Discussion prompt 2; Reteaching routine ‘Letter hunt’ (M7) |
 | Item 1 (b): ‘B.5 gives the rule for S*’ | Lesson 25 B.5 reading; Q4 Extension task on compression rules |
 | Item 2: −0.25 excluded because it is negative; ‘five steps show B.3’ | Lesson 26 worked example and Discussion prompt 1 |
-| Item 3: C.3 reported as having results; α attributed to people | Lesson 27 status table; Reteaching routine ‘Status ladder’ (M8) |
+| Item 3: C.1 reported as having results; the app's reactions taken for C.1's randomized feedback; 5.1 given as the only status source | Lesson 27 status table and ‘where status is found’; Reteaching routine ‘Status ladder’ (M8) |
 | Item 4: F̂ kept at the stated expectation; undeclared conventions | Lesson 12 and Lesson 28; Reteaching routine ‘Find the source’ (M5) |
 | Item 4 (d): the note read as a complaint | Lesson 4; Reteaching routines ‘The unread message’ (M2) and ‘Dash, not zero’ (M3) |
-| Item 5: ‘record more days’; inference not labelled | Lesson 29 non-example and Discussion prompt 2; Reteaching routine ‘Same numbers, different story’ (M6) |
-| Item 6: compatible record called proof; 5.0 quoted without 5.1 | Lesson 24 (contrary/compatible); Lesson 30 checklist; Lesson 8 |
+| Item 5: P chosen (‘record more days’); inference not labelled | Lesson 29 non-example and Discussion prompt 2; Reteaching routine ‘Same numbers, different story’ (M6) |
+| Item 6: ‘compatible because the errors fell’ (condition read as outcome); contrary record called refutation; 5.0 quoted without Appendix C or 5.1 | Lesson 24 (condition first, then outcome); Lesson 30 checklist; Lesson 8 |

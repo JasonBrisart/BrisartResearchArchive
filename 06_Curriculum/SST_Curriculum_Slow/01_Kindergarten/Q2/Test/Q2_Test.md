@@ -9,13 +9,13 @@ One adult gives every item to this child alone, in two sittings on different day
 ## How it runs (adult only)
 
 - **Who and where.** One assessing adult and one child at a small table away from the group. A low screen (a standing folder) hides each item's pictures until the item starts. The other children are at play stations with a second adult. Nothing is scored from answers spoken in a group or in turn.
-- **Window, sittings and adult minutes.** The play-time blocks of eight school days after Lesson 16; the lesson periods are not shortened, and if Lesson 17 falls inside the window it is taught as usual in its own period (the test asks only about Lessons 9–16). **Sitting A** (items 1–4) is given on Days 1–4 and **Sitting B** (items 5–8) on Days 5–8, so each child's two sittings fall on different days. Each item takes about 2 minutes with its pictures: about 8 minutes a sitting, plus about 1 minute to change over. A class of 16 needs 32 sittings, about 288 adult minutes with one assessing adult: four children a day, about 36 assessing minutes a day, for eight days. The second adult runs the play stations and never assesses.
+- **Window, sittings and adult minutes.** The play-time blocks of eight school days after Lesson 16; the lesson periods are not shortened, and if Lesson 17 falls inside the window it is taught as usual in its own period (the test asks only about Lessons 9–16). **Sitting A** (items 1–4) is given on Days 1–4 and **Sitting B** (items 5–8) on Days 5–8, so each child's two sittings fall on different days. Each item takes about 2 minutes with its pictures: about 8 minutes a sitting, plus about 1 minute to change over. A class of 16 needs 32 sittings, about 288 adult minutes with one assessing adult: four children a day, about 36 assessing minutes a day, for eight days. The second adult runs the play stations and never assesses. The Quarter 2 Project's one-to-one sittings (about 128 adult minutes) follow on Days 9–12, after this window, so no day asks the assessing adult for more than about 36 minutes.
 - **Script.** Read each item's *Adult says* words exactly, once, then wait. The child answers by placing, pointing or saying; all three earn the same points, in any language or by a clear gesture. Do not point, nod or add words.
 - **"Show me again" (one supported reattempt, the same on every Kindergarten paper).** If an answer is incomplete or the child seems unsure, say once, "Show me again," and read the item's words again exactly. No other help. Score the better answer.
 - **Clear the table between items.** Every card goes back in the envelope and every picture back behind the screen before the next item. No item uses another item's cards or story.
 - **Never scored:** the child's own guesses, whether any guess came true, drawing, neatness or how clearly the child speaks.
 
-**Card envelope (classroom conventions, from the Lesson 2–16 printouts):** one purple cloud (Ember's guesses), one orange cloud (Bruno's guesses), one plain white cloud (Gus has no cloud colour), one eye card, three question cards, three same cards, three different cards, two nodding-head cards, two shaking-head cards, two ear cards, a two-row guess board with a third row added, and a 5-box story strip.
+**Card envelope (classroom conventions, from the Lesson 2–16 printouts):** one purple cloud (Ember's guesses), one orange cloud (Bruno's guesses), one plain white cloud (Gus has no cloud colour), one eye card, three question cards, three same cards, three different cards, three nodding-head cards, three shaking-head cards, three ear cards (more than any answer needs, so the cards left over never give an answer away), a two-row guess board with a third row added, and a 5-box story strip.
 
 **Characters (pictures or puppets):** Ember the fox (she, purple cloud), Bruno the bear (he, orange cloud), and Gus the goose (he), the puppet who sometimes mixes things up.
 
@@ -27,7 +27,7 @@ One adult gives every item to this child alone, in two sittings on different day
 
 *Materials:* the guess board with Ember's picture on the top row and Bruno's on the bottom row; three pictures laid in a row: a shelf with 4 books, a shelf with 2 books, a shelf with 5 books; behind the screen, the reveal picture: the top shelf with 3 books.
 
-*Adult says:* "The top shelf is behind the curtain. Ember says: 'There are 2 books on the top shelf.' Bruno says: 'There are 5 books.' Put Ember's purple cloud and Bruno's orange cloud on their guesses." (Wait.) "Are their guesses the same as each other, or different?" (Wait. Show the reveal picture.) "Here is the top shelf. Put the eye card on it, and a same or different card in each row." (Wait.) "Tell me about Ember: Ember guessed ___. The shelf showed ___."
+*Adult says:* "The top shelf is behind the curtain. Ember says: 'There are 2 books on the top shelf.' Bruno says: 'There are 5 books.' Put Ember's purple cloud and Bruno's orange cloud on their guesses." (Wait.) "Did Ember and Bruno guess the same number, or different numbers?" (Wait. Show the reveal picture.) "Here is the top shelf. Which card goes on it? Then check each row: is that guess the same as the shelf, or different?" (Wait.) "Tell me about Ember: Ember guessed ___. The shelf showed ___."
 
 *Child does:* places two clouds, answers, places the eye card and two shape cards, and says or shows the frame.
 
@@ -35,7 +35,7 @@ One adult gives every item to this child alone, in two sittings on different day
 
 *Materials:* the three-row board (Ember top, Bruno middle, Gus bottom); three pictures: the dinosaur book, the boat book, the moon book; behind the screen, the reveal picture: the boat book on top of the new-books box.
 
-*Adult says:* "Which book is on top of the new-books box? Ember says the dinosaur book. Bruno says the boat book. Gus says the moon book. Put each cloud on its guess." (Wait.) "We have not looked in the box. Is anyone's guess what happened? Use your cards." (Wait. Show the reveal picture.) "Here is the top book. Put a same or different card in every row." (Wait.) Gus says: "Bruno is the cleverest!" "Is Gus right? Why?" (Wait.) "Tomorrow they will guess again. Will Bruno's guess be the same?"
+*Adult says:* "Which book is on top of the new-books box? Ember says the dinosaur book. Bruno says the boat book. Gus says the moon book. Put each cloud on its guess." (Wait.) "We have not looked in the box. Is anyone's guess what happened? Use your cards." (Wait. Show the reveal picture.) "Here is the top book. Check each of the three guesses with a shape card." (Wait.) Gus says: "Bruno is the cleverest!" "Is Gus right? Why?" (Wait.) "Tomorrow they will guess again. Will Bruno's guess be the same?"
 
 *Child does:* places three clouds, places question cards, places three shape cards, and answers.
 
@@ -43,7 +43,7 @@ One adult gives every item to this child alone, in two sittings on different day
 
 *Materials:* one picture: the library corner, with a sign on the door showing an open book and a clock (the adult reads it: "Story Time today"); Ember and Bruno by the door; one question card.
 
-*Adult says:* "Ember says: 'The story corner will be busy today, because the sign says Story Time.' Bruno says: 'It will be quiet today.'" (Wait.) "Why did Ember guess busy? Show me." (Wait.) "Why did Bruno guess quiet?" (Wait.) Gus says: "Bruno said quiet because he likes quiet." "Did the story say that?"
+*Adult says:* "Ember says: 'The story corner will be busy today, because the sign says Story Time.' Bruno says: 'It will be quiet today.'" (Wait.) "Why did Ember guess busy? Show me." (Wait.) "Why did Bruno guess quiet?" (Wait.) Gus says: "Bruno said quiet because he likes quiet." "Is that what the story told us, or did Gus make it up?"
 
 *Child does:* says or shows each reason, points to the picture, or places the question card where the story did not say.
 

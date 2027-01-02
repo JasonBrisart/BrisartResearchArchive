@@ -1,10 +1,10 @@
 # Quarter 3 Quiz — Key
 
-**Pre-Kindergarten** · Before and After · **Quarter 3** · **One-to-one, about 9 minutes per child** · **20 points**
+**Pre-Kindergarten** · Before and After · **Quarter 3** · **One-to-one, about 9½ minutes per child** · **20 points**
 
 Teacher only.
 
-**Administration.** One-to-one: one recording adult with one child at a small table, each item's tray behind a low screen until the item starts, the other children at the play stations with the class teacher, out of sight and hearing. The first 4 school days after Lesson 20, in play-time blocks; Lesson 21 follows when the window closes, and the lesson periods are not shortened. Per child: about 9 minutes: about 1 minute to settle and for the changeover, then item 1 about 1½ minutes, items 2 and 4 about 2 minutes each, item 3 (swap and repair) about 2½ minutes; a short stretch after item 2. Total: 16 children × 9 minutes = 144 adult minutes, which is 4 school days at about 36 assessing minutes a day (four children a day). One recording grid per child. Nothing is scored from answers given in a group or in turn.
+**Administration.** One-to-one: one recording adult with one child at a small table, each item's tray behind a low screen until the item starts, the other children at the play stations with the class teacher, out of sight and hearing. The first 4 school days after Lesson 20, in play-time blocks; Lesson 21 follows when the window closes, and the lesson periods are not shortened. Per child: about 9½ minutes: about 1 minute to settle and for the changeover, then item 1 about 1½ minutes, items 2 and 4 about 2 minutes each, item 3 (swap and repair) about 2½ minutes, and a half-minute stretch after item 2. Total: 16 children × 9½ minutes = 152 adult minutes, which is 4 school days at about 38 assessing minutes a day (four children a day). Paper load (SPEC §12, counted by script): the child reads 0 words and writes 0 words; the adult's spoken lines in the script come to about 210 words over 4 items (at most about 64 in one item), all short sentences. One recording grid per child. Nothing is scored from answers given in a group or in turn.
 
 The case (Birdie the robin, Boris the badger, the Pretend Ice-Cream Van) is used only in this quiz: no lesson, printout or home play of the level uses these characters, the van, the scoop, the purse or the lolly.
 

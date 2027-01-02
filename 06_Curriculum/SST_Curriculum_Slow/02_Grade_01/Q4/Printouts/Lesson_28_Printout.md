@@ -61,6 +61,8 @@ Adult reads: "Zara is the captain in the Pirate game. She calls, 'Sail to the is
 | B. "Zara is a zebra." | ☐ | ☐ | ☐ |
 | C. "Zara will play pirates again next week." | ☐ | ☐ | ☐ |
 | D. "Captain Zara is giving orders at snack time." | ☐ | ☐ | ☐ |
+| E, first part: "Zara was the captain in the Pirate game," | ☐ | ☐ | ☐ |
+| E, second part: "and she is still the captain now." | ☐ | ☐ | ☐ |
 
 Adult reads: "Which sentence fixes D?" Child points:
 ☐ "Zara is still the captain."  ☐ "Zara was the captain in the Pirate game."

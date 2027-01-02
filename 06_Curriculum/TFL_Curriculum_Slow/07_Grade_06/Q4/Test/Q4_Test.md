@@ -3,7 +3,7 @@
 
 Name: ______________________  Date: ______________
 
-Answer all seven items. In every trace, windows are 200 ms and E(t) is written low / medium / high; both are classroom conventions, not manuscript values, and you should label them when you use them.
+Answer all seven items. In every trace, windows are 200 ms and E(t) is written low / medium / high; both are classroom conventions, not manuscript values, and you should label them when you use them. Short phrases are enough in trace cells and short answers.
 
 **1.** Quinn fields in the Harbourtown rounders final and tracks a ball hit high toward him. Belief prior: a ball hit straight up always drops shorter than it looks. Here is the Sim(t) column of a finished trace. (a) Mark each persistence run with its first and last window. (b) Say whether window 3 belongs to the first run, and give the test you used. (c) Give each run's length in windows and in seconds. *(6 points)*
 

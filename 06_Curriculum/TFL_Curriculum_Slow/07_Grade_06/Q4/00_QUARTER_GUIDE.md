@@ -53,7 +53,6 @@ Classroom conventions in use all quarter, labelled in every file: 200 ms windows
 - Paper strips for folding columns (Lesson 27) and claim-ladder card strips (Lesson 29).
 - Fair-pair checklist and Core definition cards for the board (Lessons 27, 28).
 - A visible clock and the section times on the board (Lessons 31, 32); access-arrangement materials for the final.
-- Separately printed model trace for final item 7 (Lesson 32).
 
 ## Printing
 
@@ -66,4 +65,4 @@ Classroom conventions in use all quarter, labelled in every file: 200 ms windows
 | 29 | Lesson 29 printout; Lesson 29 homework |
 | 30 | Lesson 30 printout; Lesson 30 homework; Q4 test for the following period |
 | 31 | Lesson 31 printout (includes the practice paper); Lesson 31 homework (includes the element tables for items 1–2); Lesson 32 printout (the final's cover sheet, read in Exit and Close and kept for Lesson 32) |
-| 32 | Final Exam paper and answer sheets; final item 7 model trace; Lesson 32 homework (optional) |
+| 32 | Final Exam paper and answer sheets; Lesson 32 homework (optional) |

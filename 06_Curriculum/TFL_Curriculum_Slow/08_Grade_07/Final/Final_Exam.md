@@ -3,16 +3,14 @@
 
 Name: ______  Date: ______
 
-Answer every item in the space on this paper; every rule and source sentence you need is printed below, every card is invented, the teacher calls each checkpoint, and the item 4 slip is handed to you only after you have written item 3.
+Answer every item. All records are invented; every rule and source sentence you need is printed here.
 
 **Rules for this paper** (all classroom conventions, not manuscript values)
 - E(t) is coded from 0 (no intensity described) to 10 (the highest intensity in the case). (classroom convention, not a manuscript value)
 - The persistence threshold θ is 5 unless the task states another value; a simulation is carried into the next window when E(t) is at or above θ. (classroom convention, not a manuscript value)
 - A simulation is active in the window where it forms. It is active in the next window only if it was active in this window, E(t) in this window is at or above θ, and no different Sim(t) replaces it. The persistence run is the number of windows in which it is active. (classroom convention, not a manuscript value)
 - With no reinforcement, E(t) in the next window = E(t) in this window − the fading rate (never below 0). In a reinforced window the record states E(t) and the fading rate is not applied in that window. (classroom convention, not a manuscript value)
-- Decayed: E(t), falling by the fading rate, dropped below θ. Released: E(t) dropped below θ in one recorded fall larger than the fading rate. Replaced: a different Sim(t) was active in the next window. These labels are our reading of Core 2.3's words 'released, replaced, or allowed to decay'; the Core does not say how to tell them apart. (classroom convention, not a manuscript value)
-- Ending steps: look at E(t) in the last active window. If it is at or above θ and a different Sim(t) is active in the next window, the ending is replaced. If it is below θ, it is decayed when it fell by exactly the fading rate and released when the record states a fall larger than the fading rate. (classroom convention, not a manuscript value)
-- One window is treated as 200 ms; seconds = windows × 0.2. (classroom convention, not a manuscript value)
+- Ending steps: look at E(t) in the last active window. If it is at or above θ and a different Sim(t) is active in the next window, the ending is replaced. If it is below θ, it is decayed when it fell by exactly the fading rate and released when the record states a fall larger than the fading rate. These labels are our reading of Core 2.3's words 'released, replaced, or allowed to decay'. (classroom convention, not a manuscript value)
 - Identifiability rule: a Sim(t) entry passes only if a second reader, given the record and what happened next, could decide whether it came true. (classroom convention, not a manuscript value)
 - Accurate: the outcome record shows that everything the Sim(t) said would happen did happen. Inaccurate: the outcome record shows that at least one part did not happen. Cannot be judged: the entry fails the identifiability rule, or there is no outcome record. (classroom convention, not a manuscript value)
 - An entry is prospective only if its written-at time is earlier than its outcome-known time; an entry written at the same time or later is back-filled. Back-filled entries are listed separately and left out of every table and rate; they are never deleted. (classroom convention, not a manuscript value)
@@ -22,108 +20,90 @@ Answer every item in the space on this paper; every rule and source sentence you
 
 **Source sentences**
 - Core 2.1 (E(t)): "the felt intensity attached to the current cycle"
-- Core 2.1 (second table, Predictive simulation row): "When prior state and incoming information align, the expectation is maintained; when they diverge, revision becomes more likely."
+- Core 2.1 (second table): "When prior state and incoming information align, the expectation is maintained; when they diverge, revision becomes more likely."
 - Core 2.3: "Affective intensity functions exclusively as a persistence condition. It does not contribute representational content to the integrated state and does not alter integration weighting."
 - Core 2.5: "A persistence threshold determines whether a simulation remains active into the next cycle."
-- Core 2.5: "Persistence of Sim(t) into the next cycle depends on E(t)"
-- Core 4.6: adaptations are permitted at the level of "parameter values".
-- Core 5.4: TFL is "a local mechanistic framework describing short-timescale recursive integration".
 - Core 5.4: "Nor does it prescribe therapeutic methods, behavioral interventions, or clinical protocols."
 
-Kittiwake Point is a small harbour. Bel Ferris drives the harbour crane; Tamsin Brodie mends nets in the net loft; Oskar Halloran keeps the ice house. Ned Varga is a fictional student who studies their records. Every record below is invented and is kept by the Brisart Research Archive.
+## Section A (minutes 0–6)
 
-## Section A — by minute 7 (item 1)
+**1.** *The slate lift.* Bel Ferris drives the Kittiwake Point crane. Sim(t): *the slates will clear the harbour wall.* E(1) = 10, fading rate 2, window 3 reinforced to E(3) = 9; a different Sim(t) is active in window 6. *(8 points)*
 
-**1.** *The slate lift.* Bel's `Sim(t)`: *the pallet of roof slates will swing clear of the harbour wall.* E(1) = 9, fading rate 2. The record says window 3 was reinforced: E(3) = 9. In window 6 a different `Sim(t)` is active: *the second pallet will need re-slinging.*
+(a) With θ = 5: E(t) in each active window, and the run. *(2)*
+(b) How did that run end, and which record detail decides it? *(2)*
+(c) With θ = 7: the run, and how it ended. *(2)*
+(d) Why did raising θ not shorten the run? Can raising θ ever lengthen a run? *(1)*
+(e) Which numbers here are classroom conventions? What value does Core 2.5 give θ? *(1)*
 
-(a) With θ = 5, give E(t) in each window while the simulation is active, and the run. *(2)*
-(b) With θ = 5, name how the run ended and point to the record detail that decides it. *(2)*
-(c) Now use θ = 7. Give the run and name how it ended. *(2)*
-(d) The threshold went up from 5 to 7, but the run did not get shorter. Explain why not, and say whether raising the threshold could ever make a run longer. *(1)*
-(e) Which numbers in this item are classroom conventions, and what does Core 2.5 give for the threshold? *(1)*
+## Section B (minutes 6–15)
 
-*(8 points)*
+**2.** *The Kittiwake Point cards.* Runs were found with θ = 5, except for KP4 and KP7. *(12 points)*
 
-## Section B — by minute 17 (item 2)
+| Card | Sim(t) | Written | Outcome known | Run or record | Outcome |
+|---|---|---|---|---|---|
+| KP1 | the slate lorry will reach the quay gate by 8:00 | 07:30 | 08:00 | 7 | arrived 8:40 |
+| KP2 | the morning ice order will be 30 blocks | 06:10 | 07:00 | 2 | 30 blocks ordered |
+| KP3 | the net will be mended by Wednesday with two spools of twine | Mon 09:00 | Wed 17:00 | 5 | mended Wednesday; two spools |
+| KP4 | the second lift will clear the fish-market roof | 10:05 | 10:20 | E(1) = 8, fading rate 3 | cleared it |
+| KP5 | the cold-room door will stick and need the crowbar | 08:00 | 08:30 | 5 | stuck; opened without the crowbar |
+| KP6 | the twine will come in green, not orange | 09:40 | 14:00 | 1 | orange |
+| KP7 | the fish van will be over ten minutes late | 13:00 | 13:30 | E(1) = 9, fading rate 2; E(3) recorded as 1 | 25 minutes late |
+| KP8 | the market buyer will choose the blue nets | 11:20 | 11:20 | 4 | chose blue |
+| KP9 | the ice-house afternoon will be a bad one | 12:00 | 17:00 | 2 | closed at 17:00 |
 
-**2.** *The Kittiwake Point cards.* Ten invented cards. Runs were found with θ = 5.
+(a) Find the runs of KP4 and KP7. *(2)*
+(b) Which two cards stay out of the four-box table, and by which rule? *(2)*
+(c) Judge the other seven cards and sort them into the four-box table at cut-off 4. *(2)*
+(d) Give both row rates. *(2)*
+(e) Re-sort the seven cards with a cut-off of 3 windows and give both row rates. *(2)*
+(f) Write one sentence true at both cut-offs, and name one convention-dependent result. *(2)*
 
-| Card | Character | `Sim(t)` | Written at | Outcome known at | Run | Outcome record says |
-|---|---|---|---|---|---|---|
-| KP1 | Bel | the slate lorry will be at the quay gate at 8:00 | 07:30 | 08:00 | 7 | it arrived at 8:40 |
-| KP2 | Oskar | the morning ice order will be 30 blocks | 06:10 | 07:00 | 2 | 30 blocks ordered |
-| KP3 | Tamsin | the torn trawl net will be mended by Wednesday and will use two spools of twine | Mon 09:00 | Wed 17:00 | 5 | mended on Wednesday afternoon; two spools used |
-| KP4 | Bel | the second lift will clear the fish-market roof | 10:05 | 10:20 | 3 | cleared the roof by a metre |
-| KP5 | Oskar | the cold-room door will stick on the first pull and will need the crowbar | 08:00 | 08:30 | 5 | it stuck on the first pull and opened on the second; no crowbar |
-| KP6 | Tamsin | the twine order will come in green, not orange | 09:40 | 14:00 | 1 | it came in orange |
-| KP7 | Bel | the harbour master will ask for the crane to stop at noon | 11:00 | 12:00 | 2 | no stop was asked for |
-| KP8 | Oskar | the fish van will be more than ten minutes late | 13:00 | 13:30 | 3 | it was 25 minutes late |
-| KP9 | Tamsin | the market buyer will choose the blue nets | 11:20 | 11:20 | 4 | she chose the blue nets |
-| KP10 | Oskar | the afternoon at the ice house will be a bad one | 12:00 | 17:00 | 2 | the ice house closed at 17:00 |
+## Section C (minutes 15–30)
 
-(a) Two cards cannot go into the four-box table. Name them and give the rule that keeps each out. *(2)*
-(b) Judge the other eight cards and sort them into a four-box table with the 4-window cut-off. *(2)*
-(c) Give both row rates for your table. *(2)*
-(d) Re-sort the same eight cards with a cut-off of 3 windows (long-running: 3 or more). Give both row rates. *(2)*
-(e) Write one sentence about these cards that is true under both cut-offs, and name one result that is convention-dependent. *(2)*
+**3.** *Before the ice-house table.* Before Oskar's sixteen ice-house cards were sorted, the archive claimed: *"Long-running ice-house cards will be accurate no more often than short-lived ones."* Write a counter-result for this claim, then ask for the item 4 slip. *(2 points)*
 
-*(10 points)*
+**4.** *The ice-house case.* Use the slip, and leave item 3 as written. *(13 points)*
 
-## Section C — by minute 31 (items 3–4)
+(a) Is your item 3 counter-result met? Give the deciding numbers. *(1)*
+(b) Write parts 2–5 of an argument outline for the claim *how long a simulation persisted is not, by itself, evidence that it was accurate*, with the ice-house set as evidence and the slip's counter-result as part 4. *(10)*
+(c) Write one claim the ice-house table supports, and say what would settle whether card IH17 was accurate. *(2)*
 
-**3.** *Before the ice-house table.* Before Oskar's sixteen ice-house cards were sorted, the archive wrote this claim: *"In the ice-house set, long-running cards will be accurate no more often than short-lived cards."* Write a counter-result for this claim: a result a table could show that would count against it. When you have written it, raise your hand and the teacher will give you the item 4 slip. You keep this paper. *(2 points)*
+## Section D (minutes 30–45)
 
-**4.** *The ice-house case.* Use the item 4 slip. Do not change your answer to item 3.
+**5.** *Ned's outline.* Ned, a fictional student, wrote this about Bel's eleven pallet cards; four challenges follow. *(15 points)*
 
-(a) Is your counter-result from item 3 met? Say which numbers decide it. *(1)*
-(b) Write an argument outline in five parts for the claim *how long a simulation persisted is not, by itself, evidence that it was accurate*, using the ice-house set as the evidence. For the counter-result part, use the one printed on the slip. *(9)*
-(c) The slip shows card I17. Write two sentences: one claim the ice-house table supports, and what would settle whether I17 was accurate. *(2)*
-(d) Name one comparison in the breakdown table that would tell the order-type explanation apart from "a long run itself helps", and say why this set cannot settle it. *(1)*
+> 1. *Claim.* A run's length is not, by itself, evidence that a simulation was accurate.
+> 2. *Reason.* "Affective intensity functions exclusively as a persistence condition." (Core 2.3) So nothing but E(t) can change what happens to a simulation; fit with input never matters.
+> 3. *Evidence.* Pallet cards, θ = 5 and cut-off 4 (classroom conventions): long-running 2/5 = 40% accurate, short-lived 4/6 = 67%; all four boxes used.
+> 4. *Counter-result.* Written first: every long-running card accurate, every short-lived one inaccurate. Not met.
+> 5. *Bounded conclusion.* Across Bel's 11 invented cards, short-lived ones were more often accurate, so a short run signals being right, and the crew can use this to pick which worries to trust.
 
-*(13 points)*
+- (i) Tamsin: *'The Core 2.1 table sentence on this paper says that whether input fits a simulation can matter.'*
+- (ii) Oskar: *'Bel's E(1) on card PL4 was 9, yet she said she was "not sure at all". So your E(t) numbers are wrong.'*
+- (iii) The harbour master: *'You wrote your counter-result before seeing any cards, so it was only a guess.'*
+- (iv) A visitor: *'A short run is no better evidence of being right than a long one, and your cards are not about the crew's worries.'*
 
-## Section D — by minute 45 (item 5, then check)
-
-**5.** *Ned's outline.* Ned wrote this outline about Bel's eleven slipway cards.
-
-> 1. *Claim.* How long a simulation persisted is not, by itself, evidence that it was accurate.
-> 2. *Reason.* "Affective intensity functions exclusively as a persistence condition." (Core 2.3) So in TFL nothing but E(t) can ever change what happens to a simulation, and whether incoming input fits it never matters.
-> 3. *Evidence.* Slipway cards, 11 cards, θ = 5 and a cut-off of 4 windows (both classroom conventions): long-running cards accurate 2 of 5 (40%), short-lived 4 of 6 (67%). All four boxes are used.
-> 4. *Counter-result.* Written before the cards were sorted: every long-running card accurate and every short-lived card inaccurate. Not met: 3 long-running cards were inaccurate and 4 short-lived cards were accurate.
-> 5. *Bounded conclusion.* In these 11 invented cards short-lived cards were accurate more often, so a short run is a sign that a simulation was right, and the harbour crew can use this to decide which of their own worries to trust.
-
-Four challenges were sent to Ned:
-
-- (i) Tamsin: *'Core 2.1's second table says "when they diverge, revision becomes more likely". So fit with incoming input does matter.'*
-- (ii) Oskar: *'On card SL4 Bel's E(t) was 9 all the way through, but she told me she was "not sure at all". So your E(t) numbers must be wrong.'*
-- (iii) The harbour master: *'Your counter-result was not met, so your claim is false.'*
-- (iv) A visitor: *'A short run is no more evidence of being right than a long run is, and you have no business telling the crew what to do with their worries.'*
-
-(a) For each challenge, say whether it lands or misses. If it lands, name the part it hits. Give a reason either way. *(8)*
-(b) Rewrite each part that a landing challenge hits. Keep everything in that part that the challenge does not touch, and give a section for any source you use. *(7)*
-
-*(15 points)*
+(a) Judge each challenge: does it land or miss? If it lands, name the part it hits. Give a reason either way. *(8)*
+(b) Rewrite each part that a landing challenge hits, keeping the rest; give the section for any source you use. *(7)*
 
 ---
 
 ## Item 4 slip
 
-*Handed out by the teacher once item 3 is written. Printed on a separate sheet.*
-
-**The ice-house set** (16 prospective, judged cards; θ = 5; cut-off 4 windows; both classroom conventions)
+**The ice-house set:** 16 prospective, judged cards; θ = 5 and cut-off 4 windows (classroom conventions).
 
 | | Accurate | Inaccurate | Row rate |
 |---|---|---|---|
 | Long-running | 7 | 2 | 7/9 = 78% |
 | Short-lived | 2 | 5 | 2/7 = 29% |
 
-| Broken down by order type | Standing weekly orders: accurate / cards | One-off orders: accurate / cards |
+| By order type (accurate / cards) | Standing weekly orders | One-off orders |
 |---|---|---|
 | Long-running | 6 / 6 | 1 / 3 |
 | Short-lived | 1 / 1 | 1 / 6 |
 
-*Selection note:* only cards whose outcome was known before the ice house closed that day were kept.
+*Selection note:* only cards settled before the ice house closed that day were kept.
 
-*The counter-result for the outline's claim* (stated by the class before any deck was opened): every long-running card accurate and every short-lived card inaccurate.
+*Counter-result set by the class before any deck was opened:* every long-running card accurate, every short-lived one inaccurate.
 
-*Card I17* (not in the table): Oskar's new card, run 6 windows, so long-running. Its outcome page has not been read yet.
+*Card IH17* (not in the table): Oskar's newest card, run 6, so long-running. Its outcome page is unread.

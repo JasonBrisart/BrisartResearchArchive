@@ -27,7 +27,8 @@ Did Juniper's card change? ______ Why did it change? ______________________
 |---|---|---|---|
 | Changed (20 → 12) | Reason told | "Juniper read her Saturday 3 notebook page: '11 cups sold.' So she wrote 12…" | the record of the last try |
 
-Not fair: "Juniper changed her card because she was sad." No line says she was sad or why she changed it.
+Not fair: "Juniper changed her card because she was sad."
+No line says she was sad. That reason is a reader's guess.
 
 ## Practice
 
@@ -44,7 +45,8 @@ Not fair: "Juniper changed her card because she was sad." No line says she was s
 
 Marisol's card, **Saturday 4**: "When I ring the 9:00 bell, eleven animals will clap."
 
-Friday before Saturday 5: Old Fennick told Marisol, "From now on, stall-holders wave when the bell rings, to show they are open." So Marisol wrote a new card.
+On the Friday before Saturday 5, Old Fennick spoke to Marisol. He said, "From now on, stall-holders wave when the bell rings. It shows they are open."
+So Marisol wrote a new card.
 
 Marisol's card, **Saturday 5**: "When I ring the 9:00 bell, the stall-holders will wave."
 
@@ -58,7 +60,8 @@ Marisol's card, **Saturday 6**: "When I ring the 9:00 bell, the stall-holders wi
 ## Exit ticket
 
 Tobias's card, **Saturday 4**: "Mrs Plum will buy a green stone."
-On Friday, Dot told Tobias, "Mrs Plum likes to stop and look before she buys." So Tobias added "stop at my table" to his card.
+On Friday, Dot told Tobias, "Mrs Plum likes to stop and look before she buys."
+So Tobias added a new part to his card: "stop at my table".
 Tobias's card, **Saturday 5**: "Mrs Plum will stop at my table and buy a green stone."
 
 1. Changed or stayed the same? ______________

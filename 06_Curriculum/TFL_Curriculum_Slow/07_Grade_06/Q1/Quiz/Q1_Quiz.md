@@ -22,13 +22,13 @@ Answer every item on this paper; E(t) levels, if you use them, are low / medium 
 
 ---
 
-**2.** Both sentences are about the Corner Loaf oven fan. For each, write Input(t) or Minfo(t) and copy the words that tell you. *(4 points)*
+**2.** Both sentences are about the gate of the Harbourtown School bike shed. For each, write Input(t) or Minfo(t) and copy the words that tell you. *(4 points)*
 
-(a) *Ines reads the note taped to the oven door: "Fan rattled the day before the breakdown."*
+(a) *Kensa reads the note taped to the gate: "Hinge squeaked the day before it jammed."*
 
 Name: ______________  Words that tell you: ______________________________
 
-(b) *Ines recalls the engineer telling her last spring that a rattling fan is the first sign of trouble.*
+(b) *Kensa recalls the site manager telling her last spring that a squeaking hinge is the first sign of trouble.*
 
 Name: ______________  Words that tell you: ______________________________
 

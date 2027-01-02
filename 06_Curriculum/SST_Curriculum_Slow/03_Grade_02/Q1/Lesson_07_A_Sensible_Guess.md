@@ -21,7 +21,7 @@ A **sensible guess** is a guess that fits the clues the character had at that ti
 
 **One rule, used the same way all year:** "sensible" is judged only against the clues the character had at that time. A first guess made before any clue has no clue to break, so it is never called "not sensible"; children say "there were no clues yet". When a character keeps a guess after a clue, the kept guess is judged against the clues heard so far.
 
-Teacher background. SST describes each new version as built from what is available at that moment: "a recursive update, incorporating both past experiences and new contextual inputs" (SST 3.1). Judging a guess by the inputs that existed at that time — not by information that arrived later — is the plain classroom version. Children are not told about SST.
+Teacher background. SST describes each new version as built from what is available at that moment: "a recursive update, incorporating both past experiences and new contextual inputs" (SST 3.1). Judging a guess by the inputs that existed at that time — not by information that arrived later — is the plain classroom version.
 
 **Words:** *match* and *not a match* are Grade 1 words, and children may use them; the adult says *the same as the reveal* / *not the same as the reveal* today so that the comparison with the reveal stays visibly separate from "fits the clues". Lesson 13 adds Grade 2's use of the words for guesses with more than one part.
 

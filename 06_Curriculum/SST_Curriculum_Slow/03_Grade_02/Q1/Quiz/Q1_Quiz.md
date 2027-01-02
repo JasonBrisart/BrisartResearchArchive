@@ -8,7 +8,7 @@ The adult reads every item aloud twice; the child answers only on this sheet (Pa
 
 **How this quiz runs (for the adult).**
 - **Part A — the child's own sheet (items 1–5, 16 points), whole class, in the 15-minute quiz period.** Each child sits behind a standing folder screen with this sheet and a pencil. Read the story once, then read each item aloud twice and wait; children draw a line, tick or circle on their own sheet. Nobody answers aloud: if a child calls out, say "On your sheet, please" — nothing spoken is scored. Do not confirm, hint or rephrase. Timing: screens up and names 1 minute · story 1 minute · items 1–5 about 2 minutes each · collect 2 minutes (about 14 minutes).
-- **Part B — conference table, one child at a time (item 6, 4 points, about 1 minute per child).** Taken during work time on the day of the quiz and the next school day, at a table out of earshot of the others. Read the item twice; you may say "Tell me again" once and nothing else; write the child's words exactly in the box.
+- **Part B — conference table, one child at a time (item 6, 4 points).** One assessing adult takes each child alone, out of earshot of the others, in work time on the day of the quiz and the next school day. Budget about 2 minutes for the item and 1 minute to change over: 3 minutes a child, about 75 adult minutes for a class of 25 — two days of about 38 minutes. Read the item twice; you may say "Tell me again" once and nothing else; write the child's words exactly in the box.
 
 **Class rules for this quiz (the adult reads each one when its item comes):**
 - **Card colours:** Guess cards are yellow. Clue cards are blue. Reveal cards are green.

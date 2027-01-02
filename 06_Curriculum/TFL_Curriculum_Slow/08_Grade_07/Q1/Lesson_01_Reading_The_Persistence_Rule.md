@@ -133,7 +133,7 @@ Accept *inconsistent* for card 8 if the student argues from the words "into the 
 
 Close: "The rule says E(t) decides whether a simulation is carried forward. It does not say how much E(t) is enough. Next lesson we find that the Core names a threshold — and gives it no number."
 
-Hand out the Quarter 1 project brief, [The Swing Bridge Record](Project/Q1_Project.md). Read the first paragraph together; Step 1 is done after Lesson 2.
+Hand out the Quarter 1 project brief, [The Swing Bridge Record](Project/Q1_Project.md). Read the first paragraph together; Steps 1 and 2 are done after Lesson 4, once fading has been taught.
 
 ## Support and extension
 

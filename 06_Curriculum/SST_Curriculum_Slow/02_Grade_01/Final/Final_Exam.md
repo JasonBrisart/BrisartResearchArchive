@@ -1,4 +1,4 @@
-# Final Exam — The Balloon Meadow
+# Final Exam — The Domino Club
 
 **Grade 1** · Different Guesses · **Quarter 4** · **Lesson 32 and the final week** · **50 points**
 
@@ -8,151 +8,139 @@ Listen to each item two times, then answer on your own sheet behind your folder;
 
 ## For the adult
 
-- **When.** Set up at the end of Lesson 31. **Paper part, items 1–10 (28 points):** the whole of Lesson 32's 25-minute period. **Conference part, items 11–13 (22 points, about 6 minutes per child):** one-to-one at the conference table across the final week — the work time of Lesson 32's day and of the three school days after it, as scheduled in [Lesson 32](../Q4/Lesson_32_Final_Assessment.md).
-- **Paper part plan.** Settle and read the story so far (2 minutes). Read each item aloud two times, then wait (about 2 minutes per item, 20 minutes). Collect (1 minute). Each child has their own answer sheet inside a standing folder screen and answers by circling, writing a number or drawing tally marks. Nobody answers aloud; a called-out answer is never scored, and the adult says only "Show me on your sheet."
-- **Conference part plan.** One child at a time at the conference table, out of earshot of the others. Show the item's picture card, read the item two times and write the child's words exactly. The script is the same for every child and every adult. Each child takes each conference item once; the cards stay at the table.
-- **Have ready:** one answer sheet per child (pictures below), pencils, folder screens, the three conference picture cards, one recording grid per child.
+- **When.** Set up at the end of Lesson 31. **Paper part, items 1–8 (26 points):** Lesson 32's 25-minute period. **Conference part, items 9–11 (24 points):** one-to-one at the conference table in the work time of Lesson 32's day and of the four school days after it, in the order of the conference timetable (see [Lesson 32](../Q4/Lesson_32_Final_Assessment.md)).
+- **Paper part plan (about 22 minutes).** Settle and show the cover sheet's sample row (1 minute). Read the story so far and the rules box once (2 minutes). Read each item aloud two times, then wait (about 2 minutes per item, 16 minutes). After item 4, everyone stands and stretches for one minute behind their screens, sheets face down (1 minute). Collect (2 minutes). The spare minutes are for a third reading when a child asks. Each child has their own answer sheet inside a standing folder screen and answers by circling, writing a number or making tally marks. Nobody answers aloud; a called-out answer is never scored, and the adult says only "Show me on your sheet."
+- **Conference part plan.** One child at a time at the conference table, out of earshot of the others. Show the item's picture card and the rules card, read the item two times, and write the child's words exactly. Each item takes about 2 minutes, so about 6 minutes per child for the three. The script is the same for every child. Each child takes each conference item once; the cards stay at the table.
+- **Adult time (one assessing adult, class of 25).** 6 minutes per child + 1 minute changeover = 7 minutes a child; 25 × 7 = 175 adult minutes, over five school days (Lesson 32's day and the four after it): 5 children, about 35 minutes, a day. No project session, quiz or test runs in that week.
+- **Have ready:** one answer sheet per child (with the Guess Board below and the rules box), pencils, folder screens, the three conference picture cards, the rules card for the conference table, one recording grid per child.
 - **Reattempt (the same on every paper this year).** Any item that did not earn full marks may be taken once more, one-to-one, within the final week. Re-read the item exactly, point to each picture in turn while naming it, and say only "Listen again and show me your answer." The better score counts.
 
-**The story so far (the adult reads it once before item 1):** "At the Balloon Meadow, Mr Rumbold the Capybara looks after three hot-air balloons: a striped one, a spotted one and a plain one. Inky the Ibis and Yarrow the Lynx help him. Every morning, before the balloons go up, Yarrow pins a guess card on the Guess Board. In the afternoons, Inky and Yarrow play the Balloon Game in the barn."
+**The story so far (the adult reads it once before item 1):** "Every afternoon at the Domino Club, Mrs Okra the Okapi builds a domino line with three skittles at the end: red, blue and green. Before her tap, Quince the Quokka and Pesto the Possum pin guess cards: which skittle will fall first? After tidy-up, they play the Cinema Game."
 
-**Rules box (printed at the top of every sheet; the adult reads it once before item 1):**
-- A guess goes on the Guess Board before anyone finds out. Not on our record [a card in a bin].
-- Match [two socks the same], not a match [two different socks], can't tell yet [a closed box]. It is a match only if every part of the guess happened.
-- Changed [two different guess cards with an arrow]; stayed [two same guess cards with an arrow]. Keep both: we never rub out a guess.
-- Saw or heard [camera and microphone]; thinks it means [thought cloud]. No answer yet [sealed envelope with a question mark].
-- In the game [party hat]; outside the game [bare puppet head]; the story doesn't say [closed book]. After the game: right [open book]; not right now [an apron on a hook].
-- Told [open book]; made up [a pencil adding a squiggle]; can't tell [a closed box].
-- Describe [a picture frame]; judge [a name badge].
+**Rules box (printed at the top of every sheet and on the conference rules card; the adult reads it once before item 1):**
+- A guess goes on the Guess Board before anyone finds out. If a guess names a time, we check it at that time.
+- Match [two socks the same], not a match [two different socks], can't tell yet [a closed box]. Every part of the guess must happen.
+- Changed [two different guess cards with an arrow]; stayed [two same guess cards with an arrow]. We keep every card. The card changed [a guess card with a swirl arrow]; what happened changed [a swirl arrow on what happened].
+- Tally: one mark for each day; the rows add up to the number of days. First half and last half: count the matches in each.
+- About a thing [a ball, a cup and a hat together]; about someone [a puppet with an arrow curving back to it].
+- Fits the job [the job's hat with a thumbs-up]; does not fit [the job's hat with a thumbs-down]. Fitting never decides the mark.
+- Saw or heard [camera and microphone]; thinks it means [thought cloud]. Yes [nodding puppet]; no [head-shaking puppet]; no answer yet [sealed envelope with a question mark].
+- Told [open book]; made up [a pencil adding a squiggle]; can't tell [a closed box]. After a game: right [open book]; not right now [an apron on a hook].
 
-**1.** Pinned before or after? *(3 points)*
+**The Guess Board (printed on every sheet; every card is kept):**
 
-Adult reads (two times): "On opening day the balloons went up at ten o'clock. Look at each card and the time it was pinned on the board. Inky's card, pinned at nine: 'The striped balloon will go up first.' The striped balloon went up first. Mr Rumbold's card, pinned at eleven: 'The striped balloon will go up first.' Yarrow's card, pinned at nine: 'The spotted balloon will land by the pond.' The story of opening day stops before any balloon lands. For each card, circle a mark, or circle the bin if it is not on our record."
+| | Monday | Tuesday | Wednesday | Thursday | Friday | Saturday |
+|---|---|---|---|---|---|---|
+| Quince's card | [red skittle] | [red skittle] | [blue skittle] | [green skittle] | [green skittle] | [green skittle] |
+| Quince's mark | (item 1) | [two different socks] | [two different socks] | [two socks the same] | [two different socks] | [closed box] |
+| Pesto's card | [blue skittle] | [blue skittle] | [blue skittle] | [green skittle] | [blue skittle] | [red skittle] |
+| Pesto's mark | (item 1) | [two different socks] | [two different socks] | [two socks the same] | [two socks the same] | [closed box] |
+| Fell first | [red skittle] | [green skittle] | [a juice spill covers the picture] | [green skittle] | [blue skittle] | [red stop sign: the story stops before the tap] |
 
-Child's sheet: three cards, each with a clock showing when it was pinned (Inky nine, Mr Rumbold eleven, Yarrow nine) and four pictures to circle: [two socks the same] [two different socks] [closed box] [a card in a bin].
+**1.** Monday's three cards *(3 points)*
 
-Child does: circles one picture under each card.
+Adult reads (two times): "Before Monday's tap, three cards go up. Quince: 'Red will fall first.' Pesto: 'Blue will fall first.' Mrs Okra: 'Tomorrow, green will fall first.' On Monday, red falls first. Use the whole board to circle a mark for each of the three cards."
 
-**2.** Mornings 5 to 8 *(4 points)*
+Child's sheet: three cards — Quince's [red skittle]; Pesto's [blue skittle]; Mrs Okra's [green skittle, and a sun rising: "tomorrow"] — each with [two socks the same] [two different socks] [closed box].
 
-Adult reads (two times): "Here is Yarrow's record for eight mornings. On mornings 1 to 4 his card said, 'The striped balloon will go up first.' On mornings 5 to 8 it said, 'The spotted balloon will go up first.' Mornings 1 to 4 have their marks. Morning 5: spotted went up first. Morning 6: spotted. Morning 7: spotted. Morning 8: fog, and no balloon went up. Circle the marks for mornings 5, 6, 7 and 8."
+Child does: circles one mark under each card.
 
-Child's sheet:
+**2.** Under the spill *(3 points)*
 
-| Morning | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
-|---|---|---|---|---|---|---|---|---|
-| Yarrow's card | [striped] | [striped] | [striped] | [striped] | [spotted] | [spotted] | [spotted] | [spotted] |
-| Went up first | [striped] | [spotted] | [striped] | [spotted] | [spotted] | [spotted] | [spotted] | [fog, no balloon] |
-| Mark | [two socks the same] | [two different socks] | [two socks the same] | [two different socks] | circle one: [two socks the same] [two different socks] [closed box] | circle one | circle one | circle one |
+Adult reads (two times): "On Wednesday both cards said blue. Both marks were drawn before juice spilled on the picture of what fell first, and both are not a match. Circle every skittle that could be under the spill. Then look at Saturday. Circle what Saturday's closed boxes tell us."
 
-Child does: circles one mark for each of mornings 5 to 8.
+Child's sheet: [red skittle] [blue skittle] [green skittle]. Saturday: [Picture: the stop sign — "the story stops before any skittle falls"] [Picture: Quince and Pesto frowning at their cards — "both cards were wrong"] [Picture: Quince and Pesto cheering by their cards — "both cards matched"].
 
-**3.** Count the eight mornings *(3 points)*
+Child does: circles every skittle that could be under the spill, then one Saturday picture.
 
-Adult reads (two times): "Use all eight marks in Yarrow's record. Make a tally, then write how many were match, how many not a match and how many can't tell yet. Then write how many matched in the first four mornings, and how many in the last four."
+**3.** How many changes? *(2 points)*
 
-Child's sheet: a tally chart with three rows ([two socks the same] · [two different socks] · [closed box]), a tally space and a number box in each row. Then: first four mornings matched [ ] · last four mornings matched [ ].
+Adult reads (two times): "Every card stays on the board. Count how many times Quince's card changed from one day to the next, and write the number. Then do the same for Pesto's cards."
 
-Child does: makes tally marks and writes five numbers.
+Child's sheet: Quince's card changed [ ] times. Pesto's card changed [ ] times.
 
-**4.** Morning 5 *(2 points)*
+Child does: writes two numbers.
 
-Adult reads (two times): "On morning 5, did Yarrow's card change or stay? Circle. Then look at the two boards. Circle the board that keeps both of Yarrow's cards."
+**4.** Same card, different card *(3 points)*
 
-Child's sheet: [two different guess cards, arrow] [two same guess cards, arrow] · Board A: [the striped card and the spotted card side by side] · Board B: [only the spotted card, with a rubbed-out smudge beside it]
+Adult reads (two times): "Look at both rows. Circle the day when the two cards were the same and both marks are two socks the same. Box the day when the cards were the same and both marks are two different socks. Underline the day when the cards were different and both marks are two different socks."
 
-Child does: circles changed or stayed, then one board.
+Child's sheet: a row of six day pictures, Monday to Saturday, under the board.
 
-**5.** Across the meadow *(3 points)*
+Child does: circles one day, boxes one day, underlines one day.
 
-Adult reads (two times): "Yarrow waves to Inky across the meadow. Inky is looking up at the striped balloon and does not look round. Could a camera catch it, or is it what someone thinks it means? a: 'Inky did not look round.' b: 'Inky is cross with Yarrow.' Then circle what we write for Inky's reply to the wave."
+**5.** Quince's tally *(4 points)*
 
-Child's sheet: [Picture: Yarrow waving on one side of the meadow; Inky far away, head tipped up towards the balloon.] a and b, each with [camera and microphone] [thought cloud]. Inky's reply: [nodding puppet] [head-shaking puppet] [sealed envelope with a question mark].
+Adult reads (two times): "Make a tally of Quince's six marks, with your own mark for Monday, and write the number in each row. The rows must add up to six. Then write how many matched in the first three days and in the last three days. Circle: more in the first half, more in the last half, or the same."
 
-Child does: circles one picture for a, one for b, and one reply.
+Child's sheet: a tally chart with three rows ([two socks the same] · [two different socks] · [closed box]), each with a tally space and a number box. First three days matched [ ] · Last three days matched [ ]. [more in the first half] [more in the last half] [the same].
 
-**6.** Up we go! *(3 points)*
+Child does: makes tally marks, writes five numbers, circles one picture.
 
-Adult reads (two times): "In the Balloon Game in the barn, Inky is the pilot. Yarrow's card: 'The pilot will shout "Up we go!" and pull the rope.' Mr Rumbold's card: 'The pilot will pull the rope.' Inky shouts, 'Away we go!' and pulls the rope. Circle a mark for each card. Then circle the part of Yarrow's card that did not happen."
+**6.** What the board tells *(4 points)*
 
-Child's sheet: Yarrow's card in two boxes: [Picture: Inky with her beak open — "shout 'Up we go!'"] [Picture: a wing pulling a rope — "pull the rope"]; under the card [two socks the same] [two different socks] [closed box]. Mr Rumbold's card: [a wing pulling a rope]; under it [two socks the same] [two different socks] [closed box].
+Adult reads (two times): "Mrs Okra says three things about the board. Circle told, made up or can't tell for each. a: 'Pesto's card matched on Friday.' b: 'Quince's Saturday card matched.' c: 'Quince stamped her feet on Tuesday.' Then circle the day on the board that tells sentence a."
 
-Child does: circles a mark under each card, then one box of Yarrow's card.
+Child's sheet: rows a, b and c, each with [open book] [a pencil adding a squiggle] [closed box]. Below: the six day pictures, Monday to Saturday.
 
-**7.** In the game? *(3 points)*
+Child does: circles one picture in each row, then one day.
 
-Adult reads (two times): "Circle where each sentence goes. Sentence b has two parts, so circle an answer for each part. a: 'In the Balloon Game, Inky is the pilot.' b: 'Inky is an ibis who flies the pretend balloon.' c: 'Yarrow reads real maps for his job every day.'"
+**7.** The usher's cards *(4 points)*
 
-Child's sheet: rows a and c each with [party hat] [bare puppet head] [closed book]. Row b in two boxes, [Picture: Inky the ibis — "Inky is an ibis"] and [Picture: Inky in the cardboard basket — "who flies the pretend balloon"], each with [party hat] [bare puppet head] [closed book].
+Adult reads (two times): "In the Cinema Game, Quince is the usher: she shows film-goers to their seats. Mrs Okra's card: 'The usher will give me popcorn.' Pesto's card: 'The usher will take Mrs Okra to a seat and say "Enjoy the film!"' Quince gives Mrs Okra popcorn and takes her to a seat without a word. For each card, circle fits or not, then a mark."
 
-Child does: circles one picture for a and c, and one for each part of b.
+Child's sheet: [Picture: Quince in an usher's cap handing Mrs Okra a bag of popcorn beside a row of cardboard seats, her mouth shut.] Mrs Okra's card [a bag of popcorn]: [the job's hat with a thumbs-up] [the job's hat with a thumbs-down] · [two socks the same] [two different socks] [closed box]. Pesto's card in two boxes [a seat — "take Mrs Okra to a seat"] [Quince with her mouth open — "say 'Enjoy the film!'"]: [the job's hat with a thumbs-up] [the job's hat with a thumbs-down] · [two socks the same] [two different socks] [closed box].
 
-**8.** The barn bell *(2 points)*
+Child does: circles fits or not, and a mark, for each card.
 
-Adult reads (two times): "The barn bell rings. The Balloon Game is over. Inky hangs up her pilot's cap. Circle where each sentence goes now. a: 'Inky was the pilot in the game.' b: 'Yarrow is the map reader.'"
+**8.** Which one changed? *(3 points)*
 
-Child's sheet: a and b, each with [open book] [an apron on a hook] [closed book].
+Adult reads (two times): "Look at the board again. For each pair of days, circle what changed: the card, the skittle that fell first, or both. a: Quince's cards on Thursday and Friday. b: Pesto's cards on Thursday and Friday. c: Quince's cards on Tuesday and Thursday."
 
-Child does: circles one picture in each row.
-
-**9.** The last balloon *(3 points)*
-
-Adult reads the story (two times): "Page 1: On the last morning, fog covers the meadow. Page 2: Mr Rumbold rolls the plain balloon out of the shed. Page 3: Inky asks, 'Will it go up today?' Page 4: Mr Rumbold looks up at the fog. He has not answered when the story stops." Then: "Circle told, made up or can't tell. a: 'Mr Rumbold rolled the plain balloon out of the shed.' b: 'The plain balloon went up above the fog.' c: 'Inky was scared of the fog.'"
-
-Child's sheet: the four page pictures, numbered 1 to 4. Three rows, a to c, each with [open book] [a pencil adding a squiggle] [closed box].
+Child's sheet: rows a, b and c, each showing the two days from the board side by side, and [Picture: a guess card with a swirl arrow — "the card"] [Picture: a skittle with a swirl arrow — "what fell first"] [Picture: both swirl arrows — "both"].
 
 Child does: circles one picture in each row.
 
-**10.** Telling about the eight mornings *(2 points)*
+**9.** Conference: tidy-up on Thursday *(8 points)*
 
-Adult reads (two times): "Mr Rumbold says three things about Yarrow's eight mornings. Circle the two numbers that describe. One: 'Yarrow's card changed after morning 4.' Two: 'Yarrow is the best balloon guesser.' Three: 'Five of Yarrow's eight cards matched.'"
+At the conference table. Picture card: [Quince holding out her hand; Mrs Okra, smiling, giving her the domino box; Pesto watching, a speech bubble by him.]
 
-Child's sheet: three boxes numbered 1, 2, 3, each with a small picture of Mr Rumbold speaking.
-
-Child does: circles two numbers.
-
-**11.** Conference: the eight mornings *(8 points)*
-
-At the conference table. Picture card: [Yarrow's eight-morning record with every mark filled in, the ribbon across the middle between mornings 4 and 5.]
-
-Adult reads (two times): "Tell me about Yarrow's eight mornings. How many matched in the first half, and how many in the last half? What does the record not tell us? Tell it without calling Yarrow good or bad."
+Adult reads (two times): "On Thursday, Quince's card says, 'Mrs Okra will let me put the dominoes away.' Quince asks. Mrs Okra hands her the domino box and smiles. Pesto says, 'Mrs Okra likes Quince best.' What was Mrs Okra's reply, and how do you know? What mark does Quince's card get, and why? Is Pesto's sentence saw or heard, or thinks it means? Why?"
 
 Child does: says the answer; the adult writes the child's words exactly.
 
-**12.** Conference: why the card changed *(7 points)*
+**10.** Conference: Quince's change *(8 points)*
 
-At the conference table. Picture card: [Picture 1: morning 4 — the spotted balloon going up first, and Mr Rumbold sewing a big patch onto the striped balloon while Yarrow watches. Picture 2: morning 5 — Yarrow pinning a new card, "spotted", beside his old "striped" card.]
+At the conference table. Picture card: [Picture 1: Tuesday afternoon — Quince watching Mrs Okra paint the blue skittle shiny and new. Picture 2: the Guess Board from the answer sheet, with Quince's Tuesday and Wednesday cards and marks.]
 
-Adult reads (two times): "Yarrow's card changed after morning 4. Which one changed: the card, or what went up first? What does the story show before the change that could be a clue? Does the clue make his new card a match?"
-
-Child does: says the answer; the adult writes the child's words exactly.
-
-**13.** Conference: repair Yarrow's ending *(7 points)*
-
-At the conference table. Picture card: [the four pages of "The last balloon", and Yarrow's ending written on a strip in three parts.]
-
-Adult reads (two times): "Here is Yarrow's ending for 'The last balloon': 'The plain balloon went up, Mr Rumbold said no to Inky, and Inky is the best pilot.' Tell me which parts you would cut, and why. Then say a careful ending: 'The story tells us … The story does not tell us …'"
+Adult reads (two times): "On Tuesday afternoon, Quince watched Mrs Okra paint the blue skittle shiny and new. On Wednesday, Quince's card changed. Pesto says, 'The clue made Quince's Wednesday card a match.' Look at the board. How can we see that Quince's card changed? What was the clue, and when did Quince see it? Is Pesto right? How do you know?"
 
 Child does: says the answer; the adult writes the child's words exactly.
+
+**11.** Conference: the end of the week *(8 points)*
+
+At the conference table. Picture card: [the Guess Board from the answer sheet; the usher's cap on a hook after the Cinema Game; Saturday's red stop sign.]
+
+Adult reads (two times): "The week at the Domino Club is over, and so is the Cinema Game. Tell the end of the week carefully. Say one thing the board tells us about the cards, one thing about Quince in the Cinema Game, and one thing the story does not tell us. Use 'The story tells us … The story does not tell us …'"
+
+Child does: says the ending; the adult writes the child's words exactly.
 
 ## Recording grid (one per child)
 
 | Item | What the child circled, wrote or said | Points |
 |---|---|---|
-| 1 | Inky ___ Mr Rumbold ___ Yarrow ___ | /3 |
-| 2 | morning 5 ___ 6 ___ 7 ___ 8 ___ | /4 |
-| 3 | match ___ not ___ can't tell ___ · first four ___ last four ___ | /3 |
-| 4 | changed/stayed ___ · board ___ | /2 |
-| 5 | a ___ b ___ · reply ___ | /3 |
-| 6 | Yarrow's card ___ Mr Rumbold's card ___ · part ___ | /3 |
-| 7 | a ___ b (ibis) ___ b (flies) ___ c ___ | /3 |
-| 8 | a ___ b ___ | /2 |
-| 9 | a ___ b ___ c ___ | /3 |
-| 10 | numbers circled ___ | /2 |
-| Paper part | | /28 |
+| 1 | Quince ___ Pesto ___ Mrs Okra ___ | /3 |
+| 2 | skittles circled ___ · Saturday ___ | /3 |
+| 3 | Quince ___ Pesto ___ | /2 |
+| 4 | circled ___ boxed ___ underlined ___ | /3 |
+| 5 | match ___ not ___ can't tell ___ · first three ___ last three ___ · circled ___ | /4 |
+| 6 | a ___ b ___ c ___ · day ___ | /4 |
+| 7 | Mrs Okra's card: fits ___ mark ___ · Pesto's card: fits ___ mark ___ | /4 |
+| 8 | a ___ b ___ c ___ | /3 |
+| Paper part | | /26 |
+| 9 (conference) | the child's words: | /8 |
+| 10 (conference) | the child's words: | /8 |
 | 11 (conference) | the child's words: | /8 |
-| 12 (conference) | the child's words: | /7 |
-| 13 (conference) | the child's words: | /7 |
-| Conference part | dates: | /22 |
+| Conference part | dates: | /24 |
 | Reattempt | item(s) and date: | |
 | Total | | /50 |

@@ -34,7 +34,7 @@ The Fair ran from 10:00 to 1:00. Amara recorded from 10:00 to 12:00 only.
 
 ## Practice
 
-Mr Lindqvist's card: "The hall will be busy by eleven and Rosa will run out of copies."
+Mr Lindqvist's card: "The hall will be busy by eleven and Yasmin will run out of copies."
 Record: No headcount was taken in the hall. At 1:00, 16 copies were left.
 
 Frame: Part __ expected ______. The record shows ______. Label: ______, because ______.
@@ -62,7 +62,7 @@ Count all six parts from today (Amara, Mr Lindqvist, Theo).
 
 ## Exit ticket
 
-Rosa's card: "Mr Pike will come to the stall and take two copies."
+Yasmin's card: "Mr Pike will come to the stall and take two copies."
 Record: Mr Pike came to the stall at 11:40 and took one copy.
 
 1. Split the card.

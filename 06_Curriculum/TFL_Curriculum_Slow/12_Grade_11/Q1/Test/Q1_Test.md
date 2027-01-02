@@ -60,7 +60,7 @@ For (a)–(d), say whether you agree with the team's claim, and why. (e) Name ev
 
 > "When affective support attached to an active simulation increases while ambiguity is held constant, the model is expected to maintain that simulation across more successive windows and for longer durations." (Core 4.1)
 
-An earlier Gorse draft set the bonus like this: *‘The program sets the bonus to 3 points on any round in which the participant's written tile is identical to the tile written in the previous round, and to 1 point otherwise.’*
+An earlier Gorse draft set the bonus like this: *‘The session host watches each participant's answer sheet and sets the next round's bonus: 3 points while the participant "looks locked onto one tile", 1 point otherwise.’*
 
 (a) Name the problem with this bonus as the intensity record in a test of the Core 4.1 persistence prediction, and explain how it could produce longer runs after 3-point rounds whatever the bonus does.
 (b) Rewrite the bonus line so that the bonus is a manipulated variable.

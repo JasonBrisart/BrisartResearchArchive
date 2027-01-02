@@ -6,7 +6,9 @@ Name: ______  Date: ______
 
 ## Opening problem
 
-Dot wants to print this in the *Kettle Square Gazette*: "Tobias is shy." What would you ask her before she does?
+Dot wants to print this in the *Kettle Square Gazette*: "Tobias is shy."
+
+What would you ask her first?
 
 ____________________________________________________________________
 
@@ -33,9 +35,11 @@ If a sentence is exactly what the record shows: **keep it.**
 - Wednesday 1, 3:35: Mr Lark asked Tobias to read a little louder.
 - Wednesday 1, 3:44: a brass band started playing outside. 3:45: Mrs Mallard waved from the door; the ducklings left the rug.
 - Wednesday 1, 4:05: Tobias told Dot, "I expected them to stay."
-- Wednesday 2, 3:30: Tobias gave Mrs Mallard a note: "Shall I read shorter books?" The record has no answer.
+- Wednesday 2, 3:30: Tobias gave Mrs Mallard a note: "Shall I read shorter books?"
+- The record has no answer to the note.
 - Wednesday 2: Tobias read a shorter book, *Snail's Short Trip*. The ducklings stayed until 3:50.
-- Wednesday 3: Tobias's card: "The ducklings will stay until Mrs Mallard comes." He sat at the front of the rug. The ducklings stayed until Mrs Mallard came at 3:55.
+- Wednesday 3: Tobias's card: "The ducklings will stay until Mrs Mallard comes."
+- Wednesday 3: he sat at the front of the rug. The ducklings stayed until Mrs Mallard came at 3:55.
 
 **Dot's draft for the Kettle Square Gazette: "Story Hour This Term"**
 
@@ -46,9 +50,13 @@ If a sentence is exactly what the record shows: **keep it.**
 5. Tobias will always pick short books from now on.
 6. On Wednesday 2, Tobias chose a shorter book.
 
-Sentence 1 → checklist question 1 → **said afterwards** (he said it at 4:05). Rewrite: "Before Story Hour on Wednesday 1, Tobias's card said, 'The ducklings will stay until 4:00.'"
+Look at sentence 1. It fails checklist question 1. It was **said afterwards**: he said it at 4:05, after they left.
+
+Rewrite: "Before Story Hour on Wednesday 1, Tobias's card said, 'The ducklings will stay until 4:00.'"
 
 ## Practice
+
+Check each sentence with the checklist. Write the question number. Name the idea. Then rewrite it.
 
 | Sentence | Checklist question | Idea broken (or "keep") | Rewrite |
 |---|---|---|---|
@@ -60,12 +68,13 @@ Sentence 1 → checklist question 1 → **said afterwards** (he said it at 4:05)
 
 ## On your own
 
-**The record:** Saturday 8 (cold, rainy): Juniper sold 9 cups of lemon-ginger. Saturday 9 (sunny): she sold 24 cups. On Saturday 9 at 9:15 Old Fennick said, "Your sign is crooked, Juniper." The record has nothing else about what anyone thinks of the lemonade.
+**The record:** Saturday 8 was cold and wet. Juniper sold 9 cups of lemon-ginger. Saturday 9 was sunny. She sold 24 cups. On Saturday 9 at 9:15, Old Fennick said, "Your sign is crooked, Juniper." That is all. The record says nothing about what anyone thinks of the lemonade.
 
-**Juniper's note for the market board:**
+**Juniper's note for the market board.** Check each line. Keep a line if it says just what the record shows.
 
 a. My lemon-ginger sold only 9 cups on Saturday 8 because nobody likes ginger.
-b. On Saturday 9 Old Fennick said, "Your sign is crooked, Juniper." He thinks I'm messy.
+b. On Saturday 9 Old Fennick said, "Your sign is crooked, Juniper."
+   He thinks I'm messy.
 c. On Saturday 9 I sold 24 cups.
 d. Everyone loves lemon-ginger now.
 
@@ -78,7 +87,7 @@ d. Everyone loves lemon-ginger now.
 
 ## Exit ticket
 
-From Dot's notes: "Mr Lark said, 'A little louder, please, Tobias' — so Mr Lark doesn't like Tobias."
+From Dot's notes: "Mr Lark said, 'A little louder, please, Tobias.' So Mr Lark doesn't like Tobias."
 
 1. Which checklist question does it fail? ______
 

@@ -1,37 +1,31 @@
-# Lesson 3 Homework: State the Prediction - Compare
+# Lesson 3 Homework — The Ashwick Garden Centre
 
-**06_Grade_05** · Quarter 1 · **Points: 5**
+**Grade 5** · Patterns Across Encounters · **Quarter 1** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Deciding clue:** a later piece of information that would come out differently for two possible meanings, so it could tell them apart.
 
-## 1. Recall *(1 point)*
+> Mr Quillan sells plants at the Ashwick garden centre. On Sunday at 11:00 a customer stopped by a spiky purple plant. She looked at it for a while and said, "That's an unusual plant." Then she walked on to the seed packets.
 
-Recall the distinction from memory: What was expected before the outcome? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 — Two meanings (2 points)
 
-## 2. The task *(2 points)*
+Write two different possible meanings of her words.
 
-Write two predictions for a fictional game proposal and specify the response that would match each. Explain why a later claim of prior certainty is inadequate. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
+A. ______________________________________________
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+B. ______________________________________________
 
-## 3. Explain it *(1 point)*
+## Task 2 — A deciding clue (2 points)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+Name a clue that would tell A and B apart. Then say what it would show for each meaning.
 
-## 4. Carry forward *(1 point)*
+Clue: ______________________________________________
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+If A: ______________________  If B: ______________________
 
-## How this is marked
+## Task 3 — Does this decide? (1 point)
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+She said it at 11:00 on Sunday. Does that clue decide between A and B? Why?
 
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+______________________________________________

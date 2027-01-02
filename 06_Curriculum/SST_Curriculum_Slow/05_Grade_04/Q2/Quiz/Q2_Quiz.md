@@ -4,82 +4,63 @@
 
 Name: ______  Date: ______
 
-Answer every item about the Book Swap; your teacher will read any item aloud if you ask.
+Use only the story; your teacher reads any item aloud if you ask.
 
-**The story.** Every Saturday morning, Oakridge Library has a Book Swap. You bring a book and take a different one. Ms Hollis is the librarian. Dara and Kenji are at the swap today.
+**The story.** At the Oakridge Library Book Swap, you bring a book and take another. Ms Cutler is the librarian.
 
-**1.** Read what happened at 10:05. *(5 points)*
-
-> Kenji put a book called *Volcanoes Up Close* on the swap table. The cover was torn at one corner. Ms Hollis picked the book up and turned it over. She looked at the back for a while. Then she smiled and said, "Interesting choice." On the wall behind her was her poster: "Science Week starts Monday — bring science books!"
+**1.** Kenji put *Volcanoes Up Close* on the swap table. Its cover was torn. Ms Cutler looked at it for a while, smiled and said, "Interesting choice." Her poster: "Science Week — bring science books!" *(5 points)*
 
 **Possible-meaning rule (classroom convention):** "Every possible meaning needs a 'because' that points to a clue in the story."
 
-(a) Write the exact words of Ms Hollis's response.
+(a) Write two different possible meanings, each with a "because".
 
-______________________________
+| | Meaning | Because |
+|---|---|---|
+| A | | |
+| B | | |
 
-(b) Write two different possible meanings. Give each one a "because" from the story.
+(b) A friend says, "She means Kenji is weird." Decide whether this is a possible meaning, and explain.
 
-Meaning A: ______________________________ because ______________________________
+______________________________________________
 
-Meaning B: ______________________________ because ______________________________
+**2.** Dara gave Ms Cutler *Camping Summer*. Ms Cutler put it in a box under her desk and said, "This one can wait." *(5 points)*
 
-**2.** Read what happened at 10:30. *(4 points)*
+Meaning A: it goes out at a later swap. Meaning B: it can never go in the swap.
 
-> Dara gave Ms Hollis a book called *Pony Club Summer*. Ms Hollis put it in a box under her desk. She said, "This one can wait."
+**Clue table and weighing the clues (classroom conventions):** a clue fits A, fits B, or is *no help* (fits both or neither). If the helpful clues fit only one meaning, that meaning is more likely — not certain. If there are helpful clues for both meanings, both stay possible. If no clue helps, we can't tell yet.
 
-**Meaning A:** Ms Hollis will put the book out at a later swap.
-**Meaning B:** Ms Hollis thinks the book cannot go in the swap at all.
+| (a) Clue | A, B or no help |
+|---|---|
+| The box is labelled "Next Saturday". | |
+| Page 3 has a big coffee stain. | |
+| Dara brought two books. | |
 
-**Clue table (classroom convention):** a clue fits A, fits B, or is **no help** (fits both or neither).
+(b) Weigh the clues. What do they support, and why?
 
-Tick one column for each clue.
+______________________________________________
 
-| Clue | Fits meaning A | Fits meaning B | No help |
-|---|---|---|---|
-| (a) The box under the desk is labelled "Next Saturday". | | | |
-| (b) Page 3 of the book has a big coffee stain. | | | |
-| (c) Ms Hollis was wearing a green jumper. | | | |
-| (d) The swap table was already full, so no book could go on it right then. | | | |
+**3.** Later the volcano book was gone. Readers who take a book write its title on the swap sheet. *(5 points)*
 
-**3.** Read what happened at 11:40. *(5 points)*
-
-> Kenji came back to the library. *Volcanoes Up Close* was not on the swap table any more. Every reader who takes a book has to write its title on the swap sheet.
-
-**Meaning A:** A reader took the book in a swap.
-**Meaning B:** Ms Hollis took the book off the table.
+Meaning A: a reader took it in a swap. Meaning B: Ms Cutler took it off the table.
 
 **Deciding-clue test (classroom convention):** "Ask: If meaning A is right, what would this clue show? If meaning B is right, what would it show? If the two answers are different, the clue decides. If it could show the same thing either way, it does not decide."
 
-Candidate clues:
-- (A) Whether Kenji is sad.
-- (B) Whether the swap sheet lists *Volcanoes Up Close*.
-- (C) Whether it rained on Saturday.
-- (D) How many books were on the table at 10:00.
+Clues: (A) whether Kenji is sad · (B) whether the swap sheet lists the book · (C) the weather
 
-(a) The deciding clue is ______.
+| (a) Deciding clue | (b) What it would say under A, and under B | (c) Why (A) or (C) does not decide |
+|---|---|---|
+| | | |
 
-(b) If meaning A is right, it would show: ______________________________
+**4.** Dara's card: "I swapped *Camping Summer* for *The Space Diary*. I've read 20 pages already! Can we have more space books?" *(5 points)*
 
-If meaning B is right, it would show: ______________________________
+**Three labels (classroom convention):** **S** *the story shows it* — a line says it · **G** *fair guess* — the story does not say it, but a clue points to it · **D** *the story doesn't tell us* — no line says it and no clue points to it.
 
-(c) Choose one other candidate. Explain why it does not decide.
-
-Candidate ______ does not decide, because ______________________________
-
-**4.** At the end of the swap, Dara wrote on a comment card. *(6 points)*
-
-> "I swapped *Pony Club Summer* for *The Space Diary*. I've already read 20 pages! Can we have more space books? — Dara"
-
-**Three labels (classroom convention):** *the story shows it* — a line says it · *fair guess* — the story does not say it, but a clue points to it · *the story doesn't tell us* — no line says it and no clue points to it.
-
-Write **shows**, **fair guess** or **doesn't tell us**.
-
-| Statement | Label |
+| (a) Statement | S, G or D |
 |---|---|
-| (a) Dara wants more space books. | |
-| (b) Dara enjoyed the start of *The Space Diary*. | |
-| (c) All the children at the swap want space books. | |
-| (d) Dara gave *Pony Club Summer* to the swap. | |
-| (e) Ms Hollis will get more space books. | |
-| (f) Dara likes reading about space. | |
+| Dara wants more space books. | |
+| Dara enjoyed the start of *The Space Diary*. | |
+| All the children at the swap want space books. | |
+
+(b) Which clue points to your **G**? Why is it not **S**?
+
+______________________________________________

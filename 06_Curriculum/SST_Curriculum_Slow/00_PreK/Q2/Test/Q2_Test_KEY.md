@@ -1,16 +1,16 @@
 # Quarter 2 Test Key — The Tea Party
 
-**Pre-Kindergarten** · Before and After · **Quarter 2** · **Two one-to-one sittings of about 9 minutes** · **46 points**
+**Pre-Kindergarten** · Before and After · **Quarter 2** · **Two one-to-one sittings of about 10½ and 9 minutes** · **46 points**
 
 Teacher only.
 
-**Administration.** One-to-one: one recording adult with one child at a small table, each item's envelope behind a low screen until the item starts, the other children at the play stations with the class teacher, out of sight and hearing. Two sittings on different days: Sitting A (items 1–4, 24 points) and Sitting B (items 5–8, 22 points). Day 1 is the test's own period after Lesson 16; the window then runs in play-time blocks for 9 school days in all, and Lesson 17 follows when it closes (the lesson periods are not shortened). Every child has Sitting A first and Sitting B on a later day, never both on the same day. Per child: Sitting A about 10 minutes (1 minute to settle and change over; items 1 and 3 about 2½ each, items 2 and 4 about 2 each; a short stretch after item 2) and Sitting B about 8½ minutes (1 minute; items 5 and 6 about 2 each, item 7 with the story about 2½, item 8 about 1). Total: 16 children × 18½ minutes ≈ 300 adult minutes, which is 9 school days at about 33 assessing minutes a day (three or four sittings a day). One recording grid per child. Nothing is scored from answers given in a group or in turn.
+**Administration.** One-to-one: one recording adult with one child at a small table, each item's envelope behind a low screen until the item starts, the other children at the play stations with the class teacher, out of sight and hearing. Two sittings on different days: Sitting A (items 1–4, 24 points) and Sitting B (items 5–8, 22 points). Day 1 is the test's own period after Lesson 16; the window then runs in play-time blocks for 9 school days in all, and Lesson 17 follows when it closes (the lesson periods are not shortened). Every child has Sitting A first and Sitting B on a later day, never both on the same day. Per child: Sitting A about 10½ minutes (1 minute to settle and change over; items 1 and 3 about 2½ each, items 2 and 4 about 2 each; a half-minute stretch after item 2) and Sitting B about 9 minutes (1 minute; item 5 about 2, items 6 and 7 about 2½ each, item 8 about 1). Total: 16 children × 19½ minutes = 312 adult minutes, which is 9 school days at about 35 assessing minutes a day (three or four sittings a day). Paper load (SPEC §12, counted by script): the child reads 0 words and writes 0 words; the adult's spoken lines in the script come to about 260 words in Sitting A and 230 in Sitting B (at most about 89 in one item), all short sentences. One recording grid per child. Nothing is scored from answers given in a group or in turn.
 
 ## Alignment and source
 
 | Item | Lesson(s) | Source | What it assesses |
 |---|---|---|---|
-| 1 | 9, 10 | Teacher background SST 2.5 (second paragraph), SST 2.4, SST 3.1; try-again mat and "We keep the first guess" are classroom conventions | A new guess that uses the day before, what helped, and keeping the first guess when a character bins it |
+| 1 | 9, 10 | Teacher background SST 2.5 (second paragraph), SST 2.4, SST 3.1; the try-again mat and keeping the first guess on it are classroom conventions | A new guess that uses the day before, what helped, and keeping the first guess when a character bins it |
 | 2 | 11, 10 | Teacher background SST 2.5 (second paragraph), SST 2.5; classroom convention (try-again mat) | Letting the guess stay the same after same days, the reason, and restoring the character's own guess when someone swaps it |
 | 3 | 12 | Teacher background SST 2.1; tokens and the grey card are classroom conventions | Two guesses held as guesses before the reveal, then compared one by one |
 | 4 | 13 | Teacher background SST 2.1; the clue spot is a classroom convention | Using a clue seen before the guess; the guess changes when only the clue changes |
@@ -19,7 +19,7 @@ Teacher only.
 | 7 | 16 (with 9, 10) | Teacher background: review of SST 2.2, 2.4, 2.5 (second paragraph) and 3.1 as in Lessons 9–15 | Fixing a muddled record of days one and two against a told story while leaving correct cards alone |
 | 8 | 16 (with 11, 14) | Teacher background: as item 7 | Fixing day three: the guess stays; no reply yet is not a no |
 
-Gigi, Koby, Mrs Mallow and the tea party appear only in this test.
+Goldie, Koby, Mrs Mallow and the tea party appear only in this test.
 
 ## Marking rules
 
@@ -46,7 +46,7 @@ Answer: juice cloud in the two-suns BEFORE box; pointer on Monday's frame; the t
 
 Acceptable alternatives: for 1b, a spoken "he wanted juice" or "he pointed at the juice" (2). For 1c, stopping Mrs Mallow's hand and keeping the card in place (2).
 Common errors: the tea cloud again for Tuesday (1a 0); the cake cloud (1a 0: it does not use Monday); pointer on Monday's cloud (1b 0); tea cloud rescued but put in the two-suns row (1c 0 unless the prompt puts it right, then 1).
-Changed case for a reattempt: Monday Gigi offers Koby a biscuit guessing he will take it; he points to the cake instead. Tuesday clouds: Koby singing · Koby taking a biscuit · Koby pointing to the cake.
+Changed case for a reattempt: Monday Goldie offers Koby a biscuit guessing he will take it; he points to the cake instead. Tuesday clouds: Koby singing · Koby taking a biscuit · Koby pointing to the cake.
 
 ### Item 2 (6 points)
 
@@ -58,23 +58,23 @@ Answer: "Yes please" cloud in four-suns BEFORE; pointer on the frames; after the
 | 2b. Pointer on a frame card, or run along the frames | 2 |
 | 2c. After Mrs Mallow's swap, "Yes please" cloud back in four-suns BEFORE | 2 |
 
-Acceptable alternatives: for 2b, a spoken "same, same, same" or "yes please every day" (2). For 2c, a spoken "That's not Gigi's guess" followed by the swap back (2).
+Acceptable alternatives: for 2b, a spoken "same, same, same" or "yes please every day" (2). For 2c, a spoken "That's not Goldie's guess" followed by the swap back (2).
 Common errors: the "pushing away" cloud "because it's a new day" (2a 0; Lesson 11 non-example); leaving Mrs Mallow's swap in place (2c 0); a child who chose "pushing away" in 2a and leaves it (2a 0, 2c 0); a child who chose "pushing away" in 2a, then after Mrs Mallow's words puts "Yes please" in (2a 0, 2c 2).
-Changed case for a reattempt: on three days Gigi guessed Koby would pass the teapot, and each day he did. Thursday clouds: Koby hiding the teapot · Koby passing the teapot.
+Changed case for a reattempt: on three days Goldie guessed Koby would pass the teapot, and each day he did. Thursday clouds: Koby hiding the teapot · Koby passing the teapot.
 
 ### Item 3 (6 points)
 
-Answer: before, both clouds in BEFORE and the grey card in AFTER; after the clap, "same" on Gigi's cloud and "different" on Koby's.
+Answer: before, both clouds in BEFORE and the grey card in AFTER; after the clap, "same" on Goldie's cloud and "different" on Koby's.
 
 | Element | Points |
 |---|---|
 | 3a. Before: both clouds in BEFORE, and the grey card in AFTER with no cloud in AFTER | 2 |
-| 3b. After: "same" on Gigi's (clapping) cloud | 2 |
+| 3b. After: "same" on Goldie's (clapping) cloud | 2 |
 | 3c. After: "different" on Koby's (tea bell) cloud | 2 |
 
 Acceptable alternatives: a surprise star added beside Koby's cloud as well (no effect).
-Common errors: one cloud in AFTER before Mrs Mallow comes in (3a 0 unless both parts are put right with the prompts, then 1); tokens swapped (3b 0, 3c 0); both tokens on one cloud.
-Changed case for a reattempt: Gigi guesses Mrs Mallow will wave, Koby guesses she will sing; she sings.
+Common errors: one cloud in AFTER before Mrs Mallow comes in (3a 0 unless both parts are put right with the prompts, then 1); a same token on both clouds because "Mrs Mallow came" (3b 2, 3c 0: Koby's guess was not compared with the clap); tokens swapped (3b 0, 3c 0). The tray holds two of each token, so the second token is never left over by elimination.
+Changed case for a reattempt: Goldie guesses Mrs Mallow will wave, Koby guesses she will sing; she sings.
 
 ### Item 4 (6 points)
 
@@ -88,11 +88,11 @@ Answer: Closed sign in the clue spot with the "shaking her head and pointing at 
 
 Acceptable alternatives: for 4c, a child who leaves the Closed card in the clue spot but lays the Open card on top of it, with the "pouring tea" cloud in BEFORE (2). A spoken reason is not required.
 Common errors: the "pouring tea" cloud with the Closed sign "because Koby wants tea" (4b 0: the clue, not the wish, is what helps); keeping the same cloud after the sign turns round (4c 0); putting a cloud in the clue spot (4a 0).
-Changed case for a reattempt: the swing has a "Wet paint" sign [a brush with drips] or no sign; Gigi guesses Mrs Mallow will say "Not on the swing yet" or "Hop on!".
+Changed case for a reattempt: the swing has a "Wet paint" sign [a brush with drips] or no sign; Goldie guesses Mrs Mallow will say "Not on the swing yet" or "Hop on!".
 
 ### Item 5 (6 points)
 
-Answer: the grey not-yet card while Mrs Mallow keeps reading; Gigi can wait or try again; the yes card once she nods.
+Answer: the grey not-yet card while Mrs Mallow keeps reading; Goldie can wait or try again; the yes card once she nods.
 
 | Element | Points |
 |---|---|
@@ -101,8 +101,8 @@ Answer: the grey not-yet card while Mrs Mallow keeps reading; Gigi can wait or t
 | 5c. Yes card in AFTER after Mrs Mallow nods | 2 |
 
 Acceptable alternatives: 5b "wait", "she's reading", "count to five", "ask again", "tap the book", "say it louder", miming waiting with folded hands; 5c the yes card laid on top of the grey card (2).
-Common errors: the no card "because she didn't answer" (5a 0; Lesson 14, Reteaching routine M3); 5b "go home" or "Gigi is sad" (0: the element asks what Gigi can do, and leaving treats the silence as a no); keeping the grey card after the nod (5c 0).
-Changed case for a reattempt: Gigi asks Koby, "Juice now, please?" while Koby is drawing with his back half turned; Mrs Mallow says "He said no!"; then Koby puts his crayon down, nods and says "Yes, juice now!"
+Common errors: the no card "because she didn't answer" (5a 0; Lesson 14, Reteaching routine M3); 5b "go home" or "Goldie is sad" (0: the element asks what Goldie can do, and leaving treats the silence as a no); keeping the grey card after the nod (5c 0).
+Changed case for a reattempt: Goldie asks Koby, "Juice now, please?" while Koby is drawing with his back half turned; Mrs Mallow says "He said no!"; then Koby puts his crayon down, nods and says "Yes, juice now!"
 
 ### Item 6 (6 points)
 
@@ -116,7 +116,7 @@ Answer: call and ring a bell, in either order; the yes card beside the call card
 
 Acceptable alternatives: for 6a or 6b, the tap card with a spoken "she walks over and taps him" (2: the child has removed the distance). For 6c, pointing to the call card and saying "that one", "when she called", or miming a call.
 Common errors: wave in either space (that element 0; Lesson 15 non-example); the same way in both spaces (6b 0); 6c the yes card beside the tap card (0 unless prompted: Koby kept stacking after the tap).
-Changed case for a reattempt: Mrs Mallow wants Gigi to come for cake; Gigi is up the garden with her head in a tree, eating leaves; Mrs Mallow waves; for 6c Mrs Mallow first claps, then rings the tea bell, and Gigi turns and nods after the bell (answer: yes card beside the bell card).
+Changed case for a reattempt: Mrs Mallow wants Goldie to come for cake; Goldie is up the garden with her head in a tree, eating leaves; Mrs Mallow waves; for 6c Mrs Mallow first claps, then rings the tea bell, and Goldie turns and nods after the bell (answer: yes card beside the bell card).
 
 ### Item 7 (6 points)
 
@@ -129,8 +129,8 @@ Answer: day one, pouring-tea cloud back in BEFORE with the sugar frame and the s
 | 7c. One-sun frame and surprise star left in the one-sun row (only if at least one other change was made) | 2 |
 
 Acceptable alternatives: 7a met with the spare pouring-tea cloud instead of the one in the bin (2).
-Common errors: the sugar cloud in one-sun BEFORE (7a 0: the mat would say Gigi always guessed sugar; Reteaching routine M5); removing the surprise star "because surprises are bad" (7c 0; Reteaching routine M2).
-Changed case for a reattempt: day one Gigi guessed Koby would cut the cake; he poured the juice; day two "juice" → juice; day three guess stayed, Koby outside on the swing and not replied yet. Same muddles in the same places.
+Common errors: the sugar cloud in one-sun BEFORE (7a 0: the mat would say Goldie always guessed sugar; Reteaching routine M5); removing the surprise star "because surprises are bad" (7c 0; Reteaching routine M2).
+Changed case for a reattempt: day one Goldie guessed Koby would cut the cake; he poured the juice; day two "juice" → juice; day three guess stayed, Koby outside on the swing and not replied yet. Same muddles in the same places.
 
 ### Item 8 (4 points)
 
@@ -142,7 +142,7 @@ Answer: day three, the sugar cloud in BEFORE (the guess stayed) and the grey not
 | 8b. No card replaced by the grey not-yet card in three-suns AFTER | 2 |
 
 Acceptable alternatives: 8a met by moving the two-suns cloud down to row three and then putting the spare sugar cloud in row two (2; row two then still has a cloud, so nothing is lost in item 7). 8b met by laying the grey card on top of the no card (2).
-Common errors: the pouring-tea cloud in three-suns BEFORE (8a 0: Gigi's guess stayed the same as day two); the yes card in three-suns AFTER "because he'll come" (8b 0: Koby had not replied yet).
+Common errors: the pouring-tea cloud in three-suns BEFORE (8a 0: Goldie's guess stayed the same as day two); the yes card in three-suns AFTER "because he'll come" (8b 0: Koby had not replied yet).
 Changed case for a reattempt: as for item 7.
 
 ## Illustrative responses
@@ -161,7 +161,7 @@ Changed case for a reattempt: as for item 7.
 - **Strong.** Adult record: "One-dot: ring a bell. Two-dot: call; said 'he can't see'. Yes card beside the call card." 6a 2 · 6b 2 · 6c 2 = **6/6**.
 - **Partial.** Adult record: "One-dot: call. Two-dot: wave; after the prompt still chose wave. Yes card beside the tap card; after 'Beside this way, or this way?' moved it to the call card." 6a 2 · 6b 0 (wave again: Koby's back is turned) · 6c 1 = **3/6**.
 - **Misconception.** Adult record: "One-dot: wave. Two-dot: wave; said 'Koby doesn't want to.' Yes card beside the tap card, kept there after the prompt." 6a 0 · 6b 0 · 6c 0 = **0/6**. The child does not link the way to what Koby can see or hear, and reads no reply as not wanting to (Lessons 14 and 15).
-- **Revised after feedback.** The same child, after Lesson 15's worked example was replayed with the friend turned away, on a reattempt with the changed case (Gigi with her head in a tree): "One-dot: call. Two-dot: after the two-choice prompt (wave card and bell card shown equally), the bell. For 6c, yes card beside the tea-bell card (Gigi turned after the bell)." 6a 2 · 6b 1 · 6c 2 = **5/6**; the higher score stands.
+- **Revised after feedback.** The same child, after Lesson 15's worked example was replayed with the friend turned away, on a reattempt with the changed case (Goldie with her head in a tree): "One-dot: call. Two-dot: after the two-choice prompt (wave card and bell card shown equally), the bell. For 6c, yes card beside the tea-bell card (Goldie turned after the bell)." 6a 2 · 6b 1 · 6c 2 = **5/6**; the higher score stands.
 
 ## Use of results
 

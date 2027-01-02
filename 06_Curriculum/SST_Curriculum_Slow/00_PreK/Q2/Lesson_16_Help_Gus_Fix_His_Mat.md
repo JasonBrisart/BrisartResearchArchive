@@ -32,7 +32,7 @@ The story (fresh to this lesson). Pip brings Bo a snowball (a cotton-wool ball).
 
 Fixing is not the same as changing everything. The Monday frame card and its surprise star are correct and must stay; the non-example shows a "fix" that would make the mat wrong.
 
-Teacher background. These are the sections already used this quarter: the second paragraph of SST 2.5 ("When it contradicts expectations, the system adapts."), SST 3.1 (each update is "not a copy of the prior model"), SST 2.2 ("timing" among the cues sampled) and SST 3.3 (trying "different expressions, tones, or behaviors"). No new manuscript idea is introduced; Pre-K practises keeping an honest record of a puppet's tries.
+Teacher background. These are the sections already used this quarter: the second paragraph of SST 2.5 ("When it contradicts expectations, the system adapts."), SST 3.1 (each update is "not a copy of the prior model"), SST 2.2 (the cues sampled include "tone, expression, timing, and behavior") and SST 3.3 (trying "different expressions, tones, or behaviors"). No new manuscript idea is introduced; Pre-K practises keeping an honest record of a puppet's tries.
 
 The misunderstanding this lesson exists to prevent: that tidying a mat means making it look as if the guesses were right all along.
 

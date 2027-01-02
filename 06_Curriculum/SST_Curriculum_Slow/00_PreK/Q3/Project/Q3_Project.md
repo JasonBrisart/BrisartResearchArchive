@@ -20,7 +20,7 @@ Each child builds their own **story strip** for a picture story about two puppet
 
 **Page 1 — the post office opens.** Mila the mole and Rex the raccoon play Post Office. Mila puts on the red cap and holds the ink stamp. She stands behind the counter. Rex comes in carrying a parcel.
 
-**Page 2 — the parcel.** Rex puts his parcel on the counter. Before Mila moves, Rex whispers a guess into the guess jar. Then Mila replies: she smiles, says "Thank you", looks at Rex and holds still while the adult counts 1-2-3, and then presses the ink stamp on the parcel.
+**Page 2 — the parcel.** Rex puts his parcel on the counter. Before Mila moves, Rex whispers a guess into the guess jar. Then Mila replies: she says "One moment!", looks at the parcel and holds still while the adult counts 1-2-3, presses the ink stamp on the parcel, and then grins at Rex.
 
 **Page 3 — the swap.** "Let's swap!" Mila gives Rex the red cap and the ink stamp. Rex gives Mila a letter to post. Mila puts the letter on the counter, and Rex stamps it.
 
@@ -50,7 +50,7 @@ Each child builds their own **story strip** for a picture story about two puppet
 
 1. **Session 1 (after Lesson 18), pages 1–2 up to the guess.** The child puts the prop cards under the job cards, then chooses the cloud that fits Mila's job for Rex's guess and puts it in BEFORE. The adult reads the rest of page 2; the child places same or different. Then: "What tells us Mila's job? Which guess did you choose for Rex, and why? Same or different?"
 2. **Session 2 (after Lesson 21), page 2 again and page 3.** The adult replays Mila's reply one part at a time; the child places a reply card for each part. Then page 3: the child places who has the worker's job after the swap and who had it before. Then: "Who stamps the letter now? How do you know? Who stamped before?"
-3. **Session 3 (after Lesson 23), pages 4–5.** The child drops one counter per sparrow in the wave cup or the grey cup and puts the "most" or "all" card. Then page 5: the child puts the two pictures of Rex inside or outside the circle. Then: "Did all the sparrows wave? Is Rex the post-office worker on the swings?" Then the child tells the whole strip, start to end, while the adult writes it down.
+3. **Session 3 (after Lesson 23), pages 4–5.** The child drops one counter per sparrow in the wave cup or the grey cup and puts the "most" or "all" card. Then page 5: the child puts the two pictures of Rex inside or outside the circle. Then: "Did all the sparrows wave? How do you know?" and "Is Rex the post-office worker on the swings? Why not?" Then the child tells the whole strip, start to end, while the adult writes it down.
 
 ## What to hand in
 

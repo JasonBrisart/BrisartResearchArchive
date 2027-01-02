@@ -15,6 +15,7 @@ Teacher only.
 
 ## Marking rules
 
+- **Administration.** One sitting of 15 minutes after Lesson 28, no notes; 20 points, 0.75 minutes a point. Word counts: about 400 words to read (about 20 a point; the warmth-scale line is not counted); the model answers below (the **Answer** lines) come to about 110 words, about 5.5 a point (numbers and signs not counted).
 - Mark each element in the tables separately; partial credit is the sum of the elements earned.
 - **Error carried forward:** in item 3, if an average is wrong because of an addition slip, award the later element when the student's reasoning uses their own number correctly.
 - No marks are given for agreeing with SST, for saying any character or robot is right or good, or for whether an expectation came true.
@@ -26,7 +27,7 @@ Teacher only.
 
 ### Item 1 (5 points)
 
-**Answer.** (a) Expected → 2.1 Affective Simulation Engine; Observed → 2.2 Real-Time Feedback Sampling; Observed minus expected → 2.3 Prediction Error Detection; Next expected → 2.4 Role Recalibration. (b) 2.5 Synchronization Stabilization has no column: it could only be suggested by a run of matches across rows, and this ledger has a single match.
+**Answer.** (a) Expected → 2.1; Observed → 2.2; Observed minus expected → 2.3; Next expected → 2.4. (b) 2.5: it needs a run of matches, and this ledger has one match.
 
 | Element | Points |
 |---|---|
@@ -36,12 +37,13 @@ Teacher only.
 | Next expected → 2.4 | 1 |
 | A part with no column, with a reason | 1 |
 
+**Why.** 2.5 Synchronization Stabilization could only be suggested by a run of matches across rows.
 **Acceptable alternatives.** Section numbers or names alone. For (b), also accept: the sampling inside Barney's mind (the observed column is the helper's score, not what Barney noticed), or the inner signal of 2.3 (the column is our subtraction) — each with that reason.
 **Common errors.** Putting "Observed minus expected" beside 2.5 ("the match column"); naming a part for (b) without a reason.
 
 ### Item 2 (6 points)
 
-**Answer.** After lunchtime 1: expected 2, observed 4 (higher); next card 4 — moved up — **toward**. After lunchtime 2: expected 4, observed 3 (lower); next card 3 — moved down — **toward**. After lunchtime 3: expected 3, observed 3 (a match); next card 3 — **stayed**. After lunchtime 4: no next card, so **cannot tell**.
+**Answer.** After 1: 2, 4, next 4 — toward. After 2: 4, 3, next 3 — toward. After 3: 3, 3, next 3 — stayed. After 4: cannot tell — no next card.
 
 | Element | Points |
 |---|---|
@@ -52,12 +54,13 @@ Teacher only.
 | After lunchtime 3: stayed (after a match) | 1 |
 | After lunchtime 4: cannot tell, because there is no next card | 1 |
 
+**Why.** After lunchtime 1 the observed score was higher and the card moved up; after lunchtime 2 it was lower and the card moved down; lunchtime 3 was a match.
 **Acceptable alternatives.** "No change" for stayed; "no label — last round" for cannot tell.
 **Common errors.** Judging the card against the same round's observation (for example, comparing the lunchtime 2 card, 4, with the lunchtime 2 observation, 3, and calling the first change "away"); calling lunchtime 4 "away" because 1 is far from 3.
 
 ### Item 3 (5 points)
 
-**Answer.** (a) Rounds 1–3: (3 + 2 + 2) ÷ 3 = 7 ÷ 3 ≈ 2.33. Rounds 4–6: (1 + 1 + 0) ÷ 3 = 2 ÷ 3 ≈ 0.67. (b) For example: *In Pell's six rounds, the average size fell from about 2.33 in rounds 1–3 to about 0.67 in rounds 4–6; only round 6 was a match.* (c) B.3's words need the error to approach zero "over successive iterations", round after round with no end given; six rows stop at round 6 and cannot show what happens next.
+**Answer.** (a) (3 + 2 + 2) ÷ 3 ≈ 2.33; (1 + 1 + 0) ÷ 3 ≈ 0.67. (b) *In Pell's six rounds the average size fell from about 2.33 to about 0.67; only round 6 matched.* (c) "over successive iterations" has no last round, but six rows stop at round 6.
 
 | Element | Points |
 |---|---|
@@ -67,12 +70,13 @@ Teacher only.
 | Reason: a finite record cannot show what comes after its last row | 1 |
 | Reason tied to B.3's words, printed in the item ("over successive iterations" / no end) | 1 |
 
+**Why.** B.3's words need the error to approach zero round after round with no end given; a finite record cannot show what happens after its last row.
 **Acceptable alternatives.** 7/3, 2.3, 2 1/3 for rounds 1–3; 2/3, 0.67 or 0.7 for rounds 4–6. 0.6 is a truncation, not a rounding: treat it as a slip that still earns the element only when the working 2 ÷ 3 is shown. For (c), also accept as the second reason: the sizes are our paper differences for a robot, not SST's inner error in an "identity simulation" — but only one of the two reason marks can come from this; the B.3 link is still needed for full marks.
 **Common errors.** Dividing by 6 for each half; "Pell is synchronized because it reached 0".
 
 ### Item 4 (4 points)
 
-**Answer.** (a) For example: Odile copies the last number written on the helper's sheet, which lies beside her, without noticing the customers at all. A card that copies the sheet is always the previous customer's score, which is exactly the pattern in the ledger (cards 2–8 equal scores 1–7). (b) For example: for the next customers the helper keeps the sheet out of Odile's sight (the last score is withheld). If she copies the sheet, she has no number to copy, so her cards can no longer follow the scores (rival). If she notices each customer's response herself, her cards still follow what the last customer did (the supervisor's explanation).
+**Answer.** (a) Odile copies the last score from the sheet beside her, so each card equals the previous score. (b) Keep the sheet out of her sight: if she copies, her cards stop following the scores; if she notices the customers, they still follow.
 
 | Element | Points |
 |---|---|
@@ -81,6 +85,7 @@ Teacher only.
 | A discriminating observation (a change under which the two explanations predict different cards) | 1 |
 | What each explanation predicts there | 1 |
 
+**Why.** Copying the sheet gives exactly this ledger (cards 2–8 equal scores 1–7) without any noticing of customers. With the last score withheld, the copying rival has no number to copy, while the supervisor's explanation still predicts cards that follow what the last customer did.
 **Acceptable alternatives.** (a) Someone (the helper, another box-office worker) reads Odile the last score; then (b) nobody tells her, with both predictions. (a) A fixed rule "write the last score" learned in training, with (b) as above. Noting that the matches come where the customers' scores repeat (2, 2; 4, 4, 4; 3, 3, 3) is a good clue but does not replace the observation.
 **Common errors.** (b) "Watch eight more customers with the sheet on the counter" (both explanations predict the same pattern); (a) a rival that is the supervisor's explanation in other words ("she learns from each customer"); (a) "she is good at her job" (no explanation of the pattern).
 

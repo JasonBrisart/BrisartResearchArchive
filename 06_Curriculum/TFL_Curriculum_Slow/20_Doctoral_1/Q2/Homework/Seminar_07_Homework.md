@@ -1,79 +1,38 @@
-# Seminar 7 Homework — Your Field's Rivals
+# Seminar 7 Homework — The Eskhaven Passages
+**Doctoral Year 1** · Specification Audit · **Quarter 2** · **about 2 hours** · **10 points**
 
-**Doctoral Year 1** · Specification Audit · **Quarter 2**
-**Follows:** Seminar 7 — Your Field's Rivals · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Work alone, with the Core open. Use Card 7 from the Seminar 7 printout.
 
-Name: ______________________   Date set: ________   Due: ________
+## The Eskhaven rendering manual
 
----
+*Invented for this course.* A modelling group's manual claims, in three places, to restate the Core. Each pair below sets a manuscript passage beside the manual's sentence.
 
-## 1. Recall *(1 point)*
+| Pair | Manuscript passage | The manual's sentence |
+|---|---|---|
+| 1 | Core 2.4: "It does not function as an independent stage within each cycle, but as a directional constraint on what retrieved content is reinstated and which simulations are preferentially sustained when input remains underdetermined." | 'The belief filter is applied first in every cycle.' |
+| 2 | Core 2.5: "Persistence of Sim(t) into the next cycle depends on E(t)" | 'Affect decides how long the current picture lasts.' |
+| 3 | Core 4.5: "TFL is intended to remain distinguishable from uncertainty-only, arousal-only, and habit-based accounts." | 'TFL is proven different from arousal accounts.' |
 
-Write the sentence Seminar 7 ended on, from memory:
+## Task 1 (9 points)
 
-> "If your field's account never diverges, one of three things is true."
+For each pair, write a consistency analysis of the manual's sentence against the manuscript passage (3 points per pair):
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+- the plain readings of the manual's sentence, at least two (1 point);
+- for each reading, whether it satisfies the manuscript passage, ending in a consistency witness or an inconsistency (1 point);
+- the reading cost of any consistency witness, or the verdict with the words violated (1 point).
 
-____________________________________________________________
+You may bring in other passages of the Core where they bear on a reading (for example Core 2.3 for pair 2); cite them.
 
-____________________________________________________________
+## Task 2 (1 point)
 
-## 2. The task *(2 points)*
-
-Present two field rivals with readings and divergence lines.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every divergence line is pressed and either holds or fails
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's seminar to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Seminar 8 is **The Redundancy Charge**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
+The manual's editor replies: 'Where our manual and the Core disagree, the precedence convention decides which is right.' In two or three sentences, say why the convention cannot do this job for any of the three pairs, and what decides instead.
 
 ---
 
-## How this is marked
+**Optional, not scored.** For one of your Q2 project points, find an Exploratory passage that a reader could set against a Core passage, and write its two plain readings.
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
+**Printed for reference.**
 
-You may revise and resubmit this once.
+- **Card 7 · Consistency and precedence.** Two passages are consistent when some reading, or some admissible rendering, satisfies both. Record the consistency witness and its reading cost (the plain sense it strains). They are inconsistent when every reading that satisfies one violates the plain sense of the other. Precedence (classroom convention): when two passages of one edition conflict, prose that defines or restricts a variable's role governs a table offered as a restatement or an illustration; for any claim made as TFL's, the Core governs the Exploratory Edition. Precedence never decides what the Exploratory Edition itself claims, and the conflict is still recorded as a finding. Classroom convention: the manuscripts give no such rule.

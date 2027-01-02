@@ -3,18 +3,21 @@
 
 Name: ______________________  Date: ______________
 
-Answer every item; all cases are invented, and every number is a classroom convention, not a manuscript value, unless it is quoted with a section.
+Answer every item. All cases are invented, and every number is a classroom convention unless it is quoted with a section.
 
 **1.** Invented student Effie wrote this argument about the proposal ‘report F(t) to the nearest whole number instead of to one decimal place’. *(4 points)*
 
-> F(t) is reported to the nearest whole number instead of to one decimal place; the weights, θ = 5 and the release rule are unchanged. The Core gives no reporting precision; its compact form "is offered only as a notational summary" (Core 2.5). On the course's reading of Core 4.6, reporting precision is a matter of "coding labels" or "signal-processing settings", and none of the Core 3.4 defining conditions is touched. So, under the course conventions, whole-number reporting of F(t) is a permitted adaptation, and it says nothing about any person.
+> F(t) is reported to the nearest whole number instead of to one decimal place; the weights, θ = 5 and the release rule are unchanged. The Core gives no reporting precision; its compact form "is offered only as a notational summary" (Core 2.5). On the course's reading of Core 4.6, reporting precision is a matter of "coding labels" or "signal-processing settings". None of the Core 3.4 defining conditions is touched. So, under the course conventions, whole-number reporting of F(t) is a permitted adaptation, and it says nothing about any person.
 
-Effie's argument has no part labels, and one of the five parts of a structural argument is missing from it. Name the missing part, then write it for her: can a record still contradict a run of the changed model, and does the change cost anything?
+Effie's argument has no part labels, and one of the five parts of a structural argument is missing from it. Name the missing part, then write it for her. Can a record still contradict a run of the changed model? Does the change cost anything?
 
-**2.** Decide whether Core 4.6 allows each proposal below. For each, give your verdict and the exact words of Core 4.6 that settle it. *(6 points)*
+**2.** Decide whether Core 4.6 allows each proposal below. For each, give your verdict and copy the words from the box that settle it. *(6 points)*
+
+> **Core 4.6:** "Adaptations are permitted at the level of task materials, feature mappings, retrieval functions, parameter values, coding labels, equivalent measurement channels, and signal-processing settings. Adaptations are not permitted if they eliminate fixed temporal windows, content-identifiable simulation, affective persistence, belief-constrained retrieval, contradiction-driven updating or suppression, or meaningful comparison against uncertainty-only, arousal-only, and habit-based alternatives." (The last item, comparison with simpler accounts, is Grade 11 material.)
+
 (a) Replace the Pier 3 timetable cards with new invented cards about a bus stop, keeping every rule the same.
-(b) When the input is unclear, code Minfo(t) and Sim(t) without any reference to a long-held view, so that no settled expectation shapes what is recalled or expected.
-(c) Instead of a coder's 0–10 judgement of how loud the horn is, read the horn's loudness from a sound meter and convert the meter reading to the 0–10 scale by a table fixed before the run.
+(b) When the input is unclear, code Minfo(t) and Sim(t) with no reference to any long-held view. No settled expectation may shape what is recalled or expected.
+(c) Read the horn's loudness from a sound meter instead of using a coder's 0–10 judgement. A table fixed before the run converts the meter reading to the 0–10 scale.
 
 **3.** Invented student Ola wrote a steelman of the proposal ‘add a mood code to the classroom model’: *(4 points)*
 
@@ -22,7 +25,7 @@ Effie's argument has no part labels, and one of the five parts of a structural a
 
 Would a supporter sign this steelman as written? Name the sentence that fails, say why, and rewrite it so that a supporter would sign it.
 
-**4.** Invented student Nils traced an invented record of Signe, a deckhand at the Harbour Town car-ferry ramp, waiting for the signal to lower the ramp (0 = "certainly not lowering now", 10 = "certainly lowering now"). Weights (0.4, 0.4, 0.2), θ = 5, `Sim(1)` = 3 (classroom conventions). *(6 points)*
+**4.** Invented student Nils traced an invented record of Signe, a deckhand at the Harbour Town car-ferry ramp. She waits for the signal to lower the ramp (0 = "certainly not lowering now", 10 = "certainly lowering now"). Weights (0.4, 0.4, 0.2), θ = 5, `Sim(1)` = 3 (classroom conventions). *(6 points)*
 
 | Cycle | `Input(t)` | `Minfo(t)` | `Sim(t)` | `E(t)` | `F(t)` | Decision | `Sim(t+1)` |
 |---|---|---|---|---|---|---|---|
@@ -30,7 +33,7 @@ Would a supporter sign this steelman as written? Name the sentence that fails, s
 | 2 | 6 | 5 | 3 | 3 | 2.4 + 2.0 + 0.6 = 5.0 | release | 5 |
 | 3 | 9 | 5 | 5 | 6 | 3.6 + 2.0 + 1.0 = 6.6 | persist | — |
 
-Nils concluded: ‘In this run (weights 0.4, 0.4, 0.2; θ = 5 — classroom conventions), F rose from 3.8 to 6.6, mainly through the `Input(t)` contribution; the run shows nothing about any person.’ A challenger says: ‘The release after cycle 2 also raised F(3), and your conclusion leaves it out.’
+Nils concluded: ‘In this run (weights 0.4, 0.4, 0.2; θ = 5 — classroom conventions), F rose from 3.8 to 6.6, mainly through the `Input(t)` contribution. The run shows nothing about any person.’ A challenger says: ‘The release after cycle 2 also raised F(3), and your conclusion leaves it out.’
 
 Label each reply below as *engaging*, *restating* or *conceding and bounding*, and give a one-line reason for each label.
 

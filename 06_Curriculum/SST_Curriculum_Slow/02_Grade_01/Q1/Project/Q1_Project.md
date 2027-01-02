@@ -1,10 +1,12 @@
 # Quarter 1 Project — The Seaside Bucket Guess Book
 
-**Grade 1** · Different Guesses · **Quarter 1** · **25 points**
+**Grade 1** · Different Guesses · **Quarter 1** · **Set in Lesson 1, due after Lesson 8** · **25 points**
 
 Name: ______  Date: ______
 
 Set in Lesson 1 · due after Lesson 8 · made in four 10-minute sessions with an adult, outside lesson time.
+
+**Adult time (one adult, class of 25).** Each session round is seven groups of up to four children × 10 minutes = 70 adult minutes, over two days (35 minutes a day); the four rounds take 280 adult minutes across the quarter. No session falls on a day of the quiz or test conference window.
 
 **Each child's own work.** Each child makes their own book. Sessions run with up to four children at a table; each child places, glues and circles behind their own folder screen, and every spoken answer or sentence is said to the adult one-to-one (the adult moves from child to child, or the child comes to the conference table), never aloud to the group. The adult writes down only that child's words. Children never copy from another child's book; families may only read the story aloud.
 
@@ -45,7 +47,7 @@ Picture cards to cut out (two of each): [a shell] [a pebble] [a starfish] [seawe
 
 **Session 1 (after Lesson 2).** Adult reads: the whole story, panels 1–8. Then, for each bucket, "What did Sandy's card say? What did Finn's card say? What came out?" Child does: glues the guess cards in the two guess boxes and a picture in the "What happened" box on pages 1–4. For the green bucket, the child chooses the wave picture. Then, for the red, blue and yellow buckets, the child lays a mark card for each guess: "Sandy guessed ___. What happened was ___. Match or not a match?"
 
-**Session 2 (after Lesson 4).** Adult reads: "Tell me about this page with our frame: ___ guessed ___. What happened was ___." Child does: says one describing sentence for page 1, page 2 and page 4; the adult writes it under the table. If the child says a judging sentence, the adult reads it back and asks, "Does it say what someone guessed, or does it call someone a name?"
+**Session 2 (after Lesson 4, once the quiz window has closed).** Adult reads: "Tell me about this page with our frame: ___ guessed ___. What happened was ___." Child does: says one describing sentence for page 1, page 2 and page 4; the adult writes it under the table. If the child says a judging sentence, the adult reads it back and asks, "Does it say what someone guessed, or does it call someone a name?"
 
 **Session 3 (after Lesson 5).** Adult reads: panels 5 and 6 again. "What did the story show about the green bucket? Which mark goes for Sandy's guess? For Finn's?" Child does: lays the marks for page 3 and says a sentence for page 3.
 

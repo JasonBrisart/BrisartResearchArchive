@@ -21,15 +21,13 @@ Children who came through Pre-Kindergarten already put a guess in a BEFORE box, 
 
 ## Assessments
 
-Every quiz and test item is given by one adult to one child at a small table, with the item's objects behind a low screen until the item starts; the other children are at play stations with a second adult. Each paper names its window; the lesson periods are not shortened. Nothing is scored from answers given in a group or in turn.
+Every quiz, test and project sitting is given by one assessing adult to one child at a small table, with the item's objects behind a low screen until the item starts; the other children are at play stations with a second adult, who never assesses. Nothing is scored from answers given in a group or in turn. Each paper names its window, in play-time blocks; the lesson periods are not shortened. Budgets assume a class of 16 and one assessing adult with about 30–40 assessing minutes a day, each item at its real length plus about 1 minute per child to change over.
 
-| Assessment | When (window) | Length | Points | Paper |
-|---|---|---|---|---|
-| Quiz — Dot and Hopper at the Lily Pond Picnic | play-time blocks of the four days after Lesson 4 | 5 items, about 5 minutes per child, one-to-one | 20 | [Quiz](Quiz/Q1_Quiz.md) · [Key](Quiz/Q1_Quiz_KEY.md) |
-| Test — Tibby and Bram at the Birch Street Bus Stop | play-time blocks of the week after Lesson 8 | two one-to-one sittings on different days (items 1–4, 5–8), about 5 minutes each | 46 | [Test](Test/Q1_Test.md) · [Key](Test/Q1_Test_KEY.md) |
-| Project — The Guess-and-See Story Strip | shown in Lesson 1; small-group play sessions after Lessons 5 and 7 (not scored); one-to-one sitting in the week after Lesson 8 (scored) | about 5 minutes per child scored | 25 | [Project](Project/Q1_Project.md) · [Rubric](Project/Q1_Project_RUBRIC.md) |
-
-Time budget: about 1 minute per item per child. One adult sees about five children in a 25-minute play-time block, so a class of 20 needs four blocks for the quiz and four for each test sitting (half that with two adults at two tables).
+| Assessment | When (window) | Per child | Adult minutes and days | Points | Paper |
+|---|---|---|---|---|---|
+| Quiz — Dot and Hopper at the Lily Pond Picnic | play-time blocks of the four school days after Lesson 4, before Lesson 5 | 5 items of about 1½ minutes + 1 minute changeover = about 8½ minutes, one-to-one | about 136 · 4 days (4 children a day, about 34 minutes) | 20 | [Quiz](Quiz/Q1_Quiz.md) · [Key](Quiz/Q1_Quiz_KEY.md) |
+| Test — Tibby and Bram at the Birch Street Bus Stop | play-time blocks of the eight school days after Lesson 8 (Lesson 9 is taught as usual if it falls inside) | two one-to-one sittings on different days: Sitting A items 1–4 (Days 1–4), Sitting B items 5–8 (Days 5–8); each 4 items of about 2 minutes + 1 minute changeover = about 9 minutes | about 288 · 8 days (4 sittings a day, about 36 minutes) | 46 | [Test](Test/Q1_Test.md) · [Key](Test/Q1_Test_KEY.md) |
+| Project — The Guess-and-See Story Strip | set in Lesson 1; small-group play sessions after Lessons 5 and 7 (not scored); scored one-to-one sitting on Days 9–12 after Lesson 8 | about 6 minutes + 1 minute changeover | about 112 · 4 days (4 children a day, about 28 minutes) | 25 | [Project](Project/Q1_Project.md) · [Rubric](Project/Q1_Project_RUBRIC.md) |
 
 Home play after every lesson is optional, about 5 minutes, never scored, with nothing to return.
 
@@ -59,7 +57,7 @@ Lessons 1, 4, 7 and 8 rest on story-listening practice and teach no SST claim.
 - **Lesson 6:** the four "Rainy Morning at Puddle Lane" pictures; the three "Sandbox Dig" pictures; a three-column sorting mat.
 - **Lesson 7:** swing-story cards, bell-story cards, the pine-cone pair, the juice–water exit pair.
 - **Lesson 8:** a water tray (or a blue cloth) with a paper lily pad and paper reeds; three toy or paper boats; pond picture cards; a towel.
-- **Quiz:** a lidded tin with paper grapes; the picnic cards, Hopper's log picture and the two short books listed on the paper; a standing folder as a screen.
+- **Quiz:** a small flower pot and a paper ladybird; the picnic cards, Hopper's log picture and the two short books listed on the paper; a standing folder as a screen.
 - **Test:** a box bus with a door flap and seven small figures; the bus-stop pictures, the fruit-cart book, the bus-ride story, Gus's two cards, the two guess–reveal pairs and the fountain pictures listed on the paper; a screen.
 
 ## Printing
@@ -74,6 +72,6 @@ Lessons 1, 4, 7 and 8 rest on story-listening practice and teach no SST claim.
 | 6 | Printout per child (sorting mat); one large set of the "Rainy Morning" pictures; Home play |
 | 7 | Printout per child; Home play |
 | 8 | Printout per child; Home play |
-| Quiz | One paper per child (it is the child's record grid); one set of the quiz pictures per station |
-| Test | One paper per child (it is the child's record grid, with both sittings); one set of the test pictures per station |
-| Project | One project sheet per adult; one rubric per adult; the six Sunny Barn cards and a 6-box strip per station |
+| Quiz | One paper per child (it is the child's record grid); one set of the quiz pictures at the assessing table |
+| Test | One paper per child (it is the child's record grid, with both sittings); one set of the test pictures at the assessing table |
+| Project | One project sheet per adult; one rubric per adult; the six Sunny Barn cards and a 6-box strip at the assessing table |

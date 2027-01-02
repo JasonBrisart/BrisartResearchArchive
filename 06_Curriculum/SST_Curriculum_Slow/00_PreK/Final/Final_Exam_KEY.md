@@ -1,10 +1,10 @@
 # Final — Key
 
-**Pre-Kindergarten** · Before and After · **Quarter 4** · **Two one-to-one sittings of about 13 minutes** · **50 points**
+**Pre-Kindergarten** · Before and After · **Quarter 4** · **Two one-to-one sittings of about 14 minutes** · **50 points**
 
 Teacher only.
 
-**Administration.** One-to-one: one recording adult with one child at a small table, each item's tray behind a low screen until the item starts, the other children at play stations with the class teacher (the waiting child at the puzzle basket, out of earshot). Two sittings on different days: Sitting A (Station A, items 1–5, 26 points) and Sitting B (Station B, items 6–10, 24 points), Sitting A first for every child. Day 1 is Lesson 32 and the play-time blocks after it; the window then runs in play-time blocks for 12 school days in all. Every child has Sitting A first and Sitting B on a later day, never both on the same day; the order of children is on the Lesson 32 rota. Per child: Sitting A about 13½ minutes (1 minute to settle and change over; item 1 about 2½, item 2 about 2, item 3 about 3, item 4 about 2, item 5 about 3) and Sitting B about 13½ minutes (1 minute; item 6 about 3, items 7, 8 and 9 about 2½ each, item 10 about 2), each with a one-minute stretch after the third item. Total: 16 children × 27 minutes ≈ 430 adult minutes, which is 12 school days at about 36 assessing minutes a day (two or three sittings a day). One recording grid per child. Nothing is scored from answers given in a group or in turn.
+**Administration.** One-to-one: one recording adult with one child at a small table, each item's tray behind a low screen until the item starts, the other children at play stations with the class teacher (the waiting child at the puzzle basket, out of earshot). Two sittings on different days: Sitting A (Station A, items 1–5, 26 points) and Sitting B (Station B, items 6–10, 24 points), Sitting A first for every child. Day 1 is Lesson 32 and the play-time blocks after it; the window then runs in play-time blocks for 12 school days in all. Every child has Sitting A first and Sitting B on a later day, never both on the same day; the order of children is on the Lesson 32 rota. Per child: Sitting A about 14 minutes (1 minute to settle and change over; item 1 about 2½, item 2 about 2, item 3 about 3, item 4 about 2, item 5 about 3; a half-minute stretch after item 3) and Sitting B about 14 minutes (1 minute; item 6 about 3, items 7, 8 and 9 about 2½ each, item 10 about 2; a half-minute stretch after item 8). Total: 16 children × 28 minutes = 448 adult minutes, which is 12 school days: eight days of three sittings (about 42 assessing minutes) and four days of two (about 28), about 37 minutes a day on average. Paper load (SPEC §12, counted by script): the child reads 0 words and writes 0 words; the adult's spoken lines in the script come to about 240 words in Sitting A and 280 in Sitting B (at most about 75 in one item), all short sentences. One recording grid per child. Nothing is scored from answers given in a group or in turn.
 
 ## Alignment and source
 
@@ -12,8 +12,8 @@ Teacher only.
 |---|---|---|---|
 | 1 | 1, 7, 8 | classroom conventions (BEFORE/AFTER mat, cloud and frame cards, Guess Jar, peek tray); teacher background SST 2.1 ("forward-facing") | after watching the whole scene, sorting a guess said with the chest shut, what was inside, and words said after looking; saying why the peek is not a guess |
 | 2 | 3 | classroom convention ("didn't happen" shake); teacher background SST 2.2 | copying a friend's reply exactly (moves, number, words, order) and spotting an action added in someone else's retelling |
-| 3 | 4, 5, 12, 13 | classroom conventions (grey card, surprise star); teacher background SST 2.1, SST 2.3, SST 2.5 (second paragraph) | two guesses stay guesses until the gate opens, even when one used a clue; the clue is what was seen before the guess; the different guess gets the star and is not a bad guess |
-| 4 | 6, 14, 15 | classroom conventions (yes, no and grey cards; way cards); teacher background SST 2.2, SST 3.3 | no reply yet is not a no; choosing a way to try that this friend, far away with his back turned, could notice |
+| 3 | 4, 5, 12, 13 | classroom conventions (grey card, surprise star); teacher background SST 2.1, SST 2.3, SST 2.5 (second paragraph) | two guesses stay guesses until Mungo comes down, even when one used a clue; the clue is what was seen before the guess; the different guess gets the star and is not a bad guess |
+| 4 | 6, 14, 15 | classroom conventions (yes, no and grey cards; way cards); teacher background SST 2.2, SST 3.3 | no reply yet is not a no; choosing a way to try that this friend, far away with his headphones on but looking this way, could notice |
 | 5 | 9, 10, 11, 29 | classroom conventions (try-again mat; the first guess is kept); teacher background SST 2.4, SST 2.5, SST 2.5 (second paragraph), SST 3.1 | choosing a puppet's new guess that uses what happened and showing what helped, twice; keeping the first guess when someone tries to bin it |
 | 6 | 17, 18, 19, 20, 24 | classroom conventions (job props, game-circle mat); teacher background SST 2.4, SST 3.5 | the prop, not the place, tells the job; after a swap the guess follows the prop while the puppets stay where they were; the job stops when the game stops, at the same table |
 | 7 | 21, 22 | classroom conventions (reply cards, ending space); teacher background SST 2.2 | taking one reply apart into face, voice and doing without adding a waiting part; a reply that starts a game does not show its ending |
@@ -53,49 +53,49 @@ Common errors: Bertie's cloud in BEFORE "because he said 'I guess'" (the words d
 
 ### Item 2 (4 points)
 
-Answer: open a pretend door, nod, nod, "Hello, Tilda!", and nothing else. Bertie's hop did not happen.
+Answer: open a pretend door, touch toes, touch toes, "Hello, Tilda!", and nothing else. Bertie's hop did not happen.
 
 | Element | Points |
 |---|---|
-| 2a copies exactly: opens a pretend door, two nods, "Hello, Tilda!", in that order, nothing added | 2 |
+| 2a copies exactly: opens a pretend door, touches their toes two times, "Hello, Tilda!", in that order, nothing added | 2 |
 | 2b shows that the hop did not happen | 2 |
 
-Two-choice prompts (correct option): 2a the exact version (two nods) is acted second; 2b "the hop" is offered first.
+Two-choice prompts (correct option): 2a the exact version (two toe touches) is acted second; 2b "the hop" is offered first.
 
-Acceptable alternatives: 2a the greeting in the child's language or a close form with Tilda's name ("Hi, Tilda!"); any hand for the door. 2b a head shake as Bertie hops Mungo, pointing at Mungo's feet, "He didn't hop", "No jumping".
+Acceptable alternatives: 2a the greeting in the child's language or a close form with Tilda's name ("Hi, Tilda!"); any hand for the door; a toe touch that reaches the knees or shins. 2b a head shake as Bertie hops Mungo, pointing at Mungo's feet, "He didn't hop", "No jumping".
 
-Common errors: three nods or one; the words before the nods; an added wave or bow; copying Bertie's hop into 2a (Lesson 3 non-example; Reteaching M4).
+Common errors: three toe touches or one; the words before the toe touches; an added wave or clap; copying Bertie's hop into 2a (Lesson 3 non-example; Reteaching M4).
 
 ### Item 3 (6 points)
 
-Answer: while the gate is shut, the grey card goes in AFTER: both clouds are guesses and nobody is right yet. The sun sign helped Tilda: she saw it before she guessed. Mungo opened the gate, so Tilda's guess was the same and Bertie's was different: the star goes on Bertie's cloud, and his guess was not bad. It was a guess. Now we know.
+Answer: before anyone comes out, the grey card goes in AFTER: both clouds are guesses and nobody is right yet. The hanging rope ladder helped Tilda: she saw it before she guessed. Mungo climbed down the ladder, so Tilda's guess was the same and Bertie's was different: the star goes on Bertie's cloud, and his guess was not bad. It was a guess. Now we know.
 
 | Element | Points |
 |---|---|
-| 3a the grey card in AFTER while the gate is shut (not either frame card) | 2 |
-| 3b points to the sun sign (not to the frame of Mungo opening the gate) | 2 |
+| 3a the grey card in AFTER before Mungo comes down (not either frame card) | 2 |
+| 3b points to the hanging rope ladder (not to the frame of Mungo climbing down) | 2 |
 | 3c the star on Bertie's cloud and on nothing else, and says or shows that his guess was not bad | 2 |
 
-Two-choice prompts (correct option): 3a the grey card is offered second; 3b the sun sign is offered first; 3c "Bertie's guess" is offered second, and "just a guess" is offered second.
+Two-choice prompts (correct option): 3a the grey card is offered first; 3b the hanging ladder is offered second; 3c "Bertie's guess" is offered second, and "just a guess" is offered second.
 
-Acceptable alternatives: 3a saying "We don't know yet" with a point to AFTER; 3b "the sun", "the picture on the gate", "because he's in the garden" with a point to the sign; 3c "No", "It was a guess", "Now we know", "He didn't know", a head shake.
+Acceptable alternatives: 3a saying "We don't know yet" with a point to AFTER; 3b "the ladder", "the rope", "it's hanging down", "because he's up there" with a point to the ladder or the tree house; 3c "No", "It was a guess", "Now we know", "He didn't know", a head shake.
 
-Common errors: 3a the gate frame in AFTER before the gate opens, "because of the sun" (a clue helps a guess; it does not show what happened, Lesson 13; nobody is right before the reveal, Lesson 12); 3b pointing to the gate frame (something that came after is not a clue, Lesson 13 non-example); 3c the star on Tilda's cloud "because she was right" or on both clouds (Lesson 5 Talk prompt 2), or "Yes, Bertie got it wrong" (Reteaching M2).
+Common errors: 3a the ladder frame in AFTER before Mungo comes down, "because the ladder is down" (a clue helps a guess; it does not show what happened, Lesson 13; nobody is right before the reveal, Lesson 12); 3b pointing to the climbing-down frame (something that came after is not a clue, Lesson 13 non-example); 3c the star on Tilda's cloud "because she was right" or on both clouds (Lesson 5 Talk prompt 2), or "Yes, Bertie got it wrong" (Reteaching M2).
 
 ### Item 4 (4 points)
 
-Answer: the grey card in AFTER: "No reply yet. That is not a no." Tilda can call or ring a bell: Mungo is too far away to be tapped and cannot see a wave with his back turned.
+Answer: the grey card in AFTER: "No reply yet. That is not a no." Tilda can wave: Mungo is looking her way but cannot hear with his headphones on, and he is too far away to be tapped.
 
 | Element | Points |
 |---|---|
 | 4a the grey card in AFTER (not the no card, not the yes card) | 2 |
-| 4b call or ring a bell | 2 |
+| 4b wave | 2 |
 
-Two-choice prompts (correct option): 4a the not-yet card is offered first; 4b "call" is offered second.
+Two-choice prompts (correct option): 4a the not-yet card is offered first; 4b "wave" is offered second.
 
-Acceptable alternatives: 4a "Not yet", "He's busy", "He didn't see" with the grey card; 4b acting a call ("Mungo!") or a bell; tap only if the child shows or says that Tilda walks over to Mungo first. Not credited for 4b: wave again; tap from where Tilda stands; "wait" on its own (waiting is fine, but it is not a way to ask).
+Acceptable alternatives: 4a "Not yet", "He can't hear", "He didn't hear" with the grey card; 4b acting a big wave, or another way he could see (jumping up and down, holding up a picture) with a reason about seeing; tap only if the child shows or says that Tilda walks over to Mungo first. Not credited for 4b: calling again or ringing the bell (he cannot hear with his headphones on); tap from where Tilda stands; "wait" on its own (waiting is fine, but it is not a way to ask).
 
-Common errors: the no card "because he didn't come" (Lesson 14; Reteaching M3); a second wave (Lesson 15 non-example).
+Common errors: the no card "because he didn't come" (Lesson 14; Reteaching M3); calling again, the same way that did not reach him (Lesson 15 non-example), or the bell, which he cannot hear either.
 
 ### Item 5 (6 points)
 
@@ -167,20 +167,20 @@ Common errors: the sleeping hen's counter in the flap or nod cup (a not-yet coun
 
 ### Item 9 (4 points)
 
-Answer: before anything happened at the sandpit, the grey card goes on the sandpit and the three counters stay on the music room. After the reveal, the triangle frame goes on the sandpit (that is what happened there), and all three counters go back to the music room, where the three tings were seen.
+Answer: before anything happened at the meadow, the grey card goes on the meadow and the three counters stay on the music room. After the reveal, the triangle frame goes on the meadow (that is what happened there), and all three counters go back to the music room, where the three tings were seen.
 
 | Element | Points |
 |---|---|
-| 9a before the reveal, the grey card on the sandpit, with the three counters still on the music room | 2 |
-| 9b after the reveal, the triangle frame on the sandpit and all three counters back on the music room | 2 |
+| 9a before the reveal, the grey card on the meadow, with the three counters still on the music room | 2 |
+| 9b after the reveal, the triangle frame on the meadow and all three counters back on the music room | 2 |
 
 Two-choice prompts (correct option): 9a the grey card is offered second; 9b "the music room" is offered first.
 
-Why the reply at the sandpit is the same: in Lessons 25 and 26 the new place always brought a different reply, so a child can come away with "a new place means a new reply". Here the triangle comes out again, and Bertie uses that to move the music-room record. The careful child keeps both ideas apart: before the reveal nobody had seen anything at the sandpit (9a), and the three counters record three tings in the music room, which stays true after one ting at the sandpit (9b).
+Why the reply at the meadow is the same: in Lessons 25 and 26 the new place always brought a different reply, so a child can come away with "a new place means a new reply". Here the triangle comes out again, and Bertie uses that to move the music-room record. The careful child keeps both ideas apart: before the reveal nobody had seen anything at the meadow (9a), and the three counters record three tings in the music room, which stays true after one ting at the meadow (9b).
 
-Acceptable alternatives: 9a "Don't know yet" with a point to the sandpit; 9b "Those are for the music room", "Three there, one here", and adding one new counter on the sandpit for the one ting seen there, as long as the three go back.
+Acceptable alternatives: 9a "Don't know yet" with a point to the meadow; 9b "Those are for the music room", "Three there, one here", and adding one new counter on the meadow for the one ting seen there, as long as the three go back.
 
-Common errors: 9a the triangle card on the sandpit before the reveal, "he always plays it" (Lesson 26 non-example; Reteaching M8); 9b leaving Bertie's counters on the sandpit, or moving back only one or two.
+Common errors: 9a the triangle card on the meadow before the reveal, "he always plays it" (Lesson 26 non-example; Reteaching M8); 9b leaving Bertie's counters on the meadow, or moving back only one or two.
 
 ### Item 10 (6 points)
 
@@ -225,11 +225,11 @@ The scores are a record for planning, not a pass mark. The grid goes into the ch
 | 1a or 1b: a frame card or Bertie's peek card in BEFORE | Lessons 1, 7 | Reteaching M1 ("Shell under the cup"); Practice_Sets Q1 |
 | 1c a reason about Bertie or about being right | Lesson 7 Talk prompt 1 | Reteaching M1 |
 | 2a moves added or miscounted; 2b the hop not spotted | Lesson 3 | Reteaching M4 ("Copy me exactly") |
-| 3a a frame card in AFTER before the gate opened | Lessons 12, 13 | Reteaching M1 |
-| 3b the gate frame chosen as the clue | Lesson 13 | Practice_Sets Q2 |
+| 3a a frame card in AFTER before Mungo came down | Lessons 12, 13 | Reteaching M1 |
+| 3b the climbing-down frame chosen as the clue | Lesson 13 | Practice_Sets Q2 |
 | 3c the star on the same guess, or "bad guess" | Lesson 5 | Reteaching M2 ("Good try") |
 | 4a the no card | Lesson 14 | Reteaching M3 ("Busy painting") |
-| 4b wave again, or a tap from far away | Lesson 15 | Practice_Sets Q2 |
+| 4b calling again, the bell, or a tap from far away | Lesson 15 | Practice_Sets Q2 |
 | 5a or 5b a guess that ignores what happened, or a change with no reason | Lessons 9, 11 | Practice_Sets Q2 |
 | 5c the first guess binned or moved | Lesson 10 | Reteaching M5 ("Keep the card") |
 | 6a or 6b following the table or the puppet instead of the prop | Lessons 19, 24 | Reteaching M6 ("Hard hat off"); Practice_Sets Q3 |
@@ -238,7 +238,7 @@ The scores are a record for planning, not a pass mark. The grid goes into the ch
 | 7b an ending card chosen | Lesson 22 | Reteaching M4 |
 | 8a the sleeping hen counted as a reply | Lesson 23 | Practice_Sets Q3 |
 | 8b "all" kept | Lessons 23, 30 | Reteaching M8 ("Two counters") |
-| 9a the triangle card on the sandpit before the reveal; 9b counters left on the sandpit | Lesson 26 | Reteaching M8; Practice_Sets Q4 (place) |
+| 9a the triangle card on the meadow before the reveal; 9b counters left on the meadow | Lesson 26 | Reteaching M8; Practice_Sets Q4 (place) |
 | 10a "always"; 10b or 10c the aeroplane told as if seen | Lessons 27, 30 | Reteaching M8, M4 |
 
 A child who scores 2 on every element of a sitting is ready for the deeper tasks in [Extension](../Student_Activities/Extension.md) for those quarters at the start of Kindergarten, if the Kindergarten teacher wishes to use them.

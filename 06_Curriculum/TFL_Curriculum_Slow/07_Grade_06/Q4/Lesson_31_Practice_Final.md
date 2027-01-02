@@ -16,7 +16,7 @@
 
 Today's paper counts for nothing and is not recorded; its value lies in what each student does next. After the sitting, every lost point is traced to the *kind* of error behind it, and each kind has a routine that repairs it.
 
-The paper has four items on new invented cases (Morwen, keeper of the Harbourtown lighthouse; Pip and Dara in the bucket relay at the Harbourtown beach games): the five names, window arithmetic, the identifiability rule, and a five-column trace (which also carries E(t)'s role). It is sat in 17 minutes: 22 points at about 0.77 minutes a point, close to the final's 50 points in its 41 minutes of writing time (about 0.82). The final asks for more than this paper: most of its items combine two of these skills (a dispute between two maps settled by quotation, the Core 2.1 table tension argued, a stretch measured with the edge rule, a step order audited, a later report weighed inside a bounded conclusion), and it prints no answer frames. The practice paper rehearses the pace and the four skills those items are built from; the parts it leaves out are practised elsewhere today, so the paper fits its time: E(t)'s role in a one-sentence correction (homework task 3), the update-rate question (the Mini-Lesson sample item) and the bounded conclusion, label B (the Mini-Lesson's partly completed example and homework task 4). Items 3 and 4, which carry the most kinds of error, are marked in class in the Discussion; items 1 and 2, which are quick to mark, are marked at home with the element tables printed on the homework sheet.
+The paper has four items on new invented cases (Morwen, keeper of the Harbourtown lighthouse; Pip and Dara in the bucket relay at the Harbourtown beach games): a disagreement between two classmates' labels settled from the account, window arithmetic, the identifiability rule, and a five-column trace (which also carries E(t)'s role). It is sat in 17 minutes: 22 points at about 0.77 minutes a point, close to the final's 50 points in its 41 minutes of writing time (about 0.82). It also carries about the final's load per point: about 20 words to read and 7 words and numbers in a full-credit answer, a point, against the final's 22 and 6.7 (counted the same way, from short-phrase model answers). The final asks for more than this paper: each of its items combines two or more skills (a dispute between two maps settled from the account, a step order audited, a stretch measured with the edge rule, a run read past a reworded entry, and an invented window length, a later report and an overclaim put right in one bounded conclusion), and it prints no answer frames. The practice paper rehearses the pace, the load and the four skills those items are built from; the parts it leaves out are practised elsewhere today, so the paper fits its time: E(t)'s role in a one-sentence correction (homework task 3), the update-rate question (the Mini-Lesson sample item) and the bounded conclusion, label B (the Mini-Lesson's partly completed example and homework task 4). Items 3 and 4, which carry the most kinds of error, are marked in class in the Discussion; items 1 and 2, which are quick to mark, are marked at home with the element tables printed on the homework sheet.
 
 Students classify each lost point with one of five error labels, printed on the grid:
 
@@ -30,7 +30,7 @@ Students classify each lost point with one of five error labels, printed on the 
 
 Each label maps to one or two reteaching routines (Student_Activities, Reteaching file): N → "Arrow card" or "House rules"; E → "Same cards, different dial"; C → "Find the sentence" or "Frames and scenes"; I → "What would count?" or "Highlighter proof"; B → "Claim ladder".
 
-The last four minutes set up the final, so that Lesson 32 can give all 45 minutes to the paper: students read the cover sheet, the section times, the sample item and its non-example, and the rule for the item 7 model trace.
+The last four minutes set up the final, so that Lesson 32 can give all 45 minutes to the paper: students read the cover sheet, the section times, the sample item and its non-example, and the note that item 6 prints its own trace rows.
 
 **The misunderstanding this lesson prevents.** "My score tells me what to revise." A mark of 17 out of 22 cannot tell anyone whether to practise labels, names or bounds; two students on 17 can need opposite routines.
 
@@ -89,16 +89,18 @@ First minute, together: read the time plan printed at the top of the paper aloud
 
 The practice paper, as printed on the printout, with its answers and element tables:
 
-**Item 1 (4 points). Morwen, the lighthouse keeper.** On a stormy night Morwen sees a light low on the horizon. Label each entry Input(t), Minfo(t), Sim(t) or F(t): (i) "a light blinking low on the horizon to the north-east"; (ii) "the supply boat came in from the north-east last Thursday"; (iii) "the light will turn toward the harbour mouth within a minute"; (iv) "light to the north-east, supply-boat route, turning soon: switch on the harbour beacon".
+**Item 1 (4 points). Morwen, the lighthouse keeper.** On a stormy night Morwen sees a light low on the horizon. Rory and Anya labelled four entries from her account: (i) "a light blinking low on the horizon to the north-east" (both: Input(t)); (ii) "the supply boat came in from the north-east last Thursday" (Rory: Sim(t); Anya: Minfo(t)); (iii) "the light will turn toward the harbour mouth within a minute" (both: Sim(t)); (iv) "light to the north-east, supply-boat route, turning soon: switch on the harbour beacon" (Rory: Sim(t); Anya: F(t)). For each disagreement, say whose label is right and why.
+
+Model answer: "(ii) Anya: it is brought back from last Thursday, so Minfo(t). (iv) Anya: it joins the light, the boat route and the turn expected into one state, so F(t)."
 
 | Element | Points |
 |---|---|
-| (i) Input(t) | 1 |
-| (ii) Minfo(t) | 1 |
-| (iii) Sim(t) | 1 |
-| (iv) F(t) | 1 |
+| (ii) Anya's Minfo(t) chosen | 1 |
+| (ii) reason: brought back from before (last Thursday), not an expectation of what comes next | 1 |
+| (iv) Anya's F(t) chosen | 1 |
+| (iv) reason: it combines the input (the light), the memory (the supply-boat route) and the expectation (turning soon) into one state, or says what Morwen does | 1 |
 
-Entry (iv) passes the F test: it holds the input (the light to the north-east), the memory (the supply-boat route) and the expectation (turning soon). Label for errors: N. (Marked at home.)
+Entry (iv) passes the F test: it holds the input, the memory and the expectation. Label for errors: N. (Marked at home.)
 
 **Item 2 (5 points). The bucket relay.** Pip and Dara have 4.0 seconds in the changeover box. (a) How many windows at 200 ms? (b) At 250 ms? The paper tells students to label both window lengths and that the label is a marked element, as the final does. (c) Dara's Sim(t) "the bucket will reach my hands before the end of the box" is active in windows 7 to 15 inclusive (200 ms windows). How many windows, and how many seconds?
 
@@ -122,7 +124,7 @@ Answers: 4.0 ÷ 0.2 = 20; 4.0 ÷ 0.25 = 16; 9 windows, 1.8 s. Labels: C for a mi
 | (b) B sharpened to Morwen's own stated expectation, from the note only: "the north light's bulb will fail before morning" | 2 |
 | (c) C becomes "not given": "the night" is only a stretch of time, and the note gives no expectation of hers about what would make the night interesting (the bulb and the boat are events in the night, not what C is about) | 1 |
 
-B is on the same topic as the bulb line under Lesson 18's definition: B is about a thing, the north light, and the note gives Morwen's own expectation about exactly that thing. Marking a sharpened entry (Lesson 18; the same ruling in every key and rubric this year): for (b), give 1 of 2 if the sharpened entry is checkable but adds a detail not in the note (e.g. "before midnight") or leaves out one the note gives; give 0 if the rewrite still fails the identifiability rule (e.g. "the north light will play up badly tonight"). The printed rule says so. Labels: I.
+B is on the same topic as the bulb line under Lesson 18's definition: B is about a thing, the north light, and the note gives Morwen's own expectation about exactly that thing. Marking a sharpened entry (Lesson 18; the same ruling in every key and rubric this year): for (b), give 1 of 2 if the sharpened entry is checkable but adds a detail not in the note (e.g. "before midnight") or leaves out one the note gives; give 0 if the rewrite still fails the identifiability rule (e.g. "the north light will play up badly tonight"), and 0 for a rewrite built on someone else's forecast (none arises here: the note is all Morwen's own). The printed rule says so. Labels: I.
 
 **Item 4 (7 points). Build a trace.** Narration: "Dara has long held that Pip always lets go of the bucket early. Window 1: Pip is 5 m away, arms pumping, the bucket swinging. Dara remembers that in practice Pip handed over just inside the box. Dara expects the bucket to reach her hands just inside the box. She feels a little tense. She starts to jog. Window 2: Pip's arms swing forward, the bucket held out. Dara expects the bucket to reach her hands just inside the box. Her tension rises to a moderate level. She reaches back." Build a two-window five-column trace.
 
@@ -167,7 +169,7 @@ Items 1 and 2 are marked at home with the element tables printed on the homework
 **Setting up the final (3 minutes).** Give each student the Lesson 32 printout, the final's cover sheet, and go through it aloud together:
 - the section times (A 6 · B 10 · C 18 · D 7 minutes, then 4 minutes of checking and collection) and the rule: "When I call the end of a section, turn to the next section even if you have not finished; you may come back in the last four minutes";
 - the answer sheets: the paper prints cases, tables and rules but no answer lines, so answers go on the answer sheets;
-- the item 7 rule: "For item 7 you will be handed a separate model trace. Use that trace, not your own item 5";
+- the item 6 note: "Item 6 prints its own trace rows. Use those, not your own item 4";
 - the two checks before handing in (every convention labelled; no feeling given as a reason in Sim(t) or F(t));
 - the sample item and its non-example. Ask: "The non-example gets the numbers right and still loses a point. Which error label is that?" (C: it treats 200 ms as a TFL value instead of a classroom convention, as the reason printed under it says.)
 
@@ -175,11 +177,11 @@ Collect the cover sheets with names on them; place them on desks before Lesson 3
 
 **Exit ticket** (1 minute, on the printout)
 1. A Sim(t) is active in windows 10 to 14 inclusive, with 200 ms windows. How many windows, and how many seconds?
-2. In the final, which trace do you use for item 7?
+2. In the final, which trace rows do you use for item 6?
 
 **Answers**
 1. 14 − 10 + 1 = 5 windows; 5 × 0.2 = 1.0 s under the 200 ms classroom convention (not a manuscript value). The label is part of the answer.
-2. The separately printed model trace, not your own answer to item 5.
+2. The Sim(t) and E(t) rows printed in item 6, not your own answer to item 4.
 
 Close: "Tomorrow the paper starts the moment you sit down; everything you need to know about how it runs, you know now. Tonight: mark items 1 and 2, finish the grid, and start the homework with the task for your most frequent label."
 

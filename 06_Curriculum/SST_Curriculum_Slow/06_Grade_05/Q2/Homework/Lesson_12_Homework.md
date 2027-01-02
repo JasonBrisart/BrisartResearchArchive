@@ -1,37 +1,38 @@
-# Lesson 12 Homework: A Role Is Not the Whole Person - Transfer
+# Lesson 12 Homework — The Stourmere Popcorn Counter
 
-**06_Grade_05** · Quarter 2 · **Points: 5**
+**Grade 5** · Patterns Across Encounters · **Quarter 2** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Fair swap check (classroom convention).** All four are needed.
 
-## 1. Recall *(1 point)*
+- **Same role:** the same job or part.
+- **Same setting:** the same place and the same kind of occasion.
+- **Similar time:** close together on the same day, or the same time of day on the same kind of day.
+- **Different person:** two different people.
 
-Recall the distinction from memory: What does a role describe? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+> The Stourmere cinema has a popcorn counter. It is open at every film. The server fills the tubs and asks, "Sweet or salted?" Dilys and Oren both work at the cinema.
+>
+> **Comparison A.** Dilys at the popcorn counter, Saturday 2:00–3:00: 12 customers asked for sweet popcorn. — Oren at the popcorn counter, Saturday 3:00–4:00: 11 customers asked for sweet popcorn.
+>
+> **Comparison B.** Dilys at the popcorn counter, Saturday 2:00–3:00: 12 customers asked for sweet popcorn. — Dilys at the ticket desk, Saturday 3:00–4:00: she sold 40 tickets, and nobody asked her for popcorn.
+>
+> **Comparison C.** Oren at the popcorn counter, Saturday 3:00–4:00: 11 customers asked for sweet popcorn. — Dilys at the popcorn counter, Tuesday 7:00–8:00 in the evening: 4 customers asked for sweet popcorn.
 
-## 2. The task *(2 points)*
+## Task 1 — Check each comparison (3 points)
 
-Give a fictional character two temporary roles, an expected response for each, and an unsupported whole-person conclusion. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
+Write ✓ or ✗ in each box.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+| Comparison | Same role | Same setting | Similar time | Different person |
+|---|---|---|---|---|
+| A | | | | |
+| B | | | | |
+| C | | | | |
 
-## 3. Explain it *(1 point)*
+## Task 2 — The fair swap (2 points)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+Which comparison is the fair swap? What does it suggest?
 
-## 4. Carry forward *(1 point)*
+______________________________________________
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+One thing it does not show: ______________________________________________

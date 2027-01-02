@@ -5,16 +5,16 @@ Name: ______________________  Date: ______________
 
 ## Opening problem
 
-Two traces of the same four windows: Ines at the Corner Loaf oven.
+Two traces of the same four windows: Colan playing the block-tower game at the Harbourtown games club.
 
 | Window | Trace A — Sim(t) | Trace B — Sim(t) |
 |---|---|---|
-| 1 | the loaf will burn if left in past 34 minutes | something about the bread |
-| 2 | the loaf will burn if left in past 34 minutes | something about the bread |
-| 3 | the loaf will burn if left in past 34 minutes | something about the bread |
-| 4 | the loaf will be cooked through when it is cut | something about the bread |
+| 1 | the tower will fall if I pull this block out | something about the tower |
+| 2 | the tower will fall if I pull this block out | something about the tower |
+| 3 | the tower will fall if I pull this block out | something about the tower |
+| 4 | the tower will stand until the next player's turn | something about the tower |
 
-In which trace did Ines's expectation change? In which did it stay the same all four windows? How do you know?
+In which trace did Colan's expectation change? In which did it stay the same all four windows? How do you know?
 
 ______________________________________________________________________
 
@@ -34,14 +34,14 @@ Inclusive count: windows 1 to 3 = 3 − 1 + 1 = 3 windows.
 
 | Window | Input(t) | Minfo(t) | Sim(t) | F(t) | E(t) |
 |---|---|---|---|---|---|
-| 1 | through the oven glass: crust golden; timer at 33 minutes | last Tuesday's batch burned at 35 minutes | the loaf will burn if left in past 34 minutes | golden at 33 minutes, last batch burned at 35, will burn past 34 — get the oven glove | alert (medium) |
-| 2 | glove on; crust edges darkening | the recipe card says 32–34 minutes | the loaf will burn if left in past 34 minutes | edges darkening, card says 32–34 minutes, will burn past 34 — open the door | alert (medium) |
-| 3 | door open; smell of toasting | not given | the loaf will burn if left in past 34 minutes | door open, toasting smell, will burn past 34 — lift the loaf out | alert (medium) |
-| 4 | loaf on the rack; tapping the base gives a hollow sound | the recipe card says a hollow sound means baked through | the loaf will be cooked through when it is cut | hollow sound, card says hollow means baked, will be cooked through — set it to cool | calm (low) |
+| 1 | the tower sways as he slides out a block near the bottom | last week a tower fell when he pulled a block from a swaying row | the tower will fall if I pull this block out | tower swaying, one fell last week from a swaying row, will fall if pulled — stop pulling | alert (medium) |
+| 2 | block halfway out; the sway slows | the club's rule: push a sticking block back rather than pull it | the tower will fall if I pull this block out | sway slowing, push-back rule, will fall if pulled — push the block back in | alert (medium) |
+| 3 | block back in; the tower still | not given | the tower will fall if I pull this block out | tower still, will fall if pulled — choose a block higher up | alert (medium) |
+| 4 | a top-row block slides out cleanly; the tower stands straight | the club's rule: a straight tower is safe for one more turn | the tower will stand until the next player's turn | block out cleanly, straight towers safe for a turn, will stand — pass the turn | calm (low) |
 
-**Trace B** is identical, except every Sim(t) cell reads *something about the bread*.
+**Trace B** is identical, except every Sim(t) cell reads *something about the tower*.
 
-Trace A: windows 1→2 same ✓ · 2→3 same ✓ · 3→4 different. The burning expectation stayed active for windows 1–3 = **3 windows**, then was replaced.
+Trace A: windows 1→2 same ✓ · 2→3 same ✓ · 3→4 different. The falling expectation stayed active for windows 1–3 = **3 windows**, then was replaced.
 
 Trace B: *persisted for all 4 windows because the Sim(t) is the same in every row* — **not acceptable**. The entries cannot be identified, so no window can be compared with the next. **Persistence cannot be judged.**
 

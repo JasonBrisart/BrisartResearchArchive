@@ -16,7 +16,7 @@ These files support the 32 lessons. Everything is adult-led: the adult reads eve
 
 | What the child does | Routine |
 |---|---|
-| Calls a character silly, bad, clever or a good guesser | M1 "Describe it" (Gus the Goldfish) |
+| Calls a character silly, bad, clever or a good guesser | M1 "Describe it" (Sequin the Goldfish) |
 | Counts "I knew it!" after the reveal as a guess | M2 "Check the board" (Nora the Narwhal) |
 | Marks something never shown as "not a match", or silence as "no" | M3 "The closed box" (Scout the Skunk) |
 | Treats what someone thinks it means as what was seen or heard | M4 "Could a camera see it?" (Rhubarb the Rhino) |

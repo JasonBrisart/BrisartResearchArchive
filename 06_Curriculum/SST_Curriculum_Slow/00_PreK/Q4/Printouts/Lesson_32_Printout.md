@@ -30,7 +30,7 @@ The adult says: "Your own turn, at the story table. Show me."
 
 ## On your own — the rota (class of 16, one assessing adult)
 
-Sitting A = items 1–5 (about 13½ minutes); Sitting B = items 6–10 (about 13½ minutes). Sitting A always on an earlier day than Sitting B.
+Sitting A = items 1–5 (about 14 minutes); Sitting B = items 6–10 (about 14 minutes). Sitting A always on an earlier day than Sitting B.
 
 | School day | Sittings (child numbers) | Done (tick) |
 |---|---|---|
@@ -47,7 +47,7 @@ Sitting A = items 1–5 (about 13½ minutes); Sitting B = items 6–10 (about 13
 | Day 11 | B: 13, 14 | |
 | Day 12 | B: 15, 16 | |
 
-Total about 430 adult minutes over 12 school days (about 27–40 assessing minutes a day).
+Total 448 adult minutes over 12 school days: three sittings (about 42 minutes) on Days 1–8, two (about 28 minutes) on Days 9–12.
 
 Children (adult fills in initials): 1 ____ 2 ____ 3 ____ 4 ____ 5 ____ 6 ____ 7 ____ 8 ____ 9 ____ 10 ____ 11 ____ 12 ____ 13 ____ 14 ____ 15 ____ 16 ____
 

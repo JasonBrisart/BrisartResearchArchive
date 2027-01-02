@@ -104,7 +104,7 @@ Ollie: "I played games 6 and 7 too! Check my answers." The group listens to each
 
 ## Goodbye (2 minutes)
 
-**Exit ticket** (game 8, Ollie plays and the children fix; about a minute and a half). Five shop-door cards lie in a mixed-up row: O8-a (cloud) Ollie thinking of the shop door staying shut, nobody coming in; O8-b (square) a customer opening the shop door; O8-c (cloud) Ollie thinking of another customer coming in; O8-d (square) another customer coming in; O8-e (cloud) the same picture as O8-c. Ollie lays his first lap: O8-b on the star, O8-a on the door, O8-c on the arrow, and says "Finished!"
+**Exit ticket** (game 8, Ollie plays and the children fix; about a minute and a half). The adult lays five shop-door cards in a mixed-up row and names each once, as the final does (the names say what each picture shows, not when it happened): O8-a (cloud) Ollie thinking of the shop door staying shut, nobody coming in; O8-b (square) a customer opening the shop door; O8-c (cloud) Ollie thinking of another customer coming in; O8-d (square) another customer coming in; O8-e (cloud) the same picture as O8-c. Ollie lays his first lap: O8-b on the star, O8-a on the door, O8-c on the arrow, and says "Finished!"
 1. "Is Ollie's first lap right? Fix it."
 2. "Ollie goes round again. Put his second lap round the mat. Where was Ollie surprised? Why did his guess change after the first lap but stay the same after the second? Is his guessing finished?"
 

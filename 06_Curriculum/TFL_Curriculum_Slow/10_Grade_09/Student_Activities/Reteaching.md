@@ -186,7 +186,7 @@ Then read Core 3.4 aloud: "Where these conditions fall away, including under cha
 | ‘The three dimensions named in Core 3.3 are extra stages added to Gethin's loop.’ | Denial | Core 3.3, "These dimensions clarify the model's internal organization rather than adding new stages to it." |
 | ‘In TFL, affect helps decide what Gethin's expectation is about, not only whether it is kept.’ | Denial | Core 2.5, affect's "role remains confined to whether an already-formed simulation is carried forward" |
 | ‘TFL explains how the depot's drivers develop their habits from childhood to adulthood.’ | Scope exclusion | Core 5.4, TFL does not on its own explain "developmental trajectories" |
-| ‘TFL maps the laminar pathways the loop runs through.’ | Scope exclusion | Core 5.4, "does not specify exact neural circuits, anatomical substrates, neurotransmitter systems, laminar pathways, or oscillatory signatures" |
+| ‘TFL explains how Gethin turns his years at the depot into the story he tells about his working life.’ | Scope exclusion | Core 5.4, TFL does not on its own explain "narrative construction" |
 | ‘TFL explains how Gethin comes to have an inner point of view at all.’ | Scope exclusion | Core 5.4, "It does not explain what consciousness is, why awareness exists, or how subjectivity arises" |
 | ‘A simulation stays active for at most four cycles.’ | Silence | No passage gives a number of cycles; Core 2.5 names "A persistence threshold" and "Conditions of fading" without values |
 | ‘`Input(t)` is coded more finely than `E(t)`.’ | Silence | No passage gives any coding scale (the course's 0–10 scales are convention C1) |

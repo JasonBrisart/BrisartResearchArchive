@@ -9,7 +9,7 @@ For the adult reading this sheet: read the story twice, one day at a time, then 
 **The rule** (a classroom tool, not part of the manuscripts). An expectation **sticks** when the story shows the character thinking of it again later (looks again, asks again, talks about it again). It **fades** when the story shows it is not thought of again. Whether it came true does not decide this.
 
 **The story.**
-**Monday.** Freya the fox expects three things about Saturday's village fair. She expects pony rides; it matters a lot to her, because she has saved her fair tokens for a pony ride. She expects a cake table. She expects a brass band.
+**Monday.** Freya the fox expects three things about Saturday's village fair. She expects pony rides. She expects a cake table. She expects a brass band.
 **Tuesday.** Freya asks Olive the otter, "Will there be ponies?"
 **Wednesday.** Freya polishes her tokens and asks Olive again.
 **Thursday.** Freya looks at the fair poster to see what time the fair starts. She never thinks about the cake table or the band again.

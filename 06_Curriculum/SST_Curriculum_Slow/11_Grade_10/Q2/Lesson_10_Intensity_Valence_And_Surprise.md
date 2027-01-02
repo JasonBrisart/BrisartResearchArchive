@@ -26,7 +26,7 @@ Three codings, each with its own source of information:
 
 **Coding rule for intensity (classroom convention C6).** Code **H** when the case describes the delivery as loud, sharp, sustained or emphatic: a raised voice, shouting, cheering or groaning aloud, stopping the rehearsal to say it. Code **L** when the delivery is described as quiet, calm, brief or murmured. Code from the description only: the warmth number does not decide intensity, and neither does the size of the error.
 
-SST gives no intensity symbol in Appendix B.1 and no rule for coding it. The manuscript itself says why a coding rule has to be declared case by case: "Emotional responses to feedback are context-dependent and idiosyncratic" and SST "does not predict the valence or intensity of emotional responses in a universal way" (SST 5.3). The quoted 5.3 sentence speaks of emotional *responses*; we are coding the *feedback* event. That is our choice, and part of why C6 is a convention.
+SST gives no intensity symbol in Appendix B.1, and nowhere does the manuscript give a rule for coding intensity. What it does say, in SST 5.3, is that "Emotional responses to feedback are context-dependent and idiosyncratic" and that SST "does not predict the valence or intensity of emotional responses in a universal way": its own admission that intensity is not universal. That sentence speaks of emotional *responses*; we are coding the *feedback* event. With no rule in the manuscript, the coding rule is our declared choice, which is why C6 is a convention.
 
 Note what 3.2's word *unexpected* becomes here: surprise is just the size of ε_t from B.2, so it is fixed by the numbers, while intensity is fixed by the description. That difference is why they can come apart.
 
@@ -122,7 +122,7 @@ The frequent error is to keep F̂ = 5 and change F (for example F = 8): that cha
 
 3. **Two coders read card 7. One codes H, the other says 'sharply' is only medium and codes L. What does that do to any later analysis?**
 
-   *Expected reasoning:* The result of any test of SST 3.2's claim that "emotionally intense or unexpected feedback carries greater weight" would depend on the coding rule, so the rule must be declared before looking at the updates (and SST 5.3 gives no universal rule).
+   *Expected reasoning:* The result of any test of SST 3.2's claim that "emotionally intense or unexpected feedback carries greater weight" would depend on the coding rule, so the rule must be declared before looking at the updates (the manuscript gives no coding rule, and SST 5.3 admits that intensity is not universal).
 
    *Common wrong answer:* 'just use the loudest card.'
 

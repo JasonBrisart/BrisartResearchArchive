@@ -1,37 +1,38 @@
-# Lesson 20 Homework: Possible Role Revision - Transfer
+# Lesson 20 Homework — The Thistledown Scout Camp
 
-**06_Grade_05** · Quarter 3 · **Points: 5**
+**Grade 5** · Patterns Across Encounters · **Quarter 3** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Run before a change (classroom convention):** "count the not-as-expected encounters in a row since the last change; can't-tell encounters are skipped (they neither add to the run nor end it)." An as-expected encounter ends the run. Start again at 0.
 
-## 1. Recall *(1 point)*
+Bertram is the cook at the Thistledown scout camp. At 7:00 each day he says which breakfast most scouts will ask for.
 
-Recall the distinction from memory: What would count as a changed expectation? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+| Day | Bertram said (7:00) | Most scouts asked for |
+|---|---|---|
+| 1 | porridge | pancakes |
+| 2 | porridge | not recorded — Bertram was away fetching supplies, and nobody counted |
+| 3 | porridge | pancakes |
+| 4 | pancakes | pancakes |
+| 5 | pancakes | porridge |
+| 6 | pancakes | pancakes |
+| 7 | pancakes | porridge |
+| 8 | porridge | porridge |
 
-## 2. The task *(2 points)*
+## Task 1 — The first change (2 points)
 
-Create one revision case and one no-revision case. State how later behavior would be observed. Move the case to a different invented setting while keeping the relevant distinction. Explain what transfers.
+On which day did Bertram first change? ______
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+How many not-as-expected days in a row came before it? ______
 
-## 3. Explain it *(1 point)*
+## Task 2 — The second change (2 points)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+On which day did he change again? ______
 
-## 4. Carry forward *(1 point)*
+How many not-as-expected days in a row came before it? ______
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+## Task 3 — Check a claim (1 point)
 
-## How this is marked
+A camp leader says, "Bertram is slow to change his mind." Does the record show this? Explain.
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+______________________________________________

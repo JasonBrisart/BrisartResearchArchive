@@ -1,37 +1,31 @@
-# Lesson 15 Homework: One Character, Different Contexts - Integrate
+# Lesson 15 Homework — The Penhallow Flag-Bearer
 
-**06_Grade_05** · Quarter 2 · **Points: 5**
+**Grade 5** · Patterns Across Encounters · **Quarter 2** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**One assignment shows that assignment (classroom convention).** It does not show a lasting role, what will happen next time, or what the person is like. **Role sentence frame:** *When [name] was [role] at [setting], [what happened, with a count].*
 
-## 1. Recall *(1 point)*
+> At the Penhallow School sports day, the head teacher asked Teodor to be the flag-bearer for the opening parade. It was the first time he had done it. He carried the school flag once round the track at the front of the parade. The 4 classes behind him followed the flag to their places. After the parade, the school newsletter wrote: "Teodor is our flag-bearer now — a born leader!"
 
-Recall the distinction from memory: Can expectations differ without contradiction? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 — The new role (1 point)
 
-## 2. The task *(2 points)*
+What was Teodor's new role, and how many times does the story show it?
 
-Construct two settings for the same fictional action. Explain the different predictions and identify missing evidence for an identity claim. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
+______________________________________________
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 2 — A role sentence (2 points)
 
-## 3. Explain it *(1 point)*
+Write what the record shows as a role sentence with a count.
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+______________________________________________
 
-## 4. Carry forward *(1 point)*
+______________________________________________
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+## Task 3 — What it does not show (2 points)
 
-## How this is marked
+Name two things this one assignment does not show.
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+1. ______________________________________________
 
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+2. ______________________________________________

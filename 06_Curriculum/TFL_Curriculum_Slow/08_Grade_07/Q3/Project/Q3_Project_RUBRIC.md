@@ -32,12 +32,12 @@ Total: 4 + 5 + 5 + 4 + 3 + 4 = 25.
 | Set 1 by type | tide-table 5/5, other 0/1 | tide-table 2/2, other 0/6 |
 | Set 2 by type | tide-table 2/2, other 1/5 | tide-table 3/3, other 1/6 |
 
-Long-running cards: Set 1 — P1, P2, P3, P4, P6, P10; Set 2 — P15, P16, P17, P18, P19, P20, P21. All others short-lived.
+Long-running cards: Set 1 — PB1, PB2, PB3, PB4, PB6, PB10; Set 2 — PB15, PB16, PB17, PB18, PB19, PB20, PB21. All others short-lived.
 
 Counter-result check (accept any genuine version and mark the check against what the student wrote):
 - "Pooled long-running row rate equal to or lower than short-lived" — **not met** (62% against 35%).
 - "In either set, long-running row rate equal to or lower than short-lived" — **met** in Set 2 (43% against 44%).
-- "At least one long-running card is inaccurate" — met (P3, P16, P19, P20, P21) — but note it counts only against a claim that long runs *guarantee* accuracy, not against Wes's "more often"; award as partial (it does not oppose the claim).
+- "At least one long-running card is inaccurate" — met (PB3, PB16, PB19, PB20, PB21) — but note it counts only against a claim that long runs *guarantee* accuracy, not against Wes's "more often"; award as partial (it does not oppose the claim).
 
 Wes's draft numbers are arithmetically correct; his fault is leaving out Set 2.
 

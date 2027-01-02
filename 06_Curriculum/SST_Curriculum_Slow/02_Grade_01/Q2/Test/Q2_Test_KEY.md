@@ -4,7 +4,7 @@
 
 Teacher only.
 
-**Administration.** Items 1–7 are a private written response: each child circles, makes tally marks or writes numbers on their own sheet behind a folder screen while the adult reads each item two times (about 2 minutes per item, about 17 minutes in all, inside the test period). Items 8–9 are conference items: one child at a time at the conference table, about 3 minutes per child for both, in the test period for early finishers and in work time on the three school days after the test. Every score is one child's own sheet or words.
+**Administration.** Items 1–7 are a private written response: each child circles, makes tally marks or writes numbers on their own sheet behind a folder screen while the adult reads each item two times (about 2 minutes per item, about 17 minutes in all, inside the test period). Items 8–9 are conference items: one child at a time at the conference table, about 4 minutes per child for both (about 2 minutes each), in the test period for early finishers and in work time on the four school days after the test. **Adult time:** one assessing adult, class of 25: (4 minutes + 1 minute changeover) × 25 = 125 adult minutes, over the four school days after the test (about 30 minutes a day; one child can start in the test period); no project session runs on those days. **Words read aloud, counted by script:** rules box 116 (read once); items 1–7: 61, 67, 73, 68, 57, 44, 62 (each read two times, about 7 minutes of reading); items 8–9: 49, 61. Every score is one child's own sheet or words.
 
 ## Alignment and source
 
@@ -17,7 +17,7 @@ Teacher only.
 | 5 | 15 | Teacher background SST 2.1 | One guess checked in two places, and why the marks differ |
 | 6 | 16 | Teacher background SST 3.4; tally (Convention 8) | Making a tally with a bundle of five and checking the total |
 | 7 | 16, 4 | Teacher background SST 3.4 | Describing a tally; spotting a sentence about a time the tally does not show |
-| 8 | 11, 12 | Teacher background SST 2.2; no answer yet (Convention 7) | Finding two errors in one sentence (no answer yet turned into no; a meaning taken for what was seen) and repairing it |
+| 8 | 10, 14, 4 | Teacher background SST 2.2; four ways to reply (Convention 6); every-part rule (Convention 3) | Recording a reply in words and waiting, then using the waiting to mark a two-part guess with the every-part rule |
 | 9 | 14, 4 | Teacher background SST 2.2; every-part rule (Convention 3); describing frame (Convention 5) | Applying the every-part rule to a three-part guess and describing the result |
 
 ## Marking rules
@@ -33,15 +33,15 @@ Teacher only.
 
 ### Item 1 (5 points)
 
-**Answer:** about someone; the part "swing with me" did not happen; not a match.
+**Answer:** about someone; the part "and smile" did not happen; not a match.
 
 | Element | Points |
 |---|---|
-| About someone (what Zest will do or say back) | 1 |
-| Part that did not happen: "swing with me" | 2 |
+| About someone (what Zest will do back) | 1 |
+| Part that did not happen: "and smile" (she frowned) | 2 |
 | Mark: not a match | 2 |
 
-**Acceptable alternatives:** none needed. **Common errors:** match "because she said yes" (M5); circling "say yes" as the part that did not happen.
+**Acceptable alternatives:** none needed. **Common errors:** match "because she threw the rope" (M5); circling "throw me the rope" as the part that did not happen.
 
 ### Item 2 (5 points)
 
@@ -85,15 +85,15 @@ Teacher only.
 
 ### Item 5 (4 points)
 
-**Answer:** park match; library garden not a match; the place was different.
+**Answer:** sandpit slide match; pool slide not a match; the place was different.
 
 | Element | Points |
 |---|---|
-| Park (shouts "Wheee!"): match | 1 |
-| Library garden (slides with his mouth shut): not a match | 1 |
-| Reason: the place was different | 2 |
+| Sandpit slide (his fur stays dry): match | 1 |
+| Pool slide (he lands in the water): not a match | 1 |
+| Reason: the place was different (the pool slide ends in water) | 2 |
 
-**Acceptable alternatives:** none needed. **Common errors:** "Acorn is a quiet dormouse" (it calls Acorn something the story does not show; in the park he shouted); "Zest changed her card" (the card stayed the same in both places).
+**Acceptable alternatives:** none needed. **Common errors:** "Acorn is a messy dormouse" (it judges Acorn; in the sandpit his fur stayed dry); "Zest changed her card" (the card stayed the same in both places).
 
 ### Item 6 (6 points)
 
@@ -122,17 +122,20 @@ Teacher only.
 
 ### Item 8 (8 points)
 
-**Answer:** First, the hen has not said no: the note is still folded in her pocket, so there is no answer yet. Second, "doesn't like the climbing frame" is what Acorn thinks it means; no camera could catch it. Instead: "The hen has not read the note yet," or "no answer yet."
+**Answer:** Mrs Pumice replied in words, "Yes", and with waiting: she looked at the clock for a long time first. Zest's card has two parts, "say yes" and "straight away". The yes happened; straight away did not. So it is not a match, and the missing part is "straight away". Describing: "Zest guessed yes straight away. What happened was yes after a long wait."
 
 | Element | Points |
 |---|---|
-| Error 1: the hen did not say no; it is no answer yet | 2 |
-| Reason for error 1: the note is folded / not read | 1 |
-| Error 2: "doesn't like the climbing frame" is thinks it means | 2 |
-| Reason for error 2: a camera or microphone could not catch it; nothing in the story shows it | 1 |
-| What we can say instead (for example "The hen hasn't read the note yet" or "No answer yet") | 2 |
+| Words: "Yes" | 1 |
+| Waiting: a long time before she answered | 1 |
+| The card has two parts: yes, and straight away | 1 |
+| The yes part happened | 1 |
+| The straight-away part did not happen | 1 |
+| Mark: not a match | 1 |
+| Reason uses the every-part rule: one part did not happen, so it is not a match | 1 |
+| Says it without judging (no "slow" or "mean" about Mrs Pumice) | 1 |
 
-**Acceptable alternatives:** "She hasn't answered" earns error 1; "we don't know if she likes it" earns error 2. The two errors may come in either order. **Common errors:** finding only one error; replacing it with "The hen said yes" (a new made-up reply: 0 for the last element).
+**Acceptable alternatives:** "She said yes but she waited ages, so not a match" earns the first, second, fourth, fifth and sixth elements. "Two parts, and only one happened" earns the third and seventh. **Common errors:** "Match, she said yes" (one part is not every part: M5); leaving out the waiting way (the wait is part of the reply: Lesson 10).
 
 ### Item 9 (7 points)
 
@@ -153,10 +156,10 @@ Teacher only.
 
 **Item 8 (8 points)**
 
-- **Strong** — "She didn't say no, the note is still folded, so it's no answer yet. And 'doesn't like' — the camera can't see that, it's thinks it means. Say: the hen hasn't read it yet." Error 1 2/2; reason 1 1/1; error 2 2/2; reason 2 1/1; instead 2/2. **8/8.**
-- **Partial** — "It's not a no, she hasn't read it. It's no answer yet." Error 1 2/2; reason 1 1/1; error 2 0/2; reason 2 0/1; instead 2/2 ("it's no answer yet" is what we can say). **5/8.**
-- **Misconception** — "Acorn's right, she didn't come over, so she said no. She doesn't like it." Error 1 0/2; reason 1 0/1; error 2 0/2; reason 2 0/1; instead 0/2. **0/8.**
-- **Revised after feedback** — first as the partial response (5/8). On the reattempt the adult re-reads the item, points to each picture of the item in turn, naming it, and says only "Listen again and show me your answer." The child adds: "And 'she doesn't like the climbing frame', you can't see that. That's thinks it means." Error 1 2/2; reason 1 1/1; error 2 2/2; reason 2 1/1; instead 2/2. **8/8** (the better score).
+- **Strong** — "She said yes, but she looked at the clock for ages first. The card said yes straight away. Yes happened, straight away didn't, so it's not a match, because both bits have to happen." Words 1/1; waiting 1/1; two parts 1/1; yes happened 1/1; straight away did not 1/1; not a match 1/1; every-part reason 1/1; no judging 1/1. **8/8.**
+- **Partial** — "She said yes. So it's a match, but she was a bit slow." Words 1/1; waiting 0/1 (it does not say she waited before replying); two parts 0/1; yes happened 1/1; straight away did not 0/1; not a match 0/1; every-part reason 0/1; no judging 0/1 ("slow" judges). **2/8.**
+- **Misconception** — "Not a match, she didn't want Zest to climb, she's cross." Words 0/1; waiting 0/1; two parts 0/1; yes happened 0/1; straight away did not 0/1; not a match 1/1; every-part reason 0/1; no judging 0/1 ("cross" is a made-up meaning, and the reason is not from the card). **1/8.**
+- **Revised after feedback** — first as the partial response (2/8). On the reattempt the adult re-reads the item, points to each picture of the item in turn, naming it, and says only "Listen again and show me your answer." The child: "She waited a long time and then said yes. The card had yes and straight away. Straight away didn't happen. So not a match." Words 1/1; waiting 1/1; two parts 1/1; yes happened 1/1; straight away did not 1/1; not a match 1/1; every-part reason 1/1 (one part missing gives not a match); no judging 1/1. **8/8** (the better score).
 
 **Item 9 (7 points)**
 
@@ -167,9 +170,9 @@ Teacher only.
 
 ## Use of results
 
-- Item 1 or item 9 "match" when one part is missing → Lesson 14 one-finger-per-part routine and Reteaching M5 "Check each part".
-- Item 2 face circled → Lesson 10 Discussion (record only what can be seen or heard); "Acorn is scared" as saw, or item 8 error 2 missed → Lesson 11 and Reteaching M4 "Could a camera see it?".
-- Item 3 duck marked match or no, or item 8 error 1 missed → Lesson 12 non-example and Reteaching M3 "The closed box".
+- Item 1, item 8 or item 9 "match" when one part is missing → Lesson 14 one-finger-per-part routine and Reteaching M5 "Check each part"; item 8 waiting left out of the reply → Lesson 10 four-box record.
+- Item 2 face circled → Lesson 10 Discussion (record only what can be seen or heard); "Acorn is scared" as saw → Lesson 11 and Reteaching M4 "Could a camera see it?".
+- Item 3 duck marked match or no → Lesson 12 non-example and Reteaching M3 "The closed box".
 - Item 4 b or d told → Lesson 13 told / not told sort and Reteaching M8 "Stop at the last page".
 - Item 5 a reason about Acorn → Lesson 15 two-place mats.
 - Item 6 bundle not made or totals not checked → Lesson 16 lolly-stick bundles; item 7 sentence 1 or 3 chosen → Lesson 16 non-example and Reteaching M1 "Describe it".

@@ -18,8 +18,8 @@
 This is a practice lesson, not new content. It has four jobs.
 
 1. **Retrieval.** Children bring back checks from all four quarters on three fresh picture cards: a guess about a time the story never reaches (Lessons 1 and 5), a two-part card with a part missing (Lesson 14), and a job sentence after the game has ended (Lesson 28).
-2. **Practice under the Final's conditions.** The Final's paper part is read aloud two times per item at about 2 minutes an item, and every child answers on their own sheet behind a folder screen; nobody answers aloud. The practice paper runs exactly like that: four items, 10 points, 8 minutes, a little under a minute a point (the Final's paper part is 28 points in about 20 minutes of items). Children check two of the items themselves inside the same segment. The practice paper is not scored or recorded.
-3. **The conference table.** The Final has three conference items, taken one-to-one across the final week. Children see the routine once, with Wobble the Worm as the child, so that being called to the table is familiar.
+2. **Practice under the Final's conditions.** The Final's paper part is read aloud two times per item at about 2 minutes an item, and every child answers on their own sheet behind a folder screen; nobody answers aloud. The practice paper runs exactly like that: four items, 10 points, 8 minutes, about 2 minutes an item and a little under a minute a point, the same pace as the Final's paper part (8 items, 26 points, about 16 minutes of items). Its four item scripts are 41–60 words long, inside the range of the Final's paper items (30–66 words), so each item carries the Final's reading load. Children check two of the items themselves inside the same segment. The practice paper is not scored or recorded.
+3. **The conference table.** The Final has three conference items, taken one-to-one over five school days, about 6 minutes a child (7 with changeover: 175 adult minutes for the class, 35 a day). Children see the routine once, with Wobble the Worm as the child, so that being called to the table is familiar.
 4. **Error analysis.** Wobble, a puppet who appears only in this lesson, has made three wrong answers on the practice paper. Children name the check each one skipped. Talking about Wobble's paper, not their own, keeps the talk about reasoning.
 
 The Final is set up at the end of this lesson and sat in Lesson 32 ([Final paper](../Final/Final_Exam.md)).
@@ -95,7 +95,7 @@ Hold up Wobble the Worm and his enlarged paper with three red circles.
 
 Final setup for Lesson 32:
 - Show each child their seat and their folder screen, which stay as they are for Lesson 32.
-- Read out the conference timetable for the final week (each child's day and time at the table); it is also on the classroom door.
+- Read out the conference timetable for the five-day window (each child's day and time at the table, five children a day); it is also on the classroom door.
 - Promise: "I will read everything to you, two times. You never have to read on your own, and nobody answers out loud."
 
 **Exit ticket** (adult reads; each child draws the answer on their whiteboard behind the folder and shows it when asked)
@@ -104,7 +104,7 @@ Final setup for Lesson 32:
 **Answers**
 1. The closed box (can't tell yet).
 
-Close: "Next lesson is the Final. It is about a new story, The Balloon Meadow, and you will use every check from this year."
+Close: "Next lesson is the Final. It is about a new story, The Domino Club, and you will use every check from this year."
 
 ## Support and extension
 

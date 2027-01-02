@@ -20,7 +20,7 @@ Bo does something back. Can we copy it exactly — the same moves, the same numb
 |---|---|---|---|
 | [Picture: Bo putting a paper hat on his head] | [Picture: Bo nodding — one curved line under his chin] | [Picture: Bo nodding — one curved line under his chin] | [Picture: Bo's mouth with small, soft sound lines: a quiet "Thank you"] |
 
-Non-example: Gus's retelling ("put the hat on and danced"). [Picture: Gus wiggling, with a big cross beside him]
+Non-example: Gus's retelling — hat on, two nods, a quiet "Thank you", and then a dance that did not happen. [Picture: Gus wiggling, with a big cross beside him]
 
 ## Practice — copy strip (2 cards)
 

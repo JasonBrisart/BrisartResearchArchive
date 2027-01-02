@@ -1,83 +1,97 @@
-# Lesson 29 Student Printout: Stable Predictions and Favorable Predictions - Audit
+# Lesson 29 Printout — Other Reasons for a Pattern
 
-**06_Grade_05** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Grade 5** · Patterns Across Encounters · **Quarter 4** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Does matching mean good?
+## Opening problem
 
-## What I think before the lesson
+**Pattern:** In 6 out of 7 known Saturdays at the market, from Market Week 17 to Market Week 24, Marmalade slept on stall 3 (Week 22 unknown).
 
-Ari expects a proposal to be declined and it is declined. The prediction matches an unwanted outcome.
-My first answer, before explanation: __________________________________
+A shopper's note: "Marmalade sleeps on stall 3 because she loves Mrs Odum."
 
-## Words I need today
+The story says: Mrs Odum puts a water saucer beside stall 3 every Saturday. Stall 3 is the only stall in the morning sun.
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+Write every reason you can find that could explain the pattern.
 
-## Follow-along notes
+______________________________________________
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Key idea
 
-## Worked example : we do this together
+- A **person-reason** says the pattern comes from what someone is like or wants.
+- An **other reason** is a different reason, given or possible in the story. It can be about the setting, the time or the role.
+- A **deciding clue** is a later piece of information that would come out differently for two reasons, so it could tell them apart.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Three steps:
+1. Put two reasons side by side.
+2. Say what each reason predicts for one new observation.
+3. Change the one thing the reasons disagree about. Move the setting, or use a fair swap.
 
-## Guided practice
+**Fair swap check (classroom convention):** same role · same setting · similar time · different person — all four needed.
 
+A clue decides between **two** reasons. One new encounter is a start, not an answer.
 
+## Worked example
 
-### Example one
+| Pattern | Reason 1 | Reason 2 |
+|---|---|---|
+| Marmalade slept on stall 3 in 6 out of 7 known Saturdays | the water saucer is beside stall 3 | stall 3 is the only stall in the morning sun |
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+**Deciding clue:** a Saturday when the saucer is put beside a shady stall, and stall 3 stays in the sun.
 
-### Example two : this one is different
+| If reason 1 (saucer) is right … | If reason 2 (sun) is right … |
+|---|---|
+| she sleeps by the saucer, at the shady stall | she sleeps on stall 3, in the sun |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+**Not a deciding clue:** *Watch Marmalade next Saturday and see if she sleeps on stall 3.* On an ordinary Saturday every reason predicts stall 3.
 
-## My own work
+## Practice
 
-Fill all four cells of a matched/mismatched by favorable/unfavorable grid. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+Hattie's air set (from Lesson 21):
 
-### My work is complete when
+| Market Week | 17 | 18 | 19 | 20 |
+|---|---|---|---|---|
+| Gate | east | west | east | west |
+| People who stopped | 9 | 4 | 8 | 3 |
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+A reader says, "Hattie plays better at the east gate." The story says the bus stop is at the east gate.
 
-## Compare with a partner
+The person-reason is ______________________________.
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+The story's other reason is ______________________________.
 
-## What my work showed
+Deciding clue: on ______________________________,
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+the person-reason predicts ______________________________,
 
-## Check myself
+but the other reason predicts ______________________________.
 
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+## On your own
+
+The Otters won 4 out of 5 home games and 1 out of 4 away games.
+A fan says, "The Otters try harder at home."
+The story says the Otters practise every Tuesday on the Copper Bridge school court. Their home games are played on that same court. Away games are on other teams' courts.
+
+| Person-reason | Other reason from the story |
+|---|---|
+| | |
+
+Deciding clue: ______________________________________________
+
+If the person-reason is right: ______________________________
+
+If the other reason is right: ______________________________
+
+One limit of your clue: ______________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Mr Yarrow's notebook: the bread stall sold out before noon in 4 out of 7 known Saturdays, Market Weeks 17–24. The bread stall is the first stall inside the east gate, where the bus stops. A shopper says, "The baker makes the best bread in town."
 
-## Carry forward
+Which is a deciding clue between the shopper's reason and the bus-stop reason? Circle one.
 
-“We can now distinguish ____. Next we need to know ____.”
+(A) The bread smells lovely at 9:00.
+(B) A Saturday when the bus does not stop at the east gate.
+(C) Counting the loaves next Saturday.
 
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+Why? ______________________________________________

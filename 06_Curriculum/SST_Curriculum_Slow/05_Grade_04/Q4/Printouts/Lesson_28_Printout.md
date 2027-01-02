@@ -27,8 +27,8 @@ What don't we know? ______________________________________________
 ## Worked example — The Missing Issue 6
 
 > - **Thursday 3:00 pm** — 40 copies of Issue 6 are printed.
-> - **Friday 8:40 am** — Felix carries the box of copies to the Room 4B door.
-> - **Friday 8:45–8:55 am** — Rosa hands out copies. She counts 28.
+> - **Friday 8:40 am** — Luca carries the box of copies to the Room 4B door.
+> - **Friday 8:45–8:55 am** — Yasmin hands out copies. She counts 28.
 > - **Friday 8:55 am** — the bell rings.
 > - **Friday 8:56 am** — the box is left by the door.
 > - **Friday 3:00 pm** — Mr Pike says he moved "some boxes" to the music room.
@@ -37,7 +37,7 @@ What don't we know? ______________________________________________
 | Statement | Known or unknown? | Why |
 |---|---|---|
 | 40 copies were printed. | known | the Thursday record |
-| Rosa handed out 28 copies. | known | her count |
+| Yasmin handed out 28 copies. | known | her count |
 | The box by the door had 12 copies in it at 8:56. | unknown | 40 − 28 = 12, but nobody counted the box |
 | Mr Pike moved the box with the copies in it. | unknown | he said "some boxes" |
 | 12 copies were found behind the drum on Monday. | known | the Monday record |
@@ -63,10 +63,10 @@ Write R, A or W.
 
 ## On your own — The Post's stapler
 
-> - **Tuesday 2:30 pm** — Rosa's planning sheet says: "stapler — on the newsroom table".
-> - **Tuesday 2:40 pm** — Rosa staples the Issue 6 drafts.
+> - **Tuesday 2:30 pm** — Yasmin's planning sheet says: "stapler — on the newsroom table".
+> - **Tuesday 2:40 pm** — Yasmin staples the Issue 6 drafts.
 > - **Wednesday 9:00 am** — Theo writes in the newsroom notebook: "No stapler on the table."
-> - **Wednesday 12:30 pm** — Juniper finds a stapler in the art cupboard.
+> - **Wednesday 12:30 pm** — Gita finds a stapler in the art cupboard.
 
 1. Known or unknown? Give a reason.
 
@@ -84,12 +84,12 @@ Write one ask-the-character question. __________________________________________
 3. Circle the what-if question.
 - "Who signed out the art cupboard key on Tuesday?"
 - "If the stapler had been in a drawer, would it have gone missing?"
-- "Juniper, does the stapler you found have the Post's name on it?"
+- "Gita, does the stapler you found have the Post's name on it?"
 
 ## Exit ticket
 
 Write R (record question), A (ask-the-character question) or W (what-if question).
 
-1. "How many copies did Rosa count at the door?" ____
-2. "Felix, why did you carry the box at 8:40?" ____
+1. "How many copies did Yasmin count at the door?" ____
+2. "Luca, why did you carry the box at 8:40?" ____
 3. "Would Issue 6 have been read more if it had a red cover?" ____

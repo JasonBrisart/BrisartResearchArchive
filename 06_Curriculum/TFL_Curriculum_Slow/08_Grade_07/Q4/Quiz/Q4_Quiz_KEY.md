@@ -3,6 +3,8 @@
 
 Teacher only. The quiz is sat in its own short period after Lesson 28. Its cases (the Rope Walk workshop: Ezra Quill, Hester Fenwick, the six W cards, Linnet's outline, Rufus's challenges and the "Sale ends Friday" sign) appear in no lesson, printout, homework or other assessment.
 
+**Administration.** Its own short period after Lesson 28: 20 points in 15 minutes (about three-quarters of a minute a point). Counted by script: the paper has 599 words to read outside the printed rules box (29.9 per point; the limit for Grades 6–8 is 30), and the model answers below total 139 words (7.0 per point; the limit is 7).
+
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) or classroom convention | What it assesses |
@@ -24,7 +26,7 @@ Teacher only. The quiz is sat in its own short period after Lesson 28. Its cases
 
 ### Item 1 (5 points)
 
-**Answer.** (a) B, C, D, A, E (claim · reason · reason · evidence · bounded conclusion). (b) The counter-result is missing. (c) *Counter-result: stated before the deck was opened — all long-running cards accurate and all short-lived cards inaccurate. Not met: 2 of the 5 long-running cards were inaccurate and 4 of the 7 short-lived cards were accurate.* (In the full outline it sits between A and E.)
+**Model answer.** (a) B, C, D, A, E. (b) The counter-result. (c) Stated first: all long cards accurate, all short inaccurate. Not met: 2 of 5 long cards were inaccurate.
 
 | Element | Points |
 |---|---|
@@ -40,7 +42,7 @@ Common errors: putting A before C and D (evidence before reason); naming the mis
 
 ### Item 2 (5 points)
 
-**Answer.** Challenge X **lands** on part 3 (evidence): the row rates depend on where "long-running" begins, which is a classroom convention the Core does not give; without it a reader cannot check the rates or know they could change. Change: part 3 becomes "Long-running (a run of 4 windows or more; classroom convention, not a manuscript value) cards were accurate 2 of 6 times (33%); short-lived cards 4 of 9 times (44%); these rates depend on the cut-off." Challenge Y **misses**: a counter-result that is *not* met means the result that would have counted against the claim did not happen, so the claim survives that check; Rufus has the logic backwards.
+**Model answer.** X lands on part 3: the rates rest on an unstated cut-off, a convention. New part 3: long-running (4 or more windows, classroom convention) 2 of 6 (33%), short-lived 4 of 9 (44%). Y misses: unmet means the claim survived.
 
 | Element | Points |
 |---|---|
@@ -56,10 +58,7 @@ Common errors: X judged as missing "because the cut-off is always 4" (treats a c
 
 ### Item 3 (6 points)
 
-**Answer.**
-- (a) Cut-off 4: long-running W3 (I), W4 (I) → 0/2 = 0%; short-lived W1 (A), W2 (A), W5 (I), W6 (A) → 3/4 = 75%.
-- (b) Cut-off 3: long-running W1 (A), W2 (A), W3 (I), W4 (I) → 2/4 = 50%; short-lived W5 (I), W6 (A) → 1/2 = 50%.
-- (c) The difference between the rows is convention-dependent: at cut-off 4 short-lived cards are far ahead (75% against 0%); at cut-off 3 the rows are equal (50% each). So any claim about which row of these six cards is accurate more often must name the cut-off and say that it changes the answer; with rows of two cards, the deck is too small to support much at all.
+**Model answer.** (a) Long RW3, RW4: 0/2 = 0%; short 3/4 = 75%. (b) Long RW1–RW4: 2/4 = 50%; short 1/2 = 50%. (c) Which row leads depends on the cut-off; a claim must name it.
 
 | Element | Points |
 |---|---|
@@ -72,11 +71,11 @@ Common errors: X judged as missing "because the cut-off is always 4" (treats a c
 
 Acceptable alternatives: in (c), "the gap disappears at cut-off 3" or "which row is ahead depends on the cut-off" both earn the first point. Error carried forward applies to each rate from the student's own sorting.
 
-Common errors: putting W3 (run 4) in the short-lived row at cut-off 4; at cut-off 3, leaving W1 and W2 (run 3) in short-lived; calling the cut-off-4 result "the real one".
+Common errors: putting RW3 (run 4) in the short-lived row at cut-off 4; at cut-off 3, leaving RW1 and RW2 (run 3) in short-lived; calling the cut-off-4 result "the real one".
 
 ### Item 4 (4 points)
 
-**Answer.** (a) Nobody took the sign down — the shop did not check its window — so it stayed three weeks after the sale ended. (b) Whether the sale was still on: the sign was true up to and including that Friday and false for the three weeks after. (c) It is a printed sign with no E(t), no windows and no threshold; TFL is "a local mechanistic framework describing short-timescale recursive integration" (Core 5.4).
+**Model answer.** (a) Nobody took it down: three extra weeks. (b) Whether the sale was on: true until Friday, false after. (c) No E(t), windows or threshold; TFL is "short-timescale" (Core 5.4).
 
 | Element | Points |
 |---|---|
@@ -95,7 +94,7 @@ Common errors: "the sign stayed because it was popular / because the owner felt 
 
 **Item 3 (6 points)**
 
-- **Strong (6/6).** "(a) Long W3, W4: 0/2 = 0%. Short W1, W2, W5, W6: 3/4 = 75%. (b) Long W1–W4: 2/4 = 50%. Short W5, W6: 1/2 = 50%. (c) Which row is more accurate depends on the cut-off: short-lived far ahead at 4, equal at 3. Any claim about these six cards has to say which cut-off it used, and with two cards in a row it can't say much."
+- **Strong (6/6).** "(a) Long RW3, RW4: 0/2 = 0%. Short RW1, RW2, RW5, RW6: 3/4 = 75%. (b) Long RW1–RW4: 2/4 = 50%. Short RW5, RW6: 1/2 = 50%. (c) Which row is more accurate depends on the cut-off: short-lived far ahead at 4, equal at 3. Any claim about these six cards has to say which cut-off it used, and with two cards in a row it can't say much."
   Elements: (a) long 1, short 1; (b) long 1, short 1; (c) convention-dependent with results 1, what follows 1 → 6.
 - **Partial (4/6).** "(a) Long 0/2 = 0%, short 3/4 = 75%. (b) Long 2/4 = 50%, short 1/2 = 0.5%. (c) It changes when the cut-off changes."
   Elements: (a) 1, 1; (b) long 1, short 0 (1/2 is 50%, not 0.5%); (c) convention-dependent 1 (the two results are in (a) and (b)), what follows 0 (no consequence for a claim) → 4.

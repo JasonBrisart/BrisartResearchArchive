@@ -45,7 +45,7 @@ So the Quayside result neither "proves the argument wrong" nor can be waved away
 | Q13 | Otto | the 12:30 crossing will leave on time | timetabled | 3 | left at 12:30 | accurate |
 | Q14 | Arlo | a passenger at Mill Junction will ask him for a timetable | other | 2 | nobody asked | inaccurate |
 | Q15 | Priya | the customer in the red scarf will buy two cheeses | other | 3 | bought one | inaccurate |
-| Q16 | Felix | his opponent will push her h-pawn next | other | 1 | she moved her queen | inaccurate |
+| Q16 | Felix | his opponent will push her a-pawn next | other | 1 | she moved her queen | inaccurate |
 | Q17 | Nell | the narrowboat will tie up at the left bollard | other | 2 | tied up at the right bollard | inaccurate |
 | Q18 | Marisol | a gull will land on the rain gauge before 16:00 | other | 1 | no gull landed | inaccurate |
 | Q19 | Otto | the cyclist will be first off the ferry | other | 3 | a van was first off | inaccurate |

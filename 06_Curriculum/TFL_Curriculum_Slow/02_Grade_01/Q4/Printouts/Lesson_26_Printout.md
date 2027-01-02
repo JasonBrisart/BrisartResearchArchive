@@ -14,7 +14,7 @@ Name: ______  Date: ______
 
 **Round** — one go of notice, remember, expect, find out.
 
-What you find out in one round goes into the Remember box of the next round.
+What you find out in one round goes into the Remember box of the next round. Say it as a remembering ("Last round, …") or draw it in a thought cloud.
 
 ## Worked example — Lulu's cup game
 
@@ -29,7 +29,7 @@ Not this: Round 2 Remember — "Yesterday the bead was under yellow." That forge
 
 | Adult reads | Child does |
 |---|---|
-| "Round 1: Pip expected the marble to roll to the bottom. It stopped halfway, at the bump! Round 2: the marble is at the top again. What does Pip remember now? What might he expect?" | Points to where the pebble goes. Says the Remember card with the frame. |
+| "Round 1: Pip expected the marble to roll to the bottom. It stopped halfway, at the bump! Round 2: the marble is at the top again. Which card goes in round 2's Remember box? (a) 'Marbles roll all the way down ramps.' (b) 'Last round, the marble stopped at the bump.' (c) 'The marble will roll to the bottom.' What might Pip expect now?" | Points to where the pebble goes; circles **a** / **b** / **c**; says the Remember card with the frame. |
 
 | | Notice | Remember | Expect | Find out |
 |---|---|---|---|---|

@@ -113,7 +113,7 @@ ______________________________________________________________________
 | Record | Input | Minfo | Sim | Coded F |
 |---|---|---|---|---|
 | A | 8 | 4 | 2 | 4.2 |
-| B | 2 | 4 | 8 | 4.8 |
+| B | 2 | 5 | 8 | 5.3 |
 | C | 2 | 2 | 2 | 3.0 |
 
 (a) Write one equation for record A and one for record B in w1 and w2.

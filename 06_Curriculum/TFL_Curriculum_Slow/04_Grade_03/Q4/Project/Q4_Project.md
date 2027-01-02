@@ -7,7 +7,7 @@ Name: ______  Date: ______
 
 ## The task
 
-Read the story of Clara at the puppet show. It has three moments in a row. You will make a moment card for each moment, find the line that did not match what happened and judge how sure that is from its support, test what one changed part would do, show what the second moment has from the first and how well the story supports each link, and explain the moment card to someone new — all using Clara's story.
+Read the story of Clara at the puppet show. It has three moments in a row. You will make a moment card for each moment. You will find the line that did not match what happened, and judge how sure that is from its support. You will test what one changed part would do. You will show what the second moment has from the first, and judge how well the story supports each link. Then you will explain the moment card to someone new. Use only Clara's story.
 
 ## The story
 
@@ -36,12 +36,12 @@ But it is the sheep. Its woolly white head bobs above the screen, and the childr
 ## Steps
 
 1. **Three cards in a row.** Make a moment card with a feeling box for moment 1, moment 2 and moment 3.
-2. **The line that did not match.** On your moment 1 card, put a red dot on the one line that did not match what happened. Copy the words that support that line and grade them. Then write two sentences: judge how sure the mismatch is, and say why your moment 1 card is still a true record.
+2. **The line that did not match.** On your moment 1 card, put a red dot on the one line that did not match what happened. Judge its support: copy the words that support that line and grade them. Then write two sentences. Judge how sure the mismatch is, and explain why your moment 1 card is still a true record.
 3. **Two what-if cards for moment 1.**
    - What-if A: choose a new line 2 (noticed) — something else that could happen in the hall — and change **only line 2**. Copy the other lines. Write a new line 5.
-   - What-if B: go back to your moment 1 card. Change **only line 3** (remembered). Copy the other lines. Write a new line 5.
-   - Under each, write which line made line 5 different.
-4. **From moment 1 to moment 2.** Name two things in your moment 2 card that came from moment 1. For each, say which line of moment 1 it came from, and grade the story's support for it in moment 2: strong, weak or ?.
+   - What-if B: go back to your moment 1 card. Choose a new line 3 (remembered) that Clara could have remembered, and change **only line 3**. Copy the other lines. Write a new line 5.
+   - Under each, explain which line made line 5 different, and how you know.
+4. **From moment 1 to moment 2.** Find two things in your moment 2 card that came from moment 1. For each, say which line of moment 1 it came from. Then judge the story's support for it in moment 2: strong, weak or ?.
 5. **For a newcomer.** Write five sentences that explain the moment card to someone new, using Clara's story: what right now is; what Clara noticed, remembered and expected at one moment; and where her feeling goes.
 
 ## What to hand in

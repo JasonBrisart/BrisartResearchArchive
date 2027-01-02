@@ -99,7 +99,7 @@ Expected: "The story showed Pip picking a strawberry and holding it out to Momo.
 
 Close: "A careful ending has two halves, and today we told them ourselves. Next time Gus gives us an ending that says too much, and we trim it."
 
-**Quarter 4 Quiz** window opens after this lesson (one-to-one, about 5 minutes per child, in play-time blocks): see [the quiz](Quiz/Q4_Quiz.md).
+**Quarter 4 Quiz** window opens after this lesson (one-to-one, about 9 minutes per child, in the play-time blocks of the next four school days, before Lesson 29): see [the quiz](Quiz/Q4_Quiz.md).
 
 ## Support and extension
 

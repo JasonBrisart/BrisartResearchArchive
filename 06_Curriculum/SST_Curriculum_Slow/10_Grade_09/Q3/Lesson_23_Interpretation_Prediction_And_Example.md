@@ -138,7 +138,7 @@ Close: "Only the prediction faces a record. Next lesson we take 4.1's prediction
 
 - Support: colour-code the three columns (interpretation blue, prediction green, example orange) and have students highlight the verb in each: "stabilizes" / "will show" / "internalizes". In 4.1 and 4.5 the prediction says "will show"; in 4.3 it says "become". So the verb is a clue, not a rule: the test is always whether the sentence says what should be observed, under what conditions.
 - Support: for the independent task, give the stems "SST would read this as …", "If that reading is right, the club's records will show …", "For instance, …", "This would count against the prediction: …".
-- Extension: for the four non-clinical applications (4.1, 4.3, 4.5, 4.6), sort each prediction by the kind of measure it names: neural only, behaviour or self-report only, or both. Write two sentences on what the sort means for a study that can use only records like this course's. (The remaining applications are studied as claims in Lesson 27.)
+- Extension: for the four applications this course uses (4.1, 4.3, 4.5, 4.6), sort each prediction by the kind of measure it names: neural only, behaviour or self-report only, or both. Write two sentences on what the sort means for a study that can use only records like this course's. (Lesson 27 reports 4.3, 4.5 and 4.6 as claims about the text, with their status.)
 
 ## Homework notes
 

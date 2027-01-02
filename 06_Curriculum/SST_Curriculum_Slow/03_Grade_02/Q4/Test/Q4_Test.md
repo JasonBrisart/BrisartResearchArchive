@@ -8,14 +8,14 @@ The adult reads every item aloud twice; the child answers only on this sheet (Pa
 
 **How this test runs (for the adult).**
 - **Part A — the child's own sheet (items 1–9, 36 points), whole class, in the test's own 30-minute period after Lesson 30 (before Lesson 31).** Each child sits behind a standing folder screen with this sheet and a pencil. Read each item aloud twice and wait; children circle, tick or write a number on their own sheet. Nobody answers aloud: if a child calls out, say "On your sheet, please" — nothing spoken is scored. Do not confirm, hint or rephrase. Timing: screens and names 2 minutes · items 1–9 about 2½ minutes each (about 23 minutes) · collect 2 minutes.
-- **Part B — conference table, one child at a time (items 10–11, 10 points, about 2 minutes per child).** Taken during work time on the two school days after the test, out of earshot of the others. Read each item twice; you may say "Tell me again" once per item and nothing else; write the child's words exactly in the box.
+- **Part B — conference table, one child at a time (items 10–11, 10 points).** One assessing adult takes each child alone, out of earshot of the others, in work time on the four school days after the test, finished before Lesson 32 so that no day holds two conference windows. Budget about 2 minutes for each item and 1 minute to change over: 5 minutes a child, about 125 adult minutes for a class of 25 — four days of about 31 minutes. Read each item twice; you may say "Tell me again" once per item and nothing else; write the child's words exactly in the box.
 
 **Class rules for this test (the adult reads each one when its item comes):**
 - **Job frame:** In the ___ game, ___ is the ___, so ___ expects ___. Check a response only against the job in its own game. When two jobs expect different things at one moment, each job gets its own mark.
 - **Too-big word check:** Circle always, never, everyone, everybody, nobody, every, forever and best ever. Ask: did the story show that?
 - **Careful ending:** This matched: ___. This did not match: ___. We still don't know: ___.
 - **Problem cards for an ending:** shown · too big · wrong number · judging word · added past the end.
-- **Three bins:** Shown — the story tells it. Guessed — a character or reader thinks it (cards with I think, I bet, maybe). Not told — the story does not tell us.
+- **Three bins:** Shown — the story tells it. Guessed — a character or reader thinks it. Not told — the story does not tell us. A card goes in Guessed only when it is a character's guess, with the guess words (I think, I bet, maybe); a plain sentence goes in Shown if the story tells it and Not told if it does not.
 - **Check words:** Match — every part of the guess or expectation is what the story showed. Not a match — one part or more is different, even if we don't know why. Can't tell yet — the story has not shown it yet: the reveal is hidden or missing, a part is not shown, or the response could mean more than one thing. Check the shown parts first.
 
 ---
@@ -24,15 +24,15 @@ The adult reads every item aloud twice; the child answers only on this sheet (Pa
 
 **1.** Ivy's three jobs. *(4 points)*
 
-**Adult reads (twice):** "Ivy the iguana has three jobs in three pretend games. In the pretend bakery she is the baker, so she expects helpers to wash their hands before touching the dough. Ned the newt washed his hands. In the pretend shop she is the cashier, so she expects customers to pay with pretend coins. A customer gave her a button. In the pretend café she is a customer, so she expects the waiter to bring the menu. The waiter brought the menu." Then: "(a) Circle a mark for each row. (b) Tick the check that uses the wrong game."
+**Adult reads (twice):** "Ivy the iguana has three jobs in three pretend games. In the pretend bakery she is the baker, so she expects helpers to wash their hands before touching the dough. Ned the newt washed his hands. In the pretend zoo she is the zookeeper, so she expects visitors to stay behind the rope. A visitor climbed over the rope. In the pretend car wash she is a driver, so she expects the washer to spray water on her car. The washer sprayed water on her car." Then: "(a) Circle a mark for each row. (b) Tick the check that uses the wrong game."
 
 | Game | Ivy's job | (a) Mark |
 |---|---|---|
 | pretend bakery | baker | match · not a match |
-| pretend shop | cashier | match · not a match |
-| pretend café | customer | match · not a match |
+| pretend zoo | zookeeper | match · not a match |
+| pretend car wash | driver | match · not a match |
 
-(b) ☐ "In the café, the waiter brought the menu, so it was a match."  ☐ "In the café, Ivy got no coins, so it was not a match."
+(b) ☐ "In the car wash, the washer sprayed water on the car, so it was a match."  ☐ "In the car wash, the washer did not stay behind the rope, so it was not a match."
 
 ---
 
@@ -49,26 +49,26 @@ The adult reads every item aloud twice; the child answers only on this sheet (Pa
 
 **3.** Swapping jobs. *(4 points)*
 
-**Adult reads (twice):** "In the pretend bakery, on Monday Ivy is the baker and Ned is the cashier. On Tuesday the jobs swap. The baker expects helpers to wash their hands. The cashier expects customers to pay with pretend coins." Then: "Tick what each one expects on each day."
+**Adult reads (twice):** "In the pretend bakery, on Monday Ivy is the baker and Ned is the cake decorator. On Tuesday the jobs swap. The baker expects helpers to wash their hands. The cake decorator expects helpers to pass the sprinkles when asked." Then: "Tick what each one expects on each day."
 
 | | Monday | Tuesday |
 |---|---|---|
-| Ivy expects… | ☐ washed hands ☐ pretend coins | ☐ washed hands ☐ pretend coins |
-| Ned expects… | ☐ washed hands ☐ pretend coins | ☐ washed hands ☐ pretend coins |
+| Ivy expects… | ☐ washed hands ☐ sprinkles passed | ☐ washed hands ☐ sprinkles passed |
+| Ned expects… | ☐ washed hands ☐ sprinkles passed | ☐ washed hands ☐ sprinkles passed |
 
 ---
 
 **4.** A too-big sentence. *(4 points)*
 
-**Adult reads (twice):** "Ned's sell-out record: Monday — sold out. Tuesday — not sold out. Wednesday — not sold out. Thursday — not sold out. Ivy says, *Ned always sells out.*" Then: "(a) Circle the too-big word. (b) Tick what the record shows. (c) Tick the better sentence. (d) Circle the other too-big sentence."
+**Adult reads (twice):** "Ned's bun record for three days last week, in a class of 9 children: Monday — 6 of the 9 children bought a bun. Tuesday — 4 of the 9. Wednesday — 9 of the 9. Ivy says, *Everyone buys Ned's buns.*" Then: "(a) Circle the too-big word. (b) Tick what the record shows. (c) Tick the better sentence. (d) Circle the other too-big sentence."
 
-*Ned always sells out.*
+*Everyone buys Ned's buns.*
 
-(b) ☐ Ned sold out on 1 of 4 days.  ☐ Ned sold out on 4 of 4 days.
+(b) ☐ Everyone bought a bun on 3 of the 3 days.  ☐ Everyone bought a bun on 1 of the 3 days.
 
-(c) ☐ "Ned sold out on Monday. On Tuesday, Wednesday and Thursday he did not."  ☐ "Ned sometimes sells out and he is good at it."
+(c) ☐ "Ned's buns are the best, so most children buy them."  ☐ "On Wednesday all 9 children bought a bun. On Monday and Tuesday some did not."
 
-(d) "Ned never sells out." · "Ned sold out on Monday."
+(d) "On Wednesday all 9 children bought a bun." · "Nobody buys Ned's buns."
 
 ---
 
@@ -105,7 +105,7 @@ The adult reads every item aloud twice; the child answers only on this sheet (Pa
 
 **7.** The icing. *(4 points)*
 
-**Adult reads (twice):** "Ned expected: *Ivy will pass me the icing.* Try 1: Ned asked, *Can I have the icing next?* Ivy said, *Mm.* Try 2: Ned asked, *Is it my turn with the icing now?* Ivy said, *Not yet — two more buns.* Try 3: Ned said, *I'll ice the last two buns for you.* Ivy said, *Deal!* and passed him the icing." Then: "(a) Circle a mark for each try. (b) Circle the words in try 2's response that try 3 answered."
+**Adult reads (twice):** "Ned expected: *Ivy will pass me the icing.* Try 1: Ned asked, *Can I have the icing next?* Ivy said, *Mm.* Try 2: Ned asked, *Is it my turn with the icing now?* Ivy said, *Not yet — two more buns.* Try 3: Ned said, *I'll ice the last two buns for you.* Ivy said, *Deal!* and passed him the icing." Then: "(a) Circle a mark for each try. (b) In try 3 Ned offered to ice the last two buns. Which words gave him that idea? Circle them."
 
 | Try | Response | (a) Mark |
 |---|---|---|
@@ -113,7 +113,7 @@ The adult reads every item aloud twice; the child answers only on this sheet (Pa
 | 2 | "Not yet — two more buns." | match · not a match · can't tell yet |
 | 3 | "Deal!" and passed the icing | match · not a match · can't tell yet |
 
-(b) Try 2's response: "Not yet — two more buns."
+(b) "Mm." · "Not yet — two more buns." · "Deal!"
 
 ---
 

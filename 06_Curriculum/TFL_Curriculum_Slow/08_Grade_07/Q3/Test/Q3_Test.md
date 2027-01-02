@@ -88,7 +88,7 @@ ____________________________________________________________
 | Statement | Pattern or case? | Follows from the row rates? |
 |---|---|---|
 | (i) In the Slipway set, short-lived cards were accurate more often than long-running cards. | | |
-| (ii) Slipway card H5, which ran 6 windows, was inaccurate. | | |
+| (ii) Slipway card SW5, which ran 6 windows, was inaccurate. | | |
 | (iii) In the Slipway set, 6 of the 9 long-running cards were inaccurate. | | |
 | (iv) The next long-running card added to the Slipway set will be inaccurate. | | |
 
@@ -110,7 +110,7 @@ From the Core: "When prior state and incoming information align, the expectation
 
 Window 1 ______ Window 2 ______ Window 3 ______ Window 4 ______ Window 5 ______
 
-(b) A pupil writes: *"Accuracy has nothing to do with what happens to a simulation in TFL."* Rewrite the pupil's sentence to match what the Core actually says, using the dredger record and both quotations. (4 points)
+(b) A pupil writes: *"The input did not fit in window 4, so by the Core the simulation must have been dropped there, and it must have turned out wrong."* Use the record and both quotations to correct each half of the pupil's sentence. (4 points)
 
 ____________________________________________________________
 
@@ -151,7 +151,7 @@ ____________________________________________________________
 
 ____________________________________________________________
 
-**8.** The keeper's report on the Chandlery set (11 cards, K1–K11). Cards K4 and K9 are long-running and accurate; K4 was written at 10:15 with its outcome known at 10:00, and K9 was written at 14:40 with its outcome known at 14:40. The other nine cards are prospective: long-running 3 (1 accurate), short-lived 6 (4 accurate). *(6 points)*
+**8.** The keeper's report on the Chandlery set (11 cards, CH1–CH11). Cards CH4 and CH9 are long-running and accurate; CH4 was written at 10:15 with its outcome known at 10:00, and CH9 was written at 14:40 with its outcome known at 14:40. The other nine cards are prospective: long-running 3 (1 accurate), short-lived 6 (4 accurate). *(6 points)*
 
 > *"Long-running: 3 of 5 accurate = 60%. Short-lived: 4 of 11 accurate = 36%. So long runs make the keeper's expectations come true."*
 

@@ -6,7 +6,7 @@ Name: ______  Date: ______
 
 ## Opening problem
 
-Rosa wrote two comments to Theo.
+Yasmin wrote two comments to Theo.
 
 > A: "The second sentence is missing a full stop."
 > B: "You're careless."
@@ -28,14 +28,14 @@ Kind or unkind does not decide the sort.
 
 | # | Who wrote it | About whose draft | Comment |
 |---|---|---|---|
-| 1 | Rosa | Theo | "This sentence has 41 words." |
-| 2 | Mr Lindqvist | Felix | "The photo is too dark to see the ducks." |
-| 3 | Juniper | Theo | "You're a messy writer." |
+| 1 | Yasmin | Theo | "This sentence has 41 words." |
+| 2 | Mr Lindqvist | Luca | "The photo is too dark to see the ducks." |
+| 3 | Gita | Theo | "You're a messy writer." |
 | 4 | Amara | Theo | "Theo is the funny one." |
-| 5 | Felix | Juniper | "Clue 6 is spelled wrong." |
+| 5 | Luca | Gita | "Clue 6 is spelled wrong." |
 | 6 | Mr Lindqvist | Amara | "Great job!" |
-| 7 | Rosa | Felix | "You always forget the date." |
-| 8 | Theo | Rosa | "The headline needs a verb." |
+| 7 | Yasmin | Luca | "You always forget the date." |
+| 8 | Theo | Yasmin | "The headline needs a verb." |
 
 ## Worked example
 
@@ -67,7 +67,7 @@ Kind or unkind does not decide the sort.
 **Part 2.** Use only a detail from this box.
 
 > **Draft facts**
-> - Felix wrote 5 photo labels for Issue 3. Two of them have no date.
+> - Luca wrote 5 photo labels for Issue 3. Two of them have no date.
 > - Theo's lunchbox story has a joke about a sandwich in paragraph 3.
 > - Paragraph 2 of Theo's interview draft has four crossed-out words.
 
@@ -83,6 +83,6 @@ ______________________________________________________________
 
 Write **work**, **person** or **can't tell**.
 
-1. Mr Lindqvist to Juniper: "Your grid lines are wobbly." ______
+1. Mr Lindqvist to Gita: "Your grid lines are wobbly." ______
 2. Ms Varga to Theo: "You're very polite." ______
-3. Rosa to Amara: "Super!" ______
+3. Yasmin to Amara: "Super!" ______

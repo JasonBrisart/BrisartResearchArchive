@@ -19,8 +19,8 @@ Do not turn your paper over yet. Follow this sheet while your teacher reads it.
 
 - The Final is about one new story: **Lantern Night at Puddleby Park**. You have not read it before.
 - It has **13 items** and is worth **50 points**. The points for each item are printed beside it.
-- Every rule you need is printed on the paper.
-- You have **30 minutes** to write.
+- Every rule you need is printed in one box at the top of the paper. Pick the rule that fits, as you did in Lesson 31.
+- You have **33 minutes** to write.
 
 ### Worked example
 
@@ -34,22 +34,22 @@ Each item has a number, the question, and the points in brackets. Write your ans
 
 ### Practice
 
-A time plan for your 30 minutes. It is a guide, not a rule.
+A time plan for your 33 minutes. It is a guide, not a rule.
 
 | Items | Points | About |
 |---|---|---|
-| 1–5 | 17 | 10 minutes |
-| 6–9 | 15 | 9 minutes |
-| 10–11 | 8 | 5 minutes |
-| 12–13 | 10 | 6 minutes |
-| **All 13** | **50** | **30 minutes** |
+| 1–3 | 11 | 7 minutes |
+| 4–7 | 14 | 9 minutes |
+| 8–10 | 11 | 7 minutes |
+| 11–13 | 14 | 10 minutes |
+| **All 13** | **50** | **33 minutes** |
 
 Your teacher will hold up a card when **15 minutes** are left and again when **5 minutes** are left.
 
 ### On your own
 
 - Work on your own. Keep your eyes on your own paper.
-- Put your hand up if you want an item, a story line or a rule read aloud. Your teacher will read it word for word, as many times as you ask.
+- Put your hand up if you want an item, a story line or the rules box read aloud. Your teacher will read it word for word, as many times as you ask.
 - Your teacher cannot tell you whether an answer is right, and cannot explain a word in a way that gives the answer.
 - If you finish early, check that every item has an answer. Then turn your paper face down and take a picture book.
 
@@ -76,18 +76,19 @@ There is no exit ticket today. When you hear "Pencils down", stop writing and le
 
 | Minute | What happens | Lesson segment |
 |---|---|---|
-| 0–2 | Students sit at their name cards. Read the cover sheet aloud and show item 0. Say "Turn over, write your name on the first page, and begin." | Opening Problem |
-| 2–5 | Writing. | Opening Problem |
+| 0–1 | Students are already at their name cards. Read the cover sheet aloud and point to item 0. Say "Turn over, write your name on the first page, and begin." | Opening Problem |
+| 1–5 | Writing. | Opening Problem |
 | 5–13 | Writing. Walk the rows; read aloud on request. | Mini-Lesson |
-| 13–27 | Writing. At minute 17, hold up "15 minutes left". | Workshop |
-| 27–32 | Writing. At minute 27, hold up "5 minutes left". | Discussion |
-| 32–35 | Say "Finish the sentence you are writing. Pencils down." Collect papers and cover sheets row by row; count them against the class list; hand out the home notes. | Exit and Close |
+| 13–27 | Writing. At minute 19, hold up "15 minutes left". | Workshop |
+| 27–32 | Writing. At minute 29, hold up "5 minutes left". | Discussion |
+| 32–34 | Writing. | Exit and Close |
+| 34–35 | Say "Finish the sentence you are writing. Pencils down." Collect papers and cover sheets row by row; count them against the class list; hand out the home notes. | Exit and Close |
 
 ### What adults may and may not say
 
-- **May** read any item, story line or printed rule aloud, word for word, as many times as a student asks.
-- **May** say "Read the rule printed above the item again."
-- **May not** explain a word in a way that gives the answer, point at a line, or say whether an answer is right. If asked "Is this one a cross or a question mark?", say: "Read the marking rule printed on your paper again. I can read it aloud for you."
+- **May** read any item, story line or the rules box aloud, word for word, as many times as a student asks. Read the whole box; never pick out the rule an item needs.
+- **May** say "Read the rules box again."
+- **May not** explain a word in a way that gives the answer, point at a line or a rule, or say whether an answer is right. If asked "Is this one a cross or a question mark?", say: "Read the rules box again. I can read it aloud for you."
 
 ### Accommodations record
 

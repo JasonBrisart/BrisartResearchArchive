@@ -100,7 +100,7 @@ Then the class rates four candidate observations (printout) as discriminating or
 
 ### Independent application
 
-Dov, Larch Hill Choir, three April rehearsals in the church hall. Librarian's codes F = 0, 0, 1; S_1 = 1; α = 0.5, f(S) = S (classroom conventions). Rival: a **room-acoustics model**, in which S_t is only Dov's estimate of how the section responds to his note-giving in this particular hall.
+Dov, Larch Hill Choir, three April rehearsals of his second year, in the church hall. Librarian's codes F = 0, 0, 1; S_1 = 1; α = 0.5, f(S) = S (classroom conventions). Rival: a **room-acoustics model**, in which S_t is only Dov's estimate of how the section responds to his note-giving in this particular hall.
 
 Students: (a) compute the table; (b) say what S_t means in each model; (c) design one discriminating observation and say what each model expects, labelling the SST side as an inference and naming the section; (d) name one observation that would *not* discriminate, with the reason.
 

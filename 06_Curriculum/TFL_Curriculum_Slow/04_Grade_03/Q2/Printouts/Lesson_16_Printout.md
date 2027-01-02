@@ -5,7 +5,7 @@ Name: ______  Date: ______
 
 ## Opening problem
 
-> On Saturday Milo's kite began to spin round and round, and its string twisted tighter and tighter. He remembered that the last time his string twisted like that, it snapped, and his kite book said twisted strings snap; he was sure this one would snap too if he kept flying.
+> On Saturday Milo's kite began to spin round and round. Its string twisted tighter and tighter. He remembered that the last time his string twisted like that, it snapped. His kite book said twisted strings snap. He was sure this one would snap too if he kept flying.
 > Right now: "String's tangling — reel it in before it snaps!"
 
 | Line | Our decomposition |
@@ -30,7 +30,11 @@ Every story today tells all three parts. If you wrote "?", read the story again.
 
 ## Worked example
 
-Hidden card: 2 the kite spinning round and round; the string twisting tighter · 3 the last time his string twisted like that, it snapped · 4 the string will snap if he keeps flying.
+| Hidden card | |
+|---|---|
+| 2 Noticed | the kite spinning round and round; the string twisting tighter |
+| 3 Remembered | the last time his string twisted like that, it snapped |
+| 4 Expected | the string will snap if he keeps flying |
 
 | Line | Pair 1 | Pair 2 | Pair 3 |
 |---|---|---|---|
@@ -43,7 +47,7 @@ Hidden card: 2 the kite spinning round and round; the string twisting tighter ·
 
 ## Practice
 
-> Front: On Friday the number 7 pulled up at Oak Street with people standing all down the aisle, and the driver held up his hand. Priya remembered that when the 7 is that full the driver lets nobody else on, so she was sure she would have to wait for the next bus.
+> Front: On Friday the number 7 pulled up at Oak Street. People were standing all down the aisle. The driver held up his hand. Priya remembered that when the 7 is that full, the driver lets nobody else on. So she was sure she would have to wait for the next bus.
 > Right now: "Full — no room for me, next bus."
 
 | Line | Our decomposition | Hidden card | Same? |
@@ -67,8 +71,13 @@ Round-trip record. One row per cue card.
 
 ## Exit ticket
 
-> Front: At 5:55 Mr Dunn looked at the gate clock as the sky began to get dark. He remembered that the park closes at 6:00, so he was sure everyone would need to leave in five minutes. Right now: "Five minutes — time to ring the closing bell."
-> Back: 2 the gate clock says 5:55 · 3 the park closes at 6:00 · 4 everyone will need to leave in five minutes.
+> Front: At 5:55 Mr Dunn looked at the gate clock. The sky was beginning to get dark. He remembered that the park closes at 6:00. So he was sure everyone would need to leave in five minutes. Right now: "Five minutes — time to ring the closing bell."
 
-1. Decomposition X: 2 the clock at 5:55 · 3 the park shuts at 6:00 · 4 everyone must leave in five minutes. Outcome: ______
-2. Decomposition Y: 2 the sky getting dark · 3 the park closes at 6:00 · 4 everyone must leave in five minutes. Outcome: ______ Why? ______________________________
+| Line | Back of the card | Decomposition X | Decomposition Y |
+|---|---|---|---|
+| 2 | the gate clock says 5:55 | the clock at 5:55 | the sky getting dark |
+| 3 | the park closes at 6:00 | the park shuts at 6:00 | the park closes at 6:00 |
+| 4 | everyone will need to leave in five minutes | everyone must leave in five minutes | everyone must leave in five minutes |
+
+1. Decomposition X. Outcome: ______
+2. Decomposition Y. Outcome: ______ Why? ______________________________

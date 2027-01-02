@@ -6,6 +6,8 @@ Name: ______  Date: ______
 
 **For the adult.** Read everything aloud. The child places picture cards, points, circles and says; you write what the child says. The project is worked on in four 10-minute project sessions outside lesson time. A family adult may read the story aloud at home but does not help with the chart.
 
+**Adult time (one adult, class of 25).** Each session round is seven groups of up to four children × 10 minutes = 70 adult minutes, over two days (35 minutes a day); the four rounds take 280 adult minutes across the quarter. No session falls on a day of the quiz or test conference window.
+
 **Each child's own work.** Each child makes their own try-again chart. Sessions run with up to four children at a table; each child places, glues and circles behind their own folder screen, and every spoken answer or sentence is said to the adult one-to-one (the adult moves from child to child, or the child comes to the conference table), never aloud to the group. The adult writes down only that child's words. Children never copy from another child's try-again chart; families may only read the story aloud.
 
 ## The task
@@ -25,10 +27,10 @@ Ripple the Otter and Reed the Frog race paper boats on the pond. After every rac
 
 ## Steps
 
-1. **Session 1 — guesses and replies.** Listen to the story twice. Place Ripple's six guess cards (YES or NO thought bubbles) in the guess row, in order, and the six reply cards in the reply row (YES, NO, or NO ANSWER YET).
-2. **Session 2 — marks.** For each try, put a mark under it: match (two socks the same), not a match (two different socks) or can't tell yet (closed box).
-3. **Session 3 — next guesses and a clue.** For tries 1 to 5, put CHANGED or STAYED in the next-guess row. Then find one place where Ripple's guess changed and put the magnifying-glass sticker on the clue in the story: something Ripple saw or heard before her next guess.
-4. **Session 4 — careful sentence.** Use the ribbon to cut the six tries into the first three and the last three. Count the matches in each half. Tell your adult a careful sentence; your adult writes it.
+1. **Session 1 (after Lesson 17) — guesses and replies.** Listen to the story twice. Place Ripple's six guess cards (YES or NO thought bubbles) in the guess row, in order, and the six reply cards in the reply row (YES, NO, or NO ANSWER YET).
+2. **Session 2 (after Lesson 18) — marks.** For each try, put a mark under it: match (two socks the same), not a match (two different socks) or can't tell yet (closed box).
+3. **Session 3 (after Lesson 19) — next guesses and a clue.** For tries 1 to 5, put CHANGED or STAYED in the next-guess row. Then find one place where Ripple's guess changed and put the magnifying-glass sticker on the clue in the story: something Ripple saw or heard before her next guess.
+4. **Session 4 (after Lesson 21, once the quiz window has closed) — careful sentence.** Use the ribbon to cut the six tries into the first three and the last three. Count the matches in each half. Tell your adult a careful sentence; your adult writes it.
 
 ## The chart (glue or draw into the boxes)
 

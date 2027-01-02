@@ -50,7 +50,7 @@ Script (teacher's words):
 
 ### Worked example
 
-Nell Ashby, lock-keeper at Fernmouth Lock. `Sim(t)`: "the barge Kittiwake will be first through the lock". E(1) = 9 and E(t) falls by 1 each window (no other change is recorded). Thresholds stated for this task: θ = 3, 5, 7 (each a classroom convention, not a manuscript value).
+Nell Ashby, lock-keeper at Fernmouth Lock. `Sim(t)`: "the barge Dunlin will be first through the lock". E(1) = 9 and E(t) falls by 1 each window (no other change is recorded). Thresholds stated for this task: θ = 3, 5, 7 (each a classroom convention, not a manuscript value).
 
 | Window | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|

@@ -21,6 +21,6 @@ Read the moment.
 
 ## Task 2 — Rewrite (1 point)
 
-Rewrite "He likes puppies best." using only what a camera could see or hear.
+Rewrite "He likes puppies best." Use only what a camera could see or hear.
 
 ____________________________________________________________________

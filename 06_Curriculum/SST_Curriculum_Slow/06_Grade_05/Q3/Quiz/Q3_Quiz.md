@@ -1,23 +1,63 @@
-# Quarter 3 Quiz
+# Quarter 3 Quiz — The Wick Street Bakery
 
-**06_Grade_05** · SST: Patterns Across Encounters · **Total: 20 points**
+**Grade 5** · Patterns Across Encounters · **Quarter 3** · **15 minutes** · **20 points**
 
-Learner code: __________  Date/order: __________
+Name: ______  Date: ______
 
-Show the record and reasoning. Prediction accuracy and agreement with SST are not graded. Use fictional cases only. Oral, drawing, or scribed responses are permitted when appropriate.
+Answer every item; any item can be read aloud.
 
-## Before you start
+**The story.** Ilse bakes at the Wick Street bakery, helped by Tove. At 6:00 each morning, before the shop opens, Ilse says what she expects. Every morning Tove says, "More than 5 people will queue at 7:00."
 
-Preserve contrary and indeterminate results. A classroom task does not validate SST. Mark missing information rather than inventing it.
+| Day | Ilse said: customers | Customers before 8:00 | Ilse said: sells out first | Sold out first | People queuing at 7:00 |
+|---|---|---|---|---|---|
+| 1 | 20 | 14 | rye | seeded | 3 |
+| 2 | 16 | 18 | rye | seeded | 2 |
+| 3 | 16 | 16 | seeded | seeded | 4 |
+| 4 | 18 | 17 | — | — | 3 |
 
-**1.** What would count as a changed expectation? Use this invented case: Ari first expects no requests, receives two, then predicts one. This changes a stated expectation but does not establish lasting identity change. *(4 points)*
+**1.** Sort each sentence about Ilse after Day 2 into a box. *(4 points)*
 
-**2.** Create one revision case and one no-revision case. State how later behavior would be observed. Preserve a first response before discussion; mark the exact story statements used. *(4 points)*
+> **Change sort (classroom convention):** changed expectation · changed action · label about themself · no change shown · can't tell (someone else's words).
 
-**3.** Create a contrasting non-example for possible role revision. Explain the decisive difference and what remains unknown. *(4 points)*
+(a) Tove to a customer: "Ilse thinks rye is finished." ______________
 
-**4.** What would count as a changed expectation? Use this invented case: Ari first expects no requests, receives two, then predicts one. This changes a stated expectation but does not establish lasting identity change. *(4 points)*
+(b) Day 3. Ilse puts the seeded loaves in the window. ______________
 
-**5.** Create one revision case and one no-revision case. State how later behavior would be observed. Add a contrasting case where the same conclusion does not follow. Name the decisive difference. *(2 points)*
+(c) Day 3, 6:00. Ilse: "Seeded will sell out first today." ______________
 
-**6.** Scope item: a fictional record reports matching predicted and observed replies across three encounters, but no separate identity measure. Name a conclusion this record cannot establish and identify the missing evidence. For early levels, show or say what the story has not told us. *(2 points)*
+(d) Day 2, 5:00 pm. Ilse: "I'm no good at guessing." ______________
+
+**2.** Label Ilse's customer numbers. Then finish the Day 2 reason. *(6 points)*
+
+> **Direction labels (classroom convention):** judged against the last response before the new expectation —
+> - **toward**: moved in the direction of that response (down if it was lower than expected, up if higher);
+> - **away**: moved the other way;
+> - **stayed**: did not change.
+> - After an as-expected encounter: "stayed" if unchanged, "moved after an as-expected result" if changed.
+> - If the old expectation or the last response is unknown, or there is no next expectation: **can't tell**.
+
+| Day 2 (16) | Day 3 (16) | Day 4 (18) | After Day 4 |
+|---|---|---|---|
+| | | | |
+
+Day 2 reason: Day 1 had ______ customers, ______ (higher / lower) than 20. From 20 to 16 is ______ (up / down).
+
+**3.** A reader says, "Tove kept saying the same, so she wasn't paying attention." *(4 points)*
+
+(a) Tove said "______________" every day. On how many days did more than 5 people queue? ______
+
+(b) Name one thing the record does not show. Why does the reader go beyond the record?
+
+______________________________________________
+
+**4.** Runs before a change. *(6 points)*
+
+> **Run before a change (classroom convention):** "count the not-as-expected encounters in a row since the last change; can't-tell encounters are skipped (they neither add to the run nor end it)." An as-expected encounter ends the run.
+
+(a) Ilse's bread. On which day did she change? ______ Run before the change? ______
+
+(b) Tove. Did she change? ______ Run so far? ______
+
+(c) A reader: "Ilse changed after 2 days. Tove has not changed after 4. So Ilse learns faster." Write one thing the counts cannot tell us, and why.
+
+______________________________________________

@@ -1,83 +1,100 @@
-# Lesson 2 Student Printout: State the Prediction - Explain
+# Lesson 2 Printout — Said Before or Said After?
 
-**06_Grade_05** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Grade 5** · Patterns Across Encounters · **Quarter 1** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What was expected before the outcome?
+## Opening problem
 
-## What I think before the lesson
+> **Market Week 3.** Marisol's bus was late. She arrived at the market at 8:20 and said nothing about colours, so the board stayed blank. At 8:35 the first bookmark sold. It was green. At 12:50 Marisol said, "I knew it would be green." Mrs Odum picked up the chalk.
 
-Ari expects acknowledgment of a club suggestion but is unsure whether it will be adopted. Acknowledgment and adoption are different predicted outcomes.
-My first answer, before explanation: __________________________________
+Should Mrs Odum chalk *green* on the board now, as Marisol's Week 3 guess? Yes or no? ______
 
-## Words I need today
+Reason: ______________________________________________
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+## Key idea
 
-## Follow-along notes
+**Encounter card (classroom convention):** three boxes in this order — Said before (what the character said or wrote that they expected, and when; "nothing said" if the story gives none) · Response (what the story shows happened) · Unknown (one thing this story does not tell us). Lines said after go on a *Said after* line under the card.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+- **Timeline:** a list of story events in the order they happened, with times where the story gives them.
+- **Said before:** said or written before the response it is about happened.
+- **Said after:** said or written once that response had happened.
 
-## Worked example : we do this together
+**Before rule (classroom convention):** "A statement goes in Said before only if the story shows it was said or written before the response it is about happened. Anything said after goes in the Said after column, never in Said before."
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+Ask two questions about every statement:
+1. Which response is it about?
+2. Was it said before that response happened?
 
-## Guided practice
+## Market Week 3 timeline
 
+| Time | Event |
+|---|---|
+| 8:00 | Mr Yarrow rings the opening bell. |
+| 8:20 | Marisol arrives (her bus was late). She says nothing about colours. |
+| 8:35 | The first bookmark sold is green. |
+| 8:55 | Hattie tells Mr Yarrow, "The reel set will get more people to stop." |
+| 9:15 | The reel set ends. 5 people stopped. |
+| 9:30 | The air set ends. 5 people stopped. |
+| 11:00 | Cormac tells Mr Yarrow, "Next week I think 15 people will ask for maps before ten." |
+| 12:50 | Marisol says, "I knew it would be green." |
+| 12:55 | Hattie says, "I always thought it would be a tie." |
 
+## Worked example
 
-### Example one
+Marisol's 12:50 words are about the 8:35 sale. 12:50 is after 8:35. So they are **said after**.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Said before | Response | Unknown |
+|---|---|---|
+| nothing said | The first bookmark sold was green, at 8:35. | Who bought it. |
 
-### Example two : this one is different
+*Said after:* 12:50: "I knew it would be green."
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+**Not right:** Said before: *green (12:50)*. The time shows the mistake: 12:50 is after 8:35.
 
-## My own work
+## Practice
 
-Write two predictions for a fictional game proposal and specify the response that would match each. Explain why a later claim of prior certainty is inadequate. Explain the distinction in two forms: a short statement and a labeled record or diagram.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+Hattie's two statements.
 
-### My work is complete when
+| Statement | It is about… | The response happened at… | Said at… | Said before or after? |
+|---|---|---|---|---|
+| "The reel set will get more people to stop." | | | | |
+| "I always thought it would be a tie." | | | | |
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+Hattie's Week 3 card:
 
-## Compare with a partner
+| Said before | Response | Unknown |
+|---|---|---|
+| | | |
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+*Said after:* ______________________________
 
-## What my work showed
+## On your own
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+(a) 11:00, Cormac to Mr Yarrow: "Next week I think 15 people will ask for maps before ten."
 
-## Check myself
+Which response is it about? ______________________________
 
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Said before or said after? ______  Which week's card does it go on? ______
+
+(b) 12:58, Mrs Odum to Marisol: "I said this morning the rain would hold off, and it did." (The story shows nothing Mrs Odum said in the morning about rain. It did not rain in Week 3.)
+
+Said before or said after? ______
+
+What goes in the Said before box of her Week 3 rain card? ______________________________
+
+(c) 8:10, Mr Yarrow to Hattie: "I bet the reels win today."
+
+Which response is it about? ______________________________
+
+Said before or said after? ______  Does it go in Hattie's Said before box? Why or why not?
+
+______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+> **Market Week 3.** At 7:40 Mr Yarrow said, "I think twelve stalls will be open today." At 8:00, eleven stalls were open. At 1:05 Mr Yarrow said, "I guessed eleven, really."
 
-## Carry forward
+1. Which statement goes in Mr Yarrow's Said before box? ______________________________
 
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+2. Where does the 1:05 statement go, and why? ______________________________

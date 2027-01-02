@@ -44,14 +44,16 @@ Lulu's card: "Zara will run to me."
 
 In the ___, Zara ___.
 
-## On your own — Pip shouts?
+## On your own — Pip claps and shouts?
 
-Benny's card: "Pip will shout 'Hooray!'"
+Benny's card has two parts: [Picture: two hands clapping — "clap"] and [Picture: an open beak — "shout 'Hooray!'"]
 
 | Place | Picture | Adult reads | Child circles |
 |---|---|---|---|
-| the garden | [Picture: Pip kicking a ball into a small goal, flippers up, beak wide open] | "In the garden, Pip scores a goal in the ball game. He shouts, 'Hooray!'" | match / not a match |
-| the story-time rug | [Picture: puppets sitting quietly on the rug; Ms Tully closing a book; Pip clapping softly] | "On the story-time rug, Ms Tully finishes a story Pip loves. Everyone is sitting quietly. Pip claps quietly." | match / not a match |
+| the garden | [Picture: Pip kicking a ball into a small goal, flippers up, beak wide open] | "In the garden, Pip scores a goal in the ball game. He claps and shouts, 'Hooray!'" | match / not a match |
+| the story-time rug | [Picture: puppets sitting quietly on the rug; Ms Tully closing a book; Pip clapping softly, beak shut] | "On the story-time rug, Ms Tully finishes a story Pip loves. Everyone is sitting quietly. Pip claps quietly and says nothing." | match / not a match |
+
+On the rug, which part did not happen? Child circles: [clap] / [shout "Hooray!"]
 
 Why are the marks different? Child circles: [the place was different] / [Pip doesn't like stories]
 

@@ -15,7 +15,7 @@ One adult gives every item to this child alone, reading every word; the child pl
 - **Clear the table between items.** Every card goes back in the envelope and every object back behind the screen before the next item.
 - **Never scored:** the child's own guesses, whether any guess came true, drawing, neatness or how clearly the child speaks.
 
-**Card envelope (classroom conventions, from the Lesson 1–4 printouts):** one cloud card (someone's guess), one eye card (the story showed it), one question card (we don't know yet — the story has not told us or shown us), and a 4-box story strip (first box on the left).
+**Card envelope (classroom conventions, from the Lesson 1–4 printouts):** two cloud cards (someone's guess), two eye cards (the story showed it), two question cards (we don't know yet — the story has not told us or shown us), and a 4-box story strip (first box on the left). There are more cards than any answer needs, so the cards left over never give an answer away.
 
 **Characters (pictures or puppets):** Dot the duck (she) and Hopper the frog (he).
 
@@ -31,9 +31,9 @@ One adult gives every item to this child alone, reading every word; the child pl
 
 **2.** A guess and a reveal (Lesson 2). *(4 points)*
 
-*Materials:* behind the screen, a small tin with its lid on and a bunch of paper grapes inside; three pictures laid in a row: a spoon, grapes, cherries.
+*Materials:* behind the screen, a small flower pot turned upside down on a tray, with a paper ladybird under it; three pictures laid in a row: a worm, a ladybird, a snail.
 
-*Adult says:* (lid on) "Before the lid comes off, Dot says: 'I think there are cherries in the tin.'" (Lift the lid; show the grapes.) "Put your cloud card on Dot's guess. Put your eye card on what the reveal showed." (Wait.) "Was 'cherries' a guess? How do you know?"
+*Adult says:* (pot down) "Before the pot is lifted, Dot says: 'I think there's a snail under the pot.'" (Lift the pot; show the ladybird.) "Put your cloud card on Dot's guess. Put your eye card on what the reveal showed." (Wait.) "Was 'a snail' a guess? How do you know?"
 
 *Child does:* places both cards and says or shows why.
 
@@ -47,9 +47,9 @@ One adult gives every item to this child alone, reading every word; the child pl
 
 **4.** A missing page (Lesson 4). *(4 points)*
 
-*Materials:* a three-page picture story. **Page 1:** Hopper setting a paper boat on the pond beside the reeds. **Page 2:** torn out — only a jagged edge. **Page 3:** the paper boat on the far bank of the pond; a duck swimming near it.
+*Materials:* a three-page picture story. **Page 1:** Hopper kicking a red ball across the grass towards the pond. **Page 2:** torn out — only a jagged edge. **Page 3:** the red ball floating in the pond; a duck swimming beside it.
 
-*Adult says:* (show the pages in order) "Here is the story. Page 2 is missing." Then: (a) "Hopper put his boat on the pond. Which card? Show me where." (b) "The duck pushed the boat across. Which card? Why?" Then: "Tell me: We know ___. We don't know yet ___."
+*Adult says:* (show the pages in order) "Here is the story. Page 2 is missing." Then: (a) "Hopper kicked the ball. Which card? Show me where." (b) "The duck pushed the ball into the pond. Which card? Why?" Then: "Tell me: We know ___. We don't know yet ___."
 
 *Child does:* places a card for each sentence, points or says why, and says the two halves.
 

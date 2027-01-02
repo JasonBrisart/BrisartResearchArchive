@@ -73,6 +73,8 @@ Pip answers: "In the drawer, because I always keep my crayons in a drawer at hom
 | 4 Careful ending | 7:30 | Fern said, "I think the sun will shine, and I'll find 5 shells." The sun shone. Shells: morning 1, afternoon 1. The story stops as they walk home. (a) Add up the shells. (b) Tick the careful "did not match". (c) Tick the careful "still don't know". (d) Circle the too-big word in "Fern always finds shells." | 4 | (a) 2; (b) "Fern expected 5 shells; she found 2."; (c) "whether they come back tomorrow"; (d) always (1 each) |
 | | 10:00 | Stop. | **12** | |
 
+Words by script (counted): the four items hold about 250 words, each read twice — about 4 minutes of reading at 120 words a minute — which leaves about a minute per item for answering, as in the final. Children read nothing unaided and write only = and →, ticks, circles and one sum.
+
 ### Guided practice
 
 **Self-marking items 1–2 (2 minutes, 6 points).** Screens stay up. Children take the coloured crayon. The adult reads each answer from the table above; children tick each correct part and circle each part to look at again. The adult models one tick on the board with Pip's sheet first ("Item 2 (a), Shown — tick"). Adults mark items 3–4 after the lesson and return them with Lesson 32's homework.

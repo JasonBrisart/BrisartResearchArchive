@@ -35,7 +35,7 @@ Lesson 15 found overshoot at α = 1.5. This task finds out exactly when the gap 
 1. Subtract F from both sides and show that S_{t+1} − F = (1 − α)(S_t − F). In words: each step multiplies the gap between S and F by (1 − α).
 2. Take S_1 = 3 and F = 1, so the first gap is 2. Without the update rule, use only the gap rule to predict the gaps for three steps at α = 0.5, 1, 1.5, 2 and 2.5 (all classroom conventions). Then check each by computing S with B.2.
 3. For which values of α does the gap shrink, hold its size, or grow? Which of those runs leave the −3..+3 feedback scale, and what does that tell you about using a fixed scale with a large α?
-4. One sentence: does any of this tell you which α a real person has? (Look at what SST Appendix C.3 proposes, without quoting its measurement lines.)
+4. One sentence: does any of this tell you which α a real person has? (Look at what Appendix B says about α: a name and a gloss, but no value.)
 
 **Teacher notes.**
 
@@ -47,7 +47,7 @@ Lesson 15 found overshoot at α = 1.5. This task finds out exactly when the gap 
   - α = 2: gaps −2, 2, −2; S = −1, 3, −1 (same size, flipping sign).
   - α = 2.5: gaps −3, 4.5, −6.75; S = −2, 5.5, −5.75 (growing, flipping sign).
 - The gap shrinks when (1 − α) is between −1 and 1, that is for α between 0 and 2; it holds its size at α = 2; it grows for α above 2. Overshoot (sign flipping) happens for any α above 1. The α = 2.5 run leaves the −3..+3 scale at step 2: a large α can produce predictions the class scale cannot hold, one more reason the scale and α are conventions to be chosen together and declared.
-- Step 4: no. Appendix C.3 proposes estimating α by fitting a learning model to task data; the manuscript reports no such result, and nothing in this task is about any person.
+- Step 4: no. B.1 names α and glosses it as "Learning rate (affective sensitivity or emotional weighting factor)" but gives no value; every α in this task is a classroom choice, the manuscript reports no estimate of α for anyone, and nothing in this task is about any person.
 
 ---
 

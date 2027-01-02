@@ -34,12 +34,12 @@ The misunderstanding this lesson exists to prevent: treating "cannot be judged" 
 
 Put Casebook card C1 on the board.
 
-> **C1.** Nell Ashby, lock-keeper. `Sim(t)`: 'the barge Kittiwake will reach the lock before 10:00'. Run: 4 windows. Outcome record: Kittiwake entered the lock at 10:25.
+> **C1.** Nell Ashby, lock-keeper. `Sim(t)`: 'the barge Dunlin will reach the lock before 10:00'. Run: 4 windows. Outcome record: Dunlin entered the lock at 10:25.
 
 Ask: *Was Nell's simulation accurate? What exactly did you look at to decide?* Pairs, two minutes; then take answers.
 
 - "No — it came late." Good. Ask which *part* failed: the barge did arrive (that part happened); "before 10:00" did not. One failed part is enough.
-- "Mostly yes — the barge came." Write it down; it is the all-parts question the Mini-Lesson settles. Ask: if Nell had written only 'Kittiwake will come today', would you have said yes? (Yes.) So the time is what she actually expected; the time failed.
+- "Mostly yes — the barge came." Write it down; it is the all-parts question the Mini-Lesson settles. Ask: if Nell had written only 'Dunlin will come today', would you have said yes? (Yes.) So the time is what she actually expected; the time failed.
 - "It lasted four windows, so she was confident." Park this: a run is a different question, and Lesson 16 deals with "confident". Ask what the run could tell us about 10:25 (nothing).
 
 Then add problem card X1: Priya Desai, 'things will go badly at the market', outcome record: the market had an ordinary Saturday. Ask: right or wrong? Let the disagreement show ("wrong — it went fine" / "can't tell what 'badly' means"). Say: today we fix a rule so that everyone gets the same answer.

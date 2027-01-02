@@ -58,6 +58,6 @@ Faults and fixes: 9:20 — retelling in the words column → "Cool! Is that a dr
 - Criterion 1 low → Lesson 1 three-question table; Student_Activities, Reteaching routine M1.
 - Criterion 2 low with meanings in cells → Lesson 3 rewrite step and Lesson 4 Non-example; Reteaching routine M2.
 - Criterion 3 low → Lesson 5 two-question table; Reteaching routine M3 (swimming-pool suggestion box).
-- Criterion 4 low → Lesson 6 Discussion 1 and 3; Reteaching routine M4 (Gus and the noticeboard).
+- Criterion 4 low → Lesson 6 Discussion 1 and 3; Reteaching routine M4 (Hugh and the noticeboard).
 - Criterion 5 low with a correct row "fixed" or more detail filed as disagreement → Lesson 8 Non-example and Lesson 7 Opening Problem.
 - Strong projects → the Q1 Extension task (three witnesses at a bus stop); the best Part E repair goes in the student's portfolio as the quarter's "repaired record".

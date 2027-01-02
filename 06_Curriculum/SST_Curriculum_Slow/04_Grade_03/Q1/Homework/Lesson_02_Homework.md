@@ -4,13 +4,13 @@
 
 Name: ______  Date: ______
 
-Nutmeg the squirrel has baked 12 acorn cakes for the sale at the oak tree. The sale opens at 10:00 and ends at noon.
+Nutmeg the squirrel has baked 12 acorn cakes for a sale at the oak tree. The sale is from 10:00 to noon.
 
 **Three-question card (classroom convention, not from SST):** "A clear expectation answers three questions: Who? What will they do (something you could see or hear)? When?"
 
 ## Task 1 — Repair a vague card (3 points)
 
-Nutmeg says, "The cakes will go well." Rewrite it as a clear expectation about her cakes.
+Nutmeg says, "The cakes will go well." Make it a clear card. Fill the table, then write the card.
 
 | Who? | What will they do? | When? |
 |---|---|---|

@@ -8,7 +8,9 @@ Name: ______  Date: ______
 
 **Marking rule (classroom convention, not from SST):** "✓ match: the record shows the expected thing happening. ✗ mismatch: the record shows the same thing happening differently, or not happening. ? can't tell: the record is not told, or it is about a different thing."
 
-It is picking day at Hillside Apple Orchard. Tansy the rabbit has come to pick apples. Farmer Russet the ram runs the orchard. At 8:00 Tansy wrote two cards.
+It is picking day at Hillside Apple Orchard. Tansy the rabbit has come to pick apples. Farmer Russet the ram runs the farm. At 8:00 Tansy wrote two cards.
+
+Find the word "and" in each card. Cut the card there. Give each part its own mark.
 
 ## Task 1 — Card 1 (2 points)
 

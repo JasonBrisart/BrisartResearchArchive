@@ -65,13 +65,13 @@ Write the three definitions and the two-step check on the board: *underline the 
 
 ### Worked example
 
-Invented student Cass argues: ‘Dropping the rounding step at release — so that `Sim(t+1)` = F(t) to one decimal — changes only a classroom convention, so it is permitted, and it costs no testability.’ Challenge: ‘Without rounding, `Sim(t)` can take values like 6.6, which the 0–10 coding scale was never meant to hold.’ Point underlined: *values the scale was never meant to hold*.
+Invented student Cass argues: ‘Code `E(t)` only in steps of 2 (0, 2, 4, 6, 8 or 10), because two coders agree more often when there are fewer steps. This changes only a coding label, so it is permitted (Core 4.6), and it costs no testability.’ Challenge: ‘With steps of 2 no moment can be coded 5, so for a moment on the edge the coder, not the record, decides which side of θ = 5 it falls.’ Point underlined: *the coder decides which side of θ an edge moment falls*.
 
 | Reply | Type | Why |
 |---|---|---|
-| ‘Rounding is a classroom convention, not a Core rule, so dropping it is allowed.’ | Restating | The challenge did not dispute that rounding is a convention; it said the scale cannot hold the new values. The reply does not touch that. |
-| ‘The 0–10 scale is a classroom convention too (C1), and F(t) already takes one-decimal values such as 4.6 on it. A `Sim(t)` of 6.6 is a point on the same scale, read the same way.’ | Engaging | It answers exactly the scale point, with a fact about the scale. |
-| ‘Agreed: our coders write `Sim(1)` only as whole numbers. My conclusion holds only if the scale is re-stated to allow one decimal for `Sim(t)`; without that, I withdraw it.’ | Conceding and bounding | It accepts the point and narrows the claim to a re-stated scale. |
+| ‘Coding in steps is a coding label, and Core 4.6 permits coding labels.’ | Restating | The challenge did not dispute that steps are a coding label; it said the coder now decides edge moments. The reply does not touch that. |
+| ‘My proposal comes with an edge rule fixed before any run: a moment between two steps takes the higher one, as halves do on release. So a written rule, not the coder, places it, and θ = 5 still sits between 4 and 6.’ | Engaging | It answers exactly the edge point, with a rule fixed in advance. |
+| ‘Agreed: a moment a coder would have put at 5 must now go to 4 or 6, and that decides persist or release. My conclusion holds only with an edge rule written before the run; without one, I withdraw "no cost".’ | Conceding and bounding | It accepts the point and narrows the claim to coding with a stated edge rule. |
 
 ### Non-example
 

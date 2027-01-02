@@ -4,7 +4,7 @@
 
 Child: ______  Adult: ______
 
-**Set:** Lesson 17, Goodbye (the adult shows the cards once). **Play sessions:** two 10-minute small-group play sessions at centre time, after Lesson 19 and after Lesson 22 — nothing is scored in them. **Due:** one one-to-one sitting of about 6 minutes in the week after Lesson 24. Only that sitting is scored, from the adult's notes on this child alone.
+**Set:** Lesson 17, Goodbye (the adult shows the cards once). **Play sessions:** two 10-minute small-group play sessions at centre time, after Lesson 19 and after Lesson 22 — nothing is scored in them. **Due:** one one-to-one sitting of about 8 minutes per child, on Days 9–12 after Lesson 24 — the four school days straight after the Quarter 3 Test's eight-day window — in play-time blocks. With about 1 minute to change over, that is about 9 adult minutes a child and about 144 adult minutes for a class of 16, with one assessing adult: four children a day, about 36 assessing minutes a day, for four days; the second adult runs the play stations and never assesses. Only that sitting is scored, from the adult's notes on this child alone.
 
 ## The task in plain words
 
@@ -26,7 +26,7 @@ Characters: **Minty the mouse** (she, purple cloud) and **Tumble the hedgehog** 
 
 **Way cards:** **ask to sing** · **ask to play the drum** · **offer to shake the bells** · **wait for the next song** (Minty with her paws folded, sitting by the tent door).
 
-**Materials for the sitting:** the seven cards and a 7-box story strip (first box on the left); three purple clouds; three eye cards; one same card and two different cards; a try cup and 5 pebbles; one question card; the four way cards; a two-game job chart (Minty down the side; game 1 and game 2 across the top) with the bell-shaker and singer badges; the basket.
+**Materials for the sitting:** the seven cards and a 7-box story strip (first box on the left); three purple clouds; three eye cards; three same cards and three different cards (more than any answer needs, so the cards left over never give an answer away); a try cup and 5 pebbles; one question card; the four way cards; a two-game job chart (Minty down the side; game 1 and game 2 across the top) with the bell-shaker and singer badges; the basket.
 
 ## Steps
 
@@ -34,12 +34,12 @@ Characters: **Minty the mouse** (she, purple cloud) and **Tumble the hedgehog** 
 
 **Play session 2 (after Lesson 22, small group, about 10 minutes).** The adult tells cards 5–7. The group plays the band game with paper badges, rings the bell 3 times and puts the badges in the basket, then tries the way cards. Nothing is recorded or scored.
 
-**The one-to-one sitting (due; about 6 minutes; a small table with a low screen).** The adult lays the seven cards in order on the strip and tells the story once. Then, one step at a time, waiting after each:
+**The one-to-one sitting (due; about 8 minutes; a small table with a low screen).** The adult lays the seven cards in order on the strip and tells the story once. Then, one step at a time, waiting after each:
 1. "Put Minty's clouds on her guesses." Then: "Which is Minty's first guess? Can we take it away now?"
 2. "After each try, put the eye card on what Tumble said, and a same or different card."
 3. "Drop a pebble in the cup for every try, and show me the try that worked. How many tries? How many did not work?"
 4. The adult lays the four way cards. "Point to the ways Minty tried. Put the question card where it goes, and tell me why."
-5. "Put Minty's badges on the job chart." (Wait.) Ring the bell 3 times: "Where does the badge go?" (Wait.) "Say Minty's job the careful way, for each game, with our Lesson 21 frame: In the ___ game, Minty was the ___."
+5. "Put Minty's badges on the job chart." (Wait.) Ring the bell 3 times: "Where does the badge go?" (Wait.) "Say Minty's job the careful way, for each game, with our job words: In the ___ game, Minty was the ___."
 
 The adult uses only the "Show me again" rule (say it once and read the same words again; no other help) and writes down what the child placed and said.
 

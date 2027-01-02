@@ -16,7 +16,7 @@ The surprise grid is a classroom tool, not part of the manuscripts.
 
 ## Key idea
 
-Trace each puppet's expectation to its source first. Then, for each result, ask the break test for each puppet: "If this happened, would ___ be surprised?" Put the answers in the **surprise grid**. A result surprises a puppet when it is not what that puppet expected.
+Trace each puppet's expectation to its source first. Then, for each result, ask the break test for each puppet: "If the opposite happened, would ___ be surprised?" In the **surprise grid**, "the opposite" is the result in that row. A result surprises a puppet when it is not what that puppet expected.
 
 Surprise frame: `___ expected ___. Then ___.`
 
@@ -62,14 +62,15 @@ Tess and Pip walk to the sandpit after lunch. Tess remembers that the sandpit co
 
 | Adult reads | Child does |
 |---|---|
-| The adult lifts the flap: the cover is on. Who is surprised? Finish the surprise frame for that puppet. | Says it or draws it. |
-| Point to that puppet's source. | Points to a card. |
+| The adult lifts the flap: the cover is on. Who is surprised? | Circles **Tess** / **Pip** |
+| Finish that puppet's surprise frame: ___ expected ___. Then ___. | Circles one picture for "expected" and one for "then": [sandpit, cover off] · [sandpit, cover on] |
+| Which card led that puppet there? | Circles **yellow Notice card** / **blue Remember card** |
 
-Adult writes the child's words: ______________________________________
+For three or four children only (a different few each lesson), the adult writes the frame as the child says it: ______________________________________
 
 ## Exit ticket
 
 | Adult reads | Child does |
 |---|---|
-| Nia remembers the library van has come at 10 o'clock every Monday. Lulu read a note this morning: "Van at 11 today." 1. If the van comes at 11, who will be surprised? | Points: **Nia** / **Lulu** |
+| It is Thursday. Nia remembers the library van has come at 10 o'clock every Thursday. Lulu read a note this morning: "Van at 11 today." 1. If the van comes at 11, who will be surprised? | Points: **Nia** / **Lulu** |
 | 2. What did that puppet expect, and where did it come from? | Says it. |

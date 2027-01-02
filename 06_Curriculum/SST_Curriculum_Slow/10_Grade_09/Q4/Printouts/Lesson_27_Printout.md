@@ -1,15 +1,15 @@
-# Lesson 27 Printout — Clinical Sections as Claims
+# Lesson 27 Printout — Claims About the Text
 **Grade 9** · The SST Proposal · **Quarter 4** · **50 minutes**
 
 Name: ______________________  Date: ______________
 
-**Class rule.** We study what the manuscript proposes. We never apply SST to any real person, including anyone in this room, anyone we know, or anyone in the news, and we never use it to diagnose, explain, advise or treat anyone. Clinical words appear only inside quotations from the manuscript or after "SST … proposes". Invented characters are never given a clinical label either.
+**Class rule.** We study what the manuscript proposes. We never apply SST to any real person, including anyone in this room, anyone we know or anyone in the news, and we never use it to explain, judge or advise anyone. Invented characters are discussed only through what their records show.
 
 ## Opening problem
 
-> *Comment A (invented website comment):* ‘SST proves anxious people overreact to feedback.’
+> *Comment A (invented website comment):* ‘SST proves that fans of a team can never change their minds about it.’
 
-List everything wrong with this sentence. Do not mention any real person.
+List everything wrong with this sentence. Do not mention any real person or team.
 
 ____________________________________________________________
 
@@ -17,59 +17,59 @@ ____________________________________________________________
 
 A **claim about the text** is a sentence that reports what the manuscript proposes, with its section and status, without applying it to any person. It has four parts: **section · what it proposes · kind of sentence · status**.
 
+Status is found where the manuscript reports tests. It reports no result for any application in section 4. Appendix C gives designs only. SST 5.1 is about the whole model, so add it as context.
+
 Honest verbs: proposes · predicts · hypothesises · interprets as. Overclaiming verbs: proves · shows · explains why · is.
 
 The manuscript's words you will need:
 
-- SST 1.0: "SST has immediate implications for understanding identity disorders, social anxiety, conformity, and the formation of group-based identities."
-- SST 4.2 Interpretation: "Social anxiety reflects a hyperactive prediction error signal, where small deviations between expected and actual feedback are amplified affectively." Prediction: "heightened activity in brain regions associated with affective error detection"
-- SST 4.4 Interpretation: "Dissociation arises when internal simulations become uncoupled from real-time feedback due to overload, trauma, or conflicting roles."
-- SST 4.7 Interpretation: "Psychotherapy can function by introducing novel emotional feedback patterns that update maladaptive simulations." Prediction: "a measurable shift in the client’s affective prediction maps"
-- SST Appendix C.3 (a clinical measure named in a proposed design): its goal is to "Quantify the affective learning rate"; its hypothesis links a higher α to "trait anxiety".
-- SST Appendix C.4: compares two groups, "high vs. low dissociation, measured via DES-II scale".
+- SST 1.0: SST "provides a testable pathway for quantifying how real-time feedback modulates internal identity construction".
+- SST 4.3 Interpretation: "Conformity behavior can emerge when the individual reduces simulation complexity by adopting dominant social feedback patterns to minimize error."
+- SST 4.5 Interpretation: "Maintaining multiple simulated identities across digital and physical platforms leads to fragmentation and feedback interference."
+- SST 4.6 Interpretation: "Group-based identities become entrenched when intra-group feedback loops reinforce shared simulations and suppress divergence." Prediction: "Strong in-group affective feedback reduces neural simulation branching, leading to rigidity in social role expectations"
+- SST Appendix C.2 Design: "Subjects are asked to imagine how different audiences (e.g., friend vs. supervisor) would react to a series of social behaviors." Hypothesis: "Ambiguous social contexts will evoke multiple distinct simulation paths; branching magnitude will correlate with perceived social risk."
 - Appendix C closing: "These paradigms provide a foundation for empirical validation of SST"
-- SST 5.1: "has not yet been validated through direct neural tracing studies"
-- SST 5.5: "has not yet been formally tested under conditions of identity disruption"
+- SST 5.1: "has not yet been validated through direct neural tracing studies"; "the model remains theoretical until mapped via imaging, lesion, or stimulation methods"
 
 ## Worked example
 
 Comment A rewritten:
 
-*SST 4.2 proposes that social anxiety reflects a "hyperactive prediction error signal"; this is an interpretation with a brain-activity prediction, and the manuscript reports no result for it (Appendix C proposes designs only); SST 5.1 adds that the model "has not yet been validated through direct neural tracing studies".*
+*SST 4.6 proposes that group-based identities "become entrenched when intra-group feedback loops reinforce shared simulations and suppress divergence"; this is an interpretation with a prediction about neural branching, and the manuscript reports no result for it (Appendix C proposes designs only).*
 
-**Not like this:** *‘SST 4.2 says that Pell's nervousness before his first show is amplified prediction error, though this has not been tested.’* It applies a clinical interpretation to a character. A status sentence does not repair that.
+**Not like this:** *‘SST 4.6 proposes that group identities become entrenched when in-group feedback suppresses divergence, and the manuscript reports no test of this; so the members of the Dunmore Rambling Club, who always walk the same route, have simulations that have stopped branching.’* The last clause applies the claim to people as a fact. No record could show their "neural simulation branching". A status sentence does not repair that.
 
 ## Practice
 
-Status table. Word bank: interpretation · prediction · proposed test · no test reported · proposed only, no results.
+Status table. Word bank: interpretation · prediction · illustrative example · proposed test · no result reported · proposed only, no results.
 
 Starter: *SST … proposes …; the manuscript reports …*
 
 | Section | What it proposes (exact words) | Kind of sentence | What the manuscript reports about testing |
 |---|---|---|---|
-| SST 4.2 | | | |
-| SST 4.4 | | | |
-| SST 4.7 | | | |
-| SST Appendix C.4 | | | |
+| SST 4.3 | | | |
+| SST 4.5 | | | |
+| SST 4.6 | | | |
+| SST Appendix C.2 | | | |
 
 ## On your own
 
-Rewrite each invented comment as a claim about the text: section, what it proposes (one short quotation), status with a section, and no person.
+Rewrite each invented comment as a claim about the text: section, what it proposes (one short quotation), status with the part of the manuscript that shows it, and no person.
 
-> *Comment B:* ‘SST's dissociation experiment can sort any office into people who dissociate and people who don't.’
-
-____________________________________________________________
-
-> *Comment C:* ‘Therapists should all use SST, because SST shows how therapy works.’
+> *Comment B:* ‘SST explains why people agree with whatever their friends say.’
 
 ____________________________________________________________
 
-> *Comment D:* ‘SST explains why people with a big online following get anxious when strangers recognise them in the street.’
+> *Comment C:* ‘According to SST, anyone who posts jokes online and acts serious at work is splitting into two people.’
+
+____________________________________________________________
+
+> *Comment D:* ‘SST's branching experiment showed that people picture many versions of themselves before a job interview.’
 
 ____________________________________________________________
 
 ## Exit ticket
 
-1. Which is a claim about the text? (a) *SST 4.7 proposes that psychotherapy can work by introducing novel emotional feedback patterns; the manuscript reports no test.* (b) *Ilse's coach is doing a kind of therapy when he gives steady feedback.* ______
-2. The status of Appendix C.4, in the manuscript's own terms: ______________________________
-3. A quotation from SST 5.1 or 5.5 that a status statement could use: ______________________________
+1. Which is a claim about the text? (a) *SST 4.3 proposes that conformity can emerge when the individual reduces simulation complexity; the manuscript reports no result for it.* (b) *The quiz team at Hadley Library all copy their captain's answers because their simulations have become simpler.* ______
+2. The status of Appendix C.2, in the manuscript's own terms: ______________________________
+3. The words from SST 1.0 or SST 5.1 that a reach-and-status sentence would set side by side: ______________________________

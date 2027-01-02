@@ -18,12 +18,16 @@ Answer every item. Show working; round only final answers to two decimals. Quote
 (b) Compute the SSE for α = 0.4 and for α = 0.5 (grid: classroom convention).
 (c) Which α fits better on this grid? Which round is responsible for the remaining error, and how can you tell from (a)?
 
-**2.** *(5 points)* SST Appendix C.3 is titled "Emotional Feedback Learning Rate Calibration".
-(a) Quote C.3's goal accurately.
-(b) Paraphrase C.3's design in one sentence.
-(c) Quote the part of C.3's hypothesis that links α to emotional sensitivity, accurately.
-(d) State what results C.3 has produced, and how you know.
-(e) Explain why this course studies "trait anxiety" only as a claim.
+**2.** *(5 points)* The box describes SST Appendix C.3, "Emotional Feedback Learning Rate Calibration". Words in quotation marks are the manuscript's; the rest is paraphrase.
+
+> *Goal:* "Quantify the affective learning rate" α.
+> *Design:* over many rounds of a task, each participant is told how well they did or how likeable they seemed, with the feedback tilted positive, negative or neutral.
+> *Measures:* how each participant's self-evaluation scores change from one round to the next; each participant's own α, estimated by fitting a delta-rule learning model to their rounds.
+> *Hypothesis:* participants who score higher on a sensitivity measure that C.3 names will have higher α, "leading to faster and more volatile simulation updates".
+
+(a) Does anything in the box report a result? Give the words or features that decide it.
+(b) In a fitted record, what would "faster and more volatile simulation updates" look like? Use the update rule and volatility (mean absolute update per round, C12).
+(c) If C.3 were carried out exactly as described, what could it show, and what could it not show, about SST 3.2's claim that intense feedback "carries greater weight"? Give the reason.
 
 **3.** *(6 points)* **Oven Hour** is an invented baking contest run by a school cooking club. In each round three judges taste the invented contestant Faye's bake and comment on it aloud. The club's research team proposes:
 
@@ -35,7 +39,7 @@ Answer every item. Show working; round only final answers to two decimals. Quote
 (b) Can (ii) be subtracted from (i) as it stands? Give your reason, then convert a panel rating of 5 to the 0–10 warmth scale with a linear rule you declare.
 (c) Identify the problem with (iii) and propose an indicator of intensity that avoids it.
 
-**4.** *(6 points)* Four invented feedback events from Wynn's museum record were coded for intensity by two coders, P and Q, without seeing ΔS.
+**4.** *(7 points)* Four invented feedback events from Wynn's museum record were coded for intensity by two coders, P and Q, without seeing ΔS.
 
 | Event | ε | ΔS | Coder P | Coder Q |
 |---|---|---|---|---|
@@ -46,9 +50,10 @@ Answer every item. Show working; round only final answers to two decimals. Quote
 
 (a) Compute the update ratios and the inter-rater agreement.
 (b) Compute α_H and α_L (mean ratio of each coder's H and L rounds) for each coder.
-(c) What can be concluded from this record about SST 3.2's claim that intense feedback "carries greater weight"?
+(c) A third coder, who has not seen ΔS, codes only the events P and Q disagree on: event 1 H, event 4 L. Using the majority code for each event, give α_H and α_L.
+(d) What can be concluded from this record about SST 3.2's claim that intense feedback "carries greater weight"?
 
-**5.** *(8 points)* Read this invented summary.
+**5.** *(6 points)* Read this invented summary.
 
 > **Fernbrook Puzzle Lab — Summary 7 (invented)**
 >
@@ -60,7 +65,7 @@ Answer every item. Show working; round only final answers to two decimals. Quote
 >
 > *Conclusion: This proves that intense feedback reshapes identity, exactly as SST predicts, and the changes made on intense rounds will still be there when the players return to the game next month.*
 
-Write a bounded conclusion for this summary. Include: what the record supports, with its numbers; each over-reach in the summary's conclusion, with the reason it fails; two design weaknesses, each with the reason it matters; one rival explanation for the H–L difference that is different from both weaknesses; and the manuscript's own status, cited accurately.
+Write a bounded conclusion for this summary. Include: what the record supports, with its numbers; each over-reach in the summary's conclusion, with the reason it fails; one design weakness, with the reason it matters for the H–L difference; and the manuscript's own status, cited accurately.
 
 **6.** *(6 points)* An invented student group, Group Rowan, wrote this model card for the intensity-weighted rule on Oskar's stage-crew record.
 
@@ -75,4 +80,10 @@ Three classroom conventions that a reader needs in order to reproduce Oskar's st
 
 **7.** *(4 points)* An invented running app keeps an estimate S of each runner's 5 km time and updates it after every run by new S = S + α × (run time − S). Over a month, the app's logs fit α = 0.35 for the invented runner Jules and α = 0.6 for the invented runner Kenji. The app's blog says: *Kenji has the higher α, so he is the more emotionally sensitive runner. SST Appendix B.1 calls α "affective sensitivity".* Evaluate the blog's claim.
 
-**8.** *(5 points)* Return to the Fernbrook summary in item 5. Propose the single observation or design change that would most reduce the uncertainty in its result. Say which weakness or rival it addresses, and what each possible outcome would mean.
+**8.** *(6 points)* Return to the Fernbrook summary in item 5. Before its next run, the lab can make one of these changes:
+
+- P: add 12 more players and 8 more rounds for each player, with the design otherwise unchanged, so that every fitted α is more precise.
+- Q: give spoken and text responses at both intensities, with intensity coded from the guide's words by two researchers who have not seen the players' entries.
+- R: keep the design, but have each player rate how intense the guide's response felt after every round, and code intensity from those ratings.
+
+Choose the change that would most reduce the uncertainty in the H–L result. Justify your choice against both of the others, and say what each possible outcome of your chosen change would mean.

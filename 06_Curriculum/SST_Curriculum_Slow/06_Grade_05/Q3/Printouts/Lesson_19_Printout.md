@@ -1,83 +1,87 @@
-# Lesson 19 Student Printout: Possible Role Revision - Compare
+# Lesson 19 Printout — No Change Is Also a Result
 
-**06_Grade_05** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Grade 5** · Patterns Across Encounters · **Quarter 3** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What would count as a changed expectation?
+## Opening problem
 
-## What I think before the lesson
+Before each spring practice, Coach Dunmore tells the Otters how long the warm-up will take. She times it on her stopwatch.
 
-Ari first expects no requests, receives two, then predicts one. This changes a stated expectation but does not establish lasting identity change.
-My first answer, before explanation: __________________________________
+| Spring practice | Coach Dunmore said | Warm-up took |
+|---|---|---|
+| 1 | 10 minutes | 15 minutes |
+| 2 | 10 minutes | 14 minutes |
+| 3 | 10 minutes | 16 minutes |
+| 4 | 10 minutes | 15 minutes |
 
-## Words I need today
+> *Otters newsletter:* "Coach Dunmore never learns."
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+Tick every part of the newsletter sentence that the record shows.
 
-## Follow-along notes
+## Key idea
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+No change is a result. We write two sentences about it.
 
-## Worked example : we do this together
+**Frames (classroom practice):**
+- The record shows: [name] said ___ before all ___ [encounters]. On ___ of the ___, ___.
+- The record does not show: why ___ / whether ___ / what ___.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+**Reason check:** Does the story say this? Where? If it does not, it is not in the record.
 
-## Guided practice
+## Worked example
 
+Labels: practices 1–4 are all not as expected. Practices 2, 3 and 4 **stayed**. After practice 4: **can't tell**.
 
+- **Shows:** Coach Dunmore said 10 minutes before all 4 spring practices. In all 4, the warm-up took longer: 15, 14, 16 and 15 minutes.
+- **Does not show:** why she kept saying 10, or whether she will say something different at practice 5.
 
-### Example one
+**Not right:** "The record shows that Coach Dunmore doesn't care how long the warm-up takes." The story never says why she kept saying 10. "Doesn't care" is a guess about her, not a record.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## Practice
 
-### Example two : this one is different
+At 7:30 each Saturday, Mr Yarrow tells Cormac, "I think all 12 stalls will be set up by 8:00." At 8:00 he counts the stalls that are set up.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+| Week | Mr Yarrow said (7:30) | Stalls set up at 8:00 | Outcome | Direction |
+|---|---|---|---|---|
+| 13 | 12 | 10 | | — |
+| 14 | 12 | 11 | | |
+| 15 | 12 | 9 | | |
+| 16 | 12 | 10 | | |
 
-## My own work
+The record shows: ______________________________________________
 
-Create one revision case and one no-revision case. State how later behavior would be observed. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+The record does not show: ______________________________________________
 
-### My work is complete when
+Reason check. Write **in the record** or **not in the record**.
+- "Mr Yarrow is stubborn." ______________
+- "Mr Yarrow said 12 four weeks running." ______________
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+## On your own
 
-## Compare with a partner
+Before each spring practice, Cormac tells Marisol, "I'll score 5 in the shooting drill." Marisol keeps the Otters scorebook.
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+| Spring practice | Cormac said | Goals in the shooting drill | Outcome | Direction |
+|---|---|---|---|---|
+| 1 | 5 | 2 | | — |
+| 2 | 5 | 3 | | |
+| 3 | 5 | not counted — Marisol was away and nobody kept the scorebook | | |
+| 4 | 5 | 4 | | |
 
-## What my work showed
+The record shows: ______________________________________________
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+The record does not show (two things):
+1. ______________________________________________
+2. ______________________________________________
 
-## Check myself
+Reason check: "Cormac never listens." In the record or not? Why?
 
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+A stallholder said "30" before 3 Saturdays. Each time, fewer were sold: 24, 26 and 25.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. One thing this record shows: ______________________________
+2. One thing it does not show: ______________________________
+3. Which sentence goes beyond the record? (a) She said 30 three times. (b) She is a stubborn stallholder. ______

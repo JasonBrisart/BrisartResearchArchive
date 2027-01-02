@@ -43,41 +43,41 @@ Counter-result: ______________________________________________  Time written: __
 
 | Card | Sim(t) | Event type | Run | Accuracy |
 |---|---|---|---|---|
-| P1 | low water at the harbour mouth will come at 05:48 | tide-table | 6 | accurate |
-| P2 | the bar will have 4 m of water by 06:30 | tide-table | 5 | accurate |
-| P3 | the coaster *Bryony* will be first to call for a pilot | other | 4 | inaccurate |
-| P4 | slack water at the north buoy will come at 07:05 | tide-table | 7 | accurate |
-| P5 | the pilot ladder on the *Bryony* will be on the port side | other | 2 | inaccurate |
-| P6 | the flood tide will swing the channel buoys by 07:40 | tide-table | 4 | accurate |
-| P7 | the trawler will cross the bar before the coaster | other | 1 | inaccurate |
-| P8 | high water at the bar will come at 08:10 | tide-table | 3 | accurate |
-| P9 | fog will close the bar before 08:00 | other | 2 | inaccurate |
-| P10 | the quay tide gauge will read 5.2 m at 09:00 | tide-table | 5 | accurate |
-| P11 | the tug will be needed to turn the coaster | other | 3 | inaccurate |
-| P12 | the ebb will begin at the bar by 08:40 | tide-table | 1 | accurate |
-| P13 | a yacht will ask for help in the channel | other | 2 | inaccurate |
-| P14 | the radio will call out the second pilot before 09:00 | other | 3 | inaccurate |
+| PB1 | low water at the harbour mouth will come at 05:48 | tide-table | 6 | accurate |
+| PB2 | the bar will have 4 m of water by 06:30 | tide-table | 5 | accurate |
+| PB3 | the coaster *Bryony* will be first to call for a pilot | other | 4 | inaccurate |
+| PB4 | slack water at the north buoy will come at 07:05 | tide-table | 7 | accurate |
+| PB5 | the pilot ladder on the *Bryony* will be on the port side | other | 2 | inaccurate |
+| PB6 | the flood tide will swing the channel buoys by 07:40 | tide-table | 4 | accurate |
+| PB7 | the trawler will cross the bar before the coaster | other | 1 | inaccurate |
+| PB8 | high water at the bar will come at 08:10 | tide-table | 3 | accurate |
+| PB9 | fog will close the bar before 08:00 | other | 2 | inaccurate |
+| PB10 | the quay tide gauge will read 5.2 m at 09:00 | tide-table | 5 | accurate |
+| PB11 | the tug will be needed to turn the coaster | other | 3 | inaccurate |
+| PB12 | the ebb will begin at the bar by 08:40 | tide-table | 1 | accurate |
+| PB13 | a yacht will ask for help in the channel | other | 2 | inaccurate |
+| PB14 | the radio will call out the second pilot before 09:00 | other | 3 | inaccurate |
 
 **Set 2 — evening watch (16 cards)**
 
 | Card | Sim(t) | Event type | Run | Accuracy |
 |---|---|---|---|---|
-| P15 | low water at the bar will come at 18:20 | tide-table | 5 | accurate |
-| P16 | the ferry will have left the channel clear by 18:00 | other | 6 | inaccurate |
-| P17 | the tanker *Orla* will call for a pilot at the outer buoy | other | 4 | accurate |
-| P18 | the flood will reach the inner buoys by 19:30 | tide-table | 4 | accurate |
-| P19 | the *Orla*'s crew will lower the ladder on the starboard side | other | 8 | inaccurate |
-| P20 | rain will start before the pilot boat is back at the quay | other | 5 | inaccurate |
-| P21 | the second pilot will be back on the quay by 20:00 | other | 4 | inaccurate |
-| P22 | the bar will have 3 m of water at 19:00 | tide-table | 2 | accurate |
-| P23 | the harbour radio will report a fishing boat with engine trouble | other | 3 | inaccurate |
-| P24 | slack water at the outer buoy will come at 20:15 | tide-table | 1 | accurate |
-| P25 | the *Orla* will slow to 6 knots at the bar | other | 2 | accurate |
-| P26 | the quay tide gauge will read below 1.5 m at 21:00 | tide-table | 3 | accurate |
-| P27 | the coastguard will ask the pilot boat to stand by | other | 1 | inaccurate |
-| P28 | the pilot boat's searchlight will need a new bulb | other | 3 | inaccurate |
-| P29 | the night ferry will be late leaving | other | 2 | inaccurate |
-| P30 | a second tanker will arrive before 21:30 | other | 1 | inaccurate |
+| PB15 | low water at the bar will come at 18:20 | tide-table | 5 | accurate |
+| PB16 | the ferry will have left the channel clear by 18:00 | other | 6 | inaccurate |
+| PB17 | the tanker *Orla* will call for a pilot at the outer buoy | other | 4 | accurate |
+| PB18 | the flood will reach the inner buoys by 19:30 | tide-table | 4 | accurate |
+| PB19 | the *Orla*'s crew will lower the ladder on the starboard side | other | 8 | inaccurate |
+| PB20 | rain will start before the pilot boat is back at the quay | other | 5 | inaccurate |
+| PB21 | the second pilot will be back on the quay by 20:00 | other | 4 | inaccurate |
+| PB22 | the bar will have 3 m of water at 19:00 | tide-table | 2 | accurate |
+| PB23 | the harbour radio will report a fishing boat with engine trouble | other | 3 | inaccurate |
+| PB24 | slack water at the outer buoy will come at 20:15 | tide-table | 1 | accurate |
+| PB25 | the *Orla* will slow to 6 knots at the bar | other | 2 | accurate |
+| PB26 | the quay tide gauge will read below 1.5 m at 21:00 | tide-table | 3 | accurate |
+| PB27 | the coastguard will ask the pilot boat to stand by | other | 1 | inaccurate |
+| PB28 | the pilot boat's searchlight will need a new bulb | other | 3 | inaccurate |
+| PB29 | the night ferry will be late leaving | other | 2 | inaccurate |
+| PB30 | a second tanker will arrive before 21:30 | other | 1 | inaccurate |
 
 **Wes's draft table:**
 

@@ -7,7 +7,7 @@ Name: ______________________  Date: ______________
 
 Use these element tables and your second pen colour. Mark each element, write a label (N, E, C, I, B) beside every lost point, then complete the error-analysis grid on the Lesson 31 printout and circle your most frequent label. An arithmetic slip is a slip, not a label.
 
-Item 1 (4 points): (i) Input(t) 1 · (ii) Minfo(t) 1 · (iii) Sim(t) 1 · (iv) F(t) 1. Label: N.
+Item 1 (4 points): (ii) Anya's Minfo(t) 1 · reason: brought back from last Thursday, not an expectation 1 · (iv) Anya's F(t) 1 · reason: it combines the light, the supply-boat memory and the expected turn into one state, or says what Morwen does 1. Label: N.
 
 Item 2 (5 points): 4.0 ÷ 0.2 = 20 windows 1 · 4.0 ÷ 0.25 = 16 windows 1 · both window lengths labelled as classroom conventions 1 · windows 7 to 15: 15 − 7 + 1 = 9 windows 1 · 9 × 0.2 = 1.8 s (error carried forward from your count) 1. Labels: C for a missing label, or for giving the 4.0 s in the box as the length of Dara's simulation.
 

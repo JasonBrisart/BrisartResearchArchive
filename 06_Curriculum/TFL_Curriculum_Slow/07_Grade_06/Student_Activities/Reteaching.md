@@ -20,19 +20,19 @@ One routine for each predicted misconception in the level overview. Each takes a
 
 **Signs.** "He was so worried that he expected…"; a feeling written in F(t); E(t) placed among the integration inputs.
 
-**Materials.** Two identical sets of three cards and two dial cards, made from this case: Hal, cook on the ferry Marigold, at the moment the ferry's engine note drops as it slows for the breakwater.
-- Input(t) card: "the engine note drops; the pans on the rail swing".
-- Minfo(t) card: "the pans swung off the rail the last time the engine slowed here".
-- Sim(t) card: "the big pan will swing off the rail".
+**Materials.** Two identical sets of three cards and two dial cards, made from this case: Tegen plays the claw machine at the Harbourtown arcade, at the moment the claw closes on a toy penguin and starts to lift.
+- Input(t) card: "the claw closes on the toy penguin and lifts; the penguin swings".
+- Minfo(t) card: "the last time Tegen played, the claw dropped its toy at the top".
+- Sim(t) card: "the claw will drop the penguin before the chute".
 - Dial cards: E(t) LOW, E(t) HIGH.
 
 **Steps.**
 1. Lay out set A with the LOW dial and set B with the HIGH dial. Ask: "What is different between A and B?" (Only the dial.)
-2. Ask: "Write F(t) for A and for B." Both must be the same, e.g. "engine slowing, pans swung before, big pan coming off: grab the pan". If a student writes "panicking, grab the pan" for B, point to Core 2.5: "Affective state is deliberately absent from this relation."
-3. Ask: "So what does the dial change?" Read Core 2.3: "Affective intensity functions exclusively as a persistence condition." The dial changes whether "the big pan will swing off the rail" is likely to stay active into the next window, not what it says.
+2. Ask: "Write F(t) for A and for B." Both must be the same, e.g. "penguin lifting and swinging, the claw dropped its toy last time, penguin will drop before the chute: keep watching". If a student writes "so excited, keep watching" for B, point to Core 2.5: "Affective state is deliberately absent from this relation."
+3. Ask: "So what does the dial change?" Read Core 2.3: "Affective intensity functions exclusively as a persistence condition." The dial changes whether "the claw will drop the penguin before the chute" is likely to stay active into the next window, not what it says.
 4. Swap the dials. Nothing on the cards changes.
 
-**Check.** Correct this sentence: "Hal was so tense that he expected the pan to fall." *Answer:* The pans swinging and his memory of them swinging off give the expectation; his tension is E(t), which affects only whether the expectation carries into the next window (Core 2.3).
+**Check.** Correct this sentence: "Tegen was so excited that she expected the claw to drop the penguin." *Answer:* The swinging penguin and her memory of the claw dropping its toy last time give the expectation; her excitement is E(t), which affects only whether the expectation carries into the next window (Core 2.3).
 
 ---
 
@@ -74,15 +74,15 @@ One routine for each predicted misconception in the level overview. Each takes a
 
 **Materials.** Small cards with a left-pointing arrow (← brought back from before) and a right-pointing arrow (→ expected next).
 
-**Case.** Tam, stage crew at the Harbourtown School play, during a performance, waiting for the "lights down" cue: "The actor reaches the last line of the speech. Tam remembers that in the dress rehearsal the director called the cue two seconds after the last line. Tam expects the director's voice in the headset within two seconds. Tam rests a hand on the dimmer."
+**Case.** Perran helps at the guinea-pig race at the Harbourtown school fete: "The brown guinea pig stops at the mouth of the cardboard tunnel. Perran remembers that in yesterday's heat this guinea pig ran through the tunnel about two seconds after stopping at its mouth. Perran expects it to come out of the far end within two seconds. Perran crouches at the far end."
 
 **Steps.**
-1. Students copy each internal phrase onto a strip: "in the dress rehearsal the director called the cue two seconds after the last line"; "the director's voice in the headset within two seconds".
-2. They place an arrow card on each: ← for the rehearsal memory, → for the headset expectation.
+1. Students copy each internal phrase onto a strip: "in yesterday's heat this guinea pig ran through the tunnel about two seconds after stopping at its mouth"; "it will come out of the far end within two seconds".
+2. They place an arrow card on each: ← for yesterday's memory, → for the expectation about the far end.
 3. Name them: ← is Minfo(t) (brought forward because it is relevant now); → is Sim(t) (formed now, about what may happen next).
-4. Ask: "Both are about the cue. Why are they different variables?" (One points back, one points forward; the topic does not decide.)
+4. Ask: "Both are about the tunnel run. Why are they different variables?" (One points back, one points forward; the topic does not decide.)
 
-**Check.** "Tam remembers the dimmer stuck last week" and "Tam expects the dimmer to stick tonight": label each. *Answer:* Minfo(t); Sim(t).
+**Check.** "Perran remembers the tunnel tipped over yesterday" and "Perran expects the tunnel to tip over today": label each. *Answer:* Minfo(t); Sim(t).
 
 ---
 
@@ -129,15 +129,15 @@ One routine for each predicted misconception in the level overview. Each takes a
 
 **Materials.** One highlighter per student; this account and a filled-in map.
 
-**Case.** Pia at the dawn market: "Pia lays the last tray of mackerel on the ice. A gull lands on the awning above her stall. She is in a hurry. She flaps a cloth at the gull." A fictional map: Input(t) "a gull lands on the awning"; Minfo(t) "gulls stole her fish last summer"; Sim(t) "the gull will grab a fish"; F(t) "gull on the awning: flap the cloth"; E(t) "medium".
+**Case.** Jowan sets out chairs for the jumble sale at the Harbourtown community centre: "Jowan sets out the last row of chairs. The back door bangs open and rain blows in across the floor. He is in a hurry. He pushes the door shut." A fictional map: Input(t) "the back door bangs open; rain blows in"; Minfo(t) "the door blew open at last week's sale"; Sim(t) "the rain will soak the chairs"; F(t) "door open, rain in: push it shut"; E(t) "medium".
 
 **Steps.**
 1. Students highlight in the account every word that supports each map entry.
 2. Any entry with no highlight is struck through and replaced by "not given". Here: Minfo(t) and Sim(t) (the account gives no memory and no expectation). E(t) "medium" stands, supported by "in a hurry" read on the classroom scale.
 3. Ask: "Does the map look worse now?" It is emptier and better: every entry can be pointed to.
-4. For sharpening errors, add a second account: Pia's note, "Harbour office: gulls will be bad on the quay all week. Gull on the awning — it will be at the mackerel before I get the cover on." Students highlight only Pia's own words in one colour and the harbour office's line in another. Under the sharpening rule (Lesson 18) only the first colour may be used: "the gull will be at the mackerel before Pia gets the cover on" is a fair sharpening of "the gull will cause trouble"; "gulls will be bad on the quay all week" is the harbour office's forecast, not Pia's Sim(t).
+4. For sharpening errors, add a second account: Jowan's note, "Centre committee: the hall will be cold all week. Back door catch loose — it will bang open again before the sale opens." Students highlight only Jowan's own words in one colour and the committee's line in another. Under the sharpening rule (Lesson 18) only the first colour may be used: "the back door will bang open again before the sale opens" is a fair sharpening of "the door will cause trouble"; "the hall will be cold all week" is the committee's forecast, not Jowan's Sim(t), and a rewrite built on it earns nothing for the sharpening.
 
-**Check.** A student sharpens "the gull will cause trouble" to "the gull will steal two mackerel within a minute". Allowed? *Answer:* No: nothing in the account gives "two" or "within a minute"; with the first account the entry stays "not given".
+**Check.** A student sharpens "the door will cause trouble" to "the door will bang open three times within an hour". Allowed? *Answer:* No: nothing in the account gives "three times" or "within an hour"; with the first account the entry stays "not given".
 
 ---
 

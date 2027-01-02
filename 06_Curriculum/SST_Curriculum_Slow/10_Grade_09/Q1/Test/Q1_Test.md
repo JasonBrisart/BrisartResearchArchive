@@ -100,8 +100,8 @@ Its arrows: engine → error detection; sampling → error detection; error dete
 
 (a) For each row, say whether the sheet's mark is right. Where it is wrong, write the correct mark and the reason from the manuscript's words.
 
-(b) Explain the conflict over the letter F, quoting the Abstract and Appendix B.1.
+(b) In one or two sentences, explain the conflict over the letter F, quoting the Abstract and Appendix B.1.
 
 (c) The sheet ends: ‘A(t) and α are a stated match as well.’ Is that right? Give the reason.
 
-**8.** An invented podcast description reads: *SST is an empirically grounded, validated model of identity, backed by neuroscience studies.* Rewrite it as a bounded status statement. Your statement must quote SST 5.0 and SST 5.1, say what Appendix C contains, and say what the manuscript's references are and are not. Then, in one sentence, say which words of the original are accurate and which are not. *(7 points)*
+**8.** An invented podcast description reads: *SST is an empirically grounded, validated model of identity, backed by neuroscience studies.* Rewrite it as a bounded status statement of two or three sentences. Your statement must quote SST 5.0 and SST 5.1, say what Appendix C contains, and say what the manuscript's references are and are not. Then, in one sentence, say which words of the original are accurate and which are not. *(7 points)*

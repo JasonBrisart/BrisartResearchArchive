@@ -22,7 +22,7 @@ Two old expectations? Match each new thing to the one it is **like**, or to **ne
 
 ## Worked example — Pip's week
 
-**Monday.** Pip sees a poster: a drum parade on Saturday. He expects drums. Lulu tells him the library van will bring a pirate book on Friday. He expects a pirate book.
+**Monday.** Pip sees a poster: a drum parade on Saturday. He expects drums. Lulu tells him Mr Fennel will read a pirate book at Friday's story time. He expects a pirate book.
 **Tuesday and Wednesday.** Pip thinks about neither.
 **Thursday.** Pip notices a biscuit tin tapped like a drum, a toy boat with a pirate flag, and the bus horn. When he hears the rat-a-tat, he says: "The drum parade is on Saturday!"
 

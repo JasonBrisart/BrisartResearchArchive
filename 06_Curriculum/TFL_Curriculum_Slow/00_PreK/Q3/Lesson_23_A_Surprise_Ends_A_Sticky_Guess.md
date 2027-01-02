@@ -10,7 +10,7 @@
 | **Before** | [Lesson 22 — The Two Sorts](Lesson_22_The_Two_Sorts.md) |
 | **After** | [Lesson 24 — Helping Bumble Understand](Lesson_24_Helping_Bumble_Understand.md) |
 | **Student material** | [Printout](Printouts/Lesson_23_Printout.md) · [Homework](Homework/Lesson_23_Homework.md) |
-| **Materials** | Pip, Dot and Bumble puppets; Bumble's music basket (only a hand bell inside); the drum bubble and the bell bubble from Lesson 17; a house picture card ("at home"); the ending cards from the printout (Ending 1: guess again — a puppet with a new thought bubble; Ending 2: let it go — a puppet walking away, playing); a toy ice-cream van picture; a pair of blue wellies and a picture of red wellies (or paper cut-outs); the thought-bubble card |
+| **Materials** | Pip, Dot and Bumble puppets; Bumble's music basket (only a hand bell inside); the drum bubble and the bell bubble from Lesson 17; a house picture card ("at home"); the ending cards from the printout (Ending 1: guess again — a puppet with a new thought bubble; Ending 2: let it go — a puppet walking away, playing); a toy ice-cream van picture; a pair of blue wellies and a picture of red wellies (or paper cut-outs); a toy kazoo (or its picture) and a paper wrapper for the exit ticket; the thought-bubble card |
 | **Timing** | Gather 2 · Show 3 · Play 6 · Talk 2 · Goodbye 2 = 15 minutes |
 
 ## The idea
@@ -77,13 +77,13 @@ A child who makes Bumble keep saying "red wellies by the door" has not ended the
 
 ## Goodbye (2 minutes)
 
-**Exit ticket** (with the two ending cards on the table):
-1. The adult acts: Pip finds only the bell and says, "Oh well, no drum," and plays the bell. "Which ending?"
-2. The adult acts: Pip finds only the bell and says, "The drum must be in Dot's house!" "Which ending?"
+**Exit ticket** (a new quick scene, with the two ending cards on the table): Bumble has said "My kazoo is in my pocket!" on three turns. He feels in his pocket: only a paper wrapper. "Bumble thought his kazoo was in his pocket, but there was only a paper wrapper."
+1. The adult acts: Bumble says, "Oh well," and hums a tune instead, with no more kazoo talk. "Which ending?"
+2. The adult acts: Bumble says, "Then my kazoo is on my bed!" "Which ending?"
 
 **Answers**
 1. Ending 2 — let it go.
-2. Ending 1 — guess again (a new guess about where the drum is).
+2. Ending 1 — guess again (a new guess about where the kazoo is).
 
 Closing sentence: "After a surprise, a sticking guess can change into a new guess, or the puppet can let it go." Next lesson, Bumble is puzzled about sticking guesses, and the children explain it to him.
 

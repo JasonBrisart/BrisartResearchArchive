@@ -4,6 +4,8 @@
 
 Teacher only.
 
+**Administration.** One 50-minute period after Lesson 8, 46 points: about a minute a point. Word counts (by script): 925 words to read — 20.1 per point, within the Grade 9 limit of 40; the model answers below total 332 words — 7.2 per point, within the limit of 10. Full marks never need more than the model answer's length.
+
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) or convention | What it assesses |
@@ -20,6 +22,7 @@ Teacher only.
 
 ## Marking rules
 
+- Length earns nothing. A short answer that contains every element earns full marks; the model answers below show the expected length.
 - Award points by the element tables; half points only where stated.
 - **Error carried forward.** In items 4, 5 and 9, an arithmetic slip loses only the element where it occurs; later elements are marked on the student's own numbers. In item 9, a verdict (fits / does not fit) that follows correctly from a wrong product earns the verdict half of that element.
 - **Item 9 (a) needs the products.** The paper asks for them. A correct sum and verdict with no products shown earns ½ for that set (the verdict half), because a sum such as 3.5 can be reached by other routes.
@@ -31,7 +34,9 @@ Teacher only.
 
 ### Item 1 (4 points)
 
-**Answer.** Card X: `Minfo(t)`, Integration input. It is one remembered item (a board read this morning) brought forward in this cycle; it could be wrong today without any long-built view changing. The belief prior is a "Cross-cycle constraint, not a momentary variable" (Core 2.1), a settled expectation that shapes which items are brought forward (Core 2.4). Card Y: `Sim(t)`, Integration input. "Feels certain the first gust is about to hit the lookout" is an expectation about what happens next: it has content. `E(t)` carries no content; Core 2.3 says affective intensity "does not contribute representational content to the integrated state".
+**Answer.** X: `Minfo(t)`, integration input — one remembered reading brought forward now, not a view built across cycles. Y: `Sim(t)`, integration input — an expectation about what happens next has content; `E(t)` carries none (Core 2.3).
+
+*Teacher note.* Card X: `Minfo(t)`, Integration input. It is one remembered item (a board read this morning) brought forward in this cycle; it could be wrong today without any long-built view changing. The belief prior is a "Cross-cycle constraint, not a momentary variable" (Core 2.1), a settled expectation that shapes which items are brought forward (Core 2.4). Card Y: `Sim(t)`, Integration input. "Feels certain the first gust is about to hit the lookout" is an expectation about what happens next: it has content. `E(t)` carries no content; Core 2.3 says affective intensity "does not contribute representational content to the integrated state".
 
 | Element | Points |
 |---|---|
@@ -45,7 +50,9 @@ Teacher only.
 
 ### Item 2 (4 points)
 
-**Answer.** (a) Wrong: affect is not an argument of integration, but it governs whether the simulation is carried into the next cycle, so it matters to later cycles. Core 2.5: "Persistence of Sim(t) into the next cycle depends on E(t)" (also Core 2.3: "Affective intensity functions exclusively as a persistence condition."). (b) Wrong: governing persistence does not mean changing weights. Core 2.3: affective intensity "does not alter integration weighting".
+**Answer.** (a) Wrong: `E(t)` decides persistence, so it matters later: "Persistence of Sim(t) into the next cycle depends on E(t)" (Core 2.5). (b) Wrong: affective intensity "does not alter integration weighting" (Core 2.3).
+
+*Teacher note.* (a) Wrong: affect is not an argument of integration, but it governs whether the simulation is carried into the next cycle, so it matters to later cycles. Core 2.5: "Persistence of Sim(t) into the next cycle depends on E(t)" (also Core 2.3: "Affective intensity functions exclusively as a persistence condition."). (b) Wrong: governing persistence does not mean changing weights. Core 2.3: affective intensity "does not alter integration weighting".
 
 | Element | Points |
 |---|---|
@@ -59,7 +66,9 @@ Teacher only.
 
 ### Item 3 (4 points)
 
-**Answer.** (a) The classmate reports the second Core 2.1 table accurately: it says the current state "reflects the best available integration of input, memory, simulation, and affect". (b) The other way: the first Core 2.1 table gives `E(t)` the role "Persistence control only — not an integration input"; Core 2.5 says "Affective state is deliberately absent from this relation."; Core 2.3 says affective intensity "functions exclusively as a persistence condition". (c) The course uses `F(t) = Integration[Input(t), Minfo(t), Sim(t)]`, because Core 2.5 is the passage that states the relation and says the absence of affect is deliberate (or: Core 2.3 and the first table agree with it, so only one sentence conflicts).
+**Answer.** (a) The second Core 2.1 table does list affect. (b) The first Core 2.1 table ("Persistence control only — not an integration input") and Core 2.5 ("Affective state is deliberately absent from this relation."). (c) `F(t) = Integration[Input(t), Minfo(t), Sim(t)]`: Core 2.5 states the relation and says the absence is deliberate.
+
+*Teacher note.* (a) The classmate reports the second Core 2.1 table accurately: it says the current state "reflects the best available integration of input, memory, simulation, and affect". (b) The other way: the first Core 2.1 table gives `E(t)` the role "Persistence control only — not an integration input"; Core 2.5 says "Affective state is deliberately absent from this relation."; Core 2.3 says affective intensity "functions exclusively as a persistence condition". (c) The course uses `F(t) = Integration[Input(t), Minfo(t), Sim(t)]`, because Core 2.5 is the passage that states the relation and says the absence of affect is deliberate (or: Core 2.3 and the first table agree with it, so only one sentence conflicts).
 
 | Element | Points |
 |---|---|
@@ -73,7 +82,9 @@ Teacher only.
 
 ### Item 4 (6 points)
 
-**Answer.** (a) 0.5·7 + 0.3·3 + 0.2·4 = 3.5 + 0.9 + 0.8 = **5.2**. (b) 0.2·7 + 0.2·3 + 0.6·4 = 1.4 + 0.6 + 2.4 = **4.4**. (c) *`F(t)` is formed from `Input(t)`, `Minfo(t)` and `Sim(t)` (Core 2.5); the 0–10 coding, the weighted sum and both weight sets are classroom conventions, not manuscript values.* (d) Only the weights changed; the inputs were identical, so the difference comes entirely from the chosen weights (set (b) puts most weight on `Sim(t)`, which is coded lower than `Input(t)`).
+**Answer.** (a) 3.5 + 0.9 + 0.8 = 5.2. (b) 1.4 + 0.6 + 2.4 = 4.4. (c) ‘`F(t)` is formed from `Input(t)`, `Minfo(t)` and `Sim(t)` (Core 2.5); the weighted sum, the weights and the 0–10 coding are classroom conventions.’ (d) Only the weights changed.
+
+*Teacher note.* (a) 0.5·7 + 0.3·3 + 0.2·4 = 3.5 + 0.9 + 0.8 = **5.2**. (b) 0.2·7 + 0.2·3 + 0.6·4 = 1.4 + 0.6 + 2.4 = **4.4**. (c) *`F(t)` is formed from `Input(t)`, `Minfo(t)` and `Sim(t)` (Core 2.5); the 0–10 coding, the weighted sum and both weight sets are classroom conventions, not manuscript values.* (d) Only the weights changed; the inputs were identical, so the difference comes entirely from the chosen weights (set (b) puts most weight on `Sim(t)`, which is coded lower than `Input(t)`).
 
 | Element | Points |
 |---|---|
@@ -88,7 +99,9 @@ Teacher only.
 
 ### Item 5 (5 points)
 
-**Answer.** (a) 1.0, 2.25, 0.75; `F(t)` = 4.0. (b) The claim is false. Example: weights (0.8, 0.1, 0.1) give 1.6, 0.9, 0.3, so `Input(t)` dominates. Any set with 2·w1 greater than both 9·w2 and 3·w3 works (e.g. (0.6, 0.1, 0.3) gives 1.2, 0.9, 0.9). (c) Dominance depends on weight × value together: neither the largest weight (in (a) w1 is largest but `Minfo(t)` dominates) nor the largest code (in (b) the code of 2 dominates) decides it alone.
+**Answer.** (a) 1.0, 2.25, 0.75; `F(t)` = 4.0. (b) False: (0.8, 0.1, 0.1) gives 1.6, 0.9, 0.3, so `Input(t)` dominates. (c) Dominance depends on weight × value, not on the largest weight or the largest code alone.
+
+*Teacher note.* (a) 1.0, 2.25, 0.75; `F(t)` = 4.0. (b) The claim is false. Example: weights (0.8, 0.1, 0.1) give 1.6, 0.9, 0.3, so `Input(t)` dominates. Any set with 2·w1 greater than both 9·w2 and 3·w3 works (e.g. (0.6, 0.1, 0.3) gives 1.2, 0.9, 0.9). (c) Dominance depends on weight × value together: neither the largest weight (in (a) w1 is largest but `Minfo(t)` dominates) nor the largest code (in (b) the code of 2 dominates) decides it alone.
 
 | Element | Points |
 |---|---|
@@ -103,7 +116,9 @@ Teacher only.
 
 ### Item 6 (6 points)
 
-**Answer.** T1 The Core says (Core 2.5). T2 Neither says (the Core gives no window length — source tension 2; the course's model has none, and one second is not a manuscript value). T3 The classroom model adds (convention C1, Lesson 3: the 0–10 scale and the meaning of its ends are set per case by the course; the Core gives no scale). T4 The Core says (Core 2.3, "does not alter integration weighting"). T5 The classroom model adds (C2). T6 Neither says (`F(t)` is the system's integrated state on a coding scale, not a measure of what the funicular car will do; no Core passage links it to the world being so).
+**Answer.** T1 Core; T2 neither; T3 model; T4 Core; T5 model; T6 neither.
+
+*Teacher note.* T1 The Core says (Core 2.5). T2 Neither says (the Core gives no window length — source tension 2; the course's model has none, and one second is not a manuscript value). T3 The classroom model adds (convention C1, Lesson 3: the 0–10 scale and the meaning of its ends are set per case by the course; the Core gives no scale). T4 The Core says (Core 2.3, "does not alter integration weighting"). T5 The classroom model adds (C2). T6 Neither says (`F(t)` is the system's integrated state on a coding scale, not a measure of what the funicular car will do; no Core passage links it to the world being so).
 
 | Element | Points |
 |---|---|
@@ -118,7 +133,9 @@ Teacher only.
 
 ### Item 7 (6 points)
 
-**Answer.** The Core lists its permitted adaptations without defining them, so the item names are the course's reading of Core 4.6 (Lesson 6). A: codes (`Input(t)` 3 vs 5); closest item "feature mappings". B: weights; "parameter values". C: scale; "coding labels" (50 on 0–100 matches 5.0).
+**Answer.** A: codes (`Input(t)` 3 vs 5), "feature mappings". B: weights, "parameter values". C: scale, "coding labels" (50 on 0–100 matches 5.0).
+
+*Teacher note.* The Core lists its permitted adaptations without defining them, so the item names are the course's reading of Core 4.6 (Lesson 6). A: codes (`Input(t)` 3 vs 5); closest item "feature mappings". B: weights; "parameter values". C: scale; "coding labels" (50 on 0–100 matches 5.0).
 
 | Element | Points |
 |---|---|
@@ -134,7 +151,9 @@ Teacher only.
 
 ### Item 8 (5 points)
 
-**Answer.** (a) Target: the classroom model (its integration step, which leaves `E(t)` out). Verdict: misses. Leaving `E(t)` out of `F(t)` is what the Core itself says: "Affective state is deliberately absent from this relation." (Core 2.5). Affect's role is persistence — "Persistence of Sim(t) into the next cycle depends on E(t)" (Core 2.5); "Affective intensity functions exclusively as a persistence condition." (Core 2.3) — so a model whose `F(t)` ignores `E(t)` agrees with the Core rather than contradicting it. (b) Target: the classroom model. Lands: using one fixed weight set and treating it as suitable for any case coded the same way is the model's choice (convention C2); Core 2.5 names "Relative integration weights" but gives no values and says nothing about one set fitting every case, so this assumption belongs to the model and may be too simple.
+**Answer.** (a) Target: the classroom model; misses — leaving `E(t)` out of `F(t)` is what Core 2.5 says ("Affective state is deliberately absent from this relation."), and `E(t)` acts through persistence. (b) Target: the classroom model; lands — one fixed weight set for every case is the model's choice (C2), and the Core gives no weights.
+
+*Teacher note.* (a) Target: the classroom model (its integration step, which leaves `E(t)` out). Verdict: misses. Leaving `E(t)` out of `F(t)` is what the Core itself says: "Affective state is deliberately absent from this relation." (Core 2.5). Affect's role is persistence — "Persistence of Sim(t) into the next cycle depends on E(t)" (Core 2.5); "Affective intensity functions exclusively as a persistence condition." (Core 2.3) — so a model whose `F(t)` ignores `E(t)` agrees with the Core rather than contradicting it. (b) Target: the classroom model. Lands: using one fixed weight set and treating it as suitable for any case coded the same way is the model's choice (convention C2); Core 2.5 names "Relative integration weights" but gives no values and says nothing about one set fitting every case, so this assumption belongs to the model and may be too simple.
 
 | Element | Points |
 |---|---|
@@ -149,7 +168,9 @@ Teacher only.
 
 ### Item 9 (6 points)
 
-**Answer.** (a) (0.5, 0.25, 0.25): 1.0 + 1.5 + 1.0 = 3.5, does not fit. (0.25, 0.25, 0.5): 0.5 + 1.5 + 2.0 = 4.0, fits. (0.5, 0.5, 0): 1.0 + 3.0 + 0 = 4.0, fits. (b) Two different sets fit, so the weights are underdetermined by this record. (c) *Under the classroom model, this record rules out (0.5, 0.25, 0.25) but fits at least two different weight sets, so it does not tell us which weights are right.*
+**Answer.** (a) 1.0 + 1.5 + 1.0 = 3.5, does not fit; 0.5 + 1.5 + 2.0 = 4.0, fits; 1.0 + 3.0 + 0 = 4.0, fits. (b) Two sets fit, so the weights are underdetermined. (c) ‘Under the classroom model this record rules out (0.5, 0.25, 0.25) but fits two other sets, so it cannot tell us the weights.’
+
+*Teacher note.* (a) (0.5, 0.25, 0.25): 1.0 + 1.5 + 1.0 = 3.5, does not fit. (0.25, 0.25, 0.5): 0.5 + 1.5 + 2.0 = 4.0, fits. (0.5, 0.5, 0): 1.0 + 3.0 + 0 = 4.0, fits. (b) Two different sets fit, so the weights are underdetermined by this record. (c) *Under the classroom model, this record rules out (0.5, 0.25, 0.25) but fits at least two different weight sets, so it does not tell us which weights are right.*
 
 | Element | Points |
 |---|---|

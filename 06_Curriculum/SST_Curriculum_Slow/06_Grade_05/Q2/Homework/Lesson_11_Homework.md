@@ -1,37 +1,30 @@
-# Lesson 11 Homework: A Role Is Not the Whole Person - Compare
+# Lesson 11 Homework — Petra at the Dunwold Museum
 
-**06_Grade_05** · Quarter 2 · **Points: 5**
+**Grade 5** · Patterns Across Encounters · **Quarter 2** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Explain with the role (classroom convention):** *When ___ was ___ at ___, people came to that role for ___, so they asked ___.* If the two times are different lengths, compare the kinds of question, not the totals.
 
-## 1. Recall *(1 point)*
+> Petra works at the Dunwold museum. On Saturday from 10:00 to 11:00 she was the cashier at the gift-shop till. A cashier takes the money and answers questions about what is on sale. Visitors asked her 7 questions about prices and 2 about gift wrap. Nobody asked her about the old ship. From 11:00 to 11:30 she was the tour guide in the ship room. A tour guide shows visitors round the old ship and answers their questions about it. Visitors asked her 6 questions about the ship and 2 about its cannon. Nobody asked her about prices.
 
-Recall the distinction from memory: What does a role describe? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 — Fill the table (2 points)
 
-## 2. The task *(2 points)*
+| Time and setting | Role | Questions people asked (with counts) |
+|---|---|---|
+| 10:00–11:00, gift-shop till | | |
+| 11:00–11:30, ship room | | |
 
-Give a fictional character two temporary roles, an expected response for each, and an unsupported whole-person conclusion. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
+## Task 2 — Explain with the roles (2 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+Use the frame for both roles.
 
-## 3. Explain it *(1 point)*
+______________________________________________
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+______________________________________________
 
-## 4. Carry forward *(1 point)*
+## Task 3 — A weak explanation (1 point)
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+A visitor says: "People ask Petra about ships because she loves ships." Why is this not a good explanation?
 
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+______________________________________________

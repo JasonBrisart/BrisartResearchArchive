@@ -65,16 +65,18 @@ Label(s): ______
 
 Time plan: item 1: 2 min · item 2: 4 min · item 3: 5 min · item 4: 6 min. Use short phrases in trace cells.
 
-**1.** Morwen keeps the Harbourtown lighthouse. On a stormy night she sees a light low on the horizon. *(4 points)*
+**1.** Morwen keeps the Harbourtown lighthouse. On a stormy night she sees a light low on the horizon. Rory and Anya labelled four entries from her account. They disagree about two. For each disagreement, say whose label is right and why. *(4 points)*
 
-Label each entry Input(t), Minfo(t), Sim(t) or F(t).
+| Entry | Rory | Anya |
+|---|---|---|
+| (i) a light blinking low on the horizon to the north-east | Input(t) | Input(t) |
+| (ii) the supply boat came in from the north-east last Thursday | Sim(t) | Minfo(t) |
+| (iii) the light will turn toward the harbour mouth within a minute | Sim(t) | Sim(t) |
+| (iv) light to the north-east, supply-boat route, turning soon: switch on the harbour beacon | Sim(t) | F(t) |
 
-| Entry | Label |
-|---|---|
-| (i) a light blinking low on the horizon to the north-east | |
-| (ii) the supply boat came in from the north-east last Thursday | |
-| (iii) the light will turn toward the harbour mouth within a minute | |
-| (iv) light to the north-east, supply-boat route, turning soon: switch on the harbour beacon | |
+______________________________________________________________________
+
+______________________________________________________________________
 
 **2.** Pip and Dara have 4.0 seconds in the changeover box of the beach-games bucket relay. *(5 points)*
 
@@ -90,7 +92,13 @@ ______________________________________________________________________
 
 (a) Pass or fail each, using the identifiability rule (a classroom test for Core 3.4's "Simulation coding" requirement). (b) Sharpen the failing entry that the note supports, using only the note. (c) What do you write for the other failing entry?
 
-> **Sharpening rule (Lesson 18).** Sharpen only to an outcome the account gives as the character's own expectation, on the same topic as the draft entry, keeping only the details the account gives. Same topic: the expectation is about the thing, place or event the entry is about. An entry about only a stretch of time can be sharpened only if the account says what it expects of that stretch in the entry's own terms. Otherwise write "not given". A changed entry that still fails the identifiability rule has not been sharpened.
+> **Sharpening rule (Lesson 18).**
+> 1. Use only an expectation that the account gives as the character's own.
+> 2. It must be on the same topic as the entry: about the same thing, place or event.
+> 3. Keep only the details the account gives with it.
+> 4. An entry about only a stretch of time ("tonight") can be sharpened only if the account says what it expects of that stretch, in the entry's own terms.
+> 5. If nothing fits, write "not given".
+> 6. A rewrite that still fails the identifiability rule has not been sharpened.
 
 ______________________________________________________________________
 
@@ -126,4 +134,4 @@ My most frequent label: ______  Its routine: ______________________
 Your teacher will hand you the final's cover sheet. After reading it with the class:
 
 1. A Sim(t) is active in windows 10 to 14 inclusive, with 200 ms windows. How many windows, and how many seconds? ______________________________________________
-2. In the final, which trace do you use for item 7? ______________________________________________
+2. In the final, which trace rows do you use for item 6? ______________________________________________

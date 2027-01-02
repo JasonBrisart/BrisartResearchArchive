@@ -70,7 +70,7 @@ Pier 3, 8:06; the fog has thinned slightly. Place each card on the role board. U
 | 2. | | | | |
 | 3. | | | | |
 
-Which card was hardest to place? What question settled it? ______________________________
+Which two cards in set A are easiest to mix up? What test question tells them apart? ______________________________
 
 ## On your own — card set B
 

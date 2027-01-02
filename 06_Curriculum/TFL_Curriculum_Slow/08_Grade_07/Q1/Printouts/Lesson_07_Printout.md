@@ -46,11 +46,16 @@ Not this: *Felix's persistent simulations show that he is a determined player.* 
 | **5** Marisol's Sim(t) was carried into window 4. | **6** Newspaper headline: *Persistent worries need a doctor.* |
 | **7** Arlo's Sim(t) "the depot gate will be open" persisted for 3 windows at θ = 5. | **8** Felix persisted with the same opening for the whole tournament. |
 
-## Practice — sentences 2, 4, 5
+## Worked example — partly completed: sentence 2
 
 | # | Q1 | Q2 | Sense | Why |
 |---|---|---|---|---|
-| 2 | | | | |
+| 2 | no — it is about a person, not a `Sim(t)` | ______ | ______ | it describes a person's ______; the technical term never does |
+
+## Practice — sentences 4 and 5
+
+| # | Q1 | Q2 | Sense | Why |
+|---|---|---|---|---|
 | 4 | | | | |
 | 5 | | | | |
 

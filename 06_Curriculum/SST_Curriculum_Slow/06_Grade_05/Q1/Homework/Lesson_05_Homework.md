@@ -1,37 +1,44 @@
-# Lesson 5 Homework: Avoid Reconstructing the Prediction Afterward - Audit
+# Lesson 5 Homework — The Hollowmere Pottery Class
 
-**06_Grade_05** · Quarter 1 · **Points: 5**
+**Grade 5** · Patterns Across Encounters · **Quarter 1** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Outcome labels (classroom convention):**
+- **As expected:** the response is what the character said before.
+- **Not as expected:** the response is different from what the character said before.
+- **Can't tell:**
+  - (a) nothing was said before, or
+  - (b) the response is unknown, or
+  - (c) what was said before and the response cannot be compared (for example, a tie when the character named one winner, or 'lots' when the response is a number).
 
-## 1. Recall *(1 point)*
+For numbers, as expected only if exactly the same number.
 
-Recall the distinction from memory: How can hindsight change a record? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Mr Ruthven teaches a pottery class at Hollowmere on Thursday evenings, from 7:00 to 8:00. At 6:55 he writes on the board how many pots the class will finish by 8:00.
 
-## 2. The task *(2 points)*
+| Week | On the board at 6:55 | Pots finished by 8:00 |
+|---|---|---|
+| 1 | 6 | 6 |
+| 2 | 7 | 5 |
+| 3 | nothing (his car would not start; he arrived at 7:10) | 8 |
+| 4 | "plenty" | 6 |
+| 5 | 6 | unknown (the tally sheet got wet and nobody could read it) |
 
-Design a four-column record and demonstrate a correction without hiding the original entry. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
+In Week 3, at 8:05, Mr Ruthven said, "I thought we'd do about eight."
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 1 — Label four rows (4 points)
 
-## 3. Explain it *(1 point)*
+Write **as expected**, **not as expected** or **can't tell** with its letter.
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Week | Outcome |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| 1 | |
+| 2 | |
+| 4 | |
+| 5 | |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Task 2 — Week 3 (1 point)
 
+Label Week 3. Do his 8:05 words change the label? Why?
+
+______________________________________________

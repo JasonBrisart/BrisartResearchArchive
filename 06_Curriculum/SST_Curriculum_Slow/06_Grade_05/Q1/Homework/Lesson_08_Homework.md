@@ -1,37 +1,38 @@
-# Lesson 8 Homework: Avoid Reconstructing the Prediction Afterward - Review
+# Lesson 8 Homework — The Tollbridge Quiz Team
 
-**06_Grade_05** · Quarter 1 · **Points: 5**
+**Grade 5** · Patterns Across Encounters · **Quarter 1** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Outcome labels (classroom convention):**
+- **As expected:** the response is what the character said before.
+- **Not as expected:** the response is different from what the character said before.
+- **Can't tell:**
+  - (a) nothing was said before, or
+  - (b) the response is unknown, or
+  - (c) what was said before and the response cannot be compared (for example, a tie when the character named one winner, or 'lots' when the response is a number).
 
-## 1. Recall *(1 point)*
+**Wanted (classroom convention):** "A response counts as wanted only if the story says the character wanted it; if the story does not say, write 'story doesn't say'." Outcome and Wanted are separate columns.
 
-Recall the distinction from memory: How can hindsight change a record? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Margit is captain of the Tollbridge village quiz team. Each round has 10 questions. Before a round, she says how many the team will get right.
 
-## 2. The task *(2 points)*
+| Round | Margit said before | Questions right | What Margit said after | Outcome | Wanted |
+|---|---|---|---|---|---|
+| 1 | 7 | 7 | "Seven. I wanted a perfect round." | as expected | |
+| 2 | 6 | 9 | "Nine! That's what I wanted." | not as expected | |
+| 3 | 8 | 5 | — | not as expected | |
+| 4 | nothing said (she was fetching drinks) | 8 | "I wanted at least eight." | | |
 
-Design a four-column record and demonstrate a correction without hiding the original entry. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
+## Task 1 — The Wanted column (3 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+Fill the Wanted column for Rounds 1, 2 and 3. Write **wanted**, **not wanted** or **story doesn't say**.
 
-## 3. Explain it *(1 point)*
+## Task 2 — Round 4 (1 point)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+Fill both columns for Round 4.
 
-## 4. Carry forward *(1 point)*
+## Task 3 — What the record shows (1 point)
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+A teammate says, "Round 1 went the way Margit wanted — she got exactly what she said." What does the record show?
 
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+______________________________________________

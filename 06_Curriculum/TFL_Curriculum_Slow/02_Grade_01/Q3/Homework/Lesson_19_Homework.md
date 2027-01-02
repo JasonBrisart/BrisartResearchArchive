@@ -10,9 +10,9 @@ For the adult reading this sheet: read the story twice, then each line in the le
 
 | Card | |
 |---|---|
-| A | For weeks, the bales were in the field. |
+| A | Today, the bales are in the barn again. |
 | B | Yesterday, the bales were in the barn. |
-| C | Today, the bales are in the barn again. |
+| C | For weeks, the bales were in the field. |
 
 ## Task 1 — Freya's card (2 points)
 

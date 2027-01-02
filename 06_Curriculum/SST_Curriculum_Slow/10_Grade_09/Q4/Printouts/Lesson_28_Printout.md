@@ -22,7 +22,7 @@ A full rebuild of a record has six parts. Work in this order:
 
 ## Worked example
 
-Dov, Larch Hill Choir, two rehearsals in March. Before rehearsal 1 Dov tells the choir librarian he expects 'no particular reaction' to his new warm-up (librarian's code 0). Rehearsal 1: code −1. Rehearsal 2: Dov shortens the warm-up; code +1.
+Dov, Larch Hill Choir, two rehearsals in March of his second year. Before rehearsal 1 Dov tells the choir librarian he expects 'no particular reaction' to his new warm-up (librarian's code 0). Rehearsal 1: code −1. Rehearsal 2: Dov shortens the warm-up; code +1.
 
 *Conventions:* feedback scale −3 to +3, coded by the choir librarian; f(S) = S; α = 0.5 (all classroom conventions, not manuscript values).
 

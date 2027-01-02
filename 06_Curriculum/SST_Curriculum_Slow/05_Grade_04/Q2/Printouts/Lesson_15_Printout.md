@@ -6,10 +6,10 @@ Name: ______  Date: ______
 
 ## Opening problem
 
-> Rosa said to Felix: "Nice try."
-> Felix told Amara: "Rosa says my photo is no good."
+> Yasmin said to Luca: "Nice try."
+> Luca told Amara: "Yasmin says my photo is no good."
 
-What did Rosa mean? How do you know? ______________________________________________
+What did Yasmin mean? How do you know? ______________________________________________
 
 ## Key idea
 
@@ -27,9 +27,9 @@ The listener's words go in the listener's column. They do not tell us what the s
 
 ## Worked example
 
-> **Monday, 1:30 pm.** Rosa moved Theo's interview "Twenty Years in the School Office" to the front page of Issue 4.
+> **Monday, 1:30 pm.** Yasmin moved Theo's interview "Twenty Years in the School Office" to the front page of Issue 4.
 > **Monday, 2:00 pm.** Mr Lindqvist said to Theo: "Shorter is better for the front page."
-> **Monday, 2:10 pm.** Theo said to Juniper: "He thinks my writing is bad."
+> **Monday, 2:10 pm.** Theo said to Gita: "He thinks my writing is bad."
 > **Tuesday, 9:00 am.** Theo asked Mr Lindqvist, "What did you mean about shorter?" Mr Lindqvist said: "The front page only fits 150 words; your story has 230."
 
 **Monday, 2:30 pm**
@@ -48,9 +48,9 @@ The listener's words go in the listener's column. They do not tell us what the s
 
 ## Practice
 
-> **Wednesday, 11:00 am.** Rosa looked at Amara's new cartoon for Issue 4. She said: "The ducks need more room."
-> **Wednesday, 11:20 am.** Amara told Felix: "Rosa wants fewer ducks."
-> **Thursday, 9:00 am.** Amara asked Rosa, "Do you want fewer ducks?" Rosa said: "No. I meant make the boxes bigger, so the ducks aren't squashed."
+> **Wednesday, 11:00 am.** Yasmin looked at Amara's new cartoon for Issue 4. She said: "The ducks need more room."
+> **Wednesday, 11:20 am.** Amara told Luca: "Yasmin wants fewer ducks."
+> **Thursday, 9:00 am.** Amara asked Yasmin, "Do you want fewer ducks?" Yasmin said: "No. I meant make the boxes bigger, so the ducks aren't squashed."
 
 **Wednesday, 11:30 am**
 
@@ -68,9 +68,9 @@ At Wednesday 11:30 am, the speaker's column says ______ because ________________
 
 ## On your own
 
-> **Friday, 1:00 pm.** Juniper read the caption Felix had written under his new photo. She said: "Your caption is a bit long."
-> **Friday, 1:15 pm.** Felix told Theo: "Juniper doesn't like my photo."
-> The story ends on Friday. Nobody asks Juniper what she meant.
+> **Friday, 1:00 pm.** Gita read the caption Luca had written under his new photo. She said: "Your caption is a bit long."
+> **Friday, 1:15 pm.** Luca told Theo: "Gita doesn't like my photo."
+> The story ends on Friday. Nobody asks Gita what she meant.
 
 1. The table on Friday at 3:00 pm:
 
@@ -78,7 +78,7 @@ At Wednesday 11:30 am, the speaker's column says ______ because ________________
 |---|---|---|
 | | | |
 
-2. Does the record show that Juniper doesn't like Felix's photo? Explain in two sentences.
+2. Does the record show that Gita doesn't like Luca's photo? Explain in two sentences.
 
 ______________________________________________________________
 
@@ -86,8 +86,8 @@ ______________________________________________________________
 
 ## Exit ticket
 
-> Mr Lindqvist said to Juniper: "Clue 9 is tricky."
-> Juniper told Rosa: "He wants me to change clue 9."
+> Mr Lindqvist said to Gita: "Clue 9 is tricky."
+> Gita told Yasmin: "He wants me to change clue 9."
 > The story stops there.
 
 1. What goes in the speaker's column? ______________________

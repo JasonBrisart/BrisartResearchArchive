@@ -4,110 +4,104 @@
 
 Name: ______  Date: ______
 
-Answer every item using only the museum story; your teacher will read any item aloud if you ask.
+Use only the museum story and the rules. Your teacher reads any item aloud if you ask.
 
-**The story.** Brightwater Museum has junior guides on Saturdays. Mrs Lund is the museum manager. Iris and Mateo are junior guides. Each guide takes visitors on a tour at 2:00 pm.
+**The story.** Brightwater Museum has junior guides on Saturdays. Mrs Lund is the manager. Thandi and Mateo are junior guides. Each guide gives a tour at 2:00 pm.
 
-**1.** Look at Mateo's two tours. Fill the table. *(5 points)*
+**Rules (classroom conventions)**
+- **Before/after table:** Feature | Try 1 | Try 2 | Changed or stayed. Only features of the try go in. If one try is not recorded, write "can't tell". Never write "better" or "worse".
+- **Reason rule:** "Coming before a change does not make something the reason. The story gives a reason only when a line says so — and then it is that character's account."
+- **Known and unknown:** known means a record or a character's own words shows it; unknown means the story does not show it. Numbers that fit are not a record.
+- **Kinds of question:** a *record question* can be answered by a count, a list, a time or a note. An *ask-the-character question* can only be answered by that character's own words. A *what-if question* is about something that did not happen.
+- **Story map:** four boxes — Expect · Response · Compare · Next try — filled only from what the story shows. An empty box is written "not stated in the story". When Expect is not stated, Compare is written "cannot compare — no stated expectation".
+- **Comparison rule:** "Match: the response is what was expected, on the same question. For numbers, match means exactly the same number.
+  - Mismatch: the response is different from what was expected, on the same question.
+  - Not enough information: the response was not recorded for all or part of the time the expectation is about,
+  - or it is about a different question,
+  - or the expectation is too vague to check."
+- **Overclaim types:** inside feeling · person label · taken meaning as fact · silence as a no · always or never · cause.
 
-**Before/after table (classroom convention):** Feature | Try 1 | Try 2 | Changed or stayed. Only features of the try go in. If one try is not recorded, write "can't tell". Never write "better" or "worse".
+**1.** Mateo's two tours. *(6 points)*
 
-> **Tour 1 (Saturday 1):** 12 minutes long. 5 stops. It started in the dinosaur hall. There was no question for visitors. Mateo gave every visitor a leaflet.
-> **Tour 2 (Saturday 2):** 8 minutes long. 4 stops. It started in the dinosaur hall. There was one question for visitors, at the end. Nobody wrote down whether Mateo gave out leaflets.
+> **Tour 1 (Saturday 1):** 12 minutes. 5 stops. It started in the dinosaur hall. Mateo gave every visitor a leaflet.
+> **Tour 2 (Saturday 2):** 8 minutes. 4 stops. It started in the dinosaur hall. Nobody wrote down whether he gave out leaflets.
 
-| Feature | Tour 1 | Tour 2 | Changed, stayed or can't tell |
+| (a) Feature | Tour 1 | Tour 2 | Changed, stayed or can't tell |
 |---|---|---|---|
 | Length | | | |
 | Stops | | | |
 | Where it started | | | |
-| Question for visitors | | | |
 | Leaflets | | | |
 
-**2.** Here is what happened between Mateo's two tours. *(6 points)*
-
-**Reason rule (classroom convention):** "Coming before a change does not make something the reason. The story gives a reason only when a line says so — and then it is that character's account."
-
-> - **Saturday 1, 2:15 pm** — after Tour 1, Mrs Lund said to Mateo, "Visitors' feet get tired."
-> - **Monday** — the museum's closing time moved from 4:30 pm to 4:00 pm.
-> - **Tuesday** — Mateo wrote in his guide notes: "Lost the map page for the last stop."
-> - **Saturday 2, 2:00 pm** — Tour 2 was 8 minutes long, with 4 stops.
-
-(a) Apart from Mrs Lund's words, name **two** other things that came before Mateo's shorter tour and could explain it. For each, say which line it comes from.
-
-1. ______________________________________________
-2. ______________________________________________
-
-(b) What kind of line would tell us Mateo's own reason? Whose account would it be?
+(b) A visitor wrote "better" in the last column for the length. Judge this entry.
 
 ______________________________________________
 
-**3.** A visitor wrote: **"Mrs Lund's comment made Mateo shorten his tour."** *(4 points)*
+**2.** What happened between Mateo's two tours. *(7 points)*
 
-(a) What is wrong with this sentence?
+> - Saturday 1, 2:15 — Mrs Lund said to Mateo, "Visitors' feet get tired."
+> - Monday — the museum's closing time moved from 4:30 to 4:00.
+> - Tuesday — Mateo's guide notes: "Lost the map page for the last stop."
+> - Saturday 2 — Tour 2 was 8 minutes, with 4 stops.
+
+(a) Besides Mrs Lund's words, give **two** other things that could explain the shorter tour.
 
 ______________________________________________
 
-(b) Rewrite it so it says only what the story shows.
+(b) A visitor wrote: "Mrs Lund's comment made Mateo shorten his tour." Name the problem and rewrite the sentence.
 
 ______________________________________________
 
-**4.** Read what happened next. *(5 points)*
+(c) What kind of line would give Mateo's own reason? Whose account would it be?
 
-> After Tour 1, Mrs Lund said to both guides, "Try a question for visitors."
-> On Saturday 2, Iris asked her question at stop 1. She said, "I ask at the start so they look for the answer."
-> Mateo asked his question at the end of his tour. He did not say why.
+______________________________________________
 
-A classmate says: **"Iris did it right. Mateo should have asked at the start too."**
+**3.** After Tour 1, Mrs Lund said to both guides, "Try a question for visitors." On Saturday 2, Thandi asked her question at stop 1. She said, "I ask at the start so they look for the answer." Mateo asked his question at the end. He did not say why. *(5 points)*
 
-Explain what the record shows for each guide, and why the record does not make one of them "the right" next step.
+A classmate says: "Thandi did it right. Mateo should have asked at the start too."
+
+(a) What does the record show for each guide? (b) Judge the classmate's claim. (c) What does the record not show about Mateo?
 
 ______________________________________________
 
 ______________________________________________
 
-**5.** Read about the quiz sheets. *(6 points)*
+**4.** The quiz sheets. *(7 points)*
 
-**Known and unknown (classroom convention):** known means a record or a character's own words shows it; unknown means the story does not show it. Numbers that fit are not a record.
-**Kinds of question (classroom convention):** a **record question** can be answered by a count, a list, a time or a note. An **ask-the-character question** can only be answered by that character's own words. A **what-if question** is about something that did not happen.
+> Saturday 2, 10:00 — Thandi put 20 quiz sheets in a tray in the whale room. At 4:00 the tray had 6 sheets. At 4:15 the cleaner found 3 quiz sheets in the café.
 
-> - **Saturday 2, 10:00 am** — Iris put 20 quiz sheets in a tray in the whale room.
-> - **4:00 pm** — the tray had 6 quiz sheets.
-> - **4:15 pm** — the cleaner found 3 quiz sheets in the café.
-
-| Statement | Known or unknown? |
+| (a) Statement | Known or unknown? |
 |---|---|
-| (a) 14 visitors did the quiz. | |
-| (b) Iris put 20 quiz sheets in the tray. | |
-| (c) The 3 sheets in the café came from the whale-room tray. | |
-| (d) At 4:00 pm the tray had 14 fewer sheets than at 10:00 am. | |
+| 14 visitors did the quiz. | |
+| At 4:00 the tray had 14 fewer sheets than at 10:00. | |
+| The 3 café sheets came from the whale-room tray. | |
 
-(e) Write one question that could find out something the story does not tell us. Is it a record question or an ask-the-character question?
+(b) Write one question that could find out something unknown here, and say its kind.
 
-Question: ______________________________________________
+______________________________________________
 
-Kind: ______________________
+(c) Decide whether any record could answer: "Would more visitors have done the quiz if the tray was by the door?" Why?
 
-**6.** Make Iris's story map. *(6 points)*
+______________________________________________
 
-**Story map (classroom convention):** four boxes — Expect · Response · Compare · Next try — filled only from what the story shows. An empty box is written "not stated in the story". When Expect is not stated, Compare is written "cannot compare — no stated expectation".
-**Comparison rule (classroom convention):** "Match: the response is what was expected, on the same question. For numbers, match means exactly the same number. Mismatch: the response is different from what was expected, on the same question. Not enough information: the response was not recorded for all or part of the time the expectation is about, or it is about a different question, or the expectation is too vague to check."
+**5.** Thandi's story map. *(7 points)*
 
-> - **Friday** — Iris wrote in her guide notebook: "Most of my visitors will ask about the whale skeleton." She also wrote: "I hope the whale lights work."
-> - **Saturday 1** — Iris had 10 visitors on her tour. 3 of them asked about the whale skeleton.
-> - **Saturday 2** — Iris added a whale fact at stop 2.
+> - Friday — Thandi wrote in her notebook: "Most of my visitors will ask about the whale skeleton." She also wrote: "I hope the whale lights work."
+> - Saturday 1 — Thandi had 10 visitors. 3 of them asked about the whale skeleton.
+> - Saturday 2 — Thandi added a whale fact at stop 2.
 
-| Box | Entry |
+| (a) Box | Entry |
 |---|---|
 | Expect | |
 | Response | |
-| Compare (label) | |
+| Compare | |
 | Next try | |
 
-Explain your Compare label, using the numbers.
+(b) Explain your Compare entry, using the numbers as evidence. (c) Why is "I hope the whale lights work" not in the Expect box?
 
 ______________________________________________
 
-**7.** A visitor made this story map for Mateo. *(5 points)*
+**6.** A visitor made this story map for Mateo. *(5 points)*
 
 | Box | Entry |
 |---|---|
@@ -116,35 +110,14 @@ ______________________________________________
 | Compare | mismatch |
 | Next try | Tour 2: 8 minutes, 4 stops |
 
-(a) Which box is wrong? Why?
+(a) Judge the map: which box breaks the rule, and why? (b) Repair that box. (c) What does the repair change in the Compare box?
 
 ______________________________________________
 
-(b) What should that box say?
+**7.** These sentences say more than the story shows. On Saturday 1, Thandi's visitors clapped at the end of her tour. For each sentence, name the overclaim type and rewrite it with the clue or number. *(9 points)*
 
-______________________________________________
-
-(c) Why does this matter for the Compare box?
-
-______________________________________________
-
-**8.** These sentences say more than the story shows. *(9 points)*
-
-**Overclaim types (classroom convention):** inside feeling · person label · taken meaning as fact · silence as a no · always or never · cause.
-**Rewrite frame (classroom convention):** "The record shows ___. The story does not say ___." Keep what is true. Add nothing new.
-
-What the story shows: Mateo's Tour 1 was 12 minutes with 5 stops; his Tour 2 was 8 minutes with 4 stops. On Saturday 1, Iris's visitors clapped at the end of her tour. On Saturday 1, 3 of Iris's 10 visitors asked about the whale skeleton.
-
-For each sentence, name the type and rewrite it.
-
-(a) "Mateo is a lazy guide."
-
-Type: ______________________ Rewrite: ______________________________________________
-
-(b) "Visitors loved Iris's tour."
-
-Type: ______________________ Rewrite: ______________________________________________
-
-(c) "Iris will always get whale questions."
-
-Type: ______________________ Rewrite: ______________________________________________
+| Sentence | Overclaim type | Rewrite |
+|---|---|---|
+| (a) "Mateo is a lazy guide." | | |
+| (b) "Visitors loved Thandi's tour." | | |
+| (c) "Thandi will always get whale questions." | | |

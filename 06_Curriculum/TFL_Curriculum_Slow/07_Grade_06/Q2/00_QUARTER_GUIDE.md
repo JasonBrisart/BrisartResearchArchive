@@ -54,7 +54,7 @@ Source tension taught this quarter: tension 2 (no numbers). The manuscripts give
 - Lesson 10: board space for a running ‘convention register’.
 - Lesson 11: calculators (optional). For the optional, unscored ramp demonstration, which needs teacher approval: a board on two books, a ball and a stopwatch.
 - Lesson 12: twelve sticky notes for the board strip.
-- Lesson 13: Bram's five cards cut out, one set per pair.
+- Lesson 13: Zennor's five cards cut out, one set per pair.
 - Lesson 14: coloured pencils for arrows.
 - Lessons 15–16: nothing beyond the printouts.
 

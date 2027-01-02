@@ -3,6 +3,8 @@
 
 Teacher only.
 
+**Administration.** Its own short period after Lesson 12: 20 points in 15 minutes (about three-quarters of a minute a point). Counted by script: the paper has 556 words to read outside the printed rules box (27.8 per point; the limit for Grades 6–8 is 30), and the model answers below total 124 words (6.2 per point; the limit is 7).
+
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) or classroom convention | What it assesses |
@@ -12,7 +14,7 @@ Teacher only.
 | 3 | 11 | Core 2.3, Core 2.5 | finding the flaw in "it lasted, so it was right"; what can be said without an outcome record |
 | 4 | 12 | cut-off — classroom convention | placing cards in the four-box table, including runs of exactly 3 and 4 |
 
-All cases (Hugo Lam's cards H1–H4, entries N1–N3, the café order, cards K1–K6) are new; none appears in a lesson, printout or homework.
+All cases (Hugo Lam's cards H1–H4, entries N1–N3, the pier kiosk order, cards K1–K6) are new; none appears in a lesson, printout or homework.
 
 ## Marking rules
 
@@ -26,7 +28,7 @@ All cases (Hugo Lam's cards H1–H4, entries N1–N3, the café order, cards K1�
 
 ### Item 1 (4 points)
 
-H1 **accurate** (tray out at 06:10, as stated). H2 **cannot be judged** ('good baking day' fails the identifiability rule; opening hours neither confirm nor refute it). H3 **inaccurate** (before 07:00 happened; four sacks did not — three). H4 **inaccurate** (210 °C, not 220 °C, at 05:30).
+**Model answer.** H1 accurate. H2 cannot be judged (fails the identifiability rule). H3 inaccurate (three sacks, not four). H4 inaccurate (210 °C).
 
 | Element | Points |
 |---|---|
@@ -40,7 +42,7 @@ Common errors: H3 labelled accurate because the time part happened (all-parts ru
 
 ### Item 2 (5 points)
 
-N1 **prospective** (05:05 earlier than 05:40). N2 **back-filled** (08:20 later than 08:00). N3 **back-filled** (09:00 = 09:00, same minute). Back-filled entries are listed separately and left out of every table and rate, because they were written when the outcome was already known, so their match with the outcome cannot show what was expected beforehand; they are kept, not deleted, so anyone can check the decision.
+**Model answer.** N1 prospective; N2 and N3 back-filled (N3 at the same minute). List them separately, out of every table and rate, and keep them: written with the outcome known, they cannot show what was expected.
 
 | Element | Points |
 |---|---|
@@ -55,7 +57,7 @@ Common errors: N3 marked prospective because the time is not later; "delete them
 
 ### Item 3 (5 points)
 
-The customer treats the 8-window run as evidence that the simulation was right. The run depends on E(t) (Core 2.5); E(t) "functions exclusively as a persistence condition" and "does not contribute representational content" (Core 2.3), so the thing that set the run has no say in what Hugo expected. Accuracy is decided by comparing the entry with the outcome record, which has not been read. Honest statement: 'The simulation stayed active for 8 windows; whether it was accurate cannot be said until the outcome page is read.'
+**Model answer.** It uses the run as evidence of accuracy. The run depends on E(t) (Core 2.5), which adds no content (Core 2.3); accuracy needs the unread outcome page. Honest: it stayed active 8 windows; whether it was accurate is not yet known.
 
 | Element | Points |
 |---|---|
@@ -65,12 +67,14 @@ The customer treats the 8-window run as evidence that the simulation was right. 
 | Accuracy needs the outcome record, which has not been read | 1 |
 | Bounded replacement statement (no accuracy claim either way) | 1 |
 
+Teacher note: the customer's run of 8 windows shows only that E(t) stayed at or above the threshold; Core 2.3's "exclusively as a persistence condition" and "does not contribute representational content" mean the thing that set the run had no say in what Hugo expected.
+
 Acceptable alternatives: "it could have lasted 8 windows and still been wrong" earns the flaw point if linked to the run. "Cannot be judged yet" earns the outcome-record point.
 Common errors: "it was probably wrong because long runs are wrong" (the opposite overclaim: no point for the replacement statement); citing Core 2.3 without saying what it rules out.
 
 ### Item 4 (6 points)
 
-Long & accurate: K1 (5), K5 (7). Long & inaccurate: K3 (4). Short & accurate: K4 (3). Short & inaccurate: K2 (2), K6 (1).
+**Model answer.** Long: K1 and K5 accurate, K3 inaccurate. Short: K4 accurate, K2 and K6 inaccurate.
 
 | Element | Points |
 |---|---|
@@ -90,8 +94,8 @@ Common errors: K3 put in the short row ("4 is not more than 4"); K4 put in the l
 
 **Item 3 (5 points)**
 
-- **Strong.** 'The customer thinks lasting 8 windows shows Hugo was right. But how long it lasts depends on E(t) (Core 2.5), and Core 2.3 says E(t) is only a persistence condition and adds no content. So the run can't tell us what the café ordered. We need the outcome page. All we can say is: it stayed active 8 windows; accuracy unknown until the page is read.' — Flaw 1, E(t)/persistence 1, no content 1, outcome record 1, bounded statement 1 = **5/5**.
-- **Partial.** 'Lasting a long time doesn't mean you're right. You have to check what the café ordered.' — Flaw 1, E(t)/persistence 0, no content 0, outcome record 1, bounded statement 0 (no statement written) = **2/5**.
+- **Strong.** 'The customer thinks lasting 8 windows shows Hugo was right. But how long it lasts depends on E(t) (Core 2.5), and Core 2.3 says E(t) is only a persistence condition and adds no content. So the run can't tell us what the kiosk ordered. We need the outcome page. All we can say is: it stayed active 8 windows; accuracy unknown until the page is read.' — Flaw 1, E(t)/persistence 1, no content 1, outcome record 1, bounded statement 1 = **5/5**.
+- **Partial.** 'Lasting a long time doesn't mean you're right. You have to check what the kiosk ordered.' — Flaw 1, E(t)/persistence 0, no content 0, outcome record 1, bounded statement 0 (no statement written) = **2/5**.
 - **Misconception.** 'The customer is wrong — long runs usually mean the simulation was wrong, because E(t) was too high.' — Flaw 0 (replaces one run-to-accuracy inference with another), E(t)/persistence 0 (mentions E(t) but not its role), no content 0, outcome record 0, bounded statement 0 = **0/5**.
 - **Revised after feedback.** After the teacher asks "what does Core 2.3 say E(t) does *not* do?": 'Wrong reasoning: the run is used to show accuracy. The run comes from E(t), which only decides persistence and "does not contribute representational content" (Core 2.3). We can't say right or wrong — the outcome page hasn't been read.' — Flaw 1, E(t)/persistence 1, no content 1, outcome record 1, bounded statement 1 = **5/5**.
 

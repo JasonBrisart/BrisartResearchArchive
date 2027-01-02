@@ -20,6 +20,7 @@ Teacher only.
 
 - **Administration.** One-to-one: one adult and one child at a small table beside the floor spots, each item's cards behind a low screen until the item starts, no other child at the table or within earshot, the other children at play stations with a second adult. Two sittings on different days: sitting A (items 1–3, 19 points, about 5½ minutes per child) and sitting B (items 4–7, 27 points, about 6 minutes per child), each item budgeted at its real length (a minute and a half for items 1, 2, 3, 5 and 6; a minute for items 4 and 7). Each child's answers go on that child's own grid.
 - **Window and adult minutes.** Class of 16, one assessing adult, about 35 assessing minutes a day. The play-time blocks of the eleven days after Lesson 30: days 1–3 the Ziggy project showings (16 × 6 = 96 adult minutes), days 4–6 sitting A (16 × 6½ = 104), days 7–10 sitting B (16 × 7 = 112), day 11 spare; Lesson 31 follows on the next day. Total about 312 adult minutes of the 385 available. Each per-child figure includes 1 minute to change over.
+- **Paper budget (SPEC §12, words counted by script).** The child reads 0 words and writes 0 words: the adult reads every line aloud and scribes every answer, so the reading and writing budgets are met at 0 words per point. The adult's item script is about 570 words (sitting A about 230, sitting B about 340), of which about 330 are spoken to the child (about 7.2 words per point).
 - **Own answer.** Score only answers the child gave in their own sitting. If another child heard the item or answered aloud, write "heard" beside the item, do not score that answer, and give the item again later in the window. A re-given item keeps its supported reattempt: the child is not charged for another child's intrusion.
 - **Observation scoring (classroom convention, applied to every item).** (a) Answers by saying, pointing, moving, gesturing or placing a card count equally. (b) The adult may repeat a question once and may offer the item's two printed picture choices once; supported answers earn the same points. (c) One supported reattempt per item after re-showing the scene; score the better attempt. (d) No point ever depends on whether a puppet's or the child's guess turned out right. (e) "Says why" elements are met by any reason that names what just happened, what was found out, the feeling card, or the card that shows it, as the item requires; a pointed-to card counts.
 - **Next-guess rule (classroom convention, Lessons 26 and 30).** After a match, the next guess keeps the same guess; after a surprise, it changes to fit what was found out. The rule is about guessing again about the same thing; a story may move on to guess about the next thing, and what just happened still feeds that guess (item 7: after the three flowers match, Bea may keep "more flowers" or move on to the next thing about the painting). Any next guess the child links to what just happened earns the reason points even if the other card is picked, provided the link is stated (for example "she'll look in the box *and* on the hook").
@@ -49,7 +50,7 @@ Common errors: T1-d on the star ("Taro has it" as a guess): 0 for that element. 
 
 ### Item 2 (7 points)
 
-Answer: Taro guesses the jar again, because he found his brush in the jar (a match). Bea guesses yellow, because she found the paper was yellow (a surprise: "Bea thought white, but it was yellow"). Taro's stayed the same because what he found matched his guess; Bea's changed because what she found did not.
+Answer: Taro guesses the jar again, because he found his brush in the jar (a match). Bea guesses yellow, because she found the paper was yellow (a surprise: "Bea thought white, but it was yellow"). What was different when they looked: Taro found what he guessed, so his guess stays the same; Bea found something she did not guess, so hers changes.
 
 | Element | Points |
 |---|---|
@@ -57,10 +58,10 @@ Answer: Taro guesses the jar again, because he found his brush in the jar (a mat
 | Taro's why: what just happened (the brush was in the jar) | 2 |
 | Bea: says yellow, or chooses T2-yellow | 1 |
 | Bea's why: what she found out (the paper is yellow) | 2 |
-| Why one stayed and one changed: Taro's matched ("same") and Bea's was a surprise ("not the same", "she thought white but it was yellow") | 1 |
+| What was different when they looked: Taro found what he guessed (a match, "same", "it was in the jar like he thought"), and Bea found something she did not guess (a surprise, "she thought white but it was yellow") | 1 |
 
 Acceptable alternatives: pointing from the jar to T2-jar for Taro's why. A child who picks T2-floor but states a link to what was found ("it was in the jar, but he might knock it over") earns Taro's why only. A child who picks T2-white but says "she saw yellow, so she'll check if the next one's white" earns Bea's why only.
-Common errors: "Floor, because you change after you look" (0 for both Taro elements): change is for a surprise. "White, she always has white paper" (0 for both Bea elements): the old guess kept after a surprise (M8). "Taro's stayed because jars are for brushes" (0 for the last element: a general fact, not match versus surprise).
+Common errors: "Floor, because you change after you look" (0 for both Taro elements): change is for a surprise. "White, she always has white paper" (0 for both Bea elements): the old guess kept after a surprise (M8). "Jars are for brushes" or "Bea likes yellow" for what was different (0 for the last element: a general fact or a liking, not what each one found).
 
 ### Item 3 (6 points)
 
@@ -135,7 +136,7 @@ Laying lap 2 is done by the adult and earns nothing; the points are for what the
 | Gives a next guess linked to what just happened (e.g. "more flowers again", "she guesses Taro hangs it up", "she guesses he'll paint another one") | 2 |
 
 Acceptable alternatives: "No surprise — she was right" earns the first element and, if the child also names the flowers, the second; a next guess said by pointing to the easel or the wall with "next, it goes there" earns the last element. Under the next-guess rule a next guess after a match may keep the same guess or move on to the next thing (Lesson 30).
-Common errors: "Surprise, because there are three!" (0 for the first two elements: flowers were what she guessed). "Finished, there are no more cards" (0 for the last two elements: the circle goes on; Lesson 25's non-example). "She guesses a sun" for the next guess (0: not linked to what just happened).
+Common errors: "Surprise, because there are three!" (0 for the first two elements: flowers were what she guessed). "Finished, there are no more cards" (0 for the last two elements: the circle goes on; Lesson 25's non-example). "She guesses a sun" for the next guess (0: not linked to what just happened). The paper asks "What might she guess next?" only when the child has not said the guessing is finished, so the question never answers the "finished?" element for the child; a child who says "finished" is not asked it and earns 0 for the last two elements.
 
 ## Illustrative responses
 

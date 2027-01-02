@@ -14,22 +14,23 @@ Teacher only.
 | 4 | 12 | Classroom story-reading practice; who-saw-it rule (classroom convention) | Two characters, one who heard about a move and one who neither saw nor heard it |
 | 5 | 13, 14 | Teacher background SST 2.3, SST 2.2; check words (classroom convention) | Two-part guesses: shown parts first, can't tell yet, updating a mark |
 | 6 | 18, 19 | Teacher background SST 2.2, SST Appendix A | Which page checks each part; the every-part rule; keeping meanings off the record |
-| 7 | 20, 23, 24 | Teacher background SST 2.5 (second paragraph), SST 5.3, SST Appendix A; story map (classroom convention) | A three-try map with an unclear row and a finding-out try; expectation versus try |
+| 7 | 18, 19, 21, 23, 24 | Teacher background SST 2.2, SST Appendix A, SST 3.3, SST 5.3; story map and which-page rule (classroom conventions) | A three-try map: an unclear response, a clear no, and a yes-reply that no page has checked yet; the response clue the last try answered; a shown response versus a meaning |
 | 8 | 25, 26, 27 | Teacher background SST 2.4, SST 2.0; job frame (classroom convention) | Two jobs at one moment, a swap, and no mark for the game |
 | 9 | 28, 30 | Teacher background SST 3.5, SST 5.1; too-big word check (classroom convention) | Testing each part of a narrator's ending against a record |
-| 10 | 7, 15 | Teacher background SST 3.1; fair-words rule (classroom convention) | A fair retelling of a first guess made before any clue (M2) |
+| 10 | 2, 7, 15 | Teacher background SST 3.1; fair-words rule (classroom convention) | Judging two guesses by the clues held at each time, then a fair retelling of one with its clue (M2) |
 | 11 | 20, 23, 24, 21 | Teacher background SST 5.3, SST 3.3 | Not a match even when we don't know why; meanings; another way |
 | 12 | 29, 30 | Teacher background SST 5.1; careful-ending frame and problem cards (classroom conventions) | A careful ending from a record with its numbers, then the repair of one narrator overclaim against the same record (integrated, two steps) |
 
 ## Marking rules
 
-- **Administration.** Part A (items 1–9, 36 points) is a private written response: each child answers on his or her own sheet behind a folder screen during Lesson 32's whole 30-minute period, every item read aloud twice at the pace in Lesson 32; score only what is on the sheet. Part B (items 10–12, 14 points) is a one-to-one conference at the conference table during work time on the day of Lesson 32 and the next three school days, about 5 minutes per child; score only the adult's word-for-word record.
+- **Administration.** Part A (items 1–9, 36 points) is a private written response: each child answers on his or her own sheet behind a folder screen during Lesson 32's whole 30-minute period, every item read aloud twice at the pace in Lesson 32; score only what is on the sheet. Part B (items 10–12, 14 points) is a one-to-one conference with one assessing adult at the conference table, in work time on the day of Lesson 32 and the next four school days: about 2 minutes each for items 10 and 11, 2½ minutes for item 12 (record read once with the child's own sheet on the table, question twice) and 1 minute to change over, so 7½ minutes a child and about 190 adult minutes for 25 children, over five days of about 38 minutes; score only the adult's word-for-word record.
+- **Words by script (counted).** Part A: the adult reads a 38-word cover, 703 words of items (their stories included) twice and 309 words of class rules — about 1,750 words, about 14½ minutes of reading at 120 words a minute inside the 30-minute period, which leaves about a minute per item for answering. Children read nothing unaided and write only = and →, ticks, circles and one three-word guess (item 1). Part B: prompts of 66 and 58 words read twice, and for item 12 a 72-word record read once and a 30-word question read twice; the model answers are about 65, 60 and 100 words, said by the child and written by the adult.
 - **One reattempt, without hints.** In Part B the adult may say "Tell me again" once per item and nothing else; score the better answer. Part A has no reattempt during the final.
 - **Accommodation, not a re-sit:** a child who has not finished Part A at the bell completes the remaining items with an adult later the same day, each read aloud twice in the same words; note the items on the score table.
 - **Partial credit** is by the element tables; each element is scored on its own.
 - **Reasons in the child's words** earn an element when they give what it requires about this story. Spelling and handwriting are never scored; a drawn guess counts as written.
 - **Nothing for agreeing or for luck.** No point depends on the child's own guess, games or experience, or on any character's guess turning out right. A well-argued answer that differs from the key and fits the story as read can earn full marks for that element.
-- **Rules applied exactly as taught.** Stayed steps stay on the ladder; a next guess fits every clue so far; the deciding clue is the first clue that rules out the guess held then (Lessons 2, 4, 5). "Sensible" is judged by the clues held at that time; a first guess before any clue is never "not sensible" (Lesson 7). Guess-word cards go in Guessed; plain sentences go in Shown or Not told (Lesson 9). Endings that break what was shown are ruled out (Lesson 10). Who-saw-it rule, both halves (Lesson 12). Shown parts first; can't tell yet when a part is hidden; a mark is updated when the cover comes off (Lessons 13–14). "Say" expectations are checked by the response, "do" expectations by the page that shows the doing (Lesson 19). The mark depends on what the response shows, not why: not a match when it shows something different; can't tell yet when it could mean yes or no (Lessons 20, 23–24). One mark per job (Lesson 26). Each part of an ending is tested with "did the story show that?" (Lesson 30). Careful endings keep the record's numbers and name something not shown (Lesson 29).
+- **Rules applied exactly as taught.** Stayed steps stay on the ladder; a next guess fits every clue so far; the deciding clue is the first clue that rules out the guess held then (Lessons 2, 4, 5). "Sensible" is judged by the clues held at that time; a first guess before any clue is never "not sensible" (Lesson 7). Guess-word cards go in Guessed; plain sentences go in Shown or Not told (Lesson 9). Endings that break what was shown are ruled out (Lesson 10). Who-saw-it rule, both halves (Lesson 12). Shown parts first; can't tell yet when a part is hidden; a mark is updated when the cover comes off (Lessons 13–14). "Say" expectations are checked by the response, "do" expectations by the page that shows the doing, and if no page shows the doing it is can't tell yet, even after a yes (Lesson 19). The mark depends on what the response shows, not why: not a match when it shows something different; can't tell yet when it could mean yes or no (Lessons 20, 23–24). One mark per job (Lesson 26). Each part of an ending is tested with "did the story show that?" (Lesson 30). Careful endings keep the record's numbers and name something not shown (Lesson 29).
 
 ## Item-by-item key
 
@@ -112,30 +113,30 @@ Teacher only.
 
 ### Item 7 (5 points)
 
-**Answer:** (a) try 1 not a match (he did not hold it — his paws were full); try 2 can't tell yet ("Hmm" is not a yes or a no); try 3 match. (b) try 3. (c) the try.
+**Answer:** (a) try 1 can't tell yet ("Hmm" and a look at his paws could mean yes, no or "not with sticky paws"); try 2 not a match (he said no thanks); try 3 can't tell yet — Quill said "All right", but Lark's expectation is about what he will do while she rides, and the story stops before any page shows it (Lesson 19). (b) "looked at his sticky paws" (the napkin keeps his paws clean). (c) Quill said, "No thanks — I don't like sweet things."
 
 | Element | Points |
 |---|---|
-| try 1: not a match | 1 |
-| try 2: can't tell yet | 1 |
-| try 3: match | 1 |
-| (b) try 3 | 1 |
-| (c) the try | 1 |
+| try 1: can't tell yet | 1 |
+| try 2: not a match | 1 |
+| try 3: can't tell yet | 1 |
+| (b) circles "looked at his sticky paws" | 1 |
+| (c) ticks the sentence with Quill's words | 1 |
 
-**Acceptable alternatives:** none needed. **Common errors:** try 1 can't tell yet "because we don't know if he wanted to" — the mark is about whether he held it, not why (Lesson 24); try 2 not a match "because he looked at the hoops" (picks one meaning).
+**Acceptable alternatives:** (b) a circle round "sticky paws" alone. **Common errors:** try 3 match "because he said all right" (M5: a reply is not the doing — no page shows him holding it while Lark rides); try 1 not a match "because he didn't take it" (a question answered with "Hmm" could mean yes or no, Lessons 23–24); (b) "I don't like sweet things" — the napkin does not answer that; (c) "Quill was grumpy" (a meaning; no camera or microphone caught it).
 
 ### Item 8 (4 points)
 
-**Answer:** (a) Lark — match; (b) Quill — not a match; (c) riders show a ticket; (d) no.
+**Answer:** (a) Lark — match (the goat put on a life jacket); (b) Quill — not a match (the goat jumped up and down); (c) riders put on a life jacket; (d) no.
 
 | Element | Points |
 |---|---|
 | (a) match | 1 |
 | (b) not a match | 1 |
-| (c) riders show a ticket | 1 |
+| (c) riders put on a life jacket | 1 |
 | (d) no | 1 |
 
-**Acceptable alternatives:** none needed. **Common errors:** (c) "sit down" — keeping Quill's round 1 expectation after the swap (M7); (d) yes.
+**Acceptable alternatives:** none needed. **Common errors:** (c) "sit still" — keeping Quill's round 1 expectation after the swap (M7); (a) and (b) the same mark for both jobs because "it was one goat" (Lesson 26); (d) yes.
 
 ### Item 9 (3 points)
 
@@ -151,16 +152,16 @@ Teacher only.
 
 ### Item 10 (4 points)
 
-**Answer:** Not fair. Lark guessed a yo-yo before any clue, so there was nothing her guess could break — it cannot be called "not sensible", and "silly" calls her a name. Fair retelling: "Lark guessed a yo-yo before any clue. The story showed a toy bunny."
+**Answer:** Not fair. The yo-yo came before any clue, so there was no clue for it to break. The beanbag came after "It is soft", and a beanbag is soft — it fitted the clue Lark had then, so it was sensible even though the bag held a bunny. Fair retelling: "Lark guessed a beanbag because the clue said it is soft. The story showed a toy bunny."
 
 | Element | Points |
 |---|---|
 | says it is not fair | 1 |
-| there were no clues yet when she guessed (so the guess broke no clue) | 1 |
-| a retelling with her guess and what the story showed | 1 |
-| no unfair word and no made-up reason | 1 |
+| the yo-yo: there were no clues yet, so it broke no clue | 1 |
+| the beanbag: it fitted "It is soft", the clue she had then | 1 |
+| a fair retelling of the beanbag guess with its clue and what the story showed, with no unfair word or made-up reason | 1 |
 
-**Acceptable alternatives:** "You can't say silly — she hadn't had a clue yet" covers the first two elements. **Common errors:** "Fair, it wasn't a yo-yo" (0 for the first element, M2); a retelling that adds "because she didn't think" (0 for the last element).
+**Acceptable alternatives:** "You can't say silly — she hadn't had a clue yet" earns the yo-yo element; "a beanbag is soft, so it made sense then" earns the beanbag element. A retelling with the guess and what the story showed but no clue earns 0 for the last element (the fair retelling gives the clue, Lesson 15). **Common errors:** "Fair, they were both wrong" (0 for the first element, M2; the other elements are scored on their own); judging the beanbag by "It has long ears", a clue that came later; a retelling that adds "because she didn't think" (0 for the last element).
 
 ### Item 11 (4 points)
 
@@ -215,7 +216,7 @@ Teacher only.
 - Item 4 errors → Reteaching R4 "Eyes and ears".
 - Item 5 errors → Lesson 14 order of checking.
 - Item 6 (b) on page 1, item 11 "he's rude" → Reteaching R5 "What happened next?" and R6 "Camera and microphone".
-- Item 7 errors → Lesson 24 rule card (match? is about what the response shows, not why).
-- Item 8 (c) "sit down" → Reteaching R7 "Hat swap".
+- Item 7 try 3 "match" → Lesson 19 say/do trays and Reteaching R5 "What happened next?"; item 7 try 1 or (c) errors → Lesson 24 rule card and Reteaching R6 "Camera and microphone".
+- Item 8 (c) "sit still" → Reteaching R7 "Hat swap"; item 8 one mark for both jobs → Lesson 26 non-example.
 - Item 9 or item 12 errors → Lessons 29–30 tables.
 - Because the final closes the year, results go to the Grade 3 teacher as a one-line note per child on the rules still to secure; no score is passed on as a label.

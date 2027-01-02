@@ -30,11 +30,11 @@ Put each line in a box.
 | Compare | match / mismatch / not enough information, with the gap or kind |
 | Next try | what changed on the next try — not why |
 
-## Worked example — Juniper's crossword
+## Worked example — Gita's crossword
 
-> - **Wednesday before Issue 3:** Juniper says, "Most answer cards will be wrong — this one's hard."
+> - **Wednesday before Issue 3:** Gita says, "Most answer cards will be wrong — this one's hard."
 > - **Issue 3:** 14 answer cards come back. 13 are correct. One unsigned card says, "Too easy! Make it harder."
-> - **Issue 4:** Juniper's crossword has 12 clues and a hard bonus clue.
+> - **Issue 4:** Gita's crossword has 12 clues and a hard bonus clue.
 
 | Box | Entry |
 |---|---|
@@ -43,14 +43,14 @@ Put each line in a box.
 | Compare | Mismatch: she expected most cards to be wrong. 1 of 14 was wrong — fewer wrong than expected. |
 | Next try | Issue 4: 12 clues (was 10), plus a hard bonus clue (was none). |
 
-**Not fair** — Felix's Expect box: "He expected his photo to be printed." Felix never said or wrote this. It is a guess.
+**Not fair** — Luca's Expect box: "He expected his photo to be printed." Luca never said or wrote this. It is a guess.
 
-## Practice — Felix's photo
+## Practice — Luca's photo
 
-> - Felix's pond-duck photo was not printed in Issue 3.
-> - Rosa's planning sheet says: "Photo → Issue 4 (no room)".
-> - The story gives no line where Felix says what he expected.
-> - The story does not show Felix taking a new photo or changing this one.
+> - Luca's pond-duck photo was not printed in Issue 3.
+> - Yasmin's planning sheet says: "Photo → Issue 4 (no room)".
+> - The story gives no line where Luca says what he expected.
+> - The story does not show Luca taking a new photo or changing this one.
 
 | Box | Entry |
 |---|---|
@@ -76,10 +76,10 @@ Which box did you nearly fill with a guess? ____________________________________
 
 ## Exit ticket
 
-> Rosa wrote on Thursday: "We'll hand out 35 copies of Issue 6." On Friday she counted 28.
+> Yasmin wrote on Thursday: "We'll hand out 35 copies of Issue 6." On Friday she counted 28.
 > The story does not show a next try.
 
-1. Fill Rosa's four boxes.
+1. Fill Yasmin's four boxes.
 
 | Expect | Response | Compare | Next try |
 |---|---|---|---|

@@ -1,37 +1,35 @@
-# Lesson 23 Homework: Carrying a Revised Expectation Forward - Integrate
+# Lesson 23 Homework — The Mallory Bay Bait Shop
 
-**06_Grade_05** · Quarter 3 · **Points: 5**
+**Grade 5** · Patterns Across Encounters · **Quarter 3** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+Seren runs the Mallory Bay bait shop. Each Friday she writes how many tubs of bait she will sell on Saturday morning.
 
-## 1. Recall *(1 point)*
+| Week | Seren wrote (Friday) | Tubs sold (Saturday morning) |
+|---|---|---|
+| 1 | 20 | 12 |
+| 2 | 20 | 13 |
+| 3 | 12 | 8 |
 
-Recall the distinction from memory: What persists into the next encounter? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Also in the story: on the Thursday of Week 3, the harbour put up a sign. It said, "Pier closed on Saturday for repairs."
 
-## 2. The task *(2 points)*
+## Task 1 — Direction (1 point)
 
-Specify immediate, delayed same-context, and delayed different-context measurement occasions. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
+Label Seren's Week 3 number: toward, away, stayed, moved after an as-expected result, or can't tell.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+______________
 
-## 3. Explain it *(1 point)*
+## Task 2 — Two reasons (2 points)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+Responses-reason: ______________________________________________
 
-## 4. Carry forward *(1 point)*
+Other reason: ______________________________________________
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+## Task 3 — A deciding clue (2 points)
 
-## How this is marked
+Think of something we could find out later. It should come out one way if the sales were the reason. It should come out another way if the pier was the reason. Write the clue and both ways it could come out.
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+______________________________________________
 
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+______________________________________________

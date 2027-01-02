@@ -11,7 +11,7 @@ Teacher only.
 | 1 | 25 | Teacher background SST 2.4; job frame (classroom convention) | Checking each job's expectation in its own game; catching a wrong-game check |
 | 2 | 26 | Teacher background SST 2.0 | One response, two jobs, two marks |
 | 3 | 27 | Teacher background SST 2.4 | Expectations follow the job when jobs swap |
-| 4 | 28 | Teacher background SST 3.5; too-big word check (classroom convention) | A too-big sentence, the record, and rejecting the opposite too-big sentence |
+| 4 | 28, 30 | Teacher background SST 3.5; too-big word check (classroom convention) | A too-big sentence against a three-day record; keeping a part the record shows; rejecting the opposite too-big sentence |
 | 5 | 29 | Teacher background SST 5.1; careful-ending frame (classroom convention) | Adding a record and choosing careful parts with numbers |
 | 6 | 30 | Teacher background SST 5.1 | Testing each part of a narrator's ending against a record |
 | 7 | 20, 23, 24 | Teacher background SST 2.5 (second paragraph), SST 5.3 | A three-try record with an unclear first response and the clue a later try answered |
@@ -22,7 +22,8 @@ Teacher only.
 
 ## Marking rules
 
-- **Administration.** Part A (items 1–9) is a private written response: each child answers on his or her own sheet behind a folder screen in the test's own 30-minute period after Lesson 30, every item read aloud twice; score only what is on the sheet. Part B (items 10–11) is a one-to-one conference at the conference table during work time on the two school days after the test, about 2 minutes per child; score only the adult's word-for-word record.
+- **Administration.** Part A (items 1–9) is a private written response: each child answers on his or her own sheet behind a folder screen in the test's own 30-minute period after Lesson 30, every item read aloud twice; score only what is on the sheet. Part B (items 10–11) is a one-to-one conference with one assessing adult at the conference table, in work time on the four school days after the test, finished before Lesson 32 so that no day holds two conference windows: about 2 minutes for each item plus 1 minute to change over, so 5 minutes a child and about 125 adult minutes for 25 children, over four days of about 31 minutes; score only the adult's word-for-word record.
+- **Words by script (counted).** Part A: the adult reads 569 words of items (their stories included) twice and 210 words of class rules — about 1,350 words, about 11 minutes of reading at 120 words a minute inside the 30-minute period. Children read nothing unaided and write only ticks, circles and the numbers of one sum (item 5). Part B: prompts of 24 and 37 words, each read twice; the model answers are about 30 and 60 words, said by the child and written by the adult.
 - **One reattempt, without hints.** In Part B the adult may say "Tell me again" once per item and nothing else; score the better answer. Part A has no reattempt during the test.
 - **Partial credit** is by the element tables; each element is scored on its own; error carried forward for item 10's numbers if the child's item 5 sum is used consistently.
 - **Reasons in the child's words** earn an element when they give what it requires. Spelling and handwriting are never scored.
@@ -33,14 +34,14 @@ Teacher only.
 
 ### Item 1 (4 points)
 
-**Answer:** (a) bakery — match; shop — not a match; café — match. (b) the second sentence uses the wrong game.
+**Answer:** (a) bakery — match; zoo — not a match; car wash — match. (b) the second sentence uses the wrong game (the rope belongs to the zookeeper's job in the zoo game).
 
 | Element | Points |
 |---|---|
 | bakery: match | 1 |
-| shop: not a match | 1 |
-| café: match | 1 |
-| (b) ticks "In the café, Ivy got no coins, so it was not a match." | 1 |
+| zoo: not a match | 1 |
+| car wash: match | 1 |
+| (b) ticks "In the car wash, the washer did not stay behind the rope, so it was not a match." | 1 |
 
 **Acceptable alternatives:** none needed. **Common errors:** (b) ticking the first sentence, which is the correct check.
 
@@ -59,29 +60,29 @@ Teacher only.
 
 ### Item 3 (4 points)
 
-**Answer:** Monday — Ivy (baker): washed hands; Ned (cashier): pretend coins. Tuesday — Ivy (cashier): pretend coins; Ned (baker): washed hands.
+**Answer:** Monday — Ivy (baker): washed hands; Ned (cake decorator): sprinkles passed. Tuesday — Ivy (cake decorator): sprinkles passed; Ned (baker): washed hands.
 
 | Element | Points |
 |---|---|
 | Ivy, Monday: washed hands | 1 |
-| Ned, Monday: pretend coins | 1 |
-| Ivy, Tuesday: pretend coins | 1 |
+| Ned, Monday: sprinkles passed | 1 |
+| Ivy, Tuesday: sprinkles passed | 1 |
 | Ned, Tuesday: washed hands | 1 |
 
 **Acceptable alternatives:** none needed. **Common errors:** keeping each character's Monday expectation on Tuesday (M7).
 
 ### Item 4 (4 points)
 
-**Answer:** (a) "always"; (b) sold out on 1 of 4 days; (c) the first sentence; (d) "Ned never sells out."
+**Answer:** (a) "Everyone"; (b) everyone bought a bun on 1 of the 3 days (Wednesday); (c) the second sentence; (d) "Nobody buys Ned's buns."
 
 | Element | Points |
 |---|---|
-| (a) circles "always" | 1 |
-| (b) ticks "Ned sold out on 1 of 4 days." | 1 |
-| (c) ticks "Ned sold out on Monday. On Tuesday, Wednesday and Thursday he did not." | 1 |
-| (d) circles "Ned never sells out." | 1 |
+| (a) circles "Everyone" | 1 |
+| (b) ticks "Everyone bought a bun on 1 of the 3 days." | 1 |
+| (c) ticks "On Wednesday all 9 children bought a bun. On Monday and Tuesday some did not." | 1 |
+| (d) circles "Nobody buys Ned's buns." | 1 |
 
-**Acceptable alternatives:** none needed. **Common errors:** (c) the second sentence — "he is good at it" is a judging claim the record cannot show; (d) circling "Ned sold out on Monday", which the record shows.
+**Acceptable alternatives:** none needed. **Common errors:** (c) the first sentence — "the best" is a judging, too-big claim the record cannot show; (d) circling "On Wednesday all 9 children bought a bun." — the record shows it, so it may stay even with the word "all" (Lesson 30).
 
 ### Item 5 (4 points)
 
@@ -111,16 +112,16 @@ Teacher only.
 
 ### Item 7 (4 points)
 
-**Answer:** (a) try 1 can't tell yet ("Mm" could mean yes or no); try 2 not a match; try 3 match. (b) "two more buns".
+**Answer:** (a) try 1 can't tell yet ("Mm" could mean yes or no); try 2 not a match; try 3 match. (b) "Not yet — two more buns." — try 2's response, the clue try 3 answered.
 
 | Element | Points |
 |---|---|
 | try 1: can't tell yet | 1 |
 | try 2: not a match | 1 |
 | try 3: match | 1 |
-| (b) circles "two more buns" (or the whole response) | 1 |
+| (b) circles "Not yet — two more buns." | 1 |
 
-**Acceptable alternatives:** none needed. **Common errors:** try 1 not a match "because she didn't pass it" — the response was only "Mm", which could mean yes or no, and nothing else is shown; try 2 can't tell yet — "Not yet" clearly does not pass the icing.
+**Acceptable alternatives:** none needed. **Common errors:** try 1 not a match "because she didn't pass it" — the response was only "Mm", which could mean yes or no, and nothing else is shown; try 2 can't tell yet — "Not yet" clearly does not pass the icing; (b) "Deal!" — the response to try 3, not the clue it used; (b) "Mm." — it gives no clue about what to offer.
 
 ### Item 8 (4 points)
 

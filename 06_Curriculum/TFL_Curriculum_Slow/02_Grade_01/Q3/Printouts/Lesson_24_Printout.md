@@ -42,14 +42,14 @@ The lights in Puppet Corner always stay on at lunchtime. Today at lunchtime they
 
 | Adult reads | Child does |
 |---|---|
-| What did Bruno expect? | Say or draw. |
-| What did Pip expect? | Say or draw. |
-| Why are they different? | Say it. |
+| What did Bruno expect? | Circles one: [lights on] · [lights off] |
+| What did Pip expect? | Circles one: [lights on] · [lights off] |
+| What did Pip notice that Bruno did not? | Circles one: [the man with the ladder] · [the sandwich] · [the clock] |
 | Bruno: silly or not silly? Pip: silly or not silly? | Circle for each: **silly** / **not silly** |
-| Lulu says: "Pip just knew the lights would go off." What is wrong with that? What is Pip's real source? | Says it. |
+| Lulu says: "Pip just knew the lights would go off." Is "just knew" a because? Which is Pip's real source? | Circles **yes** / **no**; circles one: [the man with the ladder] · [the lights going off] · [his sandwich] |
 | Bruno's because: "the lights always stay on at lunchtime". Does it pass all four checks? | Circles **passes** / **fails** |
 
-Adult writes the child's words: ______________________________________
+For three or four children only (a different few each lesson), the adult writes what the child says is wrong with "just knew": ______________________________________
 
 ## Exit ticket
 

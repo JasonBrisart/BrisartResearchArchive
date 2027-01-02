@@ -68,21 +68,21 @@ Test: *Would the same outcome make both come true?*
 
 Window 4 — same content or new? Because: ____________________________________________
 
-## On your own — Ines at the Corner Loaf
+## On your own — Meraud at the science club
 
 200 ms windows (classroom convention, not a manuscript value). Belief prior: not given.
 
 | Window | Input(t) | Minfo(t) | Sim(t) | F(t) | E(t) (persistence only) |
 |---|---|---|---|---|---|
-| 1 | crust golden; timer reads 31 minutes | not given | not given | golden crust, 31 minutes: watching | low |
-| 2 | smell of toasting | recipe card says 32–34 minutes | not given | toasting smell, 32–34 minutes: stay at the oven | low |
-| 3 | edges of the crust darkening | last Tuesday's batch burned at 35 minutes | the crust will turn dark brown within the next minute | darkening, burned at 35, dark brown soon: reach for the mitts | medium |
-| 4 | edges darker | not given | the crust will turn dark brown within the next minute | darker, dark brown soon: mitts on | medium |
-| 5 | top of the loaf darkening | not given | it'll be dark brown in under a minute | top darkening, dark brown soon: hand on the door | medium |
-| 6 | timer reads 32 minutes | not given | the crust will turn dark brown within the next minute | 32 minutes, dark brown soon: hand on the door | medium |
-| 7 | crust colour holding | not given | the crust will turn dark brown within the next minute | colour holding, dark brown still expected: waiting | medium |
-| 8 | the oven light flickers off | the light flickered last week before the thermostat failed | the crust will stay golden because the oven has cooled | light off, thermostat failed before, crust staying golden: check the dial | medium |
-| 9 | the oven light stays off | not given | the crust will stay golden because the oven has cooled | oven light still off, crust staying golden: turn the dial | medium |
+| 1 | the balloon on the tank's nozzle starts to swell | not given | not given | balloon swelling: watching | low |
+| 2 | the balloon is the size of a football | the club leader's rule: stop filling at the size of a football | not given | football-sized, stop-at-football rule: keep watching | low |
+| 3 | the balloon's skin stretches thin and shiny | last week a balloon this shiny burst at the club | the balloon will burst within the next few seconds | thin and shiny, one this shiny burst last week, burst soon: cover ears | medium |
+| 4 | the skin shinier still | not given | the balloon will burst within the next few seconds | shinier, burst soon: ears covered | medium |
+| 5 | the balloon creaks as it grows | not given | it'll pop any second now | creaking, burst soon: step back | medium |
+| 6 | the balloon keeps growing | not given | the balloon will burst within the next few seconds | still growing, burst soon: step further back | medium |
+| 7 | the balloon's size holding | not given | the balloon will burst within the next few seconds | size holding, burst still expected: waiting | medium |
+| 8 | the tank's hiss stops | the tank ran empty at last week's club | the balloon will stay this size because the tank is empty | hiss stopped, tank ran empty last week, balloon staying this size: uncover ears | medium |
+| 9 | the nozzle stays silent | not given | the balloon will stay this size because the tank is empty | nozzle silent, balloon staying this size: tie the balloon | medium |
 
 1. Is window 5 the same content as window 4? Use the test. ________________________________
 

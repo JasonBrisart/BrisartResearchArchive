@@ -17,11 +17,11 @@ Answer every item on the Merriton tram-stop study; the Core and Exploratory Edit
 
 ---
 
-**1.** *(6 points)* Working through the draft Merriton protocol with an invented participant script, a new runner wrote down three questions. Write a repair line for each that leaves only one action possible, say which part of the protocol it repairs, and label any number the manuscripts do not give.
+**1.** *(6 points)* Working through the draft Merriton protocol with an invented participant script, a new runner wrote down three questions. For each, write a repair line that leaves only one action possible, say which component of the measurement package it repairs, and give the reason the line has to say what it says. Label any number the manuscripts do not give.
 
-- (i) *"The draft says 'record the response promptly'. How long do I give them?"*
-- (ii) *"Is 'it'll pull in at the far side' a match for 'the tram will stop at the outbound platform'?"* (From the waiting area shown in the clips, the outbound platform is the far side.)
-- (iii) *"Should I code the probes for participants whose sessions I ran?"*
+- (i) *"On clip 9 the picture froze for a moment on M-06's screen and then carried on. Do I keep her answer for that clip?"*
+- (ii) *"On M-14's recording, probe 5 is drowned out by a tram bell on the soundtrack; I can't make out any words. Probes 1 to 4 were all coded M. What do I code probe 5?"*
+- (iii) *"M-03 sealed 'it will stop at the inbound platform'. As soon as the outcome clip ended she said, 'I meant outbound, I mixed the two up.' Do I change her sealed answer?"*
 
 **2.** *(6 points)* In the Merriton pilot, the persistence measure was the run of probes coded M after each clip. The pilot brief says: the clips carry loud tram bells and brake noise; there is no control content; the same 16 clips are shown in the same order to everyone. Two challenge cards arrive:
 
@@ -39,18 +39,21 @@ Passages you may need (not every passage decides a bin; the editions are also op
 - Exploratory 4.4: "This predicts that vicarious exposure to an equivalent event measurably reduces recurrence of a matched simulation, in a manner distinguishable from mere forgetting or distraction."
 - Exploratory 5.0: "distinguishing a dormant, latent loop from one that has permanently resolved remains an open methodological problem."
 
-- (a) *"We will report that M-07's conditions of revision are stronger than M-15's: after three disconfirming cues, M-07's tram expectation was Revised or Released on 7 of 8 lifts and M-15's on 3 of 8."*
+- (a) *"We will report that M-07's conditions of revision are stronger than M-15's: after three disconfirming cues, M-07's tram expectation was Revised or Released on 7 of 8 clips and M-15's on 3 of 8."*
 - (b) *"M-09's expectation that the tram would stop kept coming back because the expectation was trying to get itself confirmed; we will measure how hard each expectation tries."*
 - (c) *"Half the participants will then watch a clip of another passenger's tram stopping exactly where they had expected their own tram to stop; the other half will watch a street clip of the same length with no tram. We will see whether watching the other passenger's tram closes their own expectation."*
 
-**4.** *(6 points)* A Merriton follow-up tests delayed reentry. High- and low-intensity encoding clips are crossed with high- and low-overlap test pictures; reentry episodes are coded blind from later free descriptions. 24 participants per cell:
+**4.** *(6 points)* A Merriton follow-up tests delayed reentry. High- and low-intensity encoding clips are crossed with high- and low-overlap test pictures, and a blind coder marks whether each participant's later free description contains at least one reentry episode. By design (a study choice), 30 participants are allocated to each of the high/high and low/low cells and 14 to each mixed cell. Each entry is the number of participants with at least one reentry episode, out of the participants in that cell:
 
 | | High overlap | Low overlap |
 |---|---|---|
-| High intensity at encoding | 15 | 9 |
-| Low intensity at encoding | 8 | 3 |
+| High intensity at encoding | 19 of 30 | 6 of 14 |
+| Low intensity at encoding | 4 of 14 | 5 of 30 |
 
-(a) Give each cell as a percentage and the row and column percentages. (b) Write a bounded conclusion. (c) Participant M-31 (high intensity, high overlap) had no reentry episode. Say what M-31's record does not show, and why.
+(a) Give each cell's reentry rate as a percentage. (1 point)
+(b) The team's summary pools each column: "high overlap 23 of 44 (52.3%) against low overlap 11 of 44 (25.0%), a 27.3-point overlap effect". Say why this pooled comparison overstates the overlap effect in these data, and give a fairer comparison with its numbers. (2 points)
+(c) Write a bounded conclusion about both factors. (1 point)
+(d) Participant M-31 (high intensity, high overlap) had no reentry episode. Say what M-31's record does not show, and why. (2 points)
 
 **5.** *(7 points)* The Merriton measurement package, as submitted, contains:
 

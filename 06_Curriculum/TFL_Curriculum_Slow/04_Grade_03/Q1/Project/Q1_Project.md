@@ -48,7 +48,7 @@ Toby, a student in a story, wrote this card for Moment A. It has two faults.
 2. Build a moment card with a feeling box for **Grace** at Moment A, Moment B and Moment C. Each line 1 names one instant.
 3. Check each card with the five checklist questions.
 4. Moment B: write two sentences explaining why what Grace *remembers* matters so much in this moment.
-5. Moment C: write two sentences explaining why Grace's moment and Mr Abbott's moment are different. Say which line of their cards is the first to differ.
+5. Moment C: write two sentences explaining why Grace's moment and Mr Abbott's moment are different. Reading down from line 2, say which line of their cards is the first to differ.
 6. Toby's card: name each fault by its checklist question number, say what is wrong, and write the fixed card.
 
 ## What to hand in

@@ -1,6 +1,6 @@
 # Quarter 4 Project Rubric — The Moon Picnic Puppet Play
 
-**Grade 1** · Different Guesses · **Quarter 4** · **Four 10-minute sessions** · **25 points**
+**Grade 1** · Different Guesses · **Quarter 4** · **Set in Lesson 25, due after Lesson 30** · **25 points**
 
 Teacher only.
 
@@ -34,5 +34,5 @@ From a three-scene puppet play (Luna the Moth and Comet the Lamb), the child mak
 | Criterion 1 or 2 weak (jobs carried out of their games, character facts under the hat) | Lessons 25–26; Reteaching routine M7 (Fable the Flamingo) before the Final |
 | After-the-bell sentence uses "is" | Lesson 28 worked example |
 | Criterion 3: "match" chosen | Lesson 27 non-example; Lesson 14; routine M5 (Tilly the Toucan) |
-| Criterion 4 or 5 weak (added or judging endings) | Lessons 29–30; routine M8 (Jasper the Jaguar) and M1 (Gus the Goldfish) |
+| Criterion 4 or 5 weak (added or judging endings) | Lessons 29–30; routine M8 (Jasper the Jaguar) and M1 (Sequin the Goldfish) |
 | Secure | Portfolio: keep the careful-ending panel as this quarter's careful sentence |

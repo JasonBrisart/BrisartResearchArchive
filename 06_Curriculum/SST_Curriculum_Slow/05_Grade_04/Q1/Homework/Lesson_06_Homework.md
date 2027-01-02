@@ -6,14 +6,14 @@ Name: ______  Date: ______
 
 **There or noticed (classroom convention):** "A response can explain a character's next step only if the story shows the character noticed it, or gives another way it reached them."
 
-Coral made a poster for the swimming gala. People left six notes about it on the notice board.
+Olwen made a poster for the swimming gala. People left six notes about it on the notice board.
 
 > **Top of the board:** "Date too small" · "Where is the pool?"
 > **Lower down:** "Nice colours" · "Add a map" · "Spell 'gala' right" · "Start time?"
 >
-> Coral said, "I read the two at the top."
+> Olwen said, "I read the two at the top."
 >
-> Coral's next poster had a bigger date. It also had a map.
+> Olwen's next poster had a bigger date. It also had a map.
 
 ## Task 1 — Count (2 points)
 

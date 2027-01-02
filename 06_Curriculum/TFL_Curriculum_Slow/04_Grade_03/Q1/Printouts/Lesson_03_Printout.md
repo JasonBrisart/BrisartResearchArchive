@@ -16,7 +16,7 @@ ______________________________________________
 
 ## Key idea
 
-When two cards have the **same line 2** but a **different line 5**, look up the card for the first line that differs. Often it is line 3: they **remembered** different things, so they **expected** different things, so their **right now** is different.
+When two cards have the **same line 2** but a **different line 5**, look up the card for the first line that differs. Start at line 2: line 1 always names a different person. Often it is line 3: they **remembered** different things, so they **expected** different things, so their **right now** is different.
 
 A card records the moment a character had. It is not a score for whether the character guessed right.
 

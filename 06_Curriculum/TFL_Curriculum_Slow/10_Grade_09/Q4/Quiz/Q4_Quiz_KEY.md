@@ -3,19 +3,22 @@
 
 Teacher only.
 
+**Administration.** One 15-minute period after Lesson 28, 20 points: short items at about three-quarters of a minute a point. Word counts (by script): 695 words to read — 34.8 per point, within the Grade 9 limit of 40; the model answers below total 167 words — 8.3 per point, within the limit of 10. Full marks never need more than the model answer's length.
+
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) or classroom convention | What it assesses |
 |---|---|---|---|
 | 1 | 25 (with 11, 16) | Core 2.5, 4.6; the reporting precision, weights and θ are classroom conventions | Recognising the missing testability step and writing it for a change no lesson argued: what a coarser report does to which records can contradict a run |
-| 2 | 25 | Core 4.6 (permitted and not-permitted lists), Core 3.4 | Applying the permitted-adaptation test with the exact phrase |
+| 2 | 25 | Core 4.6 (permitted and not-permitted lists), Core 3.4 | Applying the permitted-adaptation test: choosing, from the printed Core 4.6 box, the phrase that settles each verdict |
 | 3 | 26 | Core 5.4 | Judging a steelman by the partner test and repairing it |
 | 4 | 28 (with 16) | Classroom conventions C2–C4 | Classifying replies to a challenge aimed at a trace conclusion, on a case no lesson uses |
 
 ## Marking rules
 
 - Points are awarded element by element, as in the tables below; an element is either earned or not.
-- Exact Core phrases are required only where an element says "exact phrase"; elsewhere a clear paraphrase earns the point.
+- Item 2 prints Core 4.6 in a box: the phrase element is earned by copying the words that settle the verdict. Elsewhere a clear paraphrase earns the point.
+- Length earns nothing. A short answer that contains every element earns full marks; the model answers below show the expected length.
 - Agreeing with TFL, or with a proposal, earns nothing. A student who argues a different verdict from the key with a correct Core reason earns the verdict element (alternatives listed per item).
 - No item depends on any student's own views or experience.
 
@@ -23,7 +26,9 @@ Teacher only.
 
 ### Item 1 (4 points)
 
-**Answer.** Part 4, cost to testability, is missing. Written for Effie: every persist-or-release decision and every `Sim(t+1)` value is unchanged — `E(t)` alone decides persistence, and on release the rule already rounds F(t) to a whole number — and nothing is chosen after the record is seen, so a record can still contradict a run. The cost is in how finely it can be contradicted: a run's F of 4.6 and a record coded 4.8 now both read 5, so a mismatch smaller than the rounding step no longer shows. That is a small loss of testability, not a free value.
+**Answer.** Part 4, cost to testability. ‘Every persist-or-release decision and `Sim(t+1)` value is unchanged: `E(t)` decides persistence, and release already rounds. Nothing is chosen after the record, so a record can still contradict a run — but a mismatch smaller than the rounding step (run 4.6, record 4.8) no longer shows. A small cost.’
+
+*Teacher note.* Part 5 is present as Effie's last sentence. The cost is in how finely a run can be contradicted: whole-number reports still differ when the run and the record differ by a whole step, so this is a small loss of testability, not a free value.
 
 | Element | Points |
 |---|---|
@@ -36,7 +41,9 @@ Acceptable alternatives: a worked check for the second element (for example ‘F
 
 ### Item 2 (6 points)
 
-**Answer.** (a) Permitted — "task materials" (Core 4.6). (b) Not permitted — it eliminates "belief-constrained retrieval" (Core 4.6; Core 3.4 also lists "belief-constrained interpretation under ambiguity" among the defining conditions). (c) Permitted — "equivalent measurement channels" (Core 4.6): the same input is recorded through a different, convertible channel.
+**Answer.** (a) Permitted — "task materials". (b) Not permitted — it eliminates "belief-constrained retrieval". (c) Permitted — "equivalent measurement channels".
+
+*Teacher note.* (b) Core 3.4 also lists "belief-constrained interpretation under ambiguity" among the defining conditions. (c) The same input is recorded through a different, convertible channel.
 
 | Element | Points |
 |---|---|
@@ -47,11 +54,13 @@ Acceptable alternatives: a worked check for the second element (for example ‘F
 | (c) verdict: permitted | 1 |
 | (c) phrase: "equivalent measurement channels" | 1 |
 
-Acceptable alternatives: for (a), "feature mappings" if the student explains the cards are re-mapped to the variables. The exact words may be copied from memory with small slips in wording, provided the phrase is recognisably the one that settles the verdict. For (c), "signal-processing settings" (the conversion table) or "coding labels" (a new route to the same 0–10 codes) earns the phrase point if the student says what the phrase covers here. Common errors: (b) marked permitted as a "retrieval function" — a retrieval function may change *how* memory is brought forward, but this proposal removes the belief prior's constraint altogether, which is what Core 4.6 forbids; (c) marked not permitted because "the Core never mentions sound meters" (silence is not prohibition).
+Acceptable alternatives: for (a), "feature mappings" if the student explains the cards are re-mapped to the variables. For (c), "signal-processing settings" (the conversion table) or "coding labels" (a new route to the same 0–10 codes) earns the phrase point if the student says what the phrase covers here. Common errors: (b) marked permitted as a "retrieval function" — a retrieval function may change *how* memory is brought forward, but this proposal removes the belief prior's constraint altogether, which is what Core 4.6 forbids; (c) marked not permitted because "the Core never mentions sound meters" (silence is not prohibition).
 
 ### Item 3 (4 points)
 
-**Answer.** Not as written. S2 fails: it is a claim about people ("everyone knows"), not a reason a careful supporter would rest on, and it overclaims ("obviously wrong") about a model the supporter is only proposing to extend with a labelled convention. Rewrite, for example: ‘Because Core 5.4 limits affect to persistence and reentry, a classroom model that wants to explore other affective factors has to add them as labelled conventions; a mood code, fixed before the run, is one such convention, and it adds nothing to TFL itself.’
+**Answer.** No. S2 fails: "everyone knows" rests on a claim about people, and "obviously wrong" overclaims, so a supporter would not sign it. Rewrite: ‘Core 5.4 limits affect to persistence and reentry, so other affective factors can enter a classroom model only as labelled conventions, fixed before the run.’
+
+*Teacher note.* The supporters propose only a labelled convention (S3), so S2's "obviously wrong" claims more than they do. A good rewrite keeps the case strong: it adds nothing to TFL itself and is consistent with S3.
 
 | Element | Points |
 |---|---|
@@ -64,7 +73,7 @@ Acceptable alternatives: a student who says the steelman *would* be signed excep
 
 ### Item 4 (6 points)
 
-**Answer.** (a) Engaging — it takes the release point head on, sizes it (0.4) and shows that the conclusion's "mainly through `Input(t)`" survives (2.0 against 0.4). (b) Restating — it repeats that the conclusion is bounded, which nobody disputed; the point was the missing release. (c) Conceding and bounding — it accepts the point and rewrites the conclusion so that it no longer leaves the release out.
+**Answer.** (a) Engaging — it sizes the release (0.4) and shows that "mainly through `Input(t)`" still holds (2.0 against 0.4). (b) Restating — it repeats the bounding, which nobody disputed; the point was the release. (c) Conceding and bounding — it accepts the point and adds the release to the conclusion.
 
 | Element | Points |
 |---|---|
@@ -98,6 +107,6 @@ Acceptable alternatives: (b) described as "answers a different point" earns both
 | Pattern | Send back to |
 |---|---|
 | Item 1: names the wrong part, or cannot say whether or how finely a record can still contradict | Lesson 25 (five-part frame) and Lesson 11 (testable claim); Practice_Sets Q4 |
-| Item 2: "never mentioned, so forbidden", or no exact phrase | Lesson 25 non-example; Reteaching M8 routine (silence is not denial) |
+| Item 2: "never mentioned, so forbidden", or no phrase chosen from the box | Lesson 25 non-example; Reteaching M8 routine (silence is not denial) |
 | Item 3: judges the proposal instead of the steelman | Lesson 26 partner test; rerun the Lesson 26 guided card G |
 | Item 4: treats conceding and bounding as losing, or misses that (b) answers a different point | Lesson 28 two-step check (underline the point) and its R1–R6 table; Lesson 16 (the cause inside the model) |

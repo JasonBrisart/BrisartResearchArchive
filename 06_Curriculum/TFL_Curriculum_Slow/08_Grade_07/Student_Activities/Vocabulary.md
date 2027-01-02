@@ -54,7 +54,7 @@ These are recalled, not re-taught, with Grade 6's wording: in Lesson 1 unless an
 | back-filled entry | an entry written at or after the time the outcome was known | 10 | M3, written at 12:40 about the 12:00 wind | M6, written at 10:05 about the 18:00 gauge |
 | premise | a statement an argument starts from | 11 | E(t) "does not contribute representational content to the integrated state" (Core 2.3), as the second premise of Lesson 11's argument | the conclusion that the argument reaches |
 | four-box table | a table that sorts judged, prospective episodes by run (long-running or short-lived) and by accuracy (accurate or inaccurate) | 12 | the Casebook sorted 5 · 4 / 3 · 4 | a table that includes back-filled or unjudgeable entries |
-| long-running | an episode whose persistence run is 4 windows or more (classroom convention) | 12 | Nell's Kittiwake card C1, run 4 | Otto's mooring-rope card C10, run 3 |
+| long-running | an episode whose persistence run is 4 windows or more (classroom convention) | 12 | Nell's Dunlin card C1, run 4 | Otto's mooring-rope card C10, run 3 |
 | short-lived | an episode whose persistence run is 3 windows or fewer (classroom convention) | 12 | Arlo's points card C2, run 1 | Arlo's 8:20 card C14, run 4 |
 | row rate | the number of accurate episodes in a row of the four-box table divided by the number of episodes in that row | 13 | the Casebook's long-running row: 5/9 = 56% | "5 accurate against 3 accurate" (counts, not rates) |
 | bias under ambiguity | Core 4.1's expectation that as a simulation persists, unclear input is read more and more in its favour | 14 | Otto reading each fog-blurred lamp as the east lamp | a run lasting because E(t) stayed high when nothing was unclear (Priya's green-coat card) |
@@ -79,8 +79,8 @@ These are recalled, not re-taught, with Grade 6's wording: in Lesson 1 unless an
 
 | Term | Definition | Lesson | Example | Non-example |
 |---|---|---|---|---|
-| argument outline | an argument in five parts: claim · reason from the source · evidence from the records · counter-result · bounded conclusion | 25 | the worked Casebook outline in Lesson 25 | Answer B in Lesson 25: numbers with no source and no limit |
+| argument outline | an argument in five parts: claim · reason from the source · evidence from the records · counter-result · bounded conclusion | 25 | the worked Thursday Club outline in Lesson 25 | Answer B in Lesson 25: numbers with no source and no limit |
 | landing challenge | a challenge that, if correct, makes one named part of an argument wrong or weaker | 26 | "Your 4-window cut-off is arbitrary" (lands on the evidence part) | "200 ms isn't in the Core" (true, but the argument uses no seconds) |
-| convention-dependent | A result is convention-dependent when it changes when a classroom convention changes. | 27 | the direction of the Casebook gap, which flips between cut-offs 3 and 4 | every cut-off leaving some inaccurate long-running cards |
+| convention-dependent | A result is convention-dependent when it changes when a classroom convention changes. | 27 | the direction of the Estuary Deck gap, which flips between cut-offs 3 and 4 | all four boxes being used in every setting Lesson 27 tried |
 
 Lessons 3, 8, 24 and 28–32 introduce no new term.

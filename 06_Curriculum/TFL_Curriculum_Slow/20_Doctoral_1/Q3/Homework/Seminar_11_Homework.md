@@ -1,79 +1,27 @@
-# Seminar 11 Homework — Defending The Placement
+# Seminar 11 Homework — The Inglemoor Host Sketch
+**Doctoral Year 1** · Specification Audit · **Quarter 3** · **about 2 hours** · **10 points**
 
-**Doctoral Year 1** · Specification Audit · **Quarter 3**
-**Follows:** Seminar 11 — Defending The Placement · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The Inglemoor 'planning stack' is invented for this course. It is not a summary of any published theory. Use Card 11 and the Constraint Sheet statements on your Seminar 11 printout, and give sections for every manuscript claim you rely on.
 
-Name: ______________________   Date set: ________   Due: ________
+> **The Inglemoor planning stack.** A walking robot's control stack. It runs one TFL-like task: at each junction it calls whether the next gate on its route is open (X).
+> - **Noise filter:** cleans the raw camera and sound stream and outputs, once per cycle, a short list of features (gate outline, light through the gap, sound of a latch), each on a 0–1 scale.
+> - **Archive:** stores every past junction episode with its features and its outcome (gate open or shut). It returns the episodes whose features best match the current ones.
+> - **Value ledger:** keeps a running total of the rewards the stack has received for each outcome of each task (for example, the points earned so far for correct 'gate open' calls). It is updated at the end of each episode.
+> - **Route planner:** holds the current goal (a destination) and chooses routes toward it.
+> - **Motor planner:** turns a chosen option (walk on; turn back) into movements.
 
----
+## Task 1 (4 points)
 
-## 1. Recall *(1 point)*
+Write the interface map for four TFL elements: Input(t), Minfo(t), the readout, and the belief prior. For each, name the Inglemoor construct it corresponds to, say how it enters (or leaves) the loop, and give the permission or sheet statement that allows it.
 
-Write the sentence Seminar 11 ended on, from memory:
+## Task 2 (3 points)
 
-> "A placement you cannot defend is a preference."
+Give two closure consequences of nesting TFL in the stack: what must be true, or what would break, for particular Inglemoor constructs. Then state the closure check for your map as a whole.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 3 (3 points)
 
-____________________________________________________________
+State the nesting direction each edition implies for this host, with sections, and say how a positioning statement should report the two directions together.
 
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Defend the placement against two written challenges.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every participant answers both challenges specifically
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's seminar to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Seminar 12 is **The Gaps That Matter**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+*Optional, not scored:* write the scope and level paragraph for your project, keeping the two editions apart sentence by sentence.

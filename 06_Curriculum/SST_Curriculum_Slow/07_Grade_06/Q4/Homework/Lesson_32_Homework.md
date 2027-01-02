@@ -8,7 +8,7 @@ Hand in when the marked finals are returned. Bram is a guide at the invented Cli
 
 **Warmth scale** (classroom convention, not a value from the manuscript): 1 = walks past without stopping · 2 = stops, looks, no words · 3 = says at least one word back · 4 = smiles and chats briefly · 5 = laughs, asks a question and stays over a minute
 
-- Description A: *The visitor smiles and nods but says nothing.*
+- Description A: *The visitor chats with Bram about the lamp for about a minute, with a straight face the whole time.*
 - Description B: *The visitor laughs, asks where the lamp came from and stays about two minutes.*
 - Bram's card for the 11:00 tour: *The group will respond warmly.*
 

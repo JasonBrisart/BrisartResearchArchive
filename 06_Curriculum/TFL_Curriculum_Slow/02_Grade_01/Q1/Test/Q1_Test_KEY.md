@@ -21,12 +21,12 @@ Teacher only.
 
 ## Marking rules
 
-- **Administration.** Items 1–9: private sheet behind a folder screen, every item read aloud twice, in the test's own 25-minute period (about 20 minutes of items per child). Item 10: conference, one-to-one at the conference table, about 1 minute per child, in work time on the two days after the test. Every illustrative response below is one child's answer.
+- **Administration.** Items 1–9: private sheet behind a folder screen, every item read aloud twice, in the test's own 25-minute period (about 2 to 3 minutes per item, reading included: 20 minutes of items, with a 1-minute stretch after item 5). Read-aloud words for items 1–9, counted by script: 513, with item 7's story and item 8's cards (about 1,030 spoken, read twice); children read nothing themselves. Item 10: conference, one-to-one with one adult; each child's turn is about 5½ minutes (item 10 about 1½ minutes including any reattempt, the Quarter 1 project's Week 4 telling about 2 minutes, about 1 minute for one paper-item reattempt, and 1 minute to change over); 25 × 5½ = about 138 adult minutes over the five work-time days after the test, about 28 minutes a day. Conference words read aloud: 18, read twice. Every illustrative response below is one child's answer.
 - Mark the idea, not spelling, handwriting or drawing quality. A circle, a drawing, a written word or (at the conference table) spoken words scribed by the adult earn the same marks.
 - Partial credit follows the element tables exactly. Where one answer feeds another (item 9's new card must connect to the Remember card the child kept), mark the later element against what the child actually kept.
 - No marks are given for agreeing with any account of how minds work, or for guessing what "really" happens in a story. Marks go to reasoning about Mimi and Rolo.
 - An answer that differs from the key but applies the lesson's rule correctly earns full marks for that element; the alternatives listed are examples, not a closed list.
-- One supported reattempt per item, at the conference table: the adult rereads the item once and may ask one question that points back to the lesson (as in the illustrative responses), without giving the answer. Record both scores; the higher stands.
+- One supported reattempt per item: the adult rereads the item once and may ask one question that points back to the lesson (as in the illustrative responses), without giving the answer. Record both scores; the higher stands. A conference item's reattempt is given in the same turn; one paper item the child missed may be reattempted during the child's conference turn (about 1 minute, inside the turn's time).
 
 ## Item-by-item key
 

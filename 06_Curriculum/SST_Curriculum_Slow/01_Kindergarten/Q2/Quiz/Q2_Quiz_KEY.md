@@ -4,7 +4,7 @@
 
 Teacher only.
 
-**Administration:** one-to-one — one assessing adult, one child, pictures behind a low screen until each item starts; window: the play-time blocks of the four school days after Lesson 12; about 9 minutes per child (four items of about 2 minutes, plus 1 minute changeover); a class of 16 takes about 144 adult minutes — four children a day, about 36 assessing minutes a day, for four days. Nothing is scored from group or in-turn answers.
+**Administration:** one-to-one — one assessing adult, one child, pictures behind a low screen until each item starts; window: the play-time blocks of the four school days after Lesson 12; about 9 minutes per child (four items of about 2 minutes, plus 1 minute changeover); a class of 16 takes about 144 adult minutes — four children a day, about 36 assessing minutes a day, for four days. Nothing is scored from group or in-turn answers. Words (counted by script): the adult reads about 260 words aloud in all — 58 to 74 per item, about a minute of slow reading or less in every item — and the child reads and writes nothing: every answer is placed, pointed or said, and the adult scribes it.
 
 ## Alignment and source
 
@@ -70,15 +70,15 @@ Teacher only.
 
 ### Item 4 (5 points)
 
-**Answer:** Parsnip: because last time the sled stopped at the fence. Lumi: the story didn't say — question card. Gus: no, the story didn't say Lumi likes trees.
+**Answer:** Parsnip: because the slope runs straight down to the log (he said so). Lumi: the story didn't say — question card. Gus: no, the story didn't say Lumi likes flags.
 
 | Element | Points |
 |---|---|
-| Parsnip's reason: last time it stopped at the fence | 2 |
+| Parsnip's reason: the slope runs down to the log | 2 |
 | Lumi's reason: the story didn't tell us (said, or the question card placed) | 2 |
 | Gus's reason refused: the story didn't say it | 1 |
 
-**Acceptable alternatives:** for Parsnip, "it stopped there before"; for Lumi, a shrug with the question card. **Common errors:** inventing a reason for Lumi ("she likes the tree", "trees are big") — 0 for her element; agreeing with Gus — 0 for the last element; "Parsnip's guess is right because he had a reason" (not scored here, but note it: a told reason does not make a guess the same — Lesson 12 Talk).
+**Acceptable alternatives:** for Parsnip, "the hill goes to the log" or tracing the slope down to the log with a finger while saying "because"; for Lumi, a shrug with the question card. A reason for Parsnip that he did not say ("he likes logs") earns nothing for his element. **Common errors:** inventing a reason for Lumi ("she likes the flag", "flags are red") — 0 for her element; agreeing with Gus — 0 for the last element; "Parsnip's guess is right because he had a reason" (not scored here, but note it: a told reason does not make a guess the same — Lesson 12 Talk).
 
 ## Illustrative responses
 
@@ -91,10 +91,10 @@ Teacher only.
 - **Revised after feedback.** After the misconception answer, the adult says "Show me again" and reads the item's words again exactly. The child looks down at round 2, taps Parsnip's same card: "Oh — here his was the same. So no. It was just a guess." Score on the better answer: 1 + 1 + 1 + 1 + 1 = **5**.
 
 **Item 4 (5 points)**
-- **Strong.** "Because last time it stopped at the fence." Puts the question card by Lumi: "It didn't say." "No — it didn't say she likes trees." Score: 2 + 2 + 1 = **5**.
-- **Partial.** "Because last time." For Lumi: "Because the tree is near." For Gus: "No." Score: 2 + 0 + 1 = **3** (invented a reason for Lumi).
-- **Misconception.** "Because he's a good guesser." For Lumi: "She likes trees." Agrees with Gus. Score: 0 + 0 + 0 = **0**. The child supplies reasons the story never gave (M3).
-- **Revised after feedback.** After the misconception answer, the adult says "Show me again" and reads the item's words again exactly. The child listens: "Parsnip said 'because last time it stopped at the fence'." For Lumi, picks up the question card: "She didn't say because." "Gus is making it up." Score on the better answer: 2 + 2 + 1 = **5**.
+- **Strong.** "Because the slope goes down to the log." Puts the question card by Lumi: "It didn't say." "No — it didn't say she likes flags." Score: 2 + 2 + 1 = **5**.
+- **Partial.** "Because of the slope." For Lumi: "Because the flag is red." For Gus: "No." Score: 2 + 0 + 1 = **3** (invented a reason for Lumi).
+- **Misconception.** "Because he's a good guesser." For Lumi: "She likes flags." Agrees with Gus. Score: 0 + 0 + 0 = **0**. The child supplies reasons the story never gave (M3).
+- **Revised after feedback.** After the misconception answer, the adult says "Show me again" and reads the item's words again exactly. The child listens: "Parsnip said 'because the slope runs down to the log'." For Lumi, picks up the question card: "She didn't say because." "Gus is making it up." Score on the better answer: 2 + 2 + 1 = **5**.
 
 ## Use of results
 

@@ -1,83 +1,98 @@
-# Lesson 1 Student Printout: State the Prediction - Record
+# Lesson 1 Printout — Three Parts of an Encounter
 
-**06_Grade_05** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Grade 5** · Patterns Across Encounters · **Quarter 1** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What was expected before the outcome?
+## Opening problem
 
-## What I think before the lesson
+> At Sandmere Beach, Elowen showed her sandcastle to the lifeguard. The lifeguard said, "Well, that's tall."
 
-Ari expects acknowledgment of a club suggestion but is unsure whether it will be adopted. Acknowledgment and adoption are different predicted outcomes.
-My first answer, before explanation: __________________________________
+(a) What words did the lifeguard say? ______________________________
 
-## Words I need today
+(b) Give two possible meanings.
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+1. ______________________________
 
-## Follow-along notes
+2. ______________________________
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+(c) Name one thing the story does not tell us. ______________________________
 
-## Worked example : we do this together
+(d) A reader wrote: *The lifeguard loved the sandcastle.* What is wrong with it? Write what the story shows instead.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+______________________________________________
 
-## Guided practice
+## Key idea
 
+This year we visit the **Copper Bridge Saturday Market**. It is open from 8:00 to 1:00. Marisol sells bookmarks at stall 3. She shares it with Mrs Odum, who sells honey. Mr Yarrow runs the market.
 
+- **Expect:** say what a story character thinks will happen before it happens.
+- **Response:** the reply or action actually shown.
+- **Unknown:** information this story has not supplied.
+- **Encounter:** one time in a story when a character does something and others respond.
 
-### Example one
+**Encounter card (classroom convention).** Three boxes, in this order:
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+| Said before | Response | Unknown |
+|---|---|---|
+| What the character said or wrote that they expected, and when. If the story gives none, write "nothing said". | What the story shows happened. | One thing this story does not tell us. |
 
-### Example two : this one is different
+A card is about **one** character. Keep these off it: another person's words, a hope ("I hope…"), and anything said after the response.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+## Worked example
 
-## My own work
+> **Market Week 1.** At 7:50 Marisol told Mrs Odum, "I think a blue bookmark will sell first." Mrs Odum chalked *blue* on the board. She said, "I hope it's a red one. Red is my favourite." The market opened at 8:00. At 8:40 a woman with a shopping trolley bought the first bookmark of the day. It was green.
 
-Write two predictions for a fictional game proposal and specify the response that would match each. Explain why a later claim of prior certainty is inadequate. Preserve a first response before discussion; mark the exact story statements used.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+Marisol's card:
 
-### My work is complete when
+| Said before | Response | Unknown |
+|---|---|---|
+| 7:50: "I think a blue bookmark will sell first." | The first bookmark sold was green, at 8:40. | Why the woman chose green. |
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+Mrs Odum's line stays off. It is not Marisol's, and it is a hope.
 
-## Compare with a partner
+**Not right:** Unknown: *what time the first bookmark sold.* The story says 8:40. If you can point to it, it is not unknown.
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+## Practice
 
-## What my work showed
+> **Market Week 1, east gate.** Hattie plays the fiddle at the east gate from 9:00. First she plays a 15-minute set of fast tunes, called reels. Then she plays a 15-minute set of slow tunes, called airs. At 8:55 she told Mr Yarrow, "The reel set will get more people to stop." Mr Yarrow counts people who stop for at least one whole tune. In the reel set, 7 people stopped. In the air set, 3 people stopped. At 9:40 Hattie said, "I knew the reels would win."
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+Hattie's card:
 
-## Check myself
+| Said before | Response | Unknown |
+|---|---|---|
+| At ___, Hattie said, "___________________." | The story shows that ______________. | The story does not tell us ______________. |
 
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+Which line stays off the card? Why? ______________________________________________
+
+## On your own
+
+> **Market Week 1, honey.** Mrs Odum sells clover honey and lavender honey. She brings 12 jars of clover honey each Saturday. At 7:55 she told Marisol, "I think the clover honey will run out before noon." Marisol said, "I hope it lasts till lunch. People queue for it." When the closing bell rang at 1:00, 3 of the 12 clover jars were still on the stall.
+
+Mrs Odum's card:
+
+| Said before | Response | Unknown |
+|---|---|---|
+| | | |
+
+1. Is "how many clover jars she brought" an unknown? Why or why not?
+
+______________________________________________
+
+2. Why is Marisol's line not on Mrs Odum's card?
+
+______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+> **Market Week 1, 7:58.** Mr Yarrow told Cormac, "I think the first shoppers will come in by the east gate, from the bus." At 8:02 the first shoppers came in through the west gate, from the river path.
 
-## Carry forward
+1. Fill Mr Yarrow's card.
 
-“We can now distinguish ____. Next we need to know ____.”
+| Said before | Response | Unknown |
+|---|---|---|
+| | | |
 
-## After this lesson, I can
+2. Circle the real unknown.
 
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+(A) where the first shoppers came in  (B) how many shoppers came in first  (C) what Mr Yarrow said at 7:58

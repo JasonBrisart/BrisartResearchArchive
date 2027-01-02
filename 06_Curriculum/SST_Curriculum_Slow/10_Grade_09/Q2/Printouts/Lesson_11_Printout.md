@@ -88,7 +88,7 @@ Fill the pre-flight table for each record, then do what the decision says.
 
 ______________________________________________
 
-**Record E** (invented): Larch Hill Choir, Dov, two rehearsals in January. Dov's expectation: "the altos will clap about 3 times when I give the note". The choir librarian's code for the altos' response: +1.
+**Record E** (invented): Larch Hill Choir, Dov, two rehearsals in January of his second year. Dov's expectation: "the altos will clap about 3 times when I give the note". The choir librarian's code for the altos' response: +1.
 
 (c) Compute, repair or refuse? Reason: ______________________________________________
 

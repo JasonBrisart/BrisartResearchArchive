@@ -169,13 +169,13 @@ One routine for each of the year's eight predicted misconceptions (M1–M8). The
 
 **Answers.** F: Abstract "Feedback valence"; B.1 F_t "External emotional feedback sampled at time t". Different meanings under one letter. E: Abstract "Environmental feedback"; the error is ε_t in B.1 (a Greek epsilon, a different symbol), so E is not the error; E's nearest B.1 counterpart is F_t (possible match only). A: Abstract "Affective weight"; B.1 α "Learning rate (affective sensitivity or emotional weighting factor)"; no sentence says A(t) is α, so possible, not stated. Corrected guide: *E(t) is environmental feedback (possible match to F_t); the error is ε_t; F(t) in the Abstract is feedback valence, while F_t in B.1 is the feedback itself; A(t) possibly matches α, but the manuscript does not say so.*
 
-**Check.** *Is a shared letter evidence of a shared meaning?* No; only a sentence in the manuscript can state a match.
+**Check.** *Is a shared letter evidence of a shared meaning?* No. A match is stated only when the manuscript gives both items the same name or a sentence says they are the same (Lesson 7); a shared letter is neither.
 
 ---
 
 ## M8 — Status ladder
 
-**Signs:** "grounded" read as tested; the manuscript's references treated as checked; Appendix C read as reporting results; a clinical proposal reported as shown (Q1 Test items 1(b) and 8, Q4 Quiz item 3, Q4 Test item 3, Final items 3 and 9).
+**Signs:** "grounded" read as tested; the manuscript's references treated as checked; Appendix C read as reporting results; an application or a proposed design reported as shown (Q1 Test items 1(b) and 8, Q4 Quiz item 3, Q4 Test item 3, Final items 3 and 9).
 
 **Case.** An invented book-club flyer: *Read SST — the empirically proven theory of identity, backed by brain-imaging experiments.*
 

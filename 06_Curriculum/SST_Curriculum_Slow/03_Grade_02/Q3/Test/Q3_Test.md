@@ -8,7 +8,7 @@ The adult reads every item aloud twice; the child answers only on this sheet (Pa
 
 **How this test runs (for the adult).**
 - **Part A — the child's own sheet (items 1–9, 36 points), whole class, in the test's own 30-minute period after Lesson 24.** Each child sits behind a standing folder screen with this sheet and a pencil. Read each item aloud twice and wait; children circle, tick or write a number on their own sheet. Nobody answers aloud: if a child calls out, say "On your sheet, please" — nothing spoken is scored. Do not confirm, hint or rephrase. Timing: screens and names 2 minutes · items 1–9 about 2½ minutes each (about 23 minutes) · collect 2 minutes.
-- **Part B — conference table, one child at a time (items 10–11, 10 points, about 2 minutes per child).** Taken during work time on the two school days after the test, out of earshot of the others. Read each item twice; you may say "Tell me again" once per item and nothing else; write the child's words exactly in the box.
+- **Part B — conference table, one child at a time (items 10–11, 10 points).** One assessing adult takes each child alone, out of earshot of the others, in work time on the four school days after the test. Budget about 2 minutes for each item and 1 minute to change over: 5 minutes a child, about 125 adult minutes for a class of 25 — four days of about 31 minutes. Read each item twice; you may say "Tell me again" once per item and nothing else; write the child's words exactly in the box.
 
 **Class rules for this test (the adult reads each one when its item comes):**
 - **Check words:** Match — every part of the guess or expectation is what the story showed. Not a match — one part or more is different, even if we don't know why. Can't tell yet — the story has not shown it yet: the reveal is hidden or missing, a part is not shown, or the response could mean more than one thing. Check the shown parts first.
@@ -62,7 +62,7 @@ The adult reads every item aloud twice; the child answers only on this sheet (Pa
 
 **4.** The xylophone. *(4 points)*
 
-**Adult reads (twice):** "Kiki expected: *Beans will let me have a turn on the xylophone.* Try 1: Kiki asked, *My turn?* Beans said, *Wait — I'm in the middle of a tune.* Try 2: Kiki tapped the xylophone while Beans played. Beans said, *You made me lose my place!* Try 3: Kiki waited until the tune ended and asked again. Beans said, *Yes, your turn,* and handed her the beaters." Then: "(a) Circle a mark for each try. (b) Circle the words in try 1's response that try 3 answered."
+**Adult reads (twice):** "Kiki expected: *Beans will let me have a turn on the xylophone.* Try 1: Kiki asked, *My turn?* Beans said, *Wait — I'm in the middle of a tune.* Try 2: Kiki tapped the xylophone while Beans played. Beans said, *You made me lose my place!* Try 3: Kiki waited until the tune ended and asked again. Beans said, *Yes, your turn,* and handed her the beaters." Then: "(a) Circle a mark for each try. (b) In try 3 Kiki waited until the tune ended. Which words in the story told her to wait? Circle them."
 
 | Try | Response | (a) Mark |
 |---|---|---|
@@ -70,7 +70,7 @@ The adult reads every item aloud twice; the child answers only on this sheet (Pa
 | 2 | "You made me lose my place!" | match · not a match · can't tell yet |
 | 3 | "Yes, your turn," and handed her the beaters | match · not a match · can't tell yet |
 
-(b) Try 1's response: "Wait — I'm in the middle of a tune."
+(b) "My turn?" · "Yes, your turn." · "I'm in the middle of a tune."
 
 ---
 
@@ -86,15 +86,15 @@ The adult reads every item aloud twice; the child answers only on this sheet (Pa
 
 **6.** What was different? *(4 points)*
 
-**Adult reads (twice):** "Kiki did the same hop three times. Row A: in the music room, Mr Oak said, *Feet still in music, please.* Row B: in the hall at playtime, Mr Oak said, *Great hopping!* Row C: in the hall at playtime, Beans hopped too." Then: "(a)–(c) For each pair, circle what changed. (d) Tick the fair sentence."
+**Adult reads (twice):** "Kiki did the same hop three times. Row A: in the hall at playtime, Beans hopped too. Row B: in the music room, Mr Oak said, *Feet still in music, please.* Row C: in the hall at playtime, Mr Oak said, *Great hopping!*" Then: "(a)–(c) For each pair, circle what changed. (d) Which pair lets us say that the place made the difference? Tick it."
 
 | Pair | Circle |
 |---|---|
 | (a) A and B | the setting · who responded · both — can't tell which |
-| (b) B and C | the setting · who responded · both — can't tell which |
-| (c) A and C | the setting · who responded · both — can't tell which |
+| (b) A and C | the setting · who responded · both — can't tell which |
+| (c) B and C | the setting · who responded · both — can't tell which |
 
-(d) ☐ "In the music room, Mr Oak said, 'Feet still in music, please.'"  ☐ "Hopping is naughty."
+(d) ☐ A and B  ☐ A and C  ☐ B and C
 
 ---
 

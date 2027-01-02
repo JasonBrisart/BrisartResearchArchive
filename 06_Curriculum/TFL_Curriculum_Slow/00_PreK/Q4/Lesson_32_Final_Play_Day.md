@@ -79,9 +79,9 @@ An adult who says "Bo said it *before* he opened it, so that's a…?" has given 
 - Item 1 (6): put the guess card by Bo, who said "Sandwiches!" before the basket was opened, and the peek card by Kiki, who looked in the cool box first; say why each.
 - Item 2 (6): put the yarn and cabbage cards by Kiki and Bo, who see the same round shadow, and say why they guess differently.
 - Item 3 (7): tell Kiki's surprise when the ant, under the cup twice, is under the plate on turn 3; then choose her turn-4 guess and say why.
-- Item 4 (6): say who is surprised when Bo, who was asleep, opens the bread bag after Kiki saw a duck take the bread roll; why, and why the other is not.
+- Item 4 (6): say who is surprised when Bo, who was asleep, opens his little box after Kiki saw a crow take the peach up into a tree; why, and why the other is not.
 
-Sitting 2 (days 5–8, the same order) has items 5–8: whose "fishing rod" guess sticks and whether the heart chose it; whether Bo's "it stuck, so it was right" is a good reason; what made Kiki say "a mouse" again, and why not the sunglasses; and Kiki's weather cards, two laps round the circle from five mixed cards, then "is her guessing finished?".
+Sitting 2 (days 5–8, the same order) has items 5–8: whose "fishing rod" guess sticks and whether the heart chose it; whether Bo's "it stuck, so it was right" is a good reason; what made Kiki say "a mouse" again, and why not the sunglasses; and Kiki's weather cards, two laps round the circle from five cards the adult names once in a mixed-up order, then "is her guessing finished?".
 
 ## Talk (2 minutes)
 

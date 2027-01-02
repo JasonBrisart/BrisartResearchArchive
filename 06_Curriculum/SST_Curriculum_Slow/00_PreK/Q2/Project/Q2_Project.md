@@ -16,7 +16,7 @@ Hattie the hamster goes to the Seed Shop three days running. The child builds Ha
 
 - **Day 1 (one sun).** Hattie goes to the Seed Shop counter. She whispers her guess into the Guess Jar: "Ivo will give me sunflower seeds." Ivo gives her a carrot.
 - **Day 2 (two suns).** Hattie goes again. (The child chooses Hattie's new guess.) Ivo gives her a carrot.
-- **Day 3 (three suns).** Hattie goes again. (The child chooses Hattie's guess.) This time Ivo is in the back of the shop, out of sight, sorting seed bags. Hattie waves at the counter. Ivo does not come out. The story stops there.
+- **Day 3 (three suns).** Hattie goes again. (The child chooses Hattie's guess.) This time Ivo is up on his step-ladder at the far end of the shop, facing the top shelf, counting seed packets. Hattie waves from the counter. Ivo keeps counting. The story stops there.
 
 ## The cards (print, cut out, keep loose with sticky tack until the end)
 
@@ -41,7 +41,7 @@ The strip: a long card with three rows (one sun, two suns, three suns), each wit
 
 **Session 2 (after Lesson 13, once the quiz window has closed).** The adult first moves Hattie toward the Day 1 cloud: "Hattie says, 'That old guess can go in the bin now.'" The child shows what to do with it. Then the adult reads Day 2 up to Hattie's guess and spreads the cloud cards (carrot, spare sunflower seeds, lettuce) face up in a mixed row. "Which card is Hattie's new guess, using Day 1?" The child places it. Then the adult reads what happened; the child places the frame.
 
-**Session 3 (after Lesson 15).** The adult reads Day 3 up to Hattie's guess; the remaining cloud cards are spread in a mixed row. The child places Hattie's Day 3 guess and shows why (pointing is enough). The adult reads the rest of Day 3 and gives the child the grey not-yet card and the no card. The child places one in the three-sun AFTER box. Then the adult lays all four way cards in a mixed row: "Hattie waved. What could she try next? And if that doesn't work yet, what else?" The child places two way cards in the ways box, in order. Finally the child tells the story from the strip; the adult writes the child's words on the back, exactly as said, in any language.
+**Session 3 (after Lesson 15).** The adult reads Day 3 up to Hattie's guess; the remaining cloud cards are spread in a mixed row. The child places Hattie's Day 3 guess and shows why (pointing is enough). The adult reads the rest of Day 3 and lays the no card and the grey not-yet card side by side, the no card first. The child places one in the three-sun AFTER box. Then the adult lays all four way cards in a mixed row: "Hattie waved. What could she try next? And if that doesn't work yet, what else?" The child places two way cards in the ways box, in order. Finally the child tells the story from the strip; the adult writes the child's words on the back, exactly as said, in any language.
 
 ## What is handed in
 

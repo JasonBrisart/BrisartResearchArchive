@@ -15,30 +15,30 @@
 
 ## The idea
 
-The Final is 50 points in ten items and two sittings: **Sitting A** (Station A, items 1–5, 26 points: the treasure chest and the peek, copying Mungo exactly, two guesses at the gate, Mungo busy with the flowerpots, three days at the vegetable patch) and **Sitting B** (Station B, items 6–10, 24 points: the Pretend Pet Clinic, skittles, six hens, the music room and the sandpit, the fourth morning at Mungo's window). The paper, its script, the 2/1/0 observation code (classroom convention) and the recording grid are in [Final_Exam.md](../Final/Final_Exam.md); the key is in [Final_Exam_KEY.md](../Final/Final_Exam_KEY.md). This lesson file is the administration plan: it does not repeat or change the paper's words. Every child hears the identical script, word for word, whenever their turn comes.
+The Final is 50 points in ten items and two sittings: **Sitting A** (Station A, items 1–5, 26 points: the treasure chest and the peek, copying Mungo exactly, two guesses at the tree house, Mungo in his headphones, three days at the vegetable patch) and **Sitting B** (Station B, items 6–10, 24 points: the Pretend Pet Clinic, skittles, six hens, the music room and the meadow, the fourth morning at Mungo's window). The paper, its script, the 2/1/0 observation code (classroom convention) and the recording grid are in [Final_Exam.md](../Final/Final_Exam.md); the key is in [Final_Exam_KEY.md](../Final/Final_Exam_KEY.md). This lesson file is the administration plan: it does not repeat or change the paper's words. Every child hears the identical script, word for word, whenever their turn comes.
 
 **One child, one adult.** Every scored item is given by one assessing adult to one child at a small table; each item's tray waits behind a low screen until the item starts. The other children play at the play stations with the class teacher, out of sight and hearing of the table; a child waiting for a turn plays at the puzzle basket. Nothing is scored from answers given in a group or in turn.
 
-**Adult-minute budget (one assessing adult, class of 16).** Realistic times, from the Final paper: Sitting A about 13½ minutes per child (1 minute to settle and change over; item 1 about 2½, item 2 about 2, item 3 about 3, item 4 about 2, item 5 about 3) and Sitting B about 13½ minutes (1 minute; item 6 about 3, items 7, 8 and 9 about 2½ each, item 10 about 2), each with a one-minute stretch after the third item. That is 16 × 27 ≈ **430 adult minutes**: **12 school days** at two or three sittings (about 27–40 assessing minutes) a day. The 15-minute lesson opens Day 1 and starts the first sitting; the rest runs in play-time blocks. Nothing else is assessed in these 12 days (the Quarter 4 project and test windows closed before Lesson 31).
+**Adult-minute budget (one assessing adult, class of 16).** Realistic times, from the Final paper: Sitting A about 14 minutes per child (1 minute to settle and change over; item 1 about 2½, item 2 about 2, item 3 about 3, item 4 about 2, item 5 about 3; a half-minute stretch after item 3) and Sitting B about 14 minutes (1 minute; item 6 about 3, items 7, 8 and 9 about 2½ each, item 10 about 2; a half-minute stretch after item 8). That is 16 × 28 = **448 adult minutes**: **12 school days** — eight days of three sittings (about 42 assessing minutes) and four days of two (about 28), about 37 minutes a day on average. The 15-minute lesson opens Day 1 and starts the first sitting; the rest runs in play-time blocks. Nothing else is assessed in these 12 days (the Quarter 4 project and test windows closed before Lesson 31).
 
 **Rota (class of 16; Sitting A always on an earlier day than Sitting B).**
 
 | School day | Sittings (child numbers from the class list) | Assessing minutes |
 |---|---|---|
-| Day 1 (starts in this lesson's Play) | A: 1, 2, 3 | about 40 |
-| Day 2 | A: 4, 5, 6 | about 40 |
-| Day 3 | A: 7, 8, 9 | about 40 |
-| Day 4 | A: 10, 11, 12 | about 40 |
-| Day 5 | A: 13, 14 · B: 1 | about 40 |
-| Day 6 | A: 15, 16 · B: 2 | about 40 |
-| Day 7 | B: 3, 4, 5 | about 40 |
-| Day 8 | B: 6, 7, 8 | about 40 |
-| Day 9 | B: 9, 10 | about 27 |
-| Day 10 | B: 11, 12 | about 27 |
-| Day 11 | B: 13, 14 | about 27 |
-| Day 12 | B: 15, 16 | about 27 |
+| Day 1 (starts in this lesson's Play) | A: 1, 2, 3 | about 42 |
+| Day 2 | A: 4, 5, 6 | about 42 |
+| Day 3 | A: 7, 8, 9 | about 42 |
+| Day 4 | A: 10, 11, 12 | about 42 |
+| Day 5 | A: 13, 14 · B: 1 | about 42 |
+| Day 6 | A: 15, 16 · B: 2 | about 42 |
+| Day 7 | B: 3, 4, 5 | about 42 |
+| Day 8 | B: 6, 7, 8 | about 42 |
+| Day 9 | B: 9, 10 | about 28 |
+| Day 10 | B: 11, 12 | about 28 |
+| Day 11 | B: 13, 14 | about 28 |
+| Day 12 | B: 15, 16 | about 28 |
 
-Total: 32 sittings, about 430 minutes. A child who is absent moves to the next free place in the rota; their Sitting B still falls on a later day than their Sitting A. A child who tires stops after the current item and finishes that sitting, with the same script, the next day. For a larger class, add one school day for every three more sittings; never assume a second assessing adult who is not there.
+Total: 32 sittings, 448 minutes. A child who is absent moves to the next free place in the rota; their Sitting B still falls on a later day than their Sitting A. A child who tires stops after the current item and finishes that sitting, with the same script, the next day. For a larger class, add one school day for every three more sittings; never assume a second assessing adult who is not there.
 
 **What the adult never does:** name, nod at, touch or tap an answer; say "Are you sure?"; praise one answer and not another. Allowed: one repeat of the question; then the two-choice prompt printed under the item, with both options held level and neither touched (this earns 1 instead of 2 under the code). One supported reattempt on a changed case on another day is allowed, as the paper says; the higher score stands.
 

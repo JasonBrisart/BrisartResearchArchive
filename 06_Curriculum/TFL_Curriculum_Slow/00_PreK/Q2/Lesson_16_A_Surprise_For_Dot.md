@@ -97,7 +97,7 @@ A full answer names the surprised puppet and links it to not seeing the move (or
 
 Closing sentence: "A surprise depends on the guess. Next quarter we watch guesses that keep going, turn after turn."
 
-The Q2 test follows, one child at a time, in two short sittings in the play-time blocks of the next four days; each child also shows the quarter project one-to-one in those days.
+The Q2 test window follows: over the play-time blocks of the next eleven days each child shows the quarter project one-to-one (days 1–3) and then has two short test sittings on different days, one child at a time.
 
 ## Support and extension
 

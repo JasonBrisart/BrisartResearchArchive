@@ -54,8 +54,10 @@ Which ending did Bumble do? [ Ending 1 card ]  [ Ending 2 card ]
 
 ## Exit ticket
 
-1. "Oh well, no drum," and Pip plays the bell: [ Ending 1 ] [ Ending 2 ]
-2. "The drum must be in Dot's house!": [ Ending 1 ] [ Ending 2 ]
+New scene: Bumble said "My kazoo is in my pocket!" on three turns; in his pocket there is only a paper wrapper.
+
+1. "Oh well," and Bumble hums a tune instead: [ Ending 1 ] [ Ending 2 ]
+2. "Then my kazoo is on my bed!": [ Ending 1 ] [ Ending 2 ]
 
 ## Adult notes
 

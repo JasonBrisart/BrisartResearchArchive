@@ -15,13 +15,13 @@ Child: ______  Adult: ______
 | Orange cloud | 1 |
 | Eye card | 2 |
 | Question card | 2 |
-| Same card | 1 |
+| Same card | 2 |
 | Different card | 2 |
 | Ear card | 1 |
 | Nodding-head card | 1 |
 | Shaking-head card | 1 |
 | Asking card | 1 |
-| **Total** | **15** |
+| **Total** | **16** |
 
 ## How the practice matches the Final
 

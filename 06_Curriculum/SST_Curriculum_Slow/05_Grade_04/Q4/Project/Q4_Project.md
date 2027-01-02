@@ -1,4 +1,4 @@
-# Quarter 4 Project — Mapping the Clocktower Club Mural
+# Quarter 4 Project — Mapping the Lanternhill Club Mural
 
 **Grade 4** · Responses and Interpretations · **Quarter 4** · **25 points**
 
@@ -8,7 +8,7 @@ Name: ______  Date: ______
 
 ## The task
 
-The Clocktower Art Club is painting a mural in the school hallway. Two painters get responses and try again. Your job is to record what changed, look for reasons, compare their next steps, sort what we know from what we don't, map both painters' stories, and write a fair summary.
+The Lanternhill Art Club is painting a mural in the school hallway. Two painters get responses and try again. Your job is to record what changed, look for reasons, compare their next steps, sort what we know from what we don't, map both painters' stories, and write a fair summary.
 
 Everything you need is on these pages. Do each part after the lesson named beside it.
 
@@ -16,31 +16,31 @@ Everything you need is on these pages. Do each part after the lesson named besid
 
 ## The story: three Wednesdays
 
-The Clocktower Art Club meets on Wednesdays from 3:15 to 4:30 pm. Mrs Arden leads the club. Poppy is painting the sky. Desmond is painting a big tree.
+The Lanternhill Art Club meets on Wednesdays from 3:15 to 4:30 pm. Mrs Arden leads the club. Fleur is painting the sky. Desmond is painting a big tree.
 
 **Wednesday 1**
 
-> At 3:15 Poppy said to Desmond, "Mrs Arden will say the sky is finished by the end of today."
+> At 3:15 Fleur said to Desmond, "Mrs Arden will say the sky is finished by the end of today."
 > Desmond did not say what he thought would happen.
-> Poppy painted the sky light blue, with 3 white clouds.
+> Fleur painted the sky light blue, with 3 white clouds.
 > Desmond painted his tree. The leaves were round and one shade of green. The trunk was plain brown, with no lines.
 > At 4:00 Desmond's brush broke. At 4:10 the green paint ran out.
-> At 4:20 Mrs Arden looked at the wall. She said to Poppy, "Good start. The sky needs another afternoon." She said to Desmond, "The tree looks flat."
+> At 4:20 Mrs Arden looked at the wall. She said to Fleur, "Good start. The sky needs another afternoon." She said to Desmond, "The tree looks flat."
 > Desmond looked at his tree for a long time. He said nothing.
 
 **Wednesday 2**
 
 > A new pot of dark green paint arrived. Desmond had a new brush.
 > Desmond painted over his tree. Now the leaves had two greens, light and dark. He painted dark lines on the brown trunk. Nobody wrote down the shape of the leaves.
-> Poppy finished the sky. It was light blue, with 3 white clouds.
-> At 4:15 the head teacher, Mr Faulkner, came to look. He said to Poppy, "More colour please." He said to Desmond, "More colour please." Then he went to a meeting.
+> Fleur finished the sky. It was light blue, with 3 white clouds.
+> At 4:15 the head teacher, Mr Faulkner, came to look. He said to Fleur, "More colour please." He said to Desmond, "More colour please." Then he went to a meeting.
 
 **Wednesday 3**
 
-> Poppy painted 5 orange birds in the sky. The sky was still light blue, with 3 white clouds.
+> Fleur painted 5 orange birds in the sky. The sky was still light blue, with 3 white clouds.
 > Desmond asked Mrs Arden, "Which part does Mr Faulkner mean?" Mrs Arden said, "You'll have to ask him." Mr Faulkner was not in school that day.
 > Desmond painted a brown fence under the tree. He added no new colours.
-> At 4:25 Poppy said, "I hope Mr Faulkner likes the birds."
+> At 4:25 Fleur said, "I hope Mr Faulkner likes the birds."
 > Mrs Arden wrote in the club notebook: "Mural nearly done. 2 tins of paint left."
 
 ## The rules you need (classroom conventions)
@@ -64,7 +64,7 @@ The Clocktower Art Club meets on Wednesdays from 3:15 to 4:30 pm. Mrs Arden lead
 | Trunk colour | | | |
 | Shape of the leaves | | | |
 
-2. Poppy's sky, Wednesday 2 and Wednesday 3.
+2. Fleur's sky, Wednesday 2 and Wednesday 3.
 
 | Feature | Wednesday 2 | Wednesday 3 | Changed, stayed or can't tell |
 |---|---|---|---|
@@ -87,7 +87,7 @@ Mr Faulkner said "More colour please" to both painters.
 
 | Who | The response (exact words) | What they did or said next | What else the story shows |
 |---|---|---|---|
-| Poppy | | | |
+| Fleur | | | |
 | Desmond | | | |
 
 3. Write two sentences: one about something that differs between them, one about why the record does not make one next step "the right one".
@@ -100,7 +100,7 @@ Mr Faulkner said "More colour please" to both painters.
 
 ## Part E — Two story maps (after Lesson 29)
 
-1. Poppy's sky.
+1. Fleur's sky.
 
 | Box | Entry |
 |---|---|

@@ -25,7 +25,7 @@ With two-part guesses, the order of checking matters:
 
 "Yet" means the mark is for now. When the cover comes off, the guess gets its new mark. The record keeps the old mark with a line under it and the new mark below — the Keep-it rule applied to marks — so it still shows what we could tell on each day.
 
-Teacher background. SST describes incoming cues being checked: "These are decoded and assessed for congruence with the predicted outcome." (SST 2.2). Only what has come in can be checked; a covered part has not come in. Children are not told about SST.
+Teacher background. SST describes incoming cues being checked: "These are decoded and assessed for congruence with the predicted outcome." (SST 2.2). Only what has come in can be checked; a covered part has not come in.
 
 **Classroom convention, not from the manuscript (C5 check words):** *Match — every part of the guess is what the story showed. Not a match — one part or more is different from what the story showed. Can't tell yet — the story has not shown it yet.*
 

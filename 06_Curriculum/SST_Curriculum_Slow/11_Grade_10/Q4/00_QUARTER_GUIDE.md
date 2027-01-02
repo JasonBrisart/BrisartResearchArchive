@@ -3,7 +3,7 @@
 
 ## What this quarter teaches
 
-Quarters 1–3 ran SST's update rule forwards. This quarter runs it backwards: students estimate α from invented records (update ratios, then a small grid with the sum of squared errors), and then read SST Appendix C.3, the manuscript's own plan for doing this with participants, as a proposal with no results and with a clinical-adjacent measure studied only as a claim. They then meet the measurement problems underneath any such estimate: an indicator is not its construct, an intensity code defined by its outcome makes SST 3.2 unable to fail, and two careful coders can turn a strong weighting contrast into a weak one (SST 5.2, 5.3). They write bounded conclusions from an invented study report and draft a model card declaring everything the year added to the manuscript. The year ends with a practice final (Lesson 31) and the final (Lesson 32).
+Quarters 1–3 ran SST's update rule forwards. This quarter runs it backwards: students estimate α from invented records (update ratios, then a small grid with the sum of squared errors), and then read SST Appendix C.3, the manuscript's own plan for doing this with participants, as a proposal with no results whose hypothesis predicts a correlation, not a finding. They then meet the measurement problems underneath any such estimate: an indicator is not its construct, an intensity code defined by its outcome makes SST 3.2 unable to fail, and two careful coders can turn a strong weighting contrast into a weak one (SST 5.2, 5.3). They write bounded conclusions from an invented study report and draft a model card declaring everything the year added to the manuscript. The year ends with a practice final (Lesson 31) and the final (Lesson 32).
 
 ## Lessons
 
@@ -15,8 +15,8 @@ Quarters 1–3 ran SST's update rule forwards. This quarter runs it backwards: s
 | [28 — Two Coders, Two Answers](Lesson_28_Two_Coders_Two_Answers.md) | What happens to the weighting result when coders disagree about intensity? | Inter-rater agreement and its effect on α_H and α_L; SST 5.2 and 5.3 as limits; term *inter-rater agreement* |
 | [29 — Bounded Conclusions from a Study Report](Lesson_29_Bounded_Conclusions_From_A_Study_Report.md) | What may a report of fitted α values conclude? | An invented research report read with a claim ledger; a bounded conclusion that neither overclaims nor dismisses |
 | [30 — Building a Model Card](Lesson_30_Building_A_Model_Card.md) | What must be declared for someone else to check our model? | A reproducibility problem (same rule name, different outputs); the model card; auditing an invented card; term *model card* |
-| [31 — Practice Final](Lesson_31_Practice_Final.md) | Which kinds of reasoning does the final ask for, and how are marks earned? | Element marking with error carried forward; a timed four-item practice paper on new cases; error analysis by type |
-| [32 — Final Examination](Lesson_32_Final_Examination.md) | Can students carry out each kind of reasoning the year taught, on new cases? | The 50-point final, with the administration plan and pacing checkpoints |
+| [31 — Practice Final](Lesson_31_Practice_Final.md) | Which kinds of reasoning does the final ask for, and how are marks earned? | Element marking with error carried forward; a four-item practice paper on new cases at the final's pace (about a minute a point), each item ending as the final's items do; error analysis by type; final setup |
+| [32 — Final Examination](Lesson_32_Final_Examination.md) | Can students carry out each kind of reasoning the year taught, on new cases? | The 50-point, nine-item final, with the administration plan and pacing checkpoints |
 
 ## Assessments
 
@@ -34,18 +34,17 @@ Homework after every lesson: about 25 minutes, 5 points, on a new invented case 
 Manuscript sections used this quarter (quote only exact words; section titles as in the manuscript):
 
 - SST Appendix B: Symbolic Loop Formalism — B.1 Core Loop Variables and B.2 Loop Dynamics (Lessons 25, 29, 30, 31): the rule being estimated and α's description, "Learning rate (affective sensitivity or emotional weighting factor)".
-- SST Appendix C: Experimental Testing Paradigms — C.3 Emotional Feedback Learning Rate Calibration (Lessons 25–27, 29, 30): goal "Quantify the affective learning rate" (α outside the quotation), design and measures paraphrased, hypothesis fragment quoted. Never quote the measurement heading line or the comment-marker lines.
+- SST Appendix C: Experimental Testing Paradigms — C.3 Emotional Feedback Learning Rate Calibration (Lessons 25–27, 29, 30): goal "Quantify the affective learning rate" (α outside the quotation), design and measures paraphrased, the ending of the hypothesis quoted ("leading to faster and more volatile simulation updates"); the measure named in its first half is referred to only as a sensitivity measure. Never quote the measurement heading line or the comment-marker lines.
 - SST 3.2 Affective Weighting of Feedback (Lessons 27–30).
 - SST 5.0 Limitations and Future Work and SST 5.1 Lack of Direct Neural Tracing (Lessons 26, 29, 30): tension 9.
 - SST 5.2 Temporal Resolution Constraints and SST 5.3 Ambiguity in Subjective Valence (Lesson 28).
-- SST 4.2 Social Anxiety as Amplified Prediction Error: named once in Lesson 26 as a clinical claim not studied in this course.
 
 Classroom conventions used this quarter (each labelled where it appears): C1 warmth scale, C3 f(S) = S, C5 missing rounds, C6 intensity codes, C7 α_H/α_L values, C8 update ratio, C13 SSE over a declared grid.
 
 ## Materials to prepare
 
 - Calculators for every lesson and assessment (no phones).
-- Lesson 26: one copy per pair of SST Appendix C.3 and SST 5.0–5.1 from the manuscript, with the measurement heading line and the comment-marker line removed; two highlighter colours.
+- Lesson 26: one copy per pair of the C.3 reading sheet (prepared as Lesson 26 describes) and of SST 5.0–5.1 from the manuscript; two highlighter colours.
 - Lesson 27: the delivery notes for Table D (on the printout).
 - Lesson 30: the convention list C1–C13 for the board (also on the printout).
 - Lesson 31: a visible timer; the practice element tables (in the lesson) ready to project.

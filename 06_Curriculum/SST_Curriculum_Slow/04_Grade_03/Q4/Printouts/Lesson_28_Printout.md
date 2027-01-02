@@ -24,10 +24,9 @@ Tobias's card on Wednesday 2 is the same as on Wednesday 1. So did Tobias change
 
 ## Key idea
 
-- **Change chart**: a chart with three columns — expectation, action, words about self — each marked changed, stayed the same, or not told, with the story line that shows it.
-- **Change chart (classroom convention, not from SST):** three columns — Expectation · Action · Words about self — each marked "changed", "stayed the same" or "not told", with the story line.
+- **Change chart** (classroom convention, not from SST): a chart with three columns — expectation, action, words about self — each marked changed, stayed the same, or not told, with the story line that shows it.
 - Compare each try with the try just before. Write the two lines you compared.
-- No line for that column on this try (or the one before)? Write **not told**.
+- Is there no line for that column? Then write **not told**.
 - The chart shows *what* changed. It does not show *why*.
 
 ## Worked example
@@ -36,7 +35,7 @@ Tobias's card on Wednesday 2 is the same as on Wednesday 1. So did Tobias change
 |---|---|---|---|
 | W1 → W2 | stayed the same (lines 1, 4) | changed (lines 2, 5) | stayed the same (lines 3, 7) |
 
-Not acceptable: "After Wednesday 1, Tobias changed." Which column? Which lines?
+Not good enough: "After Wednesday 1, Tobias changed." Which column? Which lines?
 
 ## Practice
 
@@ -64,7 +63,12 @@ Does the chart tell us *why* Tobias changed his card on Wednesday 3? ___________
 
 ## Exit ticket
 
-Dot's card on Saturday 8: "Mr Lark will buy a bookmark." Dot's card on Saturday 9: "Mr Lark will buy a bookmark." On Saturday 8 and Saturday 9, Dot said nothing about herself.
+Dot's card on Saturday 8: "Mr Lark will buy a bookmark."
+Dot's card on Saturday 9: "Mr Lark will buy a bookmark."
+On both Saturdays, Dot said nothing about herself.
 
-1. Expectation, Saturday 8 → Saturday 9: ______________
-2. Words about self, Saturday 8 → Saturday 9: ______________
+Fill in the two columns.
+
+| | Expectation | Words about self |
+|---|---|---|
+| S8 → S9 | | |

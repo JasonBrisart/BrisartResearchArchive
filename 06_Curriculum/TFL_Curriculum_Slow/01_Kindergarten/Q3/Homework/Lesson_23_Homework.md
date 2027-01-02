@@ -1,79 +1,17 @@
-# Lesson 23 Homework — The Before Chart
+# Lesson 23 Home Play — The Wet Sponge
 
-**Kindergarten** · Noticing and Remembering · **Quarter 3**
-**Follows:** Lesson 23 — The Before Chart · **Points:** 5 · **Optional:** yes
+**Kindergarten** · Noticing and Remembering · **Quarter 3** · **5 minutes**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Optional. Not scored. Nothing to return.
 
-Name: ______________________   Date set: ________   Due: ________
+**What we learned in class.** We ask two different questions about a guess. Where did it come from: a clue (something noticed or remembered), or "just because"? And did it match? A **lucky guess** matched but was made "just because". A guess made from clues can still not match — it was still made well.
 
----
+**A game to play if you like (about 5 minutes).**
 
-## 1. Recall *(1 point)*
+1. Two soft toys watch a grown-up lift a sponge out of a bowl of water.
+2. Toy 1 says: "I notice the sponge is full of water. I guess it will drip." Toy 2 says: "It will drip. Just because."
+3. It drips. Ask the child: "Which toy used a clue? What was the clue? Which guess was lucky?"
+4. Now toy 1 notices an ice cube on a saucer and guesses: "It will melt before our song ends." Sing one short song. It has not melted yet.
+5. Ask: "Toy 1's guess didn't match. Was it still made from a clue?" (Yes — the ice cube was the clue.)
 
-Write the sentence Lesson 23 ended on, from memory:
-
-> "Every one of those was said before. That is what makes it a guess."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Tally how many before-guesses were made, and how many were checked.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** the group sees that most guesses were checked
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 24 is **The Before Review**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+There is nothing to write down or send back.

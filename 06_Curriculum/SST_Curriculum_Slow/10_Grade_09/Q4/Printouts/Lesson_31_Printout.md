@@ -20,16 +20,15 @@ Conventions for this paper (classroom conventions, not manuscript values): feedb
 
 ## Worked example
 
-Item 9 is modelled by the teacher. Notes, one line per part of the verdict:
+Item 9 is modelled by the teacher. Notes, one line per part of the verdict (the five parts of Lesson 30):
 
 | Part | My notes from the model |
 |---|---|
-| What it proposes (condition and outcomes) | |
-| What the record shows (condition check, numbers, classification) | |
-| What the formal model adds | |
-| What evidence the manuscript reports | |
-| What would count against it | |
-| Where it stops (a limit in the record; other limits) | |
+| 1. What it proposes (condition and outcomes) | |
+| 2. What the formal model adds | |
+| 3. What evidence the manuscript reports | |
+| 4. What would count against it (this record: condition check, numbers, classification; then what would count against) | |
+| 5. Where it stops (a limit in the record; other limits) | |
 
 On the Final the parts will not be listed for you. Keep this table as revision notes; it may not be taken into the Final.
 
@@ -44,19 +43,22 @@ Unscored. The paper is 50 points, like the Final, so it is not all done in class
 | 4 and 7 | Timed, in class: 11 minutes working, then 2 minutes checking |
 | 3, 5, 6 and 8 | Take-home revision before the Final: optional, about 20 minutes, self-marked with the answer slip you get at the close; not handed in |
 
-**1.** Copperbeech Library help desk (invented). During Rosalind's morning shift 9 written queries arrive in the desk tray. She reads 6 before the 11:00 handover; 3 arrive after she leaves. The shift log says she took 2 of the 6 as thanks and 1 as a complaint, and records nothing about how she took the other 3. *(5 points)*
+**1.** Copperbeech Library help desk (invented). During Rosalind's morning shift 9 written queries arrive in the desk tray. She reads 6 before the 11:00 handover; 3 arrive after she leaves. The shift log says she took 2 of the 6 as thanks and 1 as a complaint, and records nothing about how she took the other 3. *(4 points)*
 
-(a) How many queries were available, how many sampled and how many interpreted?
-(b) Which queries could explain a change in her 11:00 handover note, and which could not?
-(c) Before the shift Rosalind told the duty manager she expected the queue to be patient. The log then says only: ‘a reader spoke to the duty manager about the desk.’ Match, mismatch or indeterminate? Why?
+(a) Count the queries that were available, the ones sampled, and the ones interpreted.
+(b) Sort the queries into those that could help explain a change in her 11:00 handover note and those that could not, with the reason.
 
-**2.** A revision card left in the Copperbeech Library (invented) reads: ‘S(t) and S_t are a stated match, because the letter is the same. And every Appendix B.1 symbol has a partner in the Abstract's list.’ The Abstract's list is {S(t), R(t), E(t), F(t), A(t)}, "representing Simulation, Role, Environmental feedback, Feedback valence, and Affective weight" (SST Abstract); the Appendix B.1 symbols are S_t, F_t, F̂_t, ε_t, ΔS_t and α. *(4 points)*
+**2.** A revision card left in the Copperbeech Library (invented) reads: ‘ΔS_t in Appendix B.1 is the Abstract's R(t), a stated match: recalibrating a role is an update.’ (The Abstract names S(t), R(t), E(t), F(t) and A(t), "representing Simulation, Role, Environmental feedback, Feedback valence, and Affective weight" (SST Abstract).) *(5 points)*
 
-(a) Is S(t)–S_t a stated match or a possible match? Give the reason from the manuscript's words, not from the letters.
-(b) Which B.1 symbols have no partner of any kind in the Abstract's list?
-(c) What does this mean for anyone who reads the Abstract's list and then uses Appendix B?
+(a) What is the right mark for this pair: stated match, possible match or gap? Give the manuscript's meaning for each symbol.
+(b) Name the Section 2 heading closest to ΔS_t, and say whether that pairing is stated or only possible.
+(c) SST 2.4 says recalibration includes "emotional valence associated with specific roles". To model that with Appendix B, what would someone have to add?
 
-**3.** *(Take-home.)* A poster at the Gullhaven ferry terminal (invented) reads: ‘Simulation Synchronization Theory: the tested science of how we fit in.’ Rewrite it as a bounded status statement using SST 5.0, SST 5.1 and Appendix C. *(5 points)*
+**3.** *(Take-home.)* A poster at the Gullhaven ferry terminal (invented) reads: ‘Simulation Synchronization Theory: the tested science of how we fit in.’ *(5 points)*
+
+(a) Write out, word for word and with sections, what SST 5.0 and SST 5.1 say about the model's evidence.
+(b) Write one bounded status sentence for the poster instead. Include what Appendix C offers and what the manuscript's references can and cannot count as.
+(c) Which word on the poster goes against SST 5.1?
 
 **4.** *(Timed.)* Piers, Gullhaven ferry announcer: his first three crossings with a new route. S_1 = 1, and the ferry's purser codes the passengers' response F = −2, −1, 1. Write your conventions box, then complete the B.2 table. *(7 points)*
 
@@ -68,7 +70,11 @@ Unscored. The paper is 50 points, like the Final, so it is not all done in class
 
 **5.** *(Take-home.)* The item 4 numbers are relabelled as a harbour office's forecast of a tide-gauge reading, adjusted each day by the same rule. What does the fit show, and what does it not show, about Piers? What would be needed before anyone could say more? *(5 points)*
 
-**6.** *(Take-home.)* In week 3 the ferry company installs new loudspeakers, and Piers starts announcing more slowly. Give a rival to role recalibration, an observation that would discriminate between them, and what each would expect. *(5 points)*
+**6.** *(Take-home.)* In week 3 the ferry company installs new loudspeakers, and Piers starts announcing more slowly. *(5 points)*
+
+(a) Name a rival explanation for the slower announcing, worded so that it predicts something different from role recalibration.
+(b) Can the week 3 timing tell the two apart?
+(c) Propose one observation that would separate them, and say what result each explanation leads you to expect.
 
 **7.** *(Timed.)* SST 4.1 Prediction: "Individuals exposed to environments with stable, affirming feedback will show reduced variability in self-concept over time". Classify each invented record as contrary, compatible or indeterminate, with a reason. *(4 points)*
 
@@ -77,24 +83,24 @@ Classroom conventions, not manuscript values: stable, affirming feedback = the s
 (A) A help-desk volunteer. Supervisor's code +1 every week. Codes weeks 1–4: 3, 3, 4, 3; weeks 9–12: 1, 4, 3, 5.
 (B) Another help-desk volunteer. Supervisor's code +2 every week. Codes weeks 1–4: 2, 4, 5, 3; weeks 9–12: —, 4, 4, 3 (no newsletter in week 9).
 
-**8.** *(Take-home.)* Using B.2 with α = 0.5 and S_t = 0.5, compute ΔS_t for F_t = 2 and for F_t = −1. Which prose claim does your result leave without a formal counterpart? *(5 points)*
+**8.** *(Take-home.)* A revision card says: ‘B.2 gives disconfirming feedback extra weight, because a negative error makes the update negative.’ Test the card's claim with B.2, using S_t = 0.5, α = 0.5 (classroom conventions) and F_t = 2, then F_t = −1. Then say which sentence of SST's prose the card is really relying on, with its section. *(5 points)*
 
 **9.** *(Modelled by the teacher.)* A bounded verdict on SST 4.5's prediction. *(10 points)*
 
 SST 4.5's prediction: "Users managing divergent online and offline personas will show increased prediction error and emotional fatigue when cross-contextual cues conflict (Skottnik et al., 2021)."
 
-The record (invented). Piers also writes the ferry company's online travel updates, where he posts as ‘Captain Gannet’, a joking cartoon skipper; on board he announces in a plain, formal voice. Before each crossing he tells the purser what response he expects from passengers; the purser codes their response on the feedback scale and logs the error ε_t (the code minus Piers's stated expectation). The purser marks a crossing ‘Gannet’ when passengers greet Piers with Captain Gannet's catchphrases.
+Piers posts the ferry company's online travel updates as ‘Captain Gannet’, a joking cartoon skipper; on board he announces in a formal voice. Each crossing the purser logs ε_t (the purser's code of the passengers' response minus Piers's stated expectation) and marks ‘Gannet’ when passengers greet him with Captain Gannet's catchphrases.
 
 | Crossing | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|
 | Purser's mark | | Gannet | | Gannet | Gannet | | Gannet | |
 | ε_t | 0 | −2 | 1 | −1 | 2 | 0 | −1 | −1 |
 
-Purser's note: crossings 2, 4, 5 and 7 were the Saturday crossings, the busiest of the week.
+Purser's note: crossings 2, 4, 5 and 7 were the busy Saturday crossings.
 
-Classroom conventions for this item, not manuscript values: cross-contextual cues conflict on a crossing marked ‘Gannet’; "increased prediction error" means a larger mean error size (the mean of |ε_t|) on those crossings than on the others. Nothing in the record measures emotional fatigue.
+Classroom conventions, not manuscript values: cross-contextual cues conflict on a ‘Gannet’ crossing; "increased prediction error" means a larger mean error size (the mean of |ε_t|) on those crossings than on the others. Nothing here measures emotional fatigue.
 
-Write a bounded verdict on 4.5's prediction, using Piers's record.
+Write a bounded verdict on 4.5's prediction, using Piers's invented record.
 
 ## On your own — error sorting
 
@@ -128,7 +134,7 @@ In class: for each mark you lost on items 1, 2, 4 and 7, write the item, the cod
 
 Your teacher reads these aloud at the end of this lesson. The Final uses the whole of the next period, so there is no time to read them then; they are repeated on the Final's cover sheet.
 
-1. You have 50 minutes and the paper has 50 points in nine items. Aim for about a minute a point; the last item is worth 10 points and needs about ten minutes.
+1. You have 50 minutes and the paper has 50 points in nine items. Aim for about a minute a point. Start the last item (10 points) with about twelve minutes left: about two minutes to read it, two to work out what its record shows and six to write.
 2. Every case is invented. Answer about the manuscript and the case; nothing on the paper asks about you.
 3. On any calculation item, write the conventions box first.
 4. Write "—" for a missing value. Never write 0 for something that was not recorded.

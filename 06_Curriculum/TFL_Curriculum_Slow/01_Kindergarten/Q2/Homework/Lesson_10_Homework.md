@@ -1,79 +1,14 @@
-# Lesson 10 Homework — Two Different Jobs
+# Lesson 10 Home Play — Stand Up or Sit Down
 
-**Kindergarten** · Noticing and Remembering · **Quarter 2**
-**Follows:** Lesson 10 — Two Different Jobs · **Points:** 5 · **Optional:** yes
+**Kindergarten** · Noticing and Remembering · **Quarter 2** · **5 minutes**
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Optional. Not scored. Nothing to return.
 
-Name: ______________________   Date set: ________   Due: ________
+**For a grown-up at home.** You need one soft toy and a room with a few things in it (a cushion, a lamp, a door).
 
----
+1. The toy says a sentence. If it tells about something here now, the child stands up and points to it. If it tells about something from before, the child sits down and points a thumb back over the shoulder.
+2. Mix them up. Here-now sentences: "The cushion is red." "The lamp is on." Before sentences (the toy's pretend stories): "I rode on a big boat yesterday." "I lost my hat last week."
+3. Try a tricky one about a thing that is in the room: "The cushion was on the floor this morning." (Sit down — it tells about this morning, even though the cushion is here.)
+4. Let the child be the toy's voice for a turn or two.
 
-## 1. Recall *(1 point)*
-
-Write the sentence Lesson 10 ended on, from memory:
-
-> "Two jobs, both running at once."
-
-Write it from memory first, then check it against your notes and mark what you
-missed.
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-Card sort in pairs: eight picture cards under NOTICE or REMEMBER.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** most pairs sort at least six of eight correctly
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's lesson to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Lesson 11 is **Remembering Yesterday**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
-
----
-
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+The question to ask each time is: "Is it here now, or did it come back from before?" There is nothing to write down and nothing to send back to school.

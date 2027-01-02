@@ -1,79 +1,34 @@
-# Seminar 9 Homework — Both Directions Of Evidence
+# Seminar 9 Homework — The Glasserton Abstract
+**Doctoral Year 1** · Specification Audit · **Quarter 3** · **about 2 hours** · **10 points**
 
-**Doctoral Year 1** · Specification Audit · **Quarter 3**
-**Follows:** Seminar 9 — Both Directions Of Evidence · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+The abstract below is invented for this course, for a hypothetical paper on TFL. Its authors are not named. Use both editions and Card 9 (printed at the end). Give sections for every manuscript claim you rely on.
 
-Name: ______________________   Date set: ________   Due: ________
+> **Glasserton abstract.** (1) We ask how a predictive simulation comes to shape the interpretation of ambiguous input. (2) No previous model has linked affect to the persistence of expectations. We write the Temporal Feedback Loop as a family of explicit renderings and compare them on one task, in which a harbour pilot must call whether the next buoy light will show green. (3) Our account can be told apart from an arousal-only account by a design in which stakes vary and generic arousal is held fixed. (4) The loop is one component of a larger architecture of memory and control. (5) From this single loop follow persistent thought, belief and group mood. (6) The loop is the substrate of felt continuity. We close by listing the studies such a programme would need and the results that would count against it.
 
----
+## Task 1 (6 points)
 
-## 1. Recall *(1 point)*
+For each numbered sentence (1)–(6), write one ledger line: its type, the evidence it needs, whether the manuscripts supply that evidence, and its status. Where the sentence belongs to one edition rather than the other, say which, with a section.
 
-Write the sentence Seminar 9 ended on, from memory:
+| Sentence | Type | Evidence needed | Evidence the manuscripts supply | Status (edition-indexed where it matters) |
+|---|---|---|---|---|
+| (1) | | | | |
+| (2) | | | | |
+| (3) | | | | |
+| (4) | | | | |
+| (5) | | | | |
+| (6) | | | | |
 
-> "A table that can only favour one is advocacy with extra steps."
+## Task 2 (4 points)
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+Rewrite sentence (2) and sentence (5) so that each states only what its evidence supports. Each rewrite must remove what is not supported and state the status or the edition, with a section.
 
-____________________________________________________________
-
-____________________________________________________________
-
-## 2. The task *(2 points)*
-
-State one observation favouring each account over the others.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every account has a favouring observation
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's seminar to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Seminar 10 is **Situating The Work**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
+*Optional, not scored:* draft the problem-claim answer map for the Lanreath model in your project dossier.
 
 ---
 
-## How this is marked
+> **Card 9 — Positioning claims, evidence and the ledger (Convention 13, Seminar 9).** Types: problem claim (the question an account answers); novelty claim (what existing accounts lack, or what is distinctive); distinctness claim (what the account can be told apart from); nesting claim (what it sits inside, or contains); unification claim (which phenomena follow from one architecture). Evidence each needs: a problem claim needs the text (checkable here). A novelty claim needs a review of named accounts (not supplied, so 'asserted, unchecked'), plus, for a distinctive feature, a specification check. A distinctness claim needs a discriminating consequence under stated renderings and a stated rival specification (checkable formally). A nesting claim needs an interface map and the host's specification (hosts not supplied, so state the interface requirements). A unification claim needs derivation audits with bridge premises (checkable formally). Ledger columns: claim (verbatim, with section) · edition · type · evidence needed · evidence the manuscripts supply · status. Works the manuscripts cite were not supplied; never cite them as checked.
+> *Classroom convention: the manuscripts give no such rule.*
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+Status words: *checked (text)* · *checkable formally* (then *holds*, *holds under a stated premise*, *fails*, *follows given stated bridge premises*) · *asserted, unchecked* · *asserted, interface unspecified*.

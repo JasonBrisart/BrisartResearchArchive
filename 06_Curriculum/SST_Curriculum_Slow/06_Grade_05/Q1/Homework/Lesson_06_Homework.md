@@ -1,37 +1,43 @@
-# Lesson 6 Homework: Avoid Reconstructing the Prediction Afterward - Repair
+# Lesson 6 Homework — The Kingsmere Apple Stall
 
-**06_Grade_05** · Quarter 1 · **Points: 5**
+**Grade 5** · Patterns Across Encounters · **Quarter 1** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+**Outcome labels (classroom convention):**
+- **As expected:** the response is what the character said before.
+- **Not as expected:** the response is different from what the character said before.
+- **Can't tell:**
+  - (a) nothing was said before, or
+  - (b) the response is unknown, or
+  - (c) what was said before and the response cannot be compared (for example, a tie when the character named one winner, or 'lots' when the response is a number).
 
-## 1. Recall *(1 point)*
+**Tally (classroom convention):** "__ out of __ known [weeks] were as expected (__ [weeks] can't tell)." Known means not labelled can't tell.
 
-Recall the distinction from memory: How can hindsight change a record? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+Gil sells apples at a stall in Kingsmere on Saturdays. He has three kinds: Cox, Russet and Gala. At 8:30 he says which kind will sell out first.
 
-## 2. The task *(2 points)*
+| Saturday | Gil said at 8:30 | Sold out first | Outcome |
+|---|---|---|---|
+| 1 | Cox | Cox | as expected |
+| 2 | Cox | Russet | not as expected |
+| 3 | nothing said | Russet | |
+| 4 | Russet | Russet | as expected |
+| 5 | Russet | Russet and Gala together, at 11:20 | |
+| 6 | Gala | unknown (nobody saw which sold out first) | |
+| 7 | Gala | Gala | as expected |
 
-Design a four-column record and demonstrate a correction without hiding the original entry. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
+## Task 1 — Label the blank rows (3 points)
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+Saturday 3: ______________ Saturday 5: ______________ Saturday 6: ______________
 
-## 3. Explain it *(1 point)*
+## Task 2 — The tally (1 point)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+Write Gil's tally for Saturdays 1–7.
 
-## 4. Carry forward *(1 point)*
+______________________________________________
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+## Task 3 — Fix it (1 point)
 
-## How this is marked
+Gil's friend says, "Gil was as expected 3 times out of 7." What is wrong with this?
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+______________________________________________

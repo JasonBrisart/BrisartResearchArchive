@@ -26,7 +26,7 @@ Two terms go with the labels:
 - **unknown** (from Grade 3): *information this story has not supplied.* "The story doesn't tell us" is how we write an unknown.
 - **fair guess**: *something the story does not say, but a clue in the story points to it.* A fair guess always names its clue. It is still a guess: written as "probably" or "the clue points to", never as a fact.
 
-The hard part is the third label. Students feel that "doesn't tell us" is a non-answer, so they reach for a fair guess or even a "shows". Today's lesson makes "doesn't tell us" a full, correct answer that earns full marks when it is right — including about the future ("Juniper will make the next one harder" — the story doesn't tell us, *yet*).
+The hard part is the third label. Students feel that "doesn't tell us" is a non-answer, so they reach for a fair guess or even a "shows". Today's lesson makes "doesn't tell us" a full, correct answer that earns full marks when it is right — including about the future ("Gita will make the next one harder" — the story doesn't tell us, *yet*).
 
 The second hard part is the step from one card to "all readers". One unsigned card says "Too easy!". That shows what one reader wrote. It does not show what the other thirteen thought.
 
@@ -38,7 +38,7 @@ Teacher background. SST is careful about this kind of overreach in its own limit
 
 Show the puzzle box. Tip out the cards.
 
-> Issue 3 had Juniper's crossword: 10 clues in an 8 × 8 grid. Readers put answer cards in the puzzle box on the library door. By Friday there were 14 answer cards. 13 were correct. There was also one more card, with no name. It said: "Too easy! Make it harder."
+> Issue 3 had Gita's crossword: 10 clues in an 8 × 8 grid. Readers put answer cards in the puzzle box on the library door. By Friday there were 14 answer cards. 13 were correct. There was also one more card, with no name. It said: "Too easy! Make it harder."
 
 Ask: "What do we know for sure? What are we just guessing?"
 
@@ -55,8 +55,8 @@ Statements about the crossword (strips and printout):
 1. One reader wrote that it was too easy.
 2. All readers found it easy.
 3. The card writer did the crossword.
-4. The card writer is older than Juniper.
-5. Juniper will make the next one harder.
+4. The card writer is older than Gita.
+5. Gita will make the next one harder.
 6. The card writer wants a harder crossword.
 
 ### Worked example
@@ -79,8 +79,8 @@ Statements 2, 4, 5 and 6. Pairs hold up a label card for each before writing the
 
 Expected:
 - **2 — All readers found it easy.** → **Doesn't tell us.** One card said "Too easy!". The other 14 cards are answers; they say nothing about easy or hard. (Accept: "13 correct cards might point to easy" only if the student also says it is not a clue about *all* readers — the label stays *doesn't tell us*.)
-- **4 — The card writer is older than Juniper.** → **Doesn't tell us.** No line, no clue (handwriting is not described).
-- **5 — Juniper will make the next one harder.** → **Doesn't tell us (yet).** The story stops on Friday. A later story might tell us.
+- **4 — The card writer is older than Gita.** → **Doesn't tell us.** No line, no clue (handwriting is not described).
+- **5 — Gita will make the next one harder.** → **Doesn't tell us (yet).** The story stops on Friday. A later story might tell us.
 - **6 — The card writer wants a harder crossword.** → **Shows.** Line: "Make it harder."
 
 Tally: shows 2 (1, 6) · fair guess 1 (3) · doesn't tell us 3 (2, 4, 5).
@@ -128,7 +128,7 @@ Tally: shows 2 · fair guess 2 · doesn't tell us 2.
 
 **Exit ticket**
 
-> On Friday a sticky note appeared on Felix's photo wall. It said: "Photos of the football pitch please!"
+> On Friday a sticky note appeared on Luca's photo wall. It said: "Photos of the football pitch please!"
 
 Write *shows*, *fair guess* or *doesn't tell us*.
 1. Someone asked for photos of the football pitch.

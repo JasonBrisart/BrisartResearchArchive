@@ -4,13 +4,13 @@
 
 Name: ______  Date: ______
 
-Ferris the ferret keeps a diary on the morning of the school trip. **The bus came at 8:15.**
+Ferris the ferret keeps a diary on the day of the school trip. **The bus came at 8:15.** Look at the time of each line. Was it said before the bus came, or after?
 
 **Before rule (classroom convention, not from SST):** "An expectation counts only if the story shows it was said or written before the response. If it was said afterwards, it does not count."
 
 ## Task 1 — Mark the diary (4 points)
 
-Write **Before**, **Said afterwards** or **Not an expectation** for each entry.
+Write **Before**, **Said afterwards** or **Not an expectation** for each line.
 
 | Time written | Ferris's diary | Mark |
 |---|---|---|
@@ -21,6 +21,6 @@ Write **Before**, **Said afterwards** or **Not an expectation** for each entry.
 
 ## Task 2 — Explain (1 point)
 
-Why does the 8:40 entry not count as an expectation?
+Why does the 8:40 line not count? Finish: It was said ______.
 
 ____________________________________________________________________

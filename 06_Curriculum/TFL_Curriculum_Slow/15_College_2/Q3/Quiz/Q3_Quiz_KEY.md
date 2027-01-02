@@ -3,6 +3,8 @@
 
 Teacher only.
 
+**Administration.** 20 minutes for 16 points (1.25 minutes a point, the College quiz period), in its own short period after Session 18. Counted by script: the student reads 553 words, the rules printed inside the items included, 34.6 words a point (ceiling 60). The model answers below total 219 words, 13.7 words a point (ceiling 20); a full-mark answer needs no more.
+
 ## Alignment and source
 
 | Item | Session(s) | Manuscript section(s) or convention | What it assesses |
@@ -24,7 +26,7 @@ Teacher only.
 
 ### Item 1 (4 points)
 
-**Answer.** (a) 2 windows × 2 criteria × 4 exclusion rules = 16 paths. 1 − 0.95¹⁶ = 0.5599, reported **0.56**. (b) Example: *Fixed before data collection (dated in the protocol file): we will score probe responses in a 3-second window (a study convention), use C1 as the persistence criterion, and exclude only participants with more than 2 of 8 unscoreable probes, because their run cannot be computed; all other combinations will be reported as secondary.*
+**Model answer.** (a) 2 × 2 × 4 = 16 paths; 1 − 0.95¹⁶ = 0.5599 → 0.56. (b) *Fixed before data collection (dated): a 3-second window (study convention), C1 as the criterion, and exclusion only of participants with more than 2 of 8 unscoreable probes; every other combination reported as secondary.*
 
 | Element | Points |
 |---|---|
@@ -38,9 +40,7 @@ Teacher only.
 
 ### Item 2 (4 points)
 
-**Answer.**
-- Threat 1: retrospective reconstruction (confabulation, course methods term). Words: "After each clip's outcome had been shown, the participant told the experimenter which gate they had expected". Consequence: the expectation the probes are matched against can be shaped by the outcome; there is no record of Sim(t) made before the outcome, so the content being tracked is not fixed and matches may be inflated.
-- Threat 2: persistence criterion chosen after the data (a forking path). Words: "after viewing the data we decided to count matches on probes 1–4 only". Consequence: the score was picked from at least two options after seeing which looked better, so any effect of intensity may be a false positive; the chance is above 0.05 and unknown to the reader.
+**Model answer.** Threat 1, retrospective reconstruction: "After each clip's outcome had been shown, the participant told the experimenter which gate they had expected". The expectation can be fitted to the outcome, so matches, and any intensity effect, may be inflated. Threat 2, criterion chosen after the data: "after viewing the data we decided to count matches on probes 1–4 only". A forking path: an intensity effect may be a false positive.
 
 | Element | Points |
 |---|---|
@@ -54,9 +54,7 @@ Teacher only.
 
 ### Item 3 (4 points)
 
-**Answer.** Licensed claim, for example: *In 12 invented participants, those trained with east on 80% of clips chose east on more ambiguous test clips (68.8%) than those trained at 50% (52.1%); because there were no clear clips, the difference cannot be separated from a plain preference for the trained response, so it cannot be attributed to bias under ambiguity, and "causes" is not licensed.*
-
-Reasons for the changes: "demonstrates" (rung 4) becomes an association in this sample (rung 1); "belief prior strength" becomes the operation actually used (training at 80% versus 50%: an induced prior); "biased perception" cannot be claimed without clear trials, because the bias index (classroom convention) subtracts the clear-trial rate for the same response and these data have none; 12 participants and one task do not support a general causal statement.
+**Model answer.** *In 12 invented participants, those trained with east on 80% of clips chose east on 68.8% of ambiguous clips, against 52.1% after 50% training. With no clear clips, a plain preference for the trained response is not excluded, so in one small study this is an association, not evidence of bias under ambiguity, and not a cause.*
 
 | Element | Points |
 |---|---|
@@ -65,12 +63,14 @@ Reasons for the changes: "demonstrates" (rung 4) becomes an association in this 
 | No clear trials, so a plain response preference is not excluded: the claim cannot be attributed to bias under ambiguity | 1 |
 | Verb lowered to an association with a reason (claim ladder, Core 6.1's "falsifiable" is not "confirmed", or sample size) | 1 |
 
+Why the changes: "demonstrates" (rung 4) becomes an association in this sample (rung 1); "belief prior strength" becomes the operation actually used (training at 80% versus 50%: an induced prior); "biased perception" cannot be claimed without clear trials, because the bias index (classroom convention) subtracts the clear-trial rate for the same response and these data have none; 12 participants and one task do not support a general causal statement.
+
 **Acceptable alternatives.** "Is consistent with" (rung 2) is acceptable for the verb only if the student also states the clear-trial limit. A student may name the construct as "the induced prior" (course term) instead of the training percentages.
 **Common errors.** "Our results suggest that belief prior strength may cause biased perception": the verb is softened but the claim is still about bias and causation; earns at most the relation mark if the figures are given.
 
 ### Item 4 (4 points)
 
-**Answer.** (a) 45 < 150, so 45/150 = **0.30**. (b) Example: *With probes every 150 seconds (a study convention) and probe answers that are reports, this design cannot address a claim about the order of events inside one cycle, whose length neither edition gives; it can address only whether gate content is present at probe times.*
+**Model answer.** (a) 45 < 150, so 45/150 = 0.30. (b) *With probes every 150 seconds (study convention) whose answers are reports, this design cannot address the order of events inside one cycle, whose length neither edition gives; it can address only whether gate content is present at probe times.*
 
 | Element | Points |
 |---|---|
@@ -88,7 +88,7 @@ Reasons for the changes: "demonstrates" (rung 4) becomes an association in this 
 
 ### Responses to item 2
 
-**Strong (4/4).** *Threat 1: retrospective reconstruction — 'After each clip's outcome had been shown, the participant told the experimenter which gate they had expected'. The reported expectation can be fitted to the outcome, so the probes are matched against content that may not have existed before the outcome; matches and any intensity effect may be inflated. Threat 2: criterion chosen after the data — 'after viewing the data we decided to count matches on probes 1–4 only'. This is a forking path: the score was picked because it looked better, so an intensity effect may be a false positive.*
+**Strong (4/4).** *Threat 1: retrospective reconstruction, 'After each clip's outcome had been shown, the participant told the experimenter which gate they had expected'; the expectation can be fitted to the outcome, so matches and any intensity effect may be inflated. Threat 2: criterion chosen after the data, 'after viewing the data we decided to count matches on probes 1–4 only'; a forking path, so the effect may be a false positive.*
 Threat 1 named with words 1; consequence 1; threat 2 named with words 1; consequence 1.
 
 **Partial (2/4).** *Threat 1: confabulation — 'After each clip's outcome had been shown, the participant told the experimenter which gate they had expected'. Threat 2: the criterion was chosen after the data — 'after viewing the data we decided to count matches on probes 1–4 only'. Both are bad practice.*
@@ -102,7 +102,7 @@ Threat 1 is not in the paragraph (the coders "did not know the condition") 0; it
 
 ### Responses to item 3
 
-**Strong (4/4).** *In 12 invented participants, the group trained with east on 80% of clips chose east on 68.8% of ambiguous clips and the 50% group on 52.1%. With no clear clips, this cannot be separated from a plain preference for east after training, so it cannot be attributed to bias under ambiguity. 'Demonstrates … causes' is cut to 'chose more often' because one small study under these operations is an association, not a causal demonstration.*
+**Strong (4/4).** *In 12 invented participants, the group trained with east on 80% of clips chose east on 68.8% of ambiguous clips and the 50% group on 52.1%. With no clear clips this cannot be separated from a plain preference for east, so it is not bias under ambiguity; one small study gives an association, not a cause.*
 Sample and operations 1; figures 1; clear-trial limit 1; verb lowered with reason 1.
 
 **Partial (2/4).** *In 12 invented participants trained with east on 80% versus 50% of clips, the 80% group chose east on 68.8% of ambiguous clips and the 50% group on 52.1%. This suggests that belief prior strength may cause biased perception.*

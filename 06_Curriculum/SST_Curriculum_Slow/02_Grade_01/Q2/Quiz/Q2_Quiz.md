@@ -10,7 +10,8 @@ Listen to each item two times, then answer on your own sheet behind your folder;
 
 - **When.** After Lesson 12, in its own 15-minute period. **Window:** the quiz period (items 1–4 for everyone; item 5 for children who finish early) and work time on the two school days after the quiz (item 5 for everyone else).
 - **Paper part, items 1–4 (about 10 minutes).** The whole group answers at once, each child with their own answer sheet inside a standing folder screen. Read the rules box once (1 minute), then each item aloud two times and wait (about 2 minutes per item). Children circle or draw lines on their own sheet; nobody answers aloud. A called-out answer is never scored; say only "Show me on your sheet." Collect (1 minute).
-- **Conference part, item 5 (about 1 minute per child).** One child at a time at the conference table, away from the others. Show the item 5 picture card, read the item two times and write the child's words exactly.
+- **Conference part, item 5 (about 1½ minutes per child).** One child at a time at the conference table, away from the others. Show the item 5 picture card, read the item two times and write the child's words exactly.
+- **Adult time (one assessing adult, class of 25).** 1½ minutes + 1 minute changeover = 2½ minutes a child; 25 × 2½ = about 63 adult minutes: one or two children in the last minutes of the quiz period, the rest over the two school days after it (about 30 minutes a day). No project session runs on those days.
 - **Have ready:** one answer sheet per child, pencils, folder screens, the item 5 picture card, one recording grid per child.
 - **Reattempt (the same on every paper this year).** Any item that did not earn full marks may be taken once more, one-to-one, within the window. Re-read the item exactly, point to each picture in turn while naming it, and say only "Listen again and show me your answer." The better score counts.
 

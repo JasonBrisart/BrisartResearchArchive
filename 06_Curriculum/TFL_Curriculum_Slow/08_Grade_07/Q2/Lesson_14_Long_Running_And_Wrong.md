@@ -80,11 +80,11 @@ Expected: windows 1 to 5; run 6. No unclear input, so bias under ambiguity has n
 
 Casebook card C1 expanded (printout):
 
-> Nell Ashby at Fernmouth Lock, morning haze over the canal bend. `Sim(t)`: 'the barge Kittiwake will reach the lock before 10:00'. E(t) while active: 9, 7, 5, 3. In windows 1–4 a dark hull shape at the bend could be Kittiwake or one of the moored barges; the record notes Nell's reading each time as 'Kittiwake'. Outcome record: Kittiwake entered the lock at 10:25.
+> Nell Ashby at Fernmouth Lock, morning haze over the canal bend. `Sim(t)`: 'the barge Dunlin will reach the lock before 10:00'. E(t) while active: 9, 7, 5, 3. In windows 1–4 a dark hull shape at the bend could be Dunlin or one of the moored barges; the record notes Nell's reading each time as 'Dunlin'. Outcome record: Dunlin entered the lock at 10:25.
 
-Students write the three sentences alone, then one more: *Why are Nell's 'Kittiwake' readings not evidence that she was right?*
+Students write the three sentences alone, then one more: *Why are Nell's 'Dunlin' readings not evidence that she was right?*
 
-Expected: lasted — E(t) 9, 7, 5 at or above θ in windows 1–3, E(4) = 3 below → run 4. Shaped — the hull was unclear and was read as Kittiwake each time, as Core 4.1 expects. Right? — arrived 10:25, so 'before 10:00' failed → inaccurate. Readings: made while the simulation was active, of input that could have been either barge; Core 4.1 expects such readings to lean toward the simulation; and even a correct identification of Kittiwake would not show the 'before 10:00' part.
+Expected: lasted — E(t) 9, 7, 5 at or above θ in windows 1–3, E(4) = 3 below → run 4. Shaped — the hull was unclear and was read as Dunlin each time, as Core 4.1 expects. Right? — arrived 10:25, so 'before 10:00' failed → inaccurate. Readings: made while the simulation was active, of input that could have been either barge; Core 4.1 expects such readings to lean toward the simulation; and even a correct identification of Dunlin would not show the 'before 10:00' part.
 
 ## Discussion (7 minutes)
 

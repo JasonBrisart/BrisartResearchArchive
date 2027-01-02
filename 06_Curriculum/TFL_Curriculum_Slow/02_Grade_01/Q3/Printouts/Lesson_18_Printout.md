@@ -39,34 +39,29 @@ Every Wednesday for weeks, the paddling pool has been full of water. On Wednesda
 
 Came true? **No.** Wrong, but well traced.
 
-## Practice — Mr Fennel's flour
+## Practice — Bruno and the garden sprinkler
 
-Every Monday the flour van has come to Fennel's Bakery at 8 o'clock. On Monday morning Mr Fennel opens the back door at 8 o'clock and expects the flour van. The van comes at 10 o'clock. Later the driver tells him the van had a flat tyre.
+Every morning for weeks, the sprinkler in the Puppet Corner garden has come on at 9 o'clock. On Thursday at 9 o'clock, Bruno steps back from the flower bed and expects the sprinkler to come on. It stays off: the water has been turned off to mend a pipe.
 
 | Because | Noticed or remembered? | Story gives it? | Came before? | Connects? | Good? |
 |---|---|---|---|---|---|
-| (a) "the van had a flat tyre" | ✓ / ✗ | ✓ / ✗ | ✓ / ✗ | ✓ / ✗ | yes / no |
-| (b) "Mr Fennel phoned the flour man on Sunday" | ✓ / ✗ | ✓ / ✗ | ✓ / ✗ | ✓ / ✗ | yes / no |
-| (c) "the van came at 8 o'clock every Monday" | ✓ / ✗ | ✓ / ✗ | ✓ / ✗ | ✓ / ✗ | yes / no |
+| (a) "the sprinkler stayed off" | ✓ / ✗ | ✓ / ✗ | ✓ / ✗ | ✓ / ✗ | yes / no |
+| (b) "Tess told Bruno on Wednesday" | ✓ / ✗ | ✓ / ✗ | ✓ / ✗ | ✓ / ✗ | yes / no |
+| (c) "the sprinkler came on at 9 every morning for weeks" | ✓ / ✗ | ✓ / ✗ | ✓ / ✗ | ✓ / ✗ | yes / no |
 
 Came true? &nbsp; yes / no
 
 ## On your own — the Puppet Corner clock
 
-The Puppet Corner clock chimes at 12 o'clock every day. Today at 12 o'clock Nia stops her work and expects the chime. The clock is silent: its battery has run out. Bruno also says the clock will be silent at 12, "because clocks are boring".
-
-| Nia's because | Noticed or remembered? | Story gives it? | Came before? | Connects? | Good? |
-|---|---|---|---|---|---|
-| (a) "Nia likes the chime" | ✓ / ✗ | ✓ / ✗ | ✓ / ✗ | ✓ / ✗ | yes / no |
-| (b) "the clock chimed at 12 every day" | ✓ / ✗ | ✓ / ✗ | ✓ / ✗ | ✓ / ✗ | yes / no |
-| (c) "the clock was silent" | ✓ / ✗ | ✓ / ✗ | ✓ / ✗ | ✓ / ✗ | yes / no |
+The Puppet Corner clock chimes at 12 o'clock every day. Today at 12 o'clock Nia stops her work and expects the chime. The clock is silent: its battery has run out.
 
 | Adult reads | Child does |
 |---|---|
-| Did Nia's expectation come true? Did Bruno's? | Circles: Nia **came true / did not** · Bruno **came true / did not** |
-| "Nia's expectation was ___ but her because was ___. Bruno's expectation was ___ but his because was ___." | Says it. |
+| Which because is good? (a) "the clock was silent" (b) "the clock chimed at 12 every day" | Circles **(a)** / **(b)** |
+| Which check does (a) fail? | Circles one card: [eye and thought bubble] · [open book] · [left arrow] · [chain link] |
+| Did Nia's expectation come true? | Circles **yes** / **no** |
 
-Adult writes the child's words: ______________________________________
+For three or four children only (a different few each lesson), the adult writes down why the child says (a) is not a good because: ______________________________________
 
 ## Exit ticket
 

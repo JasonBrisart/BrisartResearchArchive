@@ -18,6 +18,7 @@ Teacher only.
 
 ## Marking rules
 
+- **Administration.** One sitting of 45 minutes after Lesson 16, no notes; 46 points, about a minute a point. Word counts: about 940 words to read (about 20 a point; the repaired-scale table is not counted); the model answers below (the **Answer** lines) come to about 300 words, about 6.5 a point (numbers and signs not counted).
 - Mark element by element using the tables below. Half points are allowed where the notes say so.
 - Nothing is awarded for whether any expectation in the paper turned out right, or for agreeing with SST.
 - Error carried forward: in item 6, if (a) is miscounted, award (b)–(d) in full when they are correctly reasoned from the score table and the note. In item 8, a repair that is right for the fault the student named earns its repair mark even if the fault name is imprecise.
@@ -29,7 +30,7 @@ Teacher only.
 
 ### Item 1 (5 points)
 
-**Answer:** (a) After the relay, all four runners sat on the grass for about 2 minutes. (b) During the sack race about 40 people shouted and clapped. (c) Mr Ellis blew his whistle three times and called the runners back to the line. (d) The long-jump winner held up her ribbon and ran to show her coach. (e) During the egg-and-spoon race, 6 people were in the stands and the rest of the crowd was queuing for lunch.
+**Answer:** (a) All four runners sat on the grass for about 2 minutes. (b) About 40 people shouted and clapped. (c) He blew his whistle three times and called the runners back. (d) She held up her ribbon and ran to her coach. (e) 6 people in the stands; the rest queuing for lunch.
 
 | Element | Points |
 |---|---|
@@ -39,12 +40,13 @@ Teacher only.
 | (d) observation from the log, no "proud" | 1 |
 | (e) observation from the log, no "nobody cared" | 1 |
 
+**Why:** Each rewrite keeps only what the notes log records and drops the meaning word (*exhausted*, *went wild*, *furious*, *proud*, *nobody cared*).
 **Acceptable alternatives:** shortened versions that keep only logged facts ("Runners sat on the grass about 2 minutes").
 **Common errors:** keeping the meaning with a reason ("They were exhausted because they sat down"); adding facts not in the log ("they were panting").
 
 ### Item 2 (5 points)
 
-**Answer:** (a) No, not from this record: the note was found still sealed on Wednesday, so Sami did not read it (it was available, not sampled). (b) For example: another player or the band leader told him; he heard a recording; he worked it out himself in practice. Before it could count as the explanation, the record would need to show that route (for example the band leader's note "told Sami on Tuesday").
+**Answer:** (a) No: the envelope was still sealed, so Sami never read the note. (b) Someone told him (the band leader or a player); that route would have to be recorded first.
 
 | Element | Points |
 |---|---|
@@ -53,12 +55,13 @@ Teacher only.
 | (b) A plausible other route | 1 |
 | (b) Says the route would have to be recorded before it is used as the explanation | 1 |
 
+**Why:** The note was available, not sampled. Other routes: he heard a recording, or worked it out himself in practice; before any of them could count as the explanation, the record would need to show it (for example the band leader's note *told Sami on Tuesday*).
 **Acceptable alternatives:** "Can't tell what caused it, but not the note" earns the first mark. Half of the reason mark for "he didn't read it" without pointing to the sealed envelope.
 **Common errors:** "Yes, he did what the note said" (Lesson 10 misconception); "He must have read it and resealed it" (an invented record).
 
 ### Item 3 (6 points)
 
-**Answer:** (a) positive: a response made and recorded, saying the repair worked. (b) not recorded: a response was made, but which way it went cannot be told — both faces are marked and nothing is written, so neither positive nor negative is recorded. (c) negative: a recorded response that the repair failed.
+**Answer:** (a) Positive: says the repair worked. (b) Not recorded: both faces marked and no words, so no direction. (c) Negative: says the repair failed.
 
 | Element | Points |
 |---|---|
@@ -69,12 +72,13 @@ Teacher only.
 | (c) negative | 1 |
 | (c) reason | 1 |
 
+**Why:** In (b) a response was made, but which way it went cannot be told, so neither positive nor negative is recorded.
 **Acceptable alternatives:** (c) "negative about the chain repair". (b) "cannot tell which way" in place of "not recorded", with the reason.
 **Common errors:** (b) "positive: they took the time to fill it in", "negative: the sad face is marked", or "half positive, half negative" — each gives the card a direction it does not record.
 
 ### Item 4 (5 points)
 
-**Answer:** (a) Tone: "Aisle three, at the end," loudly and fast. Expression: not recorded (the observer was behind him). Timing: about 2 seconds before answering. Behaviour: pointed toward aisle three; turned back to stacking paint tins. (b) "Neutral" fills in a channel nobody could see; it should be "not recorded". "Overall: not interested in helping" is an interpretation and a verdict; the record keeps the channels and adds no overall label.
+**Answer:** (a) Tone: *Aisle three, at the end*, loudly and fast. Expression: not recorded. Timing: about 2 seconds. Behaviour: pointed to aisle three; went back to the paint tins. (b) *Neutral* fills in a channel nobody could see; *not interested in helping* is an interpretation and a verdict.
 
 | Element | Points |
 |---|---|
@@ -84,12 +88,13 @@ Teacher only.
 | Behaviour entry | 1 |
 | (b) Explains both faults: unseen channel guessed; verdict is an interpretation | 1 |
 
+**Why:** The observer stood behind the shopkeeper, so expression was not seen and stays *not recorded*; the record keeps the channels and adds no overall label.
 **Acceptable alternatives:** "turned back to the tins" under timing as well as behaviour. Half a mark in (b) if only one fault is explained.
 **Common errors:** any face description; "rude" or "busy" in a channel.
 
 ### Item 5 (8 points)
 
-**Answer:** (a) **2**: stops, looks, no words — the smile and the wave are not words, and there is no chat, so not 4. (b) **5**: laughs, asks a question (when the clock will next strike), stays over a minute (about two minutes). (c) **3**: says at least one word back (‘Morning’); one person in the group spoke, so a word came back from the group. (d) **cannot score**: *clearly loved the welcome* is the colleague's interpretation; the note records nothing the couple did.
+**Answer:** (a) 2: stops, looks, no words (a wave is not a word). (b) 5: laughs, asks a question, stays over a minute. (c) 3: says at least one word back (*Morning*). (d) Cannot score: *clearly loved* is the colleague's interpretation.
 
 | Element | Points |
 |---|---|
@@ -102,12 +107,13 @@ Teacher only.
 | (d) cannot score | 1 |
 | (d) reason: an interpretation, with no observation of what the couple did | 1 |
 
+**Why:** (a) There is no chat, so not 4. (c) One person in the group spoke, so a word came back from the group. (d) The note records nothing the couple did.
 **Acceptable alternatives:** quoting the description words that match instead of the anchor words, if the match is clear. (a) the Lesson 13 wording *stops but says nothing* earns the anchor mark, because it fits this description; note the repaired wording in feedback. (c) "the father said nothing, but the girl's word is the group's reply" earns the anchor mark.
 **Common errors:** (a) 4 because of the smile (anchor 4 needs chatting) or 3 because *the wave was a reply* (the repaired anchor 3 needs at least one word); (b) 4 because only one cousin laughed (the anchor scores the group's response); (c) 2 because *a quiet word is hardly a reply* — that was the old Lesson 13 wording (*short polite reply*), which Lesson 14 repaired; (d) any number, such as 4 or 5 for *loved* (an interpretation turned into a score, Lesson 13).
 
 ### Item 6 (7 points)
 
-**Answer:** (a) Groups 1, 4 and 6 agree: **3 of 7 (3/7)**. (b) Groups 2, 3 and 7 are all 4 against 5, on the boundary between "handles a plane" and "tests a plane"; the disagreements go both ways (G higher in groups 2 and 7, H higher in group 3), so the anchor words, not one observer, are the cause. (c) Group 5 (4 against 2, two steps apart, on a different boundary). It is an **observing problem**: group 5 came at 1:30, inside H's 1:27–1:34 note, when H could not see hands, and hands are what anchors 4 and 5 are about. The record keeps G's score and writes H's as "not recorded: view of hands blocked 1:27–1:34" (agreement on the groups both observers could see is then 3 of 6). Changing the anchors would not fix it. (d) For example: "4 = picks up or holds a plane but does not throw it; 5 = throws at least one plane" (the throw is the classroom line chosen here).
+**Answer:** (a) Groups 1, 4 and 6: 3 of 7. (b) The 4/5 boundary (handles or tests): groups 2, 3 and 7. (c) Group 5: an observing problem (1:30 is inside H's 1:27–1:34 note); H's score *not recorded: hands not visible*, G's kept. (d) 4 = holds a plane but does not throw it; 5 = throws at least one plane.
 
 | Element | Points |
 |---|---|
@@ -118,12 +124,13 @@ Teacher only.
 | (c) the record: H's group 5 score written "not recorded" with the reason (G's kept), not a changed anchor | 1 |
 | (d) a line between 4 and 5 that a second observer could check | 2 |
 
+**Why:** (b) The disagreements go both ways (G higher in groups 2 and 7, H higher in group 3), so the anchor words, not one observer, are the cause. (c) Group 5 is 4 against 2, on a different boundary; at 1:30 H could not see hands, and hands are what anchors 4 and 5 are about. Agreement on the groups both observers could see is then 3 of 6; changing the anchors would not fix group 5. (d) The throw is the classroom line chosen here.
 **Acceptable alternatives:** about 43% for 3/7; 3 of 6 in (a) earns both (a) marks only if the student explains that group 5 is set aside because of H's note. Any checkable line in (d): an action ("5 = lets go of a plane in the air"; "5 = changes a fold and throws again", if 4 is written to include a plain throw). Half of the (d) marks for a line that is clearer but still not checkable ("5 = really tries the plane").
 **Common errors:** (a) counting the disagreements (4) as agreement; (b) including group 5 in the cluster; (c) "H was careless" or "use G's 4 because G is more reliable" without the note (the note shows why H's score cannot be used, not that H is careless); (c) "rewrite anchor 2" (the anchors are not the problem for group 5); (d) "observers should look harder".
 
 ### Item 7 (4 points)
 
-**Answer:** (a) **Row 2.** The old value 4 is still readable and the new value 3 is given, but there is **no date, no name and no reason**. Row 1 follows the rule (line through, new value, date, who, reason); row 3 has not been changed. (b) For example, beside row 2's score: *Checked 16 March by [student's name]. Reason: the description (‘says "Morning!"’) matches anchor 3 (says at least one word back), so 3 is right. Who changed the 4 to 3, and when, was not recorded.*
+**Answer:** (a) Row 2: no date, no name, no reason. (b) *Checked 16 March by [name]: the description ('Morning!') matches anchor 3, so 3 is right; who changed the 4, and when, was not recorded.*
 
 | Element | Points |
 |---|---|
@@ -132,16 +139,13 @@ Teacher only.
 | (b) a dated, named entry with a reason that ties the description to anchor 3 | 1 |
 | (b) the first change's date and maker left as not recorded (today's check dated today; nothing back-dated or guessed) | 1 |
 
+**Why:** In row 2 the old value 4 is still readable and the new value 3 is given, but the rest of the rule is missing. Row 1 follows the rule (line through, new value, date, who, reason); row 3 has not been changed.
 **Acceptable alternatives:** (b) "date and person of the first change unknown" for the last part. A student who also checks row 3's 4 against its description (smiles and chats briefly: anchor 4) and says it needs no change has reasoned well; no extra mark.
 **Common errors:** flagging row 1 (its correction is complete); "fixing" row 3; erasing the 4; dating the correction to the visit day or 9 March as if the first change were made then (an invented record, Lesson 11); a reason such as "it looked wrong" that does not use the anchor.
 
 ### Item 8 (6 points)
 
-**Answer:**
-
-- Row 1: the expectation was written at 3:15 pm, after the 3:05 pm visit, so it is a hindsight version. Repair: keep the time; label the expected value "hindsight version: no before-record".
-- Row 3: "visitor was grumpy" is an interpretation, not an observation. Repair: move it to Notes with the observer's name; observed description: not recorded; score: ~~2~~ not recorded, dated, with the reason.
-- Row 4: the observer was on break, so the 1 claims an observation nobody made. Repair: score ~~1~~ not recorded, dated, with the reason.
+**Answer:** Row 1: written 3:15, after the 3:05 visit — label it *hindsight version: no before-record*. Row 3: *grumpy* is an interpretation — move it to Notes; score ~~2~~ *not recorded*, dated, with the reason. Row 4: observer on break — score ~~1~~ *not recorded*, dated, with the reason.
 
 | Element | Points |
 |---|---|
@@ -152,6 +156,7 @@ Teacher only.
 | Row 4 fault named (missing observation entered as a score) | 1 |
 | Row 4 honest repair | 1 |
 
+**Why:** Row 1's time is kept, not changed. Row 3's observed description becomes *not recorded* until the observer says what was seen. Row 4's 1 claims an observation nobody made. Row 2 has no fault.
 **Acceptable alternatives:** for row 3, rewriting the description is not possible from the record; a student who writes "ask the observer what was seen, and until then: not recorded" earns the repair mark.
 **Common errors:** "repairing" row 1 by changing 3:15 to 3:00; giving row 4 a guessed score; flagging row 2 (it has no fault).
 

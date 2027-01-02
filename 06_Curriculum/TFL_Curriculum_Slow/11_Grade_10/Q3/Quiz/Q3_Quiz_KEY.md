@@ -4,6 +4,8 @@
 
 Teacher only.
 
+**Administration.** 15 minutes in its own short period after Lesson 20, for 20 points: about a minute a point, reading included. Counted by script (words and numbers): about 582 words to read, 29.1 a point (the Gate Box rules card, known from Lesson 17, adds 66 more and is not counted); the model answers total 152 words, 7.6 a point. The model answer is the italic *Model answer* line under each item, worded as a full-credit student would write it; the paragraph after it explains the answer for the teacher. Grade 9–12 limits: 40 words to read and 10 to write per point.
+
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) or "classroom convention" | What it assesses |
@@ -25,6 +27,8 @@ Teacher only.
 
 ### Item 1 (4 points)
 
+*Model answer (23 words):* (a) Starting at 7, over 20 runs, what is the mean highest E reached in a run, counting the start value? (b) 7.
+
 **Answer.** (a) For example: "Starting at E = 7, what is the mean, over 20 runs, of the highest value E reaches in a run, counting the start value?" Outcome definition: *the highest E on the track at any moment of the run, including the start value and the value after the final roll.* (b) Counting the start value: **7**. Not counting it (highest after a roll): **6**.
 
 | Element | Points |
@@ -37,6 +41,8 @@ Teacher only.
 **Alternatives.** Any precise quantity that answers "how high": the highest E reached, the number of rolls on which E rose, whether E ever reached 10 (one yes/no per run). Each needs a rule for the start value or the final roll where it matters. **Common errors.** A question about people ("how high do feelings go?"); "the highest E" without saying whether the start counts — then two readers give 7 and 6 for the run in (b).
 
 ### Item 2 (7 points)
+
+*Model answer (71 words):* (a) Line 4: pairs do different numbers of runs at different times; repair: exactly 20 runs per condition, alternating A and B. Line 5: readers drop different runs; repair: keep every run. Line 7: some stop at 10, others go on; repair: reaching 10 does not end a run; stop at 30 rolls and record 30+. (b) Exclusion logic: fix it before the runs, or the results decide which runs count.
 
 **Answer.** (a) The three intended gaps:
 - **Line 4.** The number of runs depends on how fast each pair rolls and on the bell, so two readers will do different numbers of runs, and the conditions run at different times of day. Repair: *Line 4: Do exactly 20 runs per condition, alternating A, B, A, B, …, starting with A.*
@@ -60,6 +66,8 @@ Teacher only.
 
 ### Item 3 (3 points)
 
+*Model answer (6 words):* a gap; b slip; c gap.
+
 **Answer.** (a) **gap** — the protocol names a card that was not supplied, so the page cannot be followed as written. (b) **slip** — line 5 says to write faces as they happen; the runner did not. (c) **gap** — lines 6 and 7 together do not say how a "30+" run enters a mean.
 
 | Element | Points |
@@ -71,6 +79,8 @@ Teacher only.
 **Common errors.** (a) as a slip ("they should have asked"): the runner could not follow line 2 as written. (c) as a slip because the runner "did what they were told": doing what the page says and still being stuck is exactly a gap.
 
 ### Item 4 (6 points)
+
+*Model answer (52 words):* (a) Run 3: E 7, 5, 4, 3, so it ends on roll 4, not 5. (b) Use 4 and note: run 3 re-scored from 5 to 4 from the faces. (c) Strike the old entry with one line so it stays readable; write the new value with initials and the reason.
 
 **Answer.** (a) **Run 3.** From start 9: 5 → 7, 5 → 5, 2 → 4, 1 → 3. E first falls below 4 on roll 4, so the faces give a count of 4, not the recorded 5. (Runs 1, 2 and 4 check: 8, 7, 8, 6, 5, 3 → 6; 5, 3 → 2; 7, 6, 4, 2 → 4.) (b) Use **4**, the count re-scored from the faces, because the faces are the record made roll by roll and the count is worked from them; write down that run 3 was re-scored from 5 to 4 and why, so the change is visible. (c) For example: *Line 8: To correct an entry, draw one line through it so it can still be read, write the new value beside it, and add your initials, the time and the reason. Never erase or overwrite.*
 

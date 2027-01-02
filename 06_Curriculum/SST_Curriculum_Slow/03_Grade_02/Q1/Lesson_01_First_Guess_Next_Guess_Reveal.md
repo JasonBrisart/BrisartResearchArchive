@@ -24,7 +24,7 @@ Every line gets two checks:
 
 A guess in zone 1 is the **first guess**: the guess a character says before any clue. A guess in zone 2 is a **next guess**: a guess a character says after a clue or a try, before finding out. (Grade 1 used "next guess" for the guess before the next try; the Grade 2 definition covers both.) What the reveal makes plain is **shown**: what the story actually tells or reveals.
 
-Teacher background. SST's first step is an expectation formed ahead of the outcome: "The individual generates a forward-facing simulation of expected emotional outcomes based on context." (SST 2.1). The plain classroom version is that a guess faces forward — it is said before finding out — and that each clue changes the context a next guess is made in. Children are not told about SST.
+Teacher background. SST's first step is an expectation formed ahead of the outcome: "The individual generates a forward-facing simulation of expected emotional outcomes based on context." (SST 2.1). The plain classroom version is that a guess faces forward — it is said before finding out — and that each clue changes the context a next guess is made in.
 
 **Classroom convention, not from the manuscript (C2 card colours):** *Guess cards are yellow. Clue cards are blue. Reveal cards are green.* On the zone mat the blue clue card and the green reveal card are the borders between zones.
 

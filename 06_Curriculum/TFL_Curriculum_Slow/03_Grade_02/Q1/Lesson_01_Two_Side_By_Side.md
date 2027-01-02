@@ -15,7 +15,7 @@
 
 ## The idea
 
-Grade 1 taught children to say one character's expectation and trace it back to what the character noticed and remembered, with three words this year keeps exactly: to *notice* is what someone sees, hears, smells, tastes or touches right now; to *remember* is something from before that comes back to help right now; to *expect* is to think something will happen next (Grade 1, Lessons 1–2). Grade 1 also met *surprise*, *sticks* and *fades*; Grade 2 uses them with the same meanings when they return in Quarter 3. This year starts with two characters at once. To **compare** is to put two things side by side and say how they are the same or different; a **difference** is one way two things are not the same. Today children compare two expectations about the same moment and say the difference in one sentence. They do not yet say why the expectations differ; that is Lesson 2.
+Grade 1 taught children to say one character's expectation and trace it back to what the character noticed and remembered, with three words this year keeps exactly: to *notice* is what someone sees, hears, smells, tastes or touches right now; to *remember* is something from before that comes back to help right now; to *expect* is to think something will happen next (Grade 1, Lessons 1–2). Grade 1 also met *surprise* (Grade 1 Lesson 4), *because* (Lesson 9), *sticks* and *fades* (Grade 1 Lesson 20), *reminder* (Lesson 22), *find out* (Lesson 25), and *round* and *join* (Lessons 26–27); Grade 2 uses them with Grade 1's meanings, word for word as the overview lists them, when they return (mostly in Quarter 3). This year starts with two characters at once. To **compare** is to put two things side by side and say how they are the same or different; a **difference** is one way two things are not the same. Today children compare two expectations about the same moment and say the difference in one sentence. They do not yet say why the expectations differ; that is Lesson 2.
 
 The tool is the comparison frame, "___ expects ___, but ___ expects ___." It is a classroom convention, not a manuscript rule (to children: *our class rule*). It does two jobs. It makes children hold both expectations in one sentence, and the word *but* marks where they part. Two separate sentences ("Pip expects … Dot expects …") are a list: the listener has to do the comparing. That list is the non-example this lesson exists for.
 
@@ -25,7 +25,7 @@ The one misunderstanding to prevent: *saying two expectations one after the othe
 
 ## Opening Problem (5 minutes)
 
-Entry check from Grade 1 (the overview lists three more parts — c, surprise and the break test; d, where an expectation came from; e, sticks and fades — for children who hesitate, taken one-to-one in the first week).
+Entry check from Grade 1 (the overview lists four more parts — c, surprise and the break test; d, where an expectation came from; e, sticks and fades, and that sticking is not being right; f, a round and its join — for children who hesitate, taken one-to-one in the first week).
 
 Hold Pip at the cardboard door. Say: "Every morning Pip pushes the classroom door, and every morning it swings open. Here he is again, hand on the door."
 

@@ -6,7 +6,7 @@ Name: ______  Date: ______
 
 ## Opening problem
 
-> On Wednesday Felix pinned a sign-up sheet on the Room 4B door: "Want a photo of your pet in the Post? Write your name here." On Thursday morning the sheet had no names.
+> On Wednesday Luca pinned a sign-up sheet on the Room 4B door: "Want a photo of your pet in the Post? Write your name here." On Thursday morning the sheet had no names.
 
 List every reason you can think of for no names.
 
@@ -28,13 +28,13 @@ ______________________________________________
 
 ## Worked example
 
-> Readers post their answers to Juniper's crossword in the puzzle box. The box is just inside the library door. Rosa empties it and counts the answers every day at 3:00.
+> Readers post their answers to Gita's crossword in the puzzle box. The box is just inside the library door. Yasmin empties it and counts the answers every day at 3:00.
 > - **Monday:** 0 answers. The library was locked all day for a book delivery.
 > - **Tuesday:** 7 answers.
 > - **Wednesday:** 3 answers.
-> - **Thursday:** Rosa emptied the box but forgot to count the answers.
+> - **Thursday:** Yasmin emptied the box but forgot to count the answers.
 
-**Monday.** Was anyone recording? Yes, Rosa counted. Could anyone respond? No, the library was locked.
+**Monday.** Was anyone recording? Yes, Yasmin counted. Could anyone respond? No, the library was locked.
 Label: **nobody could respond**. Entry: "0 — nobody could respond (library locked all day)."
 
 **Not fair:** "Monday: 0 answers, so the crossword was too hard." The zero is about a locked door.

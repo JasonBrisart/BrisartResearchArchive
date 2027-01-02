@@ -1,83 +1,104 @@
-# Lesson 6 Student Printout: Avoid Reconstructing the Prediction Afterward - Repair
+# Lesson 6 Printout — How Many Out of How Many?
 
-**06_Grade_05** · Quarter 1 · SST
-Learner code: __________  Date/order: __________
+**Grade 5** · Patterns Across Encounters · **Quarter 1** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-How can hindsight change a record?
+## Opening problem
 
-## What I think before the lesson
+Label Marisol's new rows.
 
-Ari predicts acceptance, receives rejection, then says rejection was expected. Keep the first record and label the later statement retrospective.
-My first answer, before explanation: __________________________________
+| Week | Said before (7:50) | Response | Outcome |
+|---|---|---|---|
+| 6 | green | none sold — heavy rain; the market closed at 10:00 | |
+| 7 | green | green first, 8:45 | |
+| 8 | red (she painted 20 new red bookmarks on Friday) | red first, 9:05 | |
 
-## Words I need today
+A shopper says, "Marisol was as expected 3 times out of 8." Fair? ______
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+## Key idea
 
-## Follow-along notes
+**Outcome labels (classroom convention):**
+- **As expected:** the response is what the character said before.
+- **Not as expected:** the response is different from what the character said before.
+- **Can't tell:**
+  - (a) nothing was said before, or
+  - (b) the response is unknown, or
+  - (c) what was said before and the response cannot be compared (for example, a tie when the character named one winner, or 'lots' when the response is a number).
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+- **Tally:** a count written as "__ out of __ known [encounters]", with the can't-tell encounters named separately.
 
-## Worked example : we do this together
+**Tally (classroom convention):** "__ out of __ known [weeks] were as expected (__ [weeks] can't tell)."
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+- **Known** means not labelled can't tell.
+- Can't-tell rows **never** count as "not as expected".
+- Check: as expected + not as expected + can't tell = all the rows.
 
-## Guided practice
+## Worked example
 
+| Week | Outcome |
+|---|---|
+| 1 | not as expected |
+| 2 | not as expected |
+| 3 | can't tell (a) |
+| 4 | as expected |
+| 5 | not as expected |
+| 6 | can't tell (b) |
+| 7 | as expected |
+| 8 | as expected |
 
+As expected: 3. Not as expected: 3. Can't tell: 2. Known weeks: 3 + 3 = 6.
 
-### Example one
+**"3 out of 6 known weeks were as expected (2 weeks can't tell)."**
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+**Not right:** "3 out of 8 weeks were as expected." The 8 counts Weeks 3 and 6 as "not".
 
-### Example two : this one is different
+## Practice
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+**The suppose test.** Nothing sold in Week 6.
 
-## My own work
+Suppose the first bookmark sold in Week 6 was **green**. Then Week 6 is ______________.
 
-Design a four-column record and demonstrate a correction without hiding the original entry. Remove one needed fact, then repair the conclusion without inventing that fact. Keep both versions.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+The tally would be: ___ out of ___ known weeks were as expected (___ week can't tell).
 
-### My work is complete when
+Suppose it was **red**. Then Week 6 is ______________.
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+The tally would be: ___ out of ___ known weeks were as expected (___ week can't tell).
 
-## Compare with a partner
+Which is the real tally? ______________________________
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+Could a "suppose" give Week 3 a label? Why or why not?
 
-## What my work showed
+______________________________________________
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+## On your own
 
-## Check myself
+Hattie's labels: Week 1 as expected · Week 2 not as expected · Week 3 can't tell (c) · Week 4 as expected · Week 5 can't tell (a) · Week 6 can't tell (b).
 
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+1. Write Hattie's tally.
+
+______________________________________________
+
+2. A market newsletter says: *"Hattie was as expected in 2 out of 6 weeks."* What is wrong? Write the fixed tally.
+
+______________________________________________
+
+3. A reader says: *"Marisol's weeks were as expected more often than Hattie's, because 3 is more than 2."* Write one thing wrong with this.
+
+______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+Cormac says before each Tuesday practice how many goals he will score. Marisol's scorebook gives the goals.
 
-## Carry forward
+| Tuesday | Said before | Goals scored | Outcome |
+|---|---|---|---|
+| 1 | 4 | 4 | as expected |
+| 2 | 5 | 3 | not as expected |
+| 3 | nothing said | 6 | |
+| 4 | 3 | 3 | as expected |
+| 5 | 4 | 4 | as expected |
 
-“We can now distinguish ____. Next we need to know ____.”
+1. Label Tuesday 3. ______________
 
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+2. Write the tally. ______________________________________________

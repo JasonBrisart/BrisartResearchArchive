@@ -80,7 +80,7 @@ Nell Ashby at Fernmouth Lock. θ = 5, fading rate 1 (classroom conventions, not 
 
 | Simulation | Record |
 |---|---|
-| (a) "the cruiser Heron will ask to go through first" | E(1) = 9, no other values recorded |
+| (a) "the cruiser Avocet will ask to go through first" | E(1) = 9, no other values recorded |
 | (b) "the upstream paddle will stick halfway" | E(t) 9, 8; in window 3 "the paddle will open fully" is active |
 | (c) "the lock will need topping up from the weir" | E(t) 7, 6; window 3 states E = 1 |
 

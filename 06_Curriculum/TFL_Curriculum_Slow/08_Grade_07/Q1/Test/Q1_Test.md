@@ -116,8 +116,10 @@ ______________________________________________________________________
 
 A trainee instructor writes: *Day A's simulation lasted longer than Day B's because E(1) was higher.*
 
+Core 4.1 (Persistence bullet): "When affective support attached to an active simulation increases while ambiguity is held constant, the model is expected to maintain that simulation across more successive windows and for longer durations."
+
 (a) Give both runs.
-(b) Is this a fair comparison? Name the second difference and give the phrase from Core 4.1's Persistence bullet that it breaks.
+(b) Is this a fair comparison? Name the second difference and say which phrase of the Core 4.1 bullet above it breaks.
 (c) Describe a fair comparison of E(1) for this simulation.
 
 ______________________________________________________________________

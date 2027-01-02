@@ -8,7 +8,7 @@ The adult reads every item aloud twice; the child answers only on this sheet (Pa
 
 **How this test runs (for the adult).**
 - **Part A — the child's own sheet (items 1–9, 36 points), whole class, in the test's own 30-minute period after Lesson 16.** Each child sits behind a standing folder screen with this sheet and a pencil. Read each item aloud twice and wait; children tick, circle or write a number on their own sheet. Nobody answers aloud: if a child calls out, say "On your sheet, please" — nothing spoken is scored. Do not confirm, hint or rephrase. Timing: screens and names 2 minutes · items 1–9 about 2½ minutes each (about 23 minutes) · collect 2 minutes.
-- **Part B — conference table, one child at a time (items 10–11, 10 points, about 2 minutes per child).** Taken during work time on the two school days after the test, out of earshot of the others. Read each item twice; you may say "Tell me again" once per item and nothing else; write the child's words exactly in the box.
+- **Part B — conference table, one child at a time (items 10–11, 10 points).** One assessing adult takes each child alone, out of earshot of the others, in work time on the four school days after the test. Budget about 2 minutes for each item and 1 minute to change over: 5 minutes a child, about 125 adult minutes for a class of 25 — four days of about 31 minutes. Read each item twice; you may say "Tell me again" once per item and nothing else; write the child's words exactly in the box.
 
 **Class rules for this test (the adult reads each one when its item comes):**
 - **Three bins:** Shown — the story tells it. Guessed — a character or reader thinks it. Not told — the story does not tell us. A card goes in Guessed only when it is a character's guess, with the guess words (I think, I bet, maybe); a plain sentence goes in Shown if the story tells it and Not told if it does not.
@@ -61,7 +61,7 @@ The adult reads every item aloud twice; the child answers only on this sheet (Pa
 
 (b) Dot's guess: sensible · not sensible   Clover's guess: sensible · not sensible
 
-(c) [a cucumber]  [a carrot]  [a cabbage]
+(c) [a carrot]  [a cabbage]  [a green bean]
 
 ---
 

@@ -5,12 +5,12 @@
 | | |
 |---|---|
 | **Question** | What can a character's surprise tell us? |
-| **By the end** | Children watch a puppet's surprise, complete the surprise frame with the thing the puppet *expected* in the first blank and what really happened in the second, and say that a puppet who is not surprised can still have expected something. |
+| **By the end** | Children watch a puppet's surprise, complete the surprise frame with the thing the puppet *expected* in the first blank and what really happened in the second, check a frame by the rule that its two blanks must differ, and, when one thing happens to two puppets, say which one the surprise belongs to and use the break test to show that the calm one expected something too. |
 | **Source** | Teacher background: Core 3.4 Variable Closure and Boundary Conditions (the Contradiction handling row) |
 | **Before** | [Lesson 3 — Expectations Nobody Says](Lesson_03_Expectations_Nobody_Says.md) |
 | **After** | [Lesson 5 — Same Sight, Different Expectations](Lesson_05_Same_Sight_Different_Expectations.md) |
 | **Student material** | [Printout](Printouts/Lesson_04_Printout.md) · [Homework](Homework/Lesson_04_Homework.md) |
-| **Materials** | Tess (tortoise puppet); Tess's mystery box (a shoebox with a lid) holding 6 crayons; a pinecone hidden behind the teacher's chair; Pip and the button tin, its 12 buttons secretly swapped for a few marbles before the lesson; Bruno and a toy bread bin (any small box) with a bread roll or bread picture inside; the surprise-frame card from the printout |
+| **Materials** | Tess (tortoise puppet); Tess's mystery box (a shoebox with a lid) holding 6 crayons; a pinecone hidden behind the teacher's chair; Pip and the button tin, its 12 buttons secretly swapped for a few marbles before the lesson; Bruno and a toy bread bin (any small box) with a bread roll or bread picture inside; Lulu, Nia and Mr Fennel puppets and a puppet-theatre door (a box with a flap); the surprise-frame card from the printout |
 | **Timing** | Opening Problem 4 · Mini-Lesson 5 · Workshop 10 · Discussion 4 · Exit and Close 2 = 25 minutes |
 
 ## The idea
@@ -22,6 +22,8 @@ Two errors are common and each has a place in the lesson:
 - Thinking "no surprise means no expectation". Bruno opens the bread bin, finds bread, does not react. The break test still shows he expected bread. Surprise shows an expectation when things go wrong; when things go right, the expectation is still there, just quiet.
 
 Teacher background. The Core's boundary conditions include contradiction handling: "Mismatch can trigger revision or release of the active simulation" (Core 3.4). A surprise is the child-visible sign of such a mismatch. What a puppet does *after* a surprise — expecting something new next time — is Quarter 3's work; today stops at reading the expectation from the surprise.
+
+What is new beyond Kindergarten, where children read one puppet's surprise at a time: a rule to check a frame (its two blanks must say different things, or there was no surprise), and one event met by two puppets, where the same thing surprises one and not the other because they expected different things.
 
 The one misunderstanding this lesson exists to prevent: *the surprise frame names what turned up* (the first blank is the expectation, not the new thing).
 
@@ -51,11 +53,13 @@ Script: "A **surprise** is when what happens is not what someone expected. Tess'
 
 "Tess expected a pinecone. Then a pinecone was there."
 
-It has the right shape and both blanks are filled. But if Tess had expected a pinecone, finding one would be no surprise and she would not have gasped. The first blank must be what she *thought* would happen, not what she found.
+It has the right shape and both blanks are filled. But if Tess had expected a pinecone, finding one would be no surprise and she would not have gasped. The first blank must be what she *thought* would happen, not what she found. This gives the class its **frame check** (a classroom tool, not part of the manuscripts): the two blanks of a surprise frame must say different things; if they say the same thing, there was no surprise to write.
 
 ## Workshop (10 minutes)
 
 ### Guided practice
+
+Two quick cases together (about 5 minutes).
 
 Pip and the button tin (already swapped to marbles). Pip says: "Time to count my 12 buttons!" He opens the tin, freezes and blinks.
 
@@ -65,17 +69,19 @@ Pip and the button tin (already swapped to marbles). Pip says: "Time to count my
 | expected ___ | "What did Pip think was in the tin?" | his 12 buttons |
 | Then ___ | "What was really there?" | marbles |
 
-Children say it together: "Pip expected 12 buttons. Then marbles were there." Accept "buttons" without the number.
+Children say it together: "Pip expected 12 buttons. Then marbles were there." Accept "buttons" without the number. Frame check: are the two blanks different? Yes, so it is a surprise frame.
+
+Bruno opens the bread bin. A bread roll is inside, as always. Bruno takes it and starts to eat; he does not stop or gasp. Ask: "Was Bruno surprised?" (No.) "Did Bruno expect anything? Use the break test: if the bin were empty, would Bruno be surprised?" (Yes, so he expected bread.) No surprise does not mean no expectation.
 
 ### Independent application
 
-Bruno opens the bread bin. A bread roll is inside, as always. Bruno takes it and starts to eat; he does not stop or gasp.
+The Puppet Corner door (printed in the printout; the adult reads it twice, acting it with the puppets):
 
-Children answer two questions on the printout (circle, then say or draw; adult scribes):
-1. Was Bruno surprised? (circle yes / no)
-2. Did Bruno expect anything? Use the break test: "If the opposite happened, would Bruno be surprised?"
+> Every morning, Mr Fennel is the first to come through the Puppet Corner door, carrying the bread. Pip waits by the door. Lulu waits too; she has just seen Nia's bus stop outside. The door opens. Nia comes in first. Pip stares. Lulu smiles and waves.
 
-Expected answer: 1. No. 2. Yes — if the bin were empty Bruno would be surprised, so he expected bread in the bin. No surprise does not mean no expectation.
+Child does, by circling on the printout: (1) who is surprised — Pip or Lulu; (2) that puppet's frame, with pictures — expected [Mr Fennel with the bread] or [Nia], then [Mr Fennel with the bread] or [Nia]; (3) the break test for the calm puppet — "If Mr Fennel had come in first, would Lulu be surprised?" yes or no; (4) the frame check — Bruno's frame for Lulu, "Lulu expected Nia. Then Nia came in": a surprise frame, yes or no. While the class works, the adult asks three or four children (a different few each lesson) why Bruno's frame for Lulu does not work, and writes their words down.
+
+Expected answer: (1) Pip. (2) Pip expected Mr Fennel with the bread; then Nia came in. (3) Yes: Lulu would be surprised by Mr Fennel, so she was expecting Nia (she had seen the bus). (4) No: the two blanks say the same thing, so there was no surprise to write. The same door opening surprised Pip and not Lulu, because they expected different things.
 
 ## Discussion (4 minutes)
 

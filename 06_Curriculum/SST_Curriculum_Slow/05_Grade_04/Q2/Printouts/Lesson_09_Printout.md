@@ -6,7 +6,7 @@ Name: ______  Date: ______
 
 ## Opening problem
 
-Juniper left a sticky note on Felix's camera bag. It said: "Ask me about Friday."
+Gita left a sticky note on Luca's camera bag. It said: "Ask me about Friday."
 
 What could the note mean? ______________________________________________
 
@@ -25,25 +25,25 @@ Three steps:
 
 ## Worked example
 
-> **Wednesday morning.** On Tuesday after school, Theo left his draft interview with Ms Varga on Rosa's desk. On Wednesday morning it was back on his chair. Rosa had drawn two question marks beside paragraph 2. At the bottom she had written: "Hmm. Let's talk tomorrow."
+> **Wednesday morning.** On Tuesday after school, Theo left his draft interview with Ms Varga on Yasmin's desk. On Wednesday morning it was back on his chair. Yasmin had drawn two question marks beside paragraph 2. At the bottom she had written: "Hmm. Let's talk tomorrow."
 
 **Step 1 — the record**
 
 | Time | Who | To what | Exact words | Voice, face, actions, timing |
 |---|---|---|---|---|
-| not recorded exactly | Rosa | Theo's draft interview | "Hmm. Let's talk tomorrow." | actions: drew two question marks beside paragraph 2; put the draft back on Theo's chair |
+| not recorded exactly | Yasmin | Theo's draft interview | "Hmm. Let's talk tomorrow." | actions: drew two question marks beside paragraph 2; put the draft back on Theo's chair |
 
 **Step 2 — the clues:** the two question marks beside paragraph 2; the words "Let's talk".
 
 **Step 3 — two meanings**
-- **Meaning A:** Rosa has a question about paragraph 2, **because** she drew two question marks beside paragraph 2.
-- **Meaning B:** Rosa wants to talk about bigger changes, **because** she wrote "Let's talk tomorrow" instead of a quick fix.
+- **Meaning A:** Yasmin has a question about paragraph 2, **because** she drew two question marks beside paragraph 2.
+- **Meaning B:** Yasmin wants to talk about bigger changes, **because** she wrote "Let's talk tomorrow" instead of a quick fix.
 
-**Not a possible meaning:** "Rosa is angry with Theo." There is no clue in the story for it.
+**Not a possible meaning:** "Yasmin is angry with Theo." There is no clue in the story for it.
 
 ## Practice
 
-> **Thursday, 12:40, the newsroom table.** The lunchtime planning meeting must finish at 12:55, when the bell rings. Juniper had been explaining her new crossword for five minutes. Rosa's list on the board still had two items left: "Photos" and "Letters". Earlier, at 12:35, Felix had said, "That clock has stopped again." Mr Lindqvist looked up at the wall clock. He tapped it twice with his pen. He did not say anything.
+> **Thursday, 12:40, the newsroom table.** The lunchtime planning meeting must finish at 12:55, when the bell rings. Gita had been explaining her new crossword for five minutes. Yasmin's list on the board still had two items left: "Photos" and "Letters". Earlier, at 12:35, Luca had said, "That clock has stopped again." Mr Lindqvist looked up at the wall clock. He tapped it twice with his pen. He did not say anything.
 
 Record the response first.
 
@@ -61,7 +61,7 @@ because the story says ______________________________________________
 
 ## On your own
 
-> **Friday, 10:15, Room 4B.** Felix was across the room, pinning his new photo of the school garden on the class board. Amara was at the corner table with Rosa. A minute before, Rosa had asked her, "Is the cartoon finished?" Amara looked across the room, towards the board, and gave a thumbs-up.
+> **Friday, 10:15, Room 4B.** Luca was across the room, pinning his new photo of the school garden on the class board. Amara was at the corner table with Yasmin. A minute before, Yasmin had asked her, "Is the cartoon finished?" Amara looked across the room, towards the board, and gave a thumbs-up.
 
 | Time | Who | To what | Exact words | Voice, face, actions, timing |
 |---|---|---|---|---|

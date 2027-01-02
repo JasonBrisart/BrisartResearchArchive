@@ -1,19 +1,75 @@
-# Scoring Guide — Quarter 4 Project
+# Quarter 4 Project — Rubric
+**Doctoral Year 1** · Specification Audit · **Quarter 4** · **25 points**
 
-> **Teacher only.**
+Teacher only.
 
-**Target outcome:** Situate the framework in a literature with evidence for the placement
+## Task summary
 
-| Element | Points | Full credit |
-|---|---|---|
-| Uses material from this quarter | 5 | From this quarter, not a class example |
-| Demonstrates the target outcome | 10 | Performed, not described |
-| Reasoning shown | 5 | A reader can follow how they got there |
-| Records made during the work | 3 | Dated; reconstruction scores 1 |
-| Names what the work does not show | 2 | A specific excluded conclusion |
-| **Total** | **25** | |
+Each student writes a research prospectus (4,000–5,000 words plus tables) on one topic from the Prospectus Topic Menu (PT1–PT4), in the Card 15 template, using the topic's invented pilot sheet. The prospectus ends with written answers to the two examiner challenges printed for the topic. The prospectus must position the point, state the specification problem with the status test, a witness and a dependency count, compare two admissible renderings, run the pilot discrimination check and find the sheet's complication, propose a study within the Protocol Constraints with a decision rule, and write an edition-indexed inference ceiling. The choice of topic is never scored. No element rewards agreement with TFL, a prediction that a particular setting will win, or a pilot that favours any setting. A prospectus that shows its point cannot be settled within the Protocol Constraints can earn full marks. Any other finding earns full credit when the status test, the witness format, the dependency rule and the statistics on Card 15 are applied correctly. Any n and Δ with correct working under the formula sheet are accepted.
 
-## Commonest shortfall
+| Criterion | Points | Full | Partial | Substantive error | Missing |
+|---|---|---|---|---|---|
+| Positioning and the specification problem: located, classified, with a witness and a dependency | 5 | 5: the point is placed in Core 1.0's stated problem with a verbatim anchor, and the ledger excerpt says whether CL8 is at stake (PT1 and PT4 yes; PT2 and PT3 no). Audit entries are edition-indexed with the status test applied in order and both readings given where two exist. A one-point admissible witness with a computed difference is given. The dependency count is stated with its list and background, and any tie is reported as a shared rank with a labelled judgement. | 3–4: all parts present, but one is thin. For example: the count is given without its list or background; the Exploratory status is missing; or the witness's difference is described but not computed. | 1–2: status assigned without the test (e.g. 'a gap in the Core' with no check against Core 2.5 and 4.6); editions merged (an Exploratory declaration treated as the Core's); or a witness that varies two points. | 0: no positioning, no audit entry or no witness. |
+| Renderings compared and their admissibility | 4 | 4: both settings are written in full in the Card 3 format, every number is labelled a rendering convention, and admissibility is checked against K1–K9 line by line. Any register reading that changes the verdict is reported (PT2: always-release is admissible under RR2 and not under the both-possible reading). | 2–3: both renderings are given, but one format line is missing (e.g. no readout, or no belief-prior rule); or admissibility is asserted without naming the K statements. | 1: a rendering breaks K3 or K5 (e.g. lets E(t) shape F(t)) without notice, or a number is called 'the TFL value'. | 0: no renderings. |
+| Pilot discrimination check computed and interpreted, including the complication | 5 | 5: both predictions are computed from the sheet's rules; the SE and 95% CI are correct; the exclusions are stated correctly. The complication is found and its effect on the check explained (reference below), and the verdict is stated in pilot terms (feasibility and discrimination), never as support. | 3–4: the computations are correct but the complication is missed or only named; or the complication is found but one computation is wrong, with error carried forward. | 1–2: the pilot is read as supporting or refuting a setting or TFL; or predictions are compared as F(t) values rather than differences. | 0: no pilot check. |
+| Proposed study: design, manipulation checks, sample size within the Protocol Constraints, decision rule | 5 | 5: the design removes or controls the complication; manipulation or coding checks are named; n has correct working (dz, n, rounded up, attrition) and fits 160 volunteers and the session limits, or the study is honestly declared infeasible with the reason. The four-outcome rule has a Δ justified without the pilot estimate. | 3–4: a sound design with one gap (no attrition allowance; Δ given without a reason; a manipulation check missing). | 1–2: the design keeps the complication unaddressed; n exceeds the cap without comment; or Δ is chosen from the pilot or to make the study fit. | 0: no proposed study. |
+| Inference ceiling, with editions kept apart and scope stated | 3 | 3: each outcome of the decision rule is given a Core ceiling and an Exploratory line. The readout and coding conventions are named as auxiliary assumptions. No result claims to show TFL true or false. Core 5.4 limits are kept with “on its own”. | 2: the ceilings are correct for support and counts-against but inconclusive or opposite direction is missing; or the Exploratory line is missing. | 1: one overreach (e.g. 'shows TFL is true', or a Core result said to confirm an Exploratory 4.3–4.7 claim). | 0: no ceiling. |
+| Written answers to the two challenges | 3 | 3: both answers are correct in substance (reference below), located and edition-indexed, and each names its move. Neither answer changes Δ, the outcome or the decision rule to save the claim. | 2: both answers are sound but a move is unnamed or one answer is thin; or one answer is full and the other partly right. | 1: one answer is post-hoc rescue, or cites an Exploratory passage as the Core's settlement. | 0: no answers. |
 
-Reusing a class example. Caps row one at one point. Say so when you set it, not
-when you mark it.
+## Reference values
+
+*Statuses, predictions and statistics recomputed for this rubric. Accept ±0.01 with correct working; apply error carried forward.*
+
+**PT1 — what sets E(t) (Wraysholme).**
+- **Status:** Core underdetermined: Core 2.1 defines E(t) as “the felt intensity attached to the current cycle” and no passage says what sets it. Exploratory: open for measurement (Exploratory 5.0: E(t) “is described conceptually rather than computationally”) and partly declared (Exploratory 4.5: “each unresolved cycle reinforces rather than weakens affective support for it”). Exploratory 3.7 claims affect “not reducible to sensory uncertainty or nonspecific arousal”, as that edition's claim.
+- **Dependency:** on the Seminar 8 list (CL1, CL2, CL3, CL6, CL7, CL8) and background, the ambiguity-driven setting changed two statuses: CL1 becomes vacuous, because support cannot rise while ambiguity is held constant, and CL8 fails. Count 2, a shared first rank.
+- **Predictions:** content-tied: 10 points gives E 10, 6, 2, so 2 active probes and 0.75 × 2 = 1.5 expected matches; 1 point gives 0. Difference **+1.5**. Ambiguity-driven: E(0) = 7 in both conditions, so 1 active probe and 0.75 in both. Difference **0**.
+- **Pilot:** SE = 2.4 ÷ 6 = **0.40**; 95% CI = 0.9 ± 0.784 = **(0.12, 1.68)**. On its face it excludes 0 and contains 1.5.
+- **Complication:** the high-stake probe set was rated more ambiguous, so the held-constant clause is broken. The ambiguity-driven setting then no longer predicts 0. For example, if the high-stake probes sat at a(t) = 0.8 instead of 0.7, it predicts E 8, 4, 0, so 2 active probes against 1, a difference of **+0.75**, also inside the interval. The rating gap does not say how far a(t) moved, so the pilot cannot discriminate. The limit is the confound, not n: the probes must be re-normed or shared across stake levels.
+- **n (after re-norming):** dz = 1.5 ÷ 2.4 = 0.625; n = 7.84 ÷ 0.390625 = 20.07, so **21**; recruit 21 ÷ 0.8 = 26.25, so **27**.
+- **Challenges.**
+  - (1) Concede and change the design: use one probe set for both stake levels (stakes attach to the cue, not the probes), check rated ambiguity across stake levels as a manipulation check, and state that if equal ambiguity cannot be achieved the separability premise cannot be tested in this paradigm.
+  - (2) Not refuted. Core 4.5 says TFL “is intended to remain distinguishable” and makes its explanatory value depend on persistence remaining “attributable to” TFL's interaction “rather than to these simpler alternatives”. If support cannot vary apart from ambiguity, renderings of the ambiguity-driven kind are observationally equivalent to an uncertainty-only account for these designs, and Core 4.6's “meaningful comparison against uncertainty-only, arousal-only, and habit-based alternatives” cannot be met. The intention lapses; no mechanism statement is falsified. Hold the position with a reason.
+
+**PT2 — what decides revision versus release (Yarlside).**
+- **Status:** Core underdetermined: K8 says mismatch “can trigger revision or release” and nothing says which. Under RR2 an always-release rendering is admissible; under the both-possible reading it is not, and the prospectus must report both. Exploratory declared: 3.3, “Which of the two occurs depends jointly on how much affective support the simulation still carries and how strongly the belief prior favors reinterpretation over abandonment”.
+- **Dependency:** on the Seminar 8 list, the always-release setting changed CL3 and CL6. Count 2, a shared first rank.
+- **Predictions:** support-dependent 0.25 − 0.10 = **+0.15**; always-release **0**.
+- **Pilot:** SE = 0.30 ÷ 5 = **0.06**; 95% CI = 0.07 ± 0.1176 = **(−0.05, 0.19)**. Both predictions lie inside, so it **cannot discriminate**.
+- **Complication:** coders disagreed on 20% of trials. The outcome is a coding of labels, which Core 4.6 permits as “coding labels”, so the labels must be defined in advance and agreement checked before analysis. Misclassification also shrinks the observed difference below the rendering's 0.15, which raises n.
+- **n:** dz = 0.15 ÷ 0.30 = 0.5; n = 31.36, so **32**; recruit **40**.
+- **Challenges.**
+  - (1) The outcome is an observational coding of a Core distinction (“revision or release”, K8). The labels are a permitted adaptation (Core 4.6 “coding labels”), so the coding scheme is the programme's choice and must be fixed in advance with blind coding and an agreement criterion. Concede and change the design.
+  - (2) Edition-indexed. Exploratory 3.3 settles the point for that edition, as its claim. The Core leaves it underdetermined (and admits always-release renderings under RR2). The programme tests which admissible Core setting fits, with the Exploratory's setting as one candidate; the design varies support only, which is one half of 3.3's joint rule. Hold the position with a reason.
+
+**PT3 — the store for inactive simulations (Aldercombe).**
+- **Status:** Core underdetermined: Core 3.2's reentry consequence presupposes that a released simulation can return with its intensity, and no passage says where or whether it is kept. Exploratory partly declared: 2.3, “it can remain latent for extended periods before reactivating under conditions of contextual overlap, fatigue, or attentional drift”; 3.5, “when context overlaps sufficiently with the conditions of original encoding”.
+- **Dependency:** on the Seminar 8 list, the no-store setting changed CL7 (to vacuous). Count 1, a shared third rank. Choosing it over a higher-count point is a labelled judgement, e.g. that it decides whether CL7 can be tested at all.
+- **Predictions:** tagged store 0.02 × 10 − 0.02 × 5 = **+0.10**; no store **0**. CL7 is vacuous in the no-store setting.
+- **Pilot:** SE = 0.24 ÷ 6 = **0.04**; 95% CI = 0.07 ± 0.0784 = **(−0.01, 0.15)**. Both inside, so it **cannot discriminate**.
+- **Complication:** 6 of 42 (14.3%) did not return. Attrition lowers n, and if it is related to session-1 responses it biases the completers' estimate. The plan must say how missing second sessions are handled (e.g. a pre-stated comparison of completers and non-completers on session-1 measures, a sensitivity analysis, recruitment for the loss).
+- **n:** dz = 0.10 ÷ 0.24 = 0.417; n = 45.16, so **46**; recruit 46 ÷ (1 − 6/42) = 53.67, so **54** (53.49 at 14%, also 54).
+- **Challenges.**
+  - (1) Concede and change the design: attrition reduces power and may bias the estimate. Recruit 54, fix the handling of missing sessions in advance, and check completers against non-completers.
+  - (2) Core 5.4 says TFL does not “on its own” explain “long-term memory consolidation”. The programme needs a store only as far as Core 3.2's own reentry consequence presupposes one, at the tested interval, and it makes no claim about consolidation. Concede and narrow (or hold the position with a reason).
+
+**PT4 — affect tied to content or to the cycle (Barrowsike).**
+- **Status:** Core underdetermined: Core 2.1 attaches E(t) to “the current cycle”; Core 4.1 attaches support to “an active simulation”; Core 3.2 speaks of intensity “attached to the earlier simulation”; nothing relates them (Seminar 14). Exploratory also underdetermined (3.1: “Affective-autonomic intensity at the current moment”; 3.7's claim that affect is “not reducible to sensory uncertainty or nonspecific arousal”).
+- **Dependency:** a generic-versus-content row on the Seminar 8 list marks CL8 (its arousal-only part). Other marks depend on the student's stated background; accept any count with the list, background and working shown.
+- **Predictions:** generic arousal: rest E 5, 1, so 1 active probe; exertion E 9, 5, 1, so 2 active probes. Difference **+1.0**. Content-tied: E(0) = 5 in both, so **0**.
+- **Pilot:** SE = 2.0 ÷ 5 = **0.40**; 95% CI = 0.4 ± 0.784 = **(−0.38, 1.18)**. Both inside, so it **cannot discriminate**.
+- **Complication:** exertion also raised rated ambiguity. An ambiguity-tracking E(t) would predict longer runs after exertion too, which lets the uncertainty-only account back in. The design must separate arousal from ambiguity: re-norm the probes after exertion, cross exertion with an ambiguity manipulation, or use an arousal manipulation that leaves ambiguity unchanged.
+- **n:** dz = 1.0 ÷ 2.0 = 0.5; n = 31.36, so **32**; recruit **40**.
+- **Challenges.**
+  - (1) The uncertainty-only account (Exploratory 3.7 describes “a system that simply carries generic uncertainty forward”). Separate it as above. Concede and change the design.
+  - (2) Concede: under the Constraint Sheet a generic E(t) is admissible, and such renderings are nested with an arousal-only account for this design (Seminar 10). The content-tie premise is not on the Constraint Sheet; it rests on Core 4.1 (“affective support attached to an active simulation”; the final paragraph's stated intention) and Core 3.2. The programme tests which admissible setting fits; if the generic setting fits, CL8's arousal-only part fails for renderings of that kind. Concede and narrow.
+
+## Use of results
+
+- **Status errors in criterion 1** (points called gaps without the test; open and underdetermined confused): Seminar 16's discussion prompt 1 and the Reteaching routine for misconception 1 (Ashwater entries, Student_Activities/Reteaching.md).
+- **Witnesses that vary two points, or renderings that break K3 or K5** (criteria 1–2): Seminar 14's Drozdova check; the Reteaching routine for misconception 2 (Crowcombe renderings pair).
+- **Pilot read as support** (criterion 3): Seminar 15's non-example and discussion prompt 1. Then redo the student's own check with the three-line frame (predictions as differences; interval; excluded or not).
+- **Complication missed** (criterion 3): ask the student to rewrite the held-constant clause of the relevant Consequence List item and test the sheet against it (PT1, PT4), or to run Card 14 on the outcome's coding (PT2) or the sample (PT3).
+- **Δ chosen from the pilot, or n over the cap without comment** (criterion 4): Seminar 15's discussion prompt 3 and Seminar 16's exchange 6.
+- **Editions merged or Core 5.4's “on its own” dropped** (criteria 5–6): Seminar 14's Fenwright check, then Seminar 11's edition-indexed positioning statement as a model.
+- Students who score 4–5 on every criterion go on to the Q4 extension (Scargill, Student_Activities/Extension.md): a second aim that sets the Core's admissible settings of the point against the Exploratory's declared setting, where there is one.

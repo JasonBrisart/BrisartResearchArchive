@@ -32,7 +32,7 @@ The misunderstanding this lesson exists to prevent: "If my decomposition is diff
 
 Show Milo's cue card front (printout):
 
-> On Saturday Milo's kite began to spin round and round, and its string twisted tighter and tighter. He remembered that the last time his string twisted like that, it snapped, and his kite book said twisted strings snap; he was sure this one would snap too if he kept flying.
+> On Saturday Milo's kite began to spin round and round. Its string twisted tighter and tighter. He remembered that the last time his string twisted like that, it snapped. His kite book said twisted strings snap. He was sure this one would snap too if he kept flying.
 > Right now: "String's tangling — reel it in before it snaps!"
 
 Pairs decompose it in two minutes. Then ask: "I wrote this card first. Do you think your lines are the same as mine?" Collect predictions by show of hands; do not reveal yet.
@@ -74,7 +74,7 @@ A pretend student marks Pair 2 as "fails" because "it isn't what's on the back o
 
 Priya's cue card (printout). The teacher plays the card-builder; the class decomposes; then the teacher reveals the back.
 
-> Front: On Friday the number 7 pulled up at Oak Street with people standing all down the aisle, and the driver held up his hand. Priya remembered that when the 7 is that full the driver lets nobody else on, so she was sure she would have to wait for the next bus.
+> Front: On Friday the number 7 pulled up at Oak Street. People were standing all down the aisle. The driver held up his hand. Priya remembered that when the 7 is that full, the driver lets nobody else on. So she was sure she would have to wait for the next bus.
 > Right now: "Full — no room for me, next bus."
 
 Back: 2 people standing all down the aisle of the 7 · 3 when the 7 is that full the driver lets nobody else on · 4 she will have to wait for the next bus.
@@ -117,7 +117,7 @@ Expected outcomes: mostly **same**; **different but passes** on Kenji, Ava, Priy
 
 **Exit ticket** (on the printout).
 
-> Front: At 5:55 Mr Dunn looked at the gate clock as the sky began to get dark. He remembered that the park closes at 6:00, so he was sure everyone would need to leave in five minutes. Right now: "Five minutes — time to ring the closing bell."
+> Front: At 5:55 Mr Dunn looked at the gate clock. The sky was beginning to get dark. He remembered that the park closes at 6:00. So he was sure everyone would need to leave in five minutes. Right now: "Five minutes — time to ring the closing bell."
 > Back: 2 the gate clock says 5:55 · 3 the park closes at 6:00 · 4 everyone will need to leave in five minutes.
 
 1. Decomposition X: 2 the clock at 5:55 · 3 the park shuts at 6:00 · 4 everyone must leave in five minutes. Outcome?

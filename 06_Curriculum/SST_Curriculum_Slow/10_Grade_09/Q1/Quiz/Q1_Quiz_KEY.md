@@ -3,6 +3,8 @@
 
 Teacher only.
 
+**Administration.** Own short period after Lesson 4 · 15 minutes · 20 points (about a minute a point). Counted by script: about 450 words to read on the paper (22.5 a point; budget 40) and about 115 words of writing in a compact full-mark answer (5.7 a point; budget 10).
+
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) | What it assesses |

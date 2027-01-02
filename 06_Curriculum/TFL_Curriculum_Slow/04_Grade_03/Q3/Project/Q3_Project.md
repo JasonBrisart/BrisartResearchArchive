@@ -7,7 +7,7 @@ Name: ______  Date: ______
 
 ## The task
 
-You are the checker for an invented story about a boy called Ezra at the Brookfield bike parade. You will build a moment card where every line has support or an honest "?", compare two marshals' accounts, count a record, and repair a card someone else made. Everything you need is on these pages. Use only what the story, the accounts and the record tell you.
+This is an invented story about a boy called Ezra at the Brookfield bike parade. You are the checker. You will do four jobs. Build a moment card where every line has support or an honest "?". Compare two marshals' accounts. Count a record. Repair a card someone else made. Everything you need is on these pages. Use only what the story, the accounts and the record tell you.
 
 ## The story
 
@@ -15,7 +15,7 @@ You are the checker for an invented story about a boy called Ezra at the Brookfi
 >
 > Ezra is 9. On Saturday he is riding in the Brookfield bike parade, once round Brookfield Park. The riders start from a white line by the park gate.
 >
-> All week the riders practised the start. Each morning Ms Lund, one of the marshals, stood at the white line holding the start horn, and Mr Kerr, another marshal, stood next to her holding a green flag. The marshals wrote down the time the horn went on each practice day.
+> All week the riders practised the start. Each morning Ms Lund, one of the marshals, stood at the white line with the start horn. Mr Kerr, another marshal, stood next to her with a green flag. The marshals wrote down the time the horn went on each practice day.
 >
 > At 9:40 on Saturday Ezra wheels his bike up to the white line and presses his bell. No sound comes. He looks down: the bell has slipped round to the underside of the handlebar. He reaches for it with his thumb. "Bell's slipped — twist it back," he thinks.
 >
@@ -56,13 +56,13 @@ This card about Ezra was pinned on the parade notice board.
 ## Rules you will use
 
 - **Moment card:** 1 Who and when · 2 Noticed · 3 Remembered · 4 Expected · 5 Right now.
-- **Support grades:** strong = the story says the line in its own words or shows it in a record; weak = the story only hints at the line, so we have to guess one step; ? = nothing to point at.
+- **Support grades:** strong = the story says the line in its own words or shows it in a record. Weak = the story only hints at the line, so we have to guess one step. ? = nothing to point at.
 - **Two-accounts rule:** "Keep both accounts. Find the one line they disagree on. Put '?' on that line and write a settling clue."
 - **Words-and-actions rule:** "If what a character says and what the character does point to different expectations, write both in the support column and put '?' on the expected line, unless the story gives more."
 - **Hidden gap:** a line that looks sure but has no support and no question mark.
 - **Repair:** fix a line by finding its support or changing it to a question mark, then doing the forward check again.
 - **Forward check:** "Read lines 2, 3 and 4 in order. Would they build line 5? If not, something is wrong." If one of lines 2–4 is "?", write "forward check: not complete — line n is ?".
-- **Tally rule:** Write counts as "4 of 5 days". "Usually" needs more than half of the days; "always" needs every day; one day in the table is never enough for "always" about that weekday (weak at most).
+- **Tally rule:** Write counts as "4 of 5 days". "Usually" needs more than half of the days. "Always" needs every day. One day in the table is never enough for "always" about that weekday (weak at most).
 
 ## Steps
 
@@ -71,8 +71,8 @@ Each step matches what the lessons teach that week.
 1. **After Lesson 18.** Build Ezra's moment card for **10:00, when he sets off**. For every line, copy the support and give a grade.
 2. **After Lesson 20.** Compare the two marshals' accounts line by line. Use the two-accounts rule on your card, and write a settling clue in the form "If ___, that fits Ms Lund's account. If ___, that fits Mr Kerr's account."
 3. **After Lesson 22.** Audit the notice-board card. Find its hidden gap, repair it, and write the forward check.
-4. **After Lesson 23.** Count the record the class way. Then grade these two remembered lines against it, with a reason for each: "The horn usually goes at 10:00." and "The horn always goes at 10:00."
-5. **After Lesson 24.** Write the forward check for your 10:00 card, and read your whole project through against the rules above.
+4. **After Lesson 23.** Count the record the class way. Then grade two remembered lines against it. Give a reason for each. Line A: "The horn usually goes at 10:00." Line B: "The horn always goes at 10:00."
+5. **After Lesson 24.** Write the forward check for your 10:00 card. Then read your whole project through against the rules above.
 
 ## What to hand in
 
@@ -84,4 +84,4 @@ Each step matches what the lessons teach that week.
 
 ## What is never scored
 
-Neatness and handwriting, how long your answers are, and whether you think the horn or the flag "really" started Ezra. You are marked on how you use the story, the accounts and the record, not on guessing what happened.
+Neatness and handwriting. How long your answers are. Whether you think the horn or the flag "really" started Ezra. You are marked on how you use the story, the accounts and the record. You are not marked on guessing what happened.

@@ -4,20 +4,20 @@
 
 Name: ______  Date: ______
 
-Use the **Report checklist (classroom convention, not from SST)**: 1 said afterwards · 2 not told as no · 3 one reason only · 4 label · 5 task read as character · 6 overclaim. Keep a sentence that is exactly what the record shows.
+Use the **Report checklist (classroom convention, not from SST)**: 1 said afterwards · 2 not told as no · 3 one reason only · 4 label · 5 task read as character · 6 overclaim. Keep a sentence that says just what the record shows.
 
-**The record.** The town council has not replied to the library's letter about longer opening hours. On Monday at 4:00 the young voles laughed loudly at a joke in their book, and Mabel asked them to whisper. The new bookshelves arrived on Tuesday and were full by Friday. On Monday, 14 young animals borrowed books.
+**The record.** Mabel the mole runs the Clover Lane library. The town council has not replied to her letter. The letter asked to keep the library open for longer. On Monday at 4:00 the young voles laughed loud at a joke in their book. Mabel asked them to whisper. The new shelves came on Tuesday. They were full by Friday. On Monday, 14 young animals took out books.
 
-**Mabel the mole's newsletter:**
+**Mabel's newsletter:**
 
 1. The town council didn't reply to our letter, so the answer is no.
 2. The young voles who come on Mondays are noisy.
-3. I knew the new bookshelves would be full by Friday — I said so on Saturday.
-4. On Monday, 14 young animals borrowed books.
+3. I knew the new shelves would be full by Friday. I said so on Saturday.
+4. On Monday, 14 young animals took out books.
 
 ## Task 1 — Check (3 points)
 
-Three sentences break an idea. For each one, write the sentence number and the idea it breaks (1 point each). One sentence should be kept.
+Three sentences break an idea. One should be kept. For each broken one, write its number and the idea it breaks (1 point each).
 
 | Sentence | Idea broken |
 |---|---|
@@ -27,7 +27,7 @@ Three sentences break an idea. For each one, write the sentence number and the i
 
 ## Task 2 — Rewrite (2 points)
 
-Rewrite two of the sentences you found so they say only what the record shows (1 point each).
+Rewrite two of the sentences you found. Say only what the record shows (1 point each).
 
 ____________________________________________________________________
 

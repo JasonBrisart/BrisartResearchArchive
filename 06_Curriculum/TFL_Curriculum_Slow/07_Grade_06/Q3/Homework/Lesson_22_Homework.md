@@ -11,7 +11,7 @@ For each scenario write **Applies** or **Limited**. If limited, name the Core 3.
 
 | | Scenario | Applies / Limited | Example and condition, or reason |
 |---|---|---|---|
-| (a) | In a diving novel, the diver Bryn blacks out from lack of air at the bottom of a wreck. | | |
+| (a) | In a school story, Demelza faints from the heat just after the Harbourtown fun run, and a teacher helps her into the shade. | | |
 | (b) | Sol is alarmed as a swimmer drifts toward the rocks; he expects the swimmer to reach the rocks within a minute. | | |
 | (c) | The account of Dale's morning gives his barometer reading and his walk to the office, but nothing he expected. | | |
 

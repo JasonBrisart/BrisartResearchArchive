@@ -47,14 +47,14 @@ Teacher file. One short routine for each of the eight predicted misconceptions (
 
 1. Pip "decides" who to throw the beanbag to: "I choose… Edwin!" Ask: "Did Pip choose to pass it on?" (Yes, on purpose.)
 2. Read Gwen's trace. Point to row 2's Handed on. Ask: "Did Gwen decide to pass 'wet at the bottom' to row 2? Did she say 'I will remember this'?" (No: the story never says she chose; row 2 just starts from it.) Say: "In TFL's idea, handing on is part of every moment, and nobody chooses it. Pip's throw is chosen. That is where Pip is unlike the idea."
-3. Sort four sentence strips into ON PURPOSE and NOT CHOSEN: (a) "Pip throws the beanbag to Edwin." (b) "Gwen's row 2 starts from 'wet at the bottom'." (c) "In a relay, the runner holds out the baton to the next runner." (d) "Gwen's next moment starts from 'the small one must be dry'."
+3. Sort four sentence strips into ON PURPOSE and NOT CHOSEN: (a) "Gwen's row 2 starts from 'wet at the bottom'." (b) "Pip throws the beanbag to Edwin." (c) "In a relay, the runner holds out the baton to the next runner." (d) "Gwen's next moment starts from 'the small one must be dry'."
 
 **Check.**
 
 1. Is (c) like TFL's idea in the way it is chosen? Why or why not?
 2. A pupil says: "Gwen carried 'wet at the bottom' forward because she tried hard to remember it." What would you point to in the trace?
 
-**Answers.** Sort: (a) on purpose; (b) not chosen; (c) on purpose; (d) not chosen. (1) No: the baton is held out on purpose; in TFL's idea handing on is not chosen. (2) Row 2's Remembers is "?": the story never says she tried to remember. The thing simply sits in Handed on because it was in row 1's Right now.
+**Answers.** Sort: (a) not chosen; (b) on purpose; (c) on purpose; (d) not chosen. (1) No: the baton is held out on purpose; in TFL's idea handing on is not chosen. (2) Row 2's Remembers is "?": the story never says she tried to remember. The thing simply sits in Handed on because it was in row 1's Right now.
 
 ---
 

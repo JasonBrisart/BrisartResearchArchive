@@ -45,63 +45,43 @@ Mei hears the chess club bell that means ten minutes are left. Which line 5 pass
 
 ## Practice
 
-**Practice paper — 15 points — 10 minutes.** Use only what each story tells you.
+**Practice paper — 15 points — 10 minutes.**
 
-### A — 2 minutes — 3 points
+### A (2 minutes)
 
 > **List test:** line 5 must say one combined thing, not lines 2–4 joined by commas or "and". **Feeling box:** low, medium or high, beside the card; not used to build line 5. "calm" → low · "quite", "a bit" → medium · "very", "so", "really" → high.
 
-At 4:09 Polly is on platform 1. The speaker says, "The 4:10 is arriving at platform 1." Polly knows the 4:10 always stops at platform 1. She expects the doors to open in front of her. She feels a bit excited.
+4:09, platform 1: the 4:10 is arriving. Polly knows it stops here and expects the doors in front of her. She feels a bit excited.
 
-**1.** Which line 5 passes the list test? Why? (a) "I hear the speaker and I remember the 4:10 and I expect the doors." (b) "Train's coming in — stand back, then hop on!" *(2 points)*
+**1.** Which line 5 passes the list test? Why? (a) "Train, and it stops here, and doors." (b) "Train's coming — stand back, then hop on!" *(2 points)* ______________
 
-______________________________________________
+**2.** Polly's feeling box? *(1 point)* ______
 
-**2.** What goes in Polly's feeling box, with what value? *(1 point)* ______________
-
-### B — 3 minutes — 4 points
+### B (3 minutes)
 
 > **Forward check:** read lines 2, 3 and 4 in order. Would they build line 5? **?:** write ? when the story does not tell a part. **Does not fit:** a jumble of noticing, or the story says nothing was expected. A part the story just does not mention gets "?", not "does not fit".
 
-Arlo is fishing at the pond at dusk. His float bobs under the water. A heron lands on the far bank; Arlo knows herons eat fish. Arlo's right now: "A bite — reel in slowly!"
+Dusk. Arlo's float bobs under. A heron lands nearby; Arlo knows herons eat fish. "A bite — reel in!"
 
-**3.** Someone took Arlo's moment apart: noticed a heron landing; remembered herons eat fish; expected the heron will catch a fish. Does it pass the forward check? Why? *(2 points)*
+**3.** Someone wrote: 2 a heron landing · 3 herons eat fish · 4 the heron will catch one. Pass or fail? Why? *(2 points)* ______________
 
-______________________________________________
+**4.** Fits, ? or does not fit? (i) Thunder, a bark and a splash at once: Arlo can't tell what he noticed. ______ (ii) His float bobs again; he expects a fish. ______ *(2 points)*
 
-**4.** Write fits, ? or does not fit. *(2 points)*
-
-(i) Later, thunder cracks, a dog barks and a duck splashes, all at once. The story says Arlo could not tell what he noticed. ______
-
-(ii) Arlo's float bobs again. He expects a fish. "Another one!" he thinks. The story does not say what he remembered. ______
-
-### C — 3 minutes — 5 points
+### C (3 minutes)
 
 > **Support:** strong = the story says it, or a record shows it. Weak = the story only hints. ? = nothing to point at. **Tally:** "usually" needs more than half the days.
 
-Arlo's notebook says "Tench bite best at dusk." Arlo glances at the sky. The story says nothing about rain.
+His notebook says "Tench bite best at dusk." He glances at the sky.
 
-**5.** Write strong, weak or ? for each line. *(3 points)*
+**5.** Strong, weak or ?: (i) Expected: a bite soon ______ (ii) Remembered: his last catch ______ (iii) Remembered: tench bite best at dusk ______ *(3 points)*
 
-| Line | Strong, weak or ? |
-|---|---|
-| (i) Expected: a bite soon, as the light fades | |
-| (ii) Expected: rain later | |
-| (iii) Remembered: tench bite best at dusk | |
+**6.** Bites at dusk: Mon, Tue, Thu, not Wed. Count? "Usually bite at dusk": strong? *(2 points)* ______________
 
-**6.** Arlo's notebook: a bite at dusk on Mon yes, Tue yes, Wed no, Thu yes. Write the count. Judge "Tench usually bite at dusk here". *(2 points)*
-
-______________________________________________
-
-### D — 2 minutes — 3 points
+### D (2 minutes)
 
 > **Did not match:** mark the one line that was different from what happened next. **What-if card:** change one line, copy the others, rewrite line 5.
 
-Polly's card: 2 the speaker saying the 4:10 is arriving at platform 1 · 3 the 4:10 always stops at platform 1 · 4 the doors will open in front of her · 5 "Train's coming in — stand back, then hop on!"
-
-**7.** (a) The train stops, and the doors open one carriage further along. Which line did not match? *(1)* (b) Change only line 2 to: **the speaker saying the 4:10 is five minutes late**. Write the new line 5. *(2)*
-
-______________________________________________
+**7.** (a) Polly's doors open one carriage along. Which line did not match? ______ (b) Change only her line 2 to **the 4:10 is five minutes late**. New line 5? ______________ *(3 points)*
 
 ## On your own
 
@@ -125,7 +105,7 @@ Item 3 (2 points)
 | Element | Points |
 |---|---|
 | Fail | 1 |
-| Reason: the lines are about the heron, so they would not build "A bite — reel in slowly!" ("herons don't eat fish" is not the reason — the story says they do) | 1 |
+| Reason: the lines are about the heron, so they would not build "A bite — reel in!" ("herons don't eat fish" is not the reason — the story says they do) | 1 |
 
 Item 4 (2 points)
 

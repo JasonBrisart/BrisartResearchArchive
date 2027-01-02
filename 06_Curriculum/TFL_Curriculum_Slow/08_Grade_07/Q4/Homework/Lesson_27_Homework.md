@@ -11,13 +11,13 @@ Lulu Okafor keeps bees at Fernmouth Allotments. These are seven invented cards f
 
 | Card | Sim(t) | Run (windows) | Accuracy |
 |---|---|---|---|
-| B1 | the queen will be on the third frame | 5 | accurate |
-| B2 | the hive will need a second honey box this week | 4 | inaccurate |
-| B3 | the bees will be calm when the lid comes off | 3 | inaccurate |
-| B4 | there will be capped brood on the middle frame | 3 | accurate |
-| B5 | the entrance will be blocked by dead leaves | 2 | accurate |
-| B6 | the water tray will be empty | 6 | accurate |
-| B7 | there will be wax moth in the bottom box | 4 | accurate |
+| LB1 | the queen will be on the third frame | 5 | accurate |
+| LB2 | the hive will need a second honey box this week | 4 | inaccurate |
+| LB3 | the bees will be calm when the lid comes off | 3 | inaccurate |
+| LB4 | there will be capped brood on the middle frame | 3 | accurate |
+| LB5 | the entrance will be blocked by dead leaves | 2 | accurate |
+| LB6 | the water tray will be empty | 6 | accurate |
+| LB7 | there will be wax moth in the bottom box | 4 | accurate |
 
 ## Task 1 — Three cut-offs (3 points)
 

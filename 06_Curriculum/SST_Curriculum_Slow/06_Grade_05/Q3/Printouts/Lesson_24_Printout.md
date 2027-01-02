@@ -1,83 +1,104 @@
-# Lesson 24 Student Printout: Carrying a Revised Expectation Forward - Review
+# Lesson 24 Printout — Audit a Trying-Again Report
 
-**06_Grade_05** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Grade 5** · Patterns Across Encounters · **Quarter 3** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What persists into the next encounter?
+## Opening problem
 
-## What I think before the lesson
+> *Copper Bridge Gazette:* "After just one quiet week, she switched to air."
 
-Ari repeats a revised expectation at the next club meeting. No other setting is observed.
-My first answer, before explanation: __________________________________
+How would you check this sentence? Which weeks would you look at? Which rule would you use?
 
-## Words I need today
+______________________________________________
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+## Key idea
 
-## Follow-along notes
+- **Audit:** checking a record line by line against the rules and repairing what is wrong.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+For each sentence:
+1. Find the weeks it talks about.
+2. Check it against the record and the rules.
+3. **Sound?** Leave it as it is.
+4. **Fault?** Name the fault. Write a repair that the record supports.
 
-## Worked example : we do this together
+**Fault names:** nothing was said before · wrong count · wrong label · label about what someone is like · reason the record does not give.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+A repair must pass the same checks. No new reason. No "better". No label.
 
-## Guided practice
+## Hattie's season sheet
 
+At 8:55 Hattie tells Mr Yarrow which set will get more people to stop. He counts people who stop for a whole tune.
 
+| Week | Hattie said (8:55) | Reel set stopped | Air set stopped | Gate |
+|---|---|---|---|---|
+| 1 | reel | 7 | 3 | east |
+| 2 | reel | 4 | 6 | east |
+| 3 | reel | 5 | 5 | east |
+| 4 | air | 2 | 8 | east |
+| 5 | nothing said | 6 | 4 | east |
+| 6 | air | not counted | not counted | east |
+| 7 | air | not counted | not counted | east |
+| 8 | reel | not counted | not counted | east |
+| 9–12 | not on the sheet | not counted | not counted | east |
+| 13 | reel | 2 | 9 | east |
+| 14 | reel | 3 | 7 | east |
+| 15 | reel | 4 | 8 | east |
+| 16 | air | 3 | 10 | east |
+| 17 | (air set only) | — | 9 | east |
+| 18 | (air set only) | — | 4 | west |
+| 19 | (air set only) | — | 8 | east |
+| 20 | (air set only) | — | 3 | west |
 
-### Example one
+## The report: "How Hattie Found Her Tune"
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+1. In Week 5, Hattie said the air set would win, but the reel set won.
+2. In Weeks 13, 14 and 15 she said the reel set would get more people, and each time the air set got more.
+3. In Week 14 her expectation moved away from the response.
+4. After just one quiet week, she switched to air.
+5. In Week 16, 10 people stopped for the air set and 3 for the reel.
+6. Hattie has learned that she is really an air player.
+7. When she tried the west gate, 4 and 3 people stopped; at the east gate, 9 and 8 did.
+8. People at the west gate don't like music.
 
-### Example two : this one is different
+## Worked example
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+**Sentence 1.** Week 5: nothing said. **Fault — nothing was said before.**
+Repair: In Week 5, Hattie said nothing before she played; 6 people stopped for the reel set and 4 for the air set.
 
-## My own work
+**Sentence 2.** Weeks 13–15: she said reel; air got 9, 7, 8 and reel got 2, 3, 4. **Sound.** Leave it.
 
-Specify immediate, delayed same-context, and delayed different-context measurement occasions. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+**Not right:** repairing sentence 4 as "After three bad weeks, Hattie finally realised the air set was better." The count is fixed, but "bad", "realised" and "better" are new claims.
 
-### My work is complete when
+## Practice
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+| Sentence | Sound or fault? Fault name | Repair (if a fault) |
+|---|---|---|
+| 3 | | |
+| 4 | | |
+| 5 | | |
 
-## Compare with a partner
+Frame: Sentence ___ is [sound / a fault: ______]. The record shows ______. Repair: ______.
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+## On your own
 
-## What my work showed
+| Sentence | Sound or fault? Fault name | Repair (if a fault) |
+|---|---|---|
+| 6 | | |
+| 7 | | |
+| 8 | | |
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+Now write the whole report again. Copy the sound sentences. Use your repairs for the faults.
 
-## Check myself
+______________________________________________
 
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+______________________________________________
+
+______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+One more sentence from the *Gazette*: "In Week 4, Hattie's guess was right."
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Sound or fault? Name it. ______________
+2. Repair: ______________________________________________

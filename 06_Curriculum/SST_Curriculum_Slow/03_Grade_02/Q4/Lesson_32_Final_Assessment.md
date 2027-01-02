@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Question** | Administration lesson: every child sits Part A of the Grade 2 final (items 1–9, 36 points) on his or her own sheet behind a folder screen, with every item read aloud twice; Part B (items 10–12, 14 points) is taken one-to-one at the conference table across the final week. |
-| **By the end** | Every child has answered items 1–9 privately on his or her own sheet in this period; papers are collected and named; the conference schedule for items 10–12 is set for the rest of the week; no answers have been discussed. |
+| **By the end** | Every child has answered items 1–9 privately on his or her own sheet in this period; papers are collected and named; the conference schedule for items 10–12 is set for this day and the next four school days; no answers have been discussed. |
 | **Source** | All year (the final's alignment table is in [the final key](../Final/Final_Exam_KEY.md)) |
 | **Before** | [Lesson 31 — Practice Final: The Beach Day](Lesson_31_Practice_Final_The_Beach_Day.md) |
 | **After** | End of Grade 2. Grade 3 ("Roles in Stories") builds on game jobs, careful endings and the who-saw-it rule. |
@@ -15,12 +15,12 @@
 
 ## The idea
 
-The final follows one new story — Lark the lamb and Quill the porcupine at the Harbour Fair, with stall keeper Mrs Gull and first-aid nurse Mr Tern — through the whole year: the clue ladder, clues that rule things out and a sensible guess (Quarter 1); the bins, endings, who-saw-it and two-part checks with a flap to lift (Quarter 2); which page checks an expectation, a three-try map with an unclear response, and "not a match even when we don't know why" (Quarter 3); two jobs at one moment, a swap, a narrator's ending tested against a record, and a careful ending with numbers (Quarter 4). The paper and key are in the Final folder.
+The final follows one new story — Lark the lamb and Quill the porcupine at the Harbour Fair, with stall keeper Mrs Gull and first-aid nurse Mr Tern — through the whole year: the clue ladder, clues that rule things out and a sensible guess (Quarter 1); the bins, endings, who-saw-it and two-part checks with a flap to lift (Quarter 2); which page checks an expectation, a three-try map with an unclear response and a yes that no page has checked yet, and "not a match even when we don't know why" (Quarter 3); two jobs at one moment, a swap, a narrator's ending tested against a record, and a careful ending with numbers (Quarter 4). The paper and key are in the Final folder.
 
 The final uses the same model as every paper this year:
 
 1. **Part A — private sheet, this period.** Each child answers items 1–9 on his or her own sheet behind a folder screen. The lead adult reads every item aloud twice, word for word, at the pace below, and waits. Children never answer aloud. Adults do not rephrase, hint or confirm.
-2. **Part B — conference table, across the final week.** Items 10–12 need explanations, so each child takes them one-to-one at the conference table (about 5 minutes per child), out of earshot of the others. The adult reads each item twice, may say "Tell me again" once, and writes the child's words exactly.
+2. **Part B — conference table, across the final week.** Items 10–12 need explanations, so each child takes them one-to-one at the conference table (about 7½ minutes per child, changeover included), out of earshot of the others. The adult reads each item twice, may say "Tell me again" once, and writes the child's words exactly.
 3. **No discussion of answers until all papers and conferences are marked.** The Discussion prompts below are for the adult team's debrief after marking.
 
 Nothing on the paper scores agreement with anything, or whether a character's guess turned out right.
@@ -35,7 +35,17 @@ Nothing on the paper scores agreement with anything, or whether a character's gu
 | Discussion (23–28 min) | items 8–9 | 7 | 36 |
 | Exit and Close (28–30 min) | collect papers; screens down | — | 36 |
 
-**Conference schedule for Part B (items 10–12, 14 points).** About 5 minutes per child: with 25 children, about 125 minutes of adult time. Run it in work time on the day of Lesson 32 (after the paper) and on the next three school days — for example four blocks of about 30 minutes — taking children in class-list order and ticking each name on the schedule. The class teacher, or a second adult who has read the key, runs the table; the other children carry on with their usual work at their places.
+**Conference schedule for Part B (items 10–12, 14 points).** One assessing adult — the class teacher — runs the table; nobody else scores. Per child: item 10 about 2 minutes, item 11 about 2 minutes, item 12 about 2½ minutes (the record read once with the child's own Part A sheet on the table, the question twice), and about 1 minute to change over — 7½ minutes. For a class of 25 that is about 190 adult minutes: run it in work time on the day of Lesson 32 (after the paper) and on the next four school days, five blocks of about 38 minutes (five children a day), taking children in class-list order and ticking each name on the schedule. The other children carry on with their usual work at their places. No other conference window (Q4 Test, project talk) runs on these days: the Q4 Test conferences finish before Lesson 32.
+
+| Day | Children (class-list order) | Adult minutes |
+|---|---|---|
+| Lesson 32 day, after the paper | 1–5 | about 38 |
+| School day 2 | 6–10 | about 38 |
+| School day 3 | 11–15 | about 38 |
+| School day 4 | 16–20 | about 38 |
+| School day 5 | 21–25 | about 38 |
+
+A child absent on his or her day is seen in the next free work-time block after day 5, with the same script.
 
 ## Opening Problem (5 minutes)
 
@@ -97,10 +107,10 @@ The prompts below are for the adult team's debrief after Part A and Part B are m
    *Common wrong answer:* "The red bag, because he wasn't there when it moved."
    *Response:* List these children for Reteaching routine R4 ("Eyes and ears", Student_Activities, Reteaching) with a heard version of the routine, before the marked papers go back.
 
-2. **Item 7 and item 11 (the mark is about what happened, not why):** "Which answers gave can't tell yet for try 1 of the candyfloss map, or for Mr Tern walking away?"
-   *Expected reasoning:* Both responses show the expected thing did not happen (Quill did not hold the candyfloss; Mr Tern did not buy a ticket), so the mark is not a match, even though we don't know why (Lesson 24). Can't tell yet is for an answer that could mean yes or no, like "Hmm".
-   *Common wrong answer:* "Can't tell yet — we don't know why he walked away."
-   *Response:* When papers are returned, sort three response cards with the child — "Hmm" (can't tell yet), "My paws are full!" (not a match), "Yes" (match) — and ask "Did it show the expected thing?" for each.
+2. **Item 7 and item 11 (what does the page show?):** "Which answers gave match for try 3 of the candyfloss map, or can't tell yet for Mr Tern walking away?"
+   *Expected reasoning:* Try 3: Quill said "All right", but Lark expected him to hold the candyfloss while she rode, and the story stops before any page shows that, so it is can't tell yet (Lesson 19). Mr Tern: the response shows he did not buy a ticket, so it is not a match, even though we don't know why (Lesson 24). Can't tell yet is for an answer that could mean yes or no, or a doing no page has shown.
+   *Common wrong answer:* "Match — he said all right." / "Can't tell yet — we don't know why he walked away."
+   *Response:* When papers are returned, sort three cards with the child — a reply ("All right"), a doing ("held it while she rode"), and a walking-away — and ask for each: "Does this page show the expected thing?"
 
 3. **Item 12 (careful ending and repair):** "Which endings put no numbers in the did-not-match part, or a shown fact in the third part? Which repairs named a problem but not what the record shows instead?"
    *Expected reasoning:* The did-not-match part needs the record's numbers (expected 3 prizes, won 2); the third part names something not shown, such as next year (Lesson 29).
@@ -112,7 +122,7 @@ The prompts below are for the adult team's debrief after Part A and Part B are m
 At the finish time: "Pencils down. Thank you."
 
 - Collect papers table by table; count them against the class list; check every paper is named; put them and the incident log in the folder.
-- Read the Part B schedule aloud in a sentence ("Later today and over the next three days, each of you will have a short talk with me at the conference table"); pin the schedule by the table.
+- Read the Part B schedule aloud in a sentence ("Later today and over the next four school days, each of you will have a short talk with me at the conference table"); pin the schedule by the table.
 - Children finishing Part A with an adult later today are listed on the folder.
 
 **Exit ticket**

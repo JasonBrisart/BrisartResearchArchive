@@ -1,37 +1,35 @@
-# Lesson 19 Homework: Possible Role Revision - Compare
+# Lesson 19 Homework — The Gilsland Roller Disco
 
-**06_Grade_05** · Quarter 3 · **Points: 5**
+**Grade 5** · Patterns Across Encounters · **Quarter 3** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+Delia is the DJ at the Gilsland roller disco on Friday nights. At 6:45 each Friday she says, "The first song will get 20 skaters on the floor." Then she counts the skaters.
 
-## 1. Recall *(1 point)*
+| Friday | Delia said (6:45) | Skaters on the floor for the first song |
+|---|---|---|
+| 1 | 20 | 12 |
+| 2 | 20 | 14 |
+| 3 | 20 | 11 |
+| 4 | 20 | 13 |
 
-Recall the distinction from memory: What would count as a changed expectation? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+## Task 1 — What the record shows (2 points)
 
-## 2. The task *(2 points)*
+Finish the sentence.
 
-Create one revision case and one no-revision case. State how later behavior would be observed. Add a contrasting case where the same conclusion does not follow. Name the decisive difference.
+Delia said ______ before all ______ Fridays. On ______ of the ______ Fridays, ______________________________.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+## Task 2 — What the record does not show (2 points)
 
-## 3. Explain it *(1 point)*
+Write two things the record does not show.
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
+1. ______________________________________________
+2. ______________________________________________
 
-## 4. Carry forward *(1 point)*
+## Task 3 — Reason check (1 point)
 
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
+Which sentence stays with the record? Circle one.
 
-## How this is marked
+(a) Delia doesn't listen to the skaters.
 
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
-
-You may revise and resubmit once. Do not score whether the prediction came true.
-
+(b) Delia said 20 before every Friday, and each time fewer skaters came.

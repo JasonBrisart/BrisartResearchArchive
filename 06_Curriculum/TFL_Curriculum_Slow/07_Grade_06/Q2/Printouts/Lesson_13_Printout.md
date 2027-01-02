@@ -5,13 +5,13 @@ Name: ______________________  Date: ______________
 
 ## Opening problem
 
-Bram, the final penalty — the window in which the striker plants her foot. Put the cards in the order you think things happen inside this one window.
+Zennor, the Harbourtown School dodgeball final — the window in which the thrower swings her arm back. Put the cards in the order you think things happen inside this one window.
 
-- **P.** Bram's E(t): high (classroom convention, not a manuscript value).
-- **Q.** Bram's Sim(t): the ball will go to my left.
-- **R.** Bram's Input(t): the striker's hips open to the left as she plants her foot.
-- **S.** Bram's F(t): hips open left, she has shot left twice, ball expected left — set to dive left.
-- **T.** Bram's Minfo(t): she shot to the left in both earlier penalties.
+- **P.** Zennor's E(t): high (classroom convention, not a manuscript value).
+- **Q.** Zennor's Sim(t): the ball will come to my right.
+- **R.** Zennor's Input(t): the thrower swings her arm back to the right.
+- **S.** Zennor's F(t): arm back to the right, she threw right both times before, ball expected right — step left to dodge.
+- **T.** Zennor's Minfo(t): this thrower threw to the right both earlier times.
 
 My order: ______ ______ ______ ______ ______
 
@@ -35,13 +35,13 @@ Loop summary strip:
 
 | Step (Core 2.2) | Card | Variable |
 |---|---|---|
-| sensory evidence is sampled | R — hips open to the left | Input(t) |
-| relevant memory is brought forward | T — shot left in both earlier penalties | Minfo(t) |
+| sensory evidence is sampled | R — arm swung back to the right | Input(t) |
+| relevant memory is brought forward | T — threw right both earlier times | Minfo(t) |
 | affective intensity is registered | P — high | E(t) |
-| a predictive simulation is formed | Q — the ball will go to my left | Sim(t) |
-| these elements are integrated into the current state | S — set to dive left | F(t) |
+| a predictive simulation is formed | Q — the ball will come to my right | Sim(t) |
+| these elements are integrated into the current state | S — step left to dodge | F(t) |
 
-**Not like this (card set B):** *Bram's F(t): hips open left, shot left twice, ball expected left, and very tense — so set to dive left.* ‘Very tense’ is E(t) inside F(t), and "so" makes it a reason. Core 2.5: "Affective state is deliberately absent from this relation."
+**Not like this (card set B):** *Zennor's F(t): arm back to the right, threw right twice, ball expected right, and very tense — so step left to dodge.* ‘Very tense’ is E(t) inside F(t), and "so" makes it a reason. Core 2.5: "Affective state is deliberately absent from this relation."
 
 ## Practice (partly completed)
 
@@ -65,18 +65,18 @@ F(t) is made from ______, ______ and ______; it does not contain ______.
 
 ## On your own
 
-Ines at the Corner Loaf — the window when the oven timer beeps.
+Pascoe at the Harbourtown beach café — the window when the first pancake of the morning starts to bubble.
 
-- **V.** The timer beeps at 31 minutes and the crust looks golden-brown.
+- **V.** The pancake's edges lift, and bubbles start to pop on top.
 - **W.** Intensity: low (classroom convention, not a manuscript value).
-- **X.** The loaf will be ready at 33 minutes, not before.
-- **Y.** Last Tuesday's batch burned at 35 minutes; the recipe card says 32–34 minutes.
-- **Z.** Golden crust, 31 minutes, card says 32–34, ready at 33 — leave it in two more minutes.
+- **X.** The pancake will be ready to flip in about ten seconds, not before.
+- **Y.** Last Sunday a pancake he flipped too early tore in half; the café's rule is to flip when the bubbles pop.
+- **Z.** Edges lifting, bubbles popping, early flips tear, ready in about ten seconds — hold the spatula ready.
 
 1. Label each card with its variable: V ______ W ______ X ______ Y ______ Z ______
    Core 2.2 order: ______ ______ ______ ______ ______
 2. Which card is registered but not integrated? ______ Section: ______
-3. A classmate's card Z says: *Leave it in two more minutes because Ines felt calm.* Rewrite it correctly.
+3. A classmate's card Z says: *Hold the spatula ready because Pascoe felt calm.* Rewrite it correctly.
 
    ______________________________________________________________
 

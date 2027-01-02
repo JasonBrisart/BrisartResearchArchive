@@ -116,7 +116,7 @@ Point out row 5: it expected the bunting to hang straight, and row 6 shows it sa
 | 2 | off to the bus stop | her shoelace is undone | ? (the story does not say) | ? (the story does not say) | My lace is undone — I need both hands to tie it. |
 | 3 ✗ | the lunch box is on the bench | the bus arrives; she climbs on with her bag | ? (the story does not say) | ? (the story does not say) | Here's the bus — on I get. |
 | 4 | on I get | on the bus she cannot find her lunch box | ? (the story does not say) | ? (the story does not say) | No lunch box — I left it on the bench! |
-| 5 | I left it on the bench | she gets off at the next stop and walks back | ? (the story does not say) | the glove will still be on the bench | I'll go back — it'll still be on the bench. |
+| 5 | I left it on the bench | she gets off at the next stop and walks back | ? (the story does not say) | it will still be on the bench | I'll go back — it'll still be on the bench. |
 | 6 | it'll still be on the bench | the bench is empty | ? (the story does not say) | ? (the story does not say) | The bench is empty — my lunch box has gone! |
 | 7 ✗ | everything | a woman in the shelter holds up a red lunch box: "Is this yours?" | ? (the story does not say) | ? (the story does not say) | She's got my lunch box! |
 | 8 | she's got my lunch box | she takes it and says thank you | ? (the story does not say) | ? (the story does not say) | My lunch box is back — thank you! |
@@ -125,7 +125,7 @@ Expected:
 
 - Row 3: names "the lunch box is on the bench", not in row 2's Right now. The story's sentence (3), "She puts the lunch box down on the bench beside her", is a moment in between → **insert row 2b**, keep row 3's entry. Row 2b: Handed on, a specific thing from row 2's Right now ("My lace is undone — I need both hands to tie it.") — accept "my lace is undone" or "I need both hands to tie it"; Notices: she puts the lunch box down on the bench beside her; Remembers and Expects next: "? (the story does not say)"; Right now containing the lunch box on the bench, for example "My lunch box is on the bench beside me."
 - Recheck: the new row 2b first (its Handed on is in row 2's Right now: linked), then rows 3–8: row 3 now linked; rows 4, 5, 6 and 8 linked; **row 7 still broken** (generic). Row 5 is wrong (the bench was empty), but linked: no mark.
-- Row 7: **repair by naming** from row 6's Right now ("The bench is empty — my glove's gone!"): accept "the bench is empty" or "my lunch box has gone".
+- Row 7: **repair by naming** from row 6's Right now ("The bench is empty — my lunch box has gone!"): accept "the bench is empty" or "my lunch box has gone".
 - Recheck row 8: linked. Finished.
 
 A pupil whose row 2b Right now does not mention the lunch box on the bench has inserted a row that does not mend row 3: ask them to run the link test on row 3 against their own 2b. A pupil whose 2b Handed on is left empty, or is "what she did before", has an inserted row that is itself broken — this is exactly why the recheck tests the new row too.

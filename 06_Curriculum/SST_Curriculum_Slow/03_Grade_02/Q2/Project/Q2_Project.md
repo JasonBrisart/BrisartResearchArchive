@@ -1,8 +1,10 @@
 # Quarter 2 Project — Otto and Wren's River Picnic Board
 
-**Grade 2** · Trying Again · **Quarter 2** · **25 points** · Set in Lesson 9 · Due after Lesson 16
+**Grade 2** · Trying Again · **Quarter 2** · **three 10-minute sessions and a 3½-minute talk** · **25 points**
 
 Name: ______  Date: ______
+
+**Set:** Lesson 9. **Due:** after Lesson 16.
 
 ## The task in plain words
 
@@ -11,11 +13,13 @@ Otto the otter and Wren the robin are having a picnic by the river. You will mak
 2. make a **who-knew-what chart**: who heard which clue, and where Otto will look for the hamper;
 3. tell the story **fairly**, stopping where the story stops.
 
-For the adult: the project runs in three short work sessions of about 10 minutes, one child at a time with an adult (after Lesson 10, after Lesson 14, after Lesson 15). The adult reads the story and every card aloud each session. The child sorts, points, draws and says; the adult writes down what the child says. Children may draw the chart instead of writing it.
+**How the project runs (one assessing adult, class of 25).**
+- **Sessions 1–3 — whole class, about 10 minutes each, in work time, after Lessons 10, 14 and 15.** The adult reads the story and every card aloud to everyone; each child works on his or her own board and chart at his or her own place, behind a folder screen, sticking, ticking, circling and drawing. Nothing is said aloud for marks, and the adult does not help with answers.
+- **Project talk — one-to-one at the conference table, on the three school days after session 3 (before Lesson 16, so it never shares a day with the Quarter 2 Test conferences).** About 3½ minutes for the four talk questions and 1 minute to change over: 4½ minutes a child, about 115 adult minutes for 25 children — three days of about 38 minutes. Read each question twice; you may say "Tell me again" once and nothing else; write the child's words exactly.
 
 ## Class rules you will use
 
-- **Three bins:** Shown — the story tells it. Guessed — a character or reader thinks it. Not told — the story does not tell us. A card with "I think", "I bet" or "maybe" goes in Guessed.
+- **Three bins:** Shown — the story tells it. Guessed — a character or reader thinks it. Not told — the story does not tell us. A card goes in Guessed only when it is a character's guess, with the guess words (I think, I bet, maybe); a plain sentence goes in Shown if the story tells it and Not told if it does not.
 - **Sensible guess:** a guess that fits the clues the character had at that time.
 - **Who-saw-it rule:** A character knows something only if the story shows that character seeing it or hearing it.
 - **Check words:** Match — every part of the guess is what the story showed. Not a match — one part or more is different from what the story showed. Can't tell yet — the story has not shown it yet. Check the shown parts first.
@@ -48,23 +52,38 @@ For the adult: the project runs in three short work sessions of about 10 minutes
 
 ## Steps
 
-**Session 1 — Sort the cards.** The adult reads the story, then each card. The child places each card on the board under 👁 Shown, 💭 Guessed or 📕❓ Not told. For one Not told card, the child tells the adult, "No sentence says ___."
+**Session 1 (after Lesson 10) — Sort the cards.** The adult reads the story, then each card, twice. Each child sticks every card on his or her own board under 👁 Shown, 💭 Guessed or 📕❓ Not told.
 
-**Session 2 — Who knew what.** The child fills the chart (draw, point or say):
+**Session 2 (after Lesson 14) — Who knew what.** The adult re-reads pages 2 to 5. Each child fills the chart: ticks the clue each character heard, draws each guess, and circles yes or no for "Does the guess fit the character's clue?". Then the child circles a mark for Otto's guess and circles where Otto will look for the hamper first.
 
 | | Otto | Wren |
 |---|---|---|
-| Clue this character heard | | |
-| Guess | | |
-| Does the guess fit the character's clue? | | |
+| Clue this character heard | ☐ "It is sweet" ☐ "It is cold" | ☐ "It is sweet" ☐ "It is cold" |
+| Guess (draw it) | | |
+| Does the guess fit the character's clue? | yes · no | yes · no |
 
-Then the child answers, and the adult writes: "Why did Otto and Wren guess different things?" · "Mark Otto's guess: match, not a match or can't tell yet?" · "Where will Otto look for the hamper first? Why?"
+Otto's guess: match · not a match · can't tell yet
 
-**Session 3 — Tell it fairly.** The narrator says: "Silly Otto is going to the wrong place, and they will eat cake under the willow." The child tells the story's end again as a fair retelling (the fair-words rule), stopping where the story stops, and says what we still don't know. (The adult writes it, or the child draws it as a picture with a speech bubble the adult fills in.)
+Otto will look for the hamper first: under the willow · on the flat rock
+
+**Session 3 (after Lesson 15) — Where the story stops.** The adult reads page 5 again, then the narrator's ending twice: "Silly Otto is going to the wrong place, and they will eat cake under the willow." Each child draws, in the last box on the board, the story's last picture — the moment where the story stops.
+
+**Project talk (one-to-one, after session 3).** With the child's own board and chart on the table, the adult asks, reading each question twice:
+1. "Point to one Not told card. Why is it Not told?"
+2. "Why did Otto and Wren guess different things?"
+3. "Why will Otto look there first?"
+4. "The narrator says, *Silly Otto is going to the wrong place, and they will eat cake under the willow.* Tell me the end of the story fairly, stopping where the story stops. What do we still not know?"
 
 ## What to hand in
 
-The picnic board (the ten cards stuck under three headings), the who-knew-what chart with the two answers, and the fair retelling (written by the adult or drawn).
+The picnic board (the ten cards stuck under three headings, and the last picture), the who-knew-what chart with the circled mark and place, and the adult's talk sheet:
+
+| Project talk | What the child said (adult writes exactly) |
+|---|---|
+| 1 — one Not told card, and why | |
+| 2 — why the guesses are different | |
+| 3 — why Otto will look there first | |
+| 4 — the fair retelling, and what we still don't know | |
 
 ## What is never scored
 

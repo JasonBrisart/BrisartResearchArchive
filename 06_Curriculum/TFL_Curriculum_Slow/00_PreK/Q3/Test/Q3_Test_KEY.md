@@ -1,6 +1,6 @@
 # Quarter 3 Test Key — Taro and Bea in the Snowy Garden
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 3** · **Two sittings of about 5½ and 6 minutes per child** · **46 points**
+**Pre-Kindergarten** · Guessing Games · **Quarter 3** · **Two sittings of about 5½ and 6½ minutes per child** · **46 points**
 
 Teacher only.
 
@@ -18,8 +18,9 @@ Teacher only.
 
 ## Marking rules
 
-- **Administration.** One-to-one: one adult and one child at a small table, each item's objects behind a low screen until the item starts, no other child at the table or within earshot, the other children at play stations with a second adult. Two sittings on different days: sitting A (items 1–3, 20 points, about 5½ minutes per child) and sitting B (items 4–7, 26 points, about 6 minutes per child), each item budgeted at its real length (item 1 two minutes; items 2, 4 and 5 a minute and a half; items 3, 6 and 7 a minute). Each child's answers go on that child's own grid.
-- **Window and adult minutes.** Class of 16, one assessing adult, about 35 assessing minutes a day. The play-time blocks of the eleven days after Lesson 24: days 1–3 the Poppy project showings (16 × 6 = 96 adult minutes), days 4–6 sitting A (16 × 6½ = 104), days 7–10 sitting B (16 × 7 = 112), day 11 spare. Total about 312 adult minutes of the 385 available. Each per-child figure includes 1 minute to change over.
+- **Administration.** One-to-one: one adult and one child at a small table, each item's objects behind a low screen until the item starts, no other child at the table or within earshot, the other children at play stations with a second adult. Two sittings on different days: sitting A (items 1–3, 20 points, about 5½ minutes per child) and sitting B (items 4–7, 26 points, about 6½ minutes per child), each item budgeted at its real length (item 1 two minutes; items 2, 4, 5 and 6 a minute and a half; items 3 and 7 a minute). Each child's answers go on that child's own grid.
+- **Window and adult minutes.** Class of 16, one assessing adult, about 35 assessing minutes a day. The play-time blocks of the eleven days after Lesson 24: days 1–3 the Poppy project showings (16 × 6 = 96 adult minutes), days 4–6 sitting A (16 × 6½ = 104), days 7–10 sitting B (16 × 7½ = 120), day 11 spare. Total about 320 adult minutes of the 385 available. Each per-child figure includes 1 minute to change over.
+- **Paper budget (SPEC §12, words counted by script).** The child reads 0 words and writes 0 words: the adult reads every line aloud and scribes every answer, so the reading and writing budgets are met at 0 words per point. The adult's item script is about 650 words (sitting A about 370, sitting B about 280), of which about 260 are spoken to the child (about 5.6 words per point).
 - **Own answer.** Score only answers the child gave in their own sitting. If another child heard the item or answered aloud, write "heard" beside the item, do not score that answer, and give the item again later in the window. A re-given item keeps its supported reattempt: the child is not charged for another child's intrusion.
 Observation scoring (classroom convention, applied to every element below):
 - (a) Answers by saying, pointing, moving, gesturing or placing a card count equally.

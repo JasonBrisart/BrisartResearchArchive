@@ -1,210 +1,69 @@
-# Lesson 21 Student Printout — Guessing About Tomorrow
+# Lesson 21 Printout — No Surprise, Still A Guess
 
-**Kindergarten** · Noticing and Remembering · **Quarter 3**
+**Kindergarten** · Noticing and Remembering · **Quarter 3** · **20 minutes**
 
-Name: ______________________________    Date: ______________________
+Child: ______  Adult: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## For the adult
 
----
+Every card for Lesson 21 is on this page. The adult tells and acts every story; children point to cards and say or sign their answers. No child reads or writes. Pip and Molly show a surprise by jumping.
 
-## Today's question
+Frame (classroom convention): **"Pip was surprised, so Pip was guessing ___."**
 
-**Guessing About Tomorrow: children guess about an event further ahead?**
+## Opening problem
 
-## What I think before the lesson
+Ask: "Last time Pip pressed the cuckoo clock and it said moo. He jumped. What was he guessing? Was he guessing moo?"
 
-Answer this **before** your teacher explains anything.
+## Key idea
 
-My first answer to today's question:
+Adult says: "When a guess matches, nothing shows it — but the guess is still there. To show a quiet guess, we change the thing the guess is about."
 
-____________________________________________________________
+## Worked example — Pip's backpack (four day cards)
 
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**notice** — what I see, hear, or feel right now.
-
-My own example: ____________________________________________________________
-
-**remember** — what comes back from before.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Some were right and some were wrong. Both were real guesses."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A child guesses it will rain tomorrow.
-
-| Step | What I write |
+| Day card | Picture |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Day 1 | Pip swinging a small backpack onto his back with one easy pull; one sun in the corner |
+| Day 2 | the same picture; two suns in the corner |
+| Day 3 | the same picture; three suns in the corner |
+| Day 4 | a heavy book going into the backpack while Pip sleeps; then the backpack dropping with a "thump" line and Pip jumping; four suns in the corner |
 
-Why this is a valid example:
+## Practice — Pip's pram (two change cards)
 
-____________________________________________________________
+Lay card A on the left and card B on the right.
 
-## Guided practice
+| Card A (left) | Card B (right) |
+|---|---|
+| the pram with a new spotty blanket tucked in it | the pram with string tied round its wheels |
 
-### Example one
+Questions: "Which change would show Pip's guess that the pram will roll? Why? Why not the other card?"
 
-The case: A child guesses a particular classmate will be absent.
+## On your own — two change-card sets (one per group of three)
 
-What was there before: ____________________________________________________________
+Each set has two day cards showing Molly's routine and two change cards. Lay the change cards exactly as shown.
 
-What happened: ____________________________________________________________
+**Set 1 — Molly's fairy lights**
 
-How they relate: ____________________________________________________________
+| Day cards | Change card on the left | Change card on the right |
+|---|---|---|
+| Molly in her tunnel switching on fairy lights that twinkle (two nights, one and two moons) | a hand pulling out the fairy-light plug | a new pillow on Molly's bed |
 
-### Example two — this one is different
+**Set 2 — Molly's soap pump**
 
-The case: A child who guesses tomorrow will be nice — nothing to check.
+| Day cards | Change card on the left | Change card on the right |
+|---|---|---|
+| Molly pressing a soap pump by the sink and soap coming out (two days, one and two suns) | a new towel hanging by the sink | the soap pump with nothing inside |
 
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Each child draws one tomorrow guess, kept for checking next session.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Question for each set: "Which change would show Molly's quiet guess? What is her guess?"
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. "Every morning Pip pulls his curtain and it slides open. Nothing surprising happens. Does Pip have a guess about the curtain?"
+2. "Which change would show that guess: the curtain stuck fast, or a new picture on the wall?"
 
-____________________________________________________________
+## Adult notes
 
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Noticing means anything I can think of" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "We will check tomorrow. Do not change it."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name something noticed right now and something remembered
-- [ ] Complete 'I remember ___ so I guess ___' with a connected pair
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Kindergarten | Lesson 21 | Student Printout
+| What to note | Notes |
+|---|---|
+| Children who said Pip had no guess on days 1–3 | |
+| Groups that chose the pillow (set 1) or the towel (set 2) | |
+| Children who answered by pointing only | |

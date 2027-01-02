@@ -7,7 +7,7 @@
 | **By the end** | Students apply a labelled threshold to an error record, locate a congruent run (or show there is none), show how the verdict changes with the threshold, and explain why no finite record shows the B.3 stability criterion. |
 | **Source** | SST 2.5 Synchronization Stabilization · SST Appendix A: Defined Terms and Concepts · SST Appendix B.3 Stability Criterion · SST 5.5 Boundary Conditions and Pathological States |
 | **Before** | [Lesson 25 — Does the Formula Say What the Prose Says?](Lesson_25_Does_The_Formula_Say_What_The_Prose_Says.md) |
-| **After** | [Lesson 27 — Clinical Sections as Claims](Lesson_27_Clinical_Sections_As_Claims.md) |
+| **After** | [Lesson 27 — Claims About the Text](Lesson_27_Claims_About_The_Text.md) |
 | **Student material** | [Printout](Printouts/Lesson_26_Printout.md) · [Homework](Homework/Lesson_26_Homework.md) |
 | **Materials** | Printout (2.5, Appendix A and B.3 quotations; Pell's five-step error record from Lesson 14; Nadia's error record; Dov's blank five-step table; Ilse's seven-step error record; threshold comparison table) |
 | **Timing** | Opening Problem 7 · Mini-Lesson 11 · Workshop 20 · Discussion 8 · Exit and Close 4 = 50 minutes |
@@ -75,7 +75,7 @@ Nadia, five Saltgate tours in November, ε = 0.5, −0.5, 1, 0.25, 0. A student 
 
 ### Guided practice
 
-Dov, Larch Hill Choir section leader. The choir librarian codes the section's response on the feedback scale. S_1 = −1, F = 0 at all five of his February rehearsals, α = 0.5, f(S) = S (classroom conventions). Fill the table together, one row at a time, then the last column. Support: the pre-headed table in the printout, and the starter *‘The 'yes' rows are … ; the longest unbroken stretch is steps … to …’*.
+Dov, Larch Hill Choir section leader. The choir librarian codes the section's response on the feedback scale. S_1 = −1, F = 0 at all five of his February rehearsals in his second year, α = 0.5, f(S) = S (classroom conventions). Fill the table together, one row at a time, then the last column. Support: the pre-headed table in the printout, and the starter *‘The 'yes' rows are … ; the longest unbroken stretch is steps … to …’*.
 
 | t | S_t | F̂_t | F_t | ε_t | ΔS_t | S_{t+1} | \|ε_t\| ≤ 0.5? |
 |---|---|---|---|---|---|---|---|
@@ -134,7 +134,7 @@ Expected answer:
 2. B.3 requires the error to approach zero "over successive iterations" as t goes to infinity, and a finite record stops at its last step, so it cannot show what happens after that.
 3. Nowhere: it is a classroom convention, not a manuscript value.
 
-Close: ‘We now have one honest way to describe a finite record and one plain sentence about what it cannot show. Tomorrow we turn to the sections of SST that are about clinical conditions, and we study them the same way: as claims, with their status, applied to no one.’
+Close: ‘We now have one honest way to describe a finite record and one plain sentence about what it cannot show. Next lesson we turn to SST's applications about everyday social life and report them the same way: as claims, with their status, applied to no one.’
 
 ## Support and extension
 

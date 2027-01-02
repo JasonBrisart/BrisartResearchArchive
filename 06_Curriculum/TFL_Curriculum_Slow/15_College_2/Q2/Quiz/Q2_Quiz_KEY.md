@@ -3,6 +3,8 @@
 
 Teacher only.
 
+**Administration.** 20 minutes for 16 points (1.25 minutes a point, the College quiz period), in its own short period after Session 11. Counted by script: the student reads 449 words beyond the printed rules and manuscript passages (66 words of rules and passages met in the sessions), 28.1 words a point, or 32.2 counting everything (ceiling 60). The model answers below total 228 words, 14.2 words a point (ceiling 20); a full-mark answer needs no more.
+
 ## Alignment and source
 
 | Item | Session(s) | Manuscript section(s) or classroom convention | What it assesses |
@@ -25,7 +27,7 @@ The Tarrant Mill task appears in no session, printout, homework or other assessm
 
 ### Item 1 (4 points)
 
-**Answer.** (a) The instrument is circular by construction: intensity is computed from the outcome it is supposed to predict (the number of probes the content lasted), and it can only be scored after the probes. Consequence: the relation between intensity and persistence holds by definition, so the Core 4.1 persistence prediction cannot fail and the study cannot test it. (b) Example: *Before the first probe, immediately after the sealed expectation, the participant rates "How intense is this expectation right now?" on a 1–7 scale; a research assistant who never codes probes records it. Persistence is taken separately from the blind-coded probes.*
+**Model answer.** (a) Circular: intensity is computed from the outcome it should predict (how many probes the content lasted), so the Core 4.1 persistence prediction holds by definition and cannot fail. (b) *Immediately after the sealed expectation, before any probe, the participant rates intensity 1–7; an assistant who never codes probes records it; persistence comes from the blind-coded probes.*
 
 | Element | Points |
 |---|---|
@@ -39,7 +41,7 @@ The Tarrant Mill task appears in no session, printout, homework or other assessm
 
 ### Item 2 (4 points)
 
-**Answer.** (a) Arousal-only: the stair climb raises recurrence of both contents, and at a fixed arousal level target and control recur equally (gap 0). (b) Arousal raised recurrence of both contents by the same amount: target 5.0 − 3.0 = +2.0, control 4.0 − 2.0 = +2.0. (c) The gap is 1.0 at both levels (3.0 − 2.0; 5.0 − 4.0), where the arousal-only account predicts 0: a recurrence difference tied to the content survives at both arousal levels. Limit: invented means with no spread, so the size of the gap cannot be judged; and the stake may raise arousal during the target clip, which must be checked before the gap is read as intensity attached to content (also accept: uncertainty-only and habit-based accounts are not addressed).
+**Model answer.** (a) Arousal-only: both contents rise with arousal, with no target–control gap at either level. (b) Target +2.0 (3.0 → 5.0) and control +2.0 (2.0 → 4.0): arousal raised both equally. (c) The gap is 1.0 at both levels where arousal-only predicts 0, so it is not generic arousal alone; but these are invented means with no spread.
 
 | Element | Points |
 |---|---|
@@ -48,26 +50,26 @@ The Tarrant Mill task appears in no session, printout, homework or other assessm
 | (c) gap of 1.0 at both levels, against a predicted 0, so the effect is not generic arousal alone | 1 |
 | (c) one valid limit (no spread; arousal at encoding unchecked; other rivals not addressed; invented data) | 1 |
 
-**Alternatives.** For (a), "arousal-only predicts the same recurrence for target and control" earns the point even without the rise. For (c), "consistent with content-specific recurrence" is the expected verb; "proves" loses the limit point unless a limit is also given.
+**Alternatives.** For (a), "arousal-only predicts the same recurrence for target and control" earns the point even without the rise. Other valid limits in (c): the stake may raise arousal during the target clip, which must be checked before the gap is read as intensity attached to content; uncertainty-only and habit-based accounts are not addressed. For (c), "consistent with content-specific recurrence" is the expected verb; "proves" loses the limit point unless a limit is also given.
 **Common errors.** Reading the +2.0 rise as support for TFL (the rise is the arousal-only prediction; Session 9). Computing only one gap.
 
 ### Item 3 (4 points)
 
-**Answer.** Indicator A has the better discriminant evidence. A correlates weakly with the arousal index (.12) while converging with B (.52). B correlates more strongly with the arousal index (.57) than with A (.52), so B's scores are at least as much generic arousal as intensity. A persistence result that uses B would be open to the arousal-only reading: B could predict persistence because arousal does, not because intensity attached to the content does.
+**Model answer.** B has the better discriminant evidence: .05 with arousal against .36 with A. A correlates more with arousal (.41) than with B (.36), so A is at least as much arousal as intensity. A persistence result using A is open to the arousal-only reading: A could predict persistence because arousal does.
 
 | Element | Points |
 |---|---|
-| chooses Indicator A | 1 |
-| compares A–arousal (.12) with A–B (.52): A weakly related to arousal | 1 |
-| compares B–arousal (.57) with B–A (.52): B tracks arousal at least as much as intensity | 1 |
-| consequence: a persistence result using B is open to the arousal-only reading | 1 |
+| chooses Indicator B | 1 |
+| compares B–arousal (.05) with B–A (.36): B weakly related to arousal | 1 |
+| compares A–arousal (.41) with A–B (.36): A tracks arousal at least as much as intensity | 1 |
+| consequence: a persistence result using A is open to the arousal-only reading | 1 |
 
-**Alternatives.** A student who says "neither is shown to measure E(t); A is merely better supported" earns full marks if the comparisons are present. A student who notes .52 is only moderate convergence earns no extra point and loses none.
-**Common errors.** Choosing B because .57 is the largest number (treats any correlation as validity; Session 10). Using reliability language ("B is more consistent") — 0 for the comparison elements.
+**Alternatives.** A student who says "neither is shown to measure E(t); B is merely better supported" earns full marks if the comparisons are present. A student who notes that .36 is weak convergence earns no extra point and loses none.
+**Common errors.** Choosing A because .41 is the largest number (treats any correlation as validity; Session 10). Using reliability language ("A is more consistent") — 0 for the comparison elements.
 
 ### Item 4 (4 points)
 
-**Answer.** (a) T1: C1 2, C2 3. T2: C1 0, C2 3. T3: C1 3, C2 3. (b) C1: T3 only. C2: T1, T2, T3. (c) Core 2.5: "A persistence threshold determines whether a simulation remains active into the next cycle." The sentence names the threshold but gives no value, and neither edition supplies one, so any criterion and cut are the study's conventions. The same records give 1 of 3 or 3 of 3 persistent depending on the criterion, so a criterion chosen after seeing the records lets the result be chosen; fixed and labelled before coding, it cannot be.
+**Model answer.** (a) T1: C1 2, C2 3. T2: C1 0, C2 3. T3: C1 3, C2 3. (b) C1: T3 only; C2: T1, T2, T3. (c) Core 2.5: "A persistence threshold determines whether a simulation remains active into the next cycle", with no value given. The same records give 1 or 3 persistent by criterion, so it must be fixed and labelled before coding.
 
 | Element | Points |
 |---|---|
@@ -76,7 +78,7 @@ The Tarrant Mill task appears in no session, printout, homework or other assessm
 | (b) persistent: C1 T3; C2 T1, T2, T3 | 1 |
 | (c) Core 2.5 threshold sentence copied with its section (names a threshold, gives no value), and the result shown to depend on the criterion (1 of 3 against 3 of 3), so it must be fixed and labelled before coding; both parts needed | 1 |
 
-**Alternatives.** In (c), the second Core 2.5 wording, "a persistence boundary for simulation carry-over", is accepted as the sentence if copied exactly with its section. A paraphrase without quotation marks earns the element only if the section is named and the "no value" point is made.
+**Alternatives.** Neither edition supplies a threshold value, so any criterion and cut are the study's conventions; a criterion chosen after seeing the records lets the result be chosen. In (c), the second Core 2.5 wording, "a persistence boundary for simulation carry-over", is accepted as the sentence if copied exactly with its section. A paraphrase without quotation marks earns the element only if the section is named and the "no value" point is made.
 **Common errors.** T2 under C1 scored 1 (a leading P scores 0 under C1). T1 under C2 scored 2 (P continues a C2 run).
 
 ## Illustrative responses
@@ -85,17 +87,17 @@ The Tarrant Mill task appears in no session, printout, homework or other assessm
 
 **Item 1 (4 points)**
 
-- **Strong.** *(a) It is circular: the intensity score is the number of probes the sound lasted, which is the persistence outcome itself. So "more intensity, longer persistence" is true by definition and the Core 4.1 prediction can never fail here. (b) Right after the sealed expectation, before probe 1, a research assistant who never sees the probe codes asks for a 1–7 intensity rating and records it.* — 4/4: problem 1, consequence 1, timing 1, source 1.
+- **Strong.** *(a) Circular: the intensity score is the number of probes the sound lasted, the persistence outcome itself, so the Core 4.1 prediction can never fail here. (b) Right after the sealed expectation, before probe 1, an assistant who never sees probe codes records a 1–7 intensity rating.* — 4/4: problem 1, consequence 1, timing 1, source 1.
 - **Partial.** *(a) Intensity and persistence are mixed up, so the data would be biased. (b) Ask participants to rate intensity 1–7 before the probes.* — 2/4: problem 1 (mixing the outcome into intensity is named, loosely); consequence 0 ("biased" does not say the prediction cannot fail); timing 1; source 0 (no recorder or route named).
 - **Misconception.** *(a) Nothing is wrong: if a sound lingers it did matter, so this is a direct measure of E(t). (b) Keep it but add a heart-rate check.* — 0/4: the student reads the circular score as valid (Session 8 misconception "an intensity rating measures E(t)", here in its strongest form); no timing or source.
 - **Revised after feedback.** (After the teacher asks "could this score ever disagree with persistence?") *(a) No — it is computed from the same probes, so the prediction is built in and untestable. (b) A pupil index over the 4 seconds after the expectation, processed by script before any probe is coded, plus a 1–7 rating recorded by someone who does not code probes.* — 4/4: problem 1, consequence 1, timing 1, source 1.
 
 **Item 3 (4 points)**
 
-- **Strong.** *A. A barely relates to arousal (.12) but relates to B (.52). B relates to arousal (.57) more than to A (.52), so B is partly an arousal measure. If B predicted persistence, an arousal-only account could explain it.* — 4/4: choice 1, A comparison 1, B comparison 1, consequence 1.
-- **Partial.** *A, because .12 is low, so A is not about arousal. B is .57 with arousal.* — 1/4: choice 1, A comparison 0 (A–B convergence, .52, not used), B comparison 0 (.57 is stated but never compared with B–A, .52; the same missing .52 comparison that costs the A element costs this one), consequence 0.
-- **Misconception.** *B, because it has the highest correlation of all, .57, so it is the strongest measure.* — 0/4: treats the size of any correlation as evidence of validity (Session 10 misconception).
-- **Revised after feedback.** (After the teacher asks "what is .57 a correlation *with*?") *A. B correlates .57 with arousal — more than with A (.52) — so B tracks arousal at least as much as intensity; A is .12 with arousal and .52 with B. A persistence result using B could be arousal, not intensity of the content.* — 4/4.
+- **Strong.** *B. B barely relates to arousal (.05) but relates to A (.36). A relates to arousal (.41) more than to B (.36), so A is partly an arousal measure. If A predicted persistence, an arousal-only account could explain it.* — 4/4: choice 1, B comparison 1, A comparison 1, consequence 1.
+- **Partial.** *B, because .05 is low, so B is not about arousal. A is .41 with arousal.* — 1/4: choice 1, B comparison 0 (B–A convergence, .36, not used), A comparison 0 (.41 is stated but never compared with A–B, .36; the same missing .36 comparison that costs the B element costs this one), consequence 0.
+- **Misconception.** *A, because it has the highest correlation of all, .41, so it is the strongest measure.* — 0/4: treats the size of any correlation as evidence of validity (Session 10 misconception).
+- **Revised after feedback.** (After the teacher asks "what is .41 a correlation *with*?") *B. A correlates .41 with arousal — more than with B (.36) — so A tracks arousal at least as much as intensity; B is .05 with arousal and .36 with A. A persistence result using A could be arousal, not intensity of the content.* — 4/4.
 
 ## Use of results
 

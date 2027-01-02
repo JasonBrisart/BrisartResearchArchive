@@ -8,7 +8,7 @@ This card stays on the desk during the final. The final paper itself is handed o
 
 ## Opening problem
 
-**Adult reads:** "Today is our final. I will read every item twice. Hold up your read-again card whenever you want it read again. Answer on your own paper, behind your folder. Nobody says an answer out loud. The parts marked *Conference* are for later this week, just you and me at the conference table."
+**Adult reads:** "Today is our final. I will read every item twice. Hold up your read-again card whenever you want it read again. Answer on your own paper, behind your folder. Nobody says an answer out loud. The parts marked *Conference* are for the next few days, just you and me at the conference table."
 
 The four parts: **A** · **B** · **C** · **D**
 
@@ -43,7 +43,7 @@ The item said **circle**. True words, but not what the item asked.
 
 ## On your own
 
-The final paper. Parts A, B, C and D. The adult reads every item twice. Then, later this week, the conference items at the conference table.
+The final paper. Parts A, B, C and D. The adult reads every item twice. Then, over the next few school days, the conference items at the conference table.
 
 ## Exit ticket
 

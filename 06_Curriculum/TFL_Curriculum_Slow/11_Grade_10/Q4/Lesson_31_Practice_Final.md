@@ -16,7 +16,7 @@
 
 The final (Lesson 32, in the period after the Q4 test) has ten items on new cases, one item type per strand of the year. This lesson rehearses those item types on different cases, under time, and then does the part that makes practice useful: sorting each lost mark by *why* it was lost and sending it back to the lesson that teaches the fix.
 
-The practice paper carries the final's 50 points; one period is too short for all of it. In class: Item 1 is the worked example, Items 2 and 3 are guided, and Items 5, 8 and 9 (16 points) are sat under time in 15 minutes. Items 4, 6, 7 and 10 (19 points) are for practice at home with the key (not collected); the scored homework is separate.
+The practice paper carries the final's 50 points; one period is too short for all of it. In class: Item 1 is the worked example, Items 2 and 3 are guided, and Items 5, 8 and 9 (16 points) are sat under time in 15 minutes. Items 4, 6, 7 and 10 (19 points) are for practice at home with the key (not collected); the scored homework is separate. The paper is paced like the final (about a minute a point) and keeps within its budgets: it asks for about 13 words of reading per point (the final about 21), so the timed items practise the final's pace without extra reading.
 
 The error types (on the printout):
 

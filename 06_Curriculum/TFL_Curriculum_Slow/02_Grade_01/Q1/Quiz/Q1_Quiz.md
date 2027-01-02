@@ -12,10 +12,10 @@ The same rules are used for every Grade 1 paper.
 
 - **Paper part.** Each child has their own copy behind a standing folder screen. The adult reads every item aloud twice, shows any picture, and then waits. Children answer only on their own sheet: they circle, tick, draw a line, draw, or write a word. Nobody answers aloud, and no answer is spoken to the group.
 - **Conference part.** Items marked **Conference** need an explanation. Each child answers them one-to-one at the conference table, away from the others: the adult reads the item aloud twice and writes the child's words exactly.
-- **One supported reattempt per item.** At the conference table, after the first answer is recorded, the adult may reread an item once and ask one question that points back to the lesson, without giving the answer. Record both scores; the higher stands.
+- **One supported reattempt per item.** After the first answer is recorded, the adult may reread an item once and ask one question that points back to the lesson, without giving the answer; record both scores, and the higher stands. A conference item's reattempt is given in the same turn. For the paper part, the adult may reread one paper item the child missed, during the child's conference turn (about 1 minute, counted in the turn below).
 - Circling, ticking, drawing, writing a word and (at the conference table) saying earn the same marks. Spelling and drawing quality are never marked.
 
-**Window and time.** Paper part (items 1–5, 17 points): the quiz's own 15-minute period after Lesson 4 — setting up 3 minutes, items 1–5 about 2 minutes each (10 minutes), 2 minutes spare. Conference part (item 6, 3 points): one-to-one at the conference table, about 1 minute per child, in work time on the two days after the quiz.
+**Window, time and adult minutes.** Paper part (items 1–5, 17 points): the quiz's own 15-minute period after Lesson 4 — setting up 3 minutes, items 1–5 about 2 minutes each, reading included (10 minutes), 2 minutes spare. The words read aloud for items 1–5 come to 193 (counted by script), read twice: about 390 words spoken. Conference part (item 6, 3 points): one adult at the conference table in the work-time blocks of the three days after the quiz. Each child's turn is about 4 minutes: item 6 about 2 minutes (three short questions), including any reattempt, about 1 minute for one paper-item reattempt if the child needs it, and 1 minute to change over. 25 children × 4 minutes = 100 adult minutes over 3 days: eight or nine children a day, about 33 minutes a day. No project is shown in this window.
 
 Gordy the goat (he) is playing at the sandpit. A goat picture helps; nothing is staged.
 
@@ -76,7 +76,7 @@ Picture: a goat jumping back from an open, empty toy box.
 
 Gordy expected ______________________. Then ______________________.
 
-## Conference part (one-to-one, in the two days after the quiz)
+## Conference part (one-to-one, in the three days after the quiz)
 
 **6.** Conference — no surprise. *(3 points)*
 

@@ -4,7 +4,7 @@
 
 Child: ______  Adult: ______
 
-> **For the adult.** Practice only — nothing here is scored. The child does not read or write. Groups of four at the practice table; the children take the answering turn in rotation and the others watch with hands in their laps. Each item's cards wait behind a low screen until the item starts. Do not name, nod at or touch an answer. Allowed help: say the question once more; then hold two options level and ask which one, touching neither. Pace: the Final's — about 2 to 3 minutes per item, about 25 minutes per group for all ten.
+> **For the adult.** Practice only — nothing here is scored. The child does not read or write. Groups of four at the practice table; the children take the answering turn in rotation and the others watch with hands in their laps. Each item's cards wait behind a low screen until the item starts. Do not name, nod at or touch an answer. Allowed help: say the question once more; then hold two options level and ask which one, touching neither. Pace: the Final's — about 2 to 3 minutes per item. Each group has three short blocks on three days: P1–P3, P4–P6, P7–P10 (about 8–10 minutes each, with a stand-up stretch between scenes).
 
 **Practice characters:** Primrose the cow (she) sells at the farm stand and wears a straw hat; Digby the dog (he) is the shopper; Gus the goose says the muddles.
 

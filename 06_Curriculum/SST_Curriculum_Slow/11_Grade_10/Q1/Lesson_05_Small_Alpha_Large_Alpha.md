@@ -19,7 +19,7 @@ Lesson 4 held the feedback constant. Real records, even invented ones, jump abou
 To compare paths we need a summary of how much a path moves.
 - **volatility**: mean absolute update per round over a declared stretch of rounds (classroom convention C12, not a manuscript value). Volatility = (|ΔS_1| + |ΔS_2| + … + |ΔS_n|) ÷ n.
 
-SST Appendix C.3 is a proposed study, "Emotional Feedback Learning Rate Calibration". Its hypothesis ends with the words "leading to faster and more volatile simulation updates", tying higher α to a trait measure (Lesson 26 reads the whole proposal and that measure). Appendix C sets out designs; the manuscript reports no results from them. A path we compute with a larger α will always have larger updates, because ΔS = α·ε. So when our α = 0.75 path is "faster and more volatile", it matches C.3's wording by arithmetic, not by evidence. That is the second thing this lesson teaches.
+SST Appendix C.3 is a proposed study, "Emotional Feedback Learning Rate Calibration". Its hypothesis ends with the words "leading to faster and more volatile simulation updates", tying higher α to a sensitivity measure that C.3 names (Lesson 26 reads the proposal's design and status). Appendix C sets out designs; the manuscript reports no results from them. A path we compute with a larger α will always have larger updates, because ΔS = α·ε. So when our α = 0.75 path is "faster and more volatile", it matches C.3's wording by arithmetic, not by evidence. That is the second thing this lesson teaches.
 
 The misunderstanding this lesson prevents: **that the larger-α path is "better", or that it confirms C.3.** Which α is useful depends on what the model is for; and a calculation we set up cannot test a claim about people.
 
@@ -67,7 +67,7 @@ Stated answer: final states 4.8125 and 6.4375; volatility about 1.10 and 4.3125.
 
 *Tavi's α = 0.75 path is faster and more volatile, just as SST Appendix C.3 predicts. This supports C.3.*
 
-Why it does not follow: we chose both α values, and ΔS = α·ε guarantees that the larger α gives larger updates on the same record. The "match" was built in. C.3's hypothesis is about whether a trait measure correlates with an α estimated from people's adaptation; our numbers contain no people, no trait measure and no estimate. And C.3 is a proposal: the manuscript reports no results from it.
+Why it does not follow: we chose both α values, and ΔS = α·ε guarantees that the larger α gives larger updates on the same record. The "match" was built in. C.3's hypothesis is about whether a sensitivity measure correlates with an α estimated from people's adaptation; our numbers contain no people, no such measure and no estimate. And C.3 is a proposal: the manuscript reports no results from it.
 
 ## Workshop (20 minutes)
 
@@ -119,7 +119,7 @@ Round only final answers to two decimals; accept answers within 0.01.
 
 3. *C.3 hypothesises 'faster and more volatile simulation updates' with higher α. What would a real test need that our calculation lacks?*
 
-   *Expected reasoning:* Recorded adaptation from participants, α estimated from those records (not chosen), the trait measure C.3 names, and results, none of which the manuscript reports.
+   *Expected reasoning:* Recorded adaptation from participants, α estimated from those records (not chosen), the sensitivity measure C.3 names, and results, none of which the manuscript reports.
 
    *Common wrong answer:* "More rounds."
 

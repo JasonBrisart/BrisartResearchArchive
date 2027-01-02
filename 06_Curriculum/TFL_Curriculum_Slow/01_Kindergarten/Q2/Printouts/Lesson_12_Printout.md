@@ -1,210 +1,69 @@
-# Lesson 12 Student Printout — Remembering A Song
+# Lesson 12 Printout — Remembering Where
 
-**Kindergarten** · Noticing and Remembering · **Quarter 2**
+**Kindergarten** · Noticing and Remembering · **Quarter 2** · **20 minutes**
 
-Name: ______________________________    Date: ______________________
+Child: ______  Adult: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## For the adult
 
----
+1. Cups for Show: red, blue, green, upside down, in that order (blue in the middle). Pip's acorn. Three egg cups for Practice, upside down: yellow, striped, spotty. Molly's red bead.
+2. For each pair: three small paper cups, one counter, and one Pip and one Molly stand-up card (cut out, fold along the line so each card stands; one side shows the puppet facing forward — "watching" — and the other shows the back of its head — "looking away").
+3. **The Tidy-Up Song** (classroom convention; one verse, words fixed): "Tidy up the Acorn Room, put the toys away; tidy up the Acorn Room, ready for the day." One verse is the gap between hiding and finding.
 
-## Today's question
+## Opening problem (Gather)
 
-**Remembering A Song: children notice that remembering can be automatic and complete?**
+"How did we find out if Pip remembered the covered tray right?" (We lifted the cloth and looked.)
 
-## What I think before the lesson
+## Key idea (say it)
 
-Answer this **before** your teacher explains anything.
+Remembering where helps Pip go straight to what he hid — but only if he saw it go there. A puppet who did not see has nothing to remember.
 
-My first answer to today's question:
+## Worked example (Show)
 
-____________________________________________________________
-
-____________________________________________________________
-
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
-
-Why:
-
-____________________________________________________________
-
-## Words I need today
-
-**notice** — what I see, hear, or feel right now.
-
-My own example: ____________________________________________________________
-
-**remember** — what comes back from before.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Some things came back on their own, from a whole week ago."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: Two notes produce the whole chorus.
-
-| Step | What I write |
+| Step | What happens |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| 1 | Molly faces away ("looking out of the window") |
+| 2 | Pip puts his acorn under the blue cup |
+| 3 | Sing one verse of the Tidy-Up Song |
+| 4 | Pip goes straight to blue — the acorn. He remembered. |
+| 5 | Acorn covered again; Molly turns back and lifts red — nothing. She had nothing to remember. |
+| Non-example | Molly lifts red, then blue — "Found it!" She found it by looking under cups, not by remembering. |
 
-Why this is a valid example:
+## Practice (Play, whole group)
 
-____________________________________________________________
+Molly hides her red bead under the spotty egg cup while Pip watches. Sing the verse.
 
-## Guided practice
+- "Which egg cup will Pip lift?" (spotty)
+- Frame: "Pip remembers the bead is under the ___ egg cup."
+- "How do you know Pip can find it?" (He watched, so he can remember.)
 
-### Example one
+## On your own (Play, pairs)
 
-The case: Children sing on before being asked.
+Stand-up cards (cut out and fold):
 
-What was there before: ____________________________________________________________
+| Card | Watching side | Looking-away side |
+|---|---|---|
+| Pip | Pip's face, eyes open, looking at the cups | the back of Pip's prickly head |
+| Molly | Molly's face, eyes open, looking at the cups | the back of Molly's head |
 
-What happened: ____________________________________________________________
+1. Turn one card to "looking away". Hide the counter under one paper cup.
+2. Sing the verse (or count to ten).
+3. Say which puppet could go straight to the counter, and why. Then swap.
 
-How they relate: ____________________________________________________________
+Expected: the watching puppet — it saw and can remember; the other has nothing to remember.
 
-### Example two — this one is different
+## Exit ticket (adult asks; every child points at the same moment)
 
-The case: A song nobody knows, which produces nothing.
+Three upturned bowls. Molly lies under a small blanket, asleep. Pip watches a toy car go under the left bowl. Sing the verse.
 
-Is this an example of today's idea?    YES  /  NO
+1. "Point to the puppet who can go straight to the car." (Pip)
+2. "Why can't the other puppet?" (Molly was asleep; she didn't see where it went.)
 
-What is missing:
+## Adult notes
 
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Four song fragments, each completed by the group without instruction.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
-
-## Exit ticket
-
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Noticing means anything I can think of" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "You did not decide to remember that. It arrived."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name something noticed right now and something remembered
-- [ ] Complete 'I remember ___ so I guess ___' with a connected pair
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Kindergarten | Lesson 12 | Student Printout
+| Child or pair | Task | Pointed to / reason given |
+|---|---|---|
+| | | |
+| | | |
+| | | |
+| | | |

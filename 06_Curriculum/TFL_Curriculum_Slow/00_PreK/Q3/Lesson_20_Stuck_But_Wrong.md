@@ -10,7 +10,7 @@
 | **Before** | [Lesson 19 — Big Feeling, Small Feeling](Lesson_19_Big_Feeling_Small_Feeling.md) |
 | **After** | [Lesson 21 — The Guess That Came Back](Lesson_21_The_Guess_That_Came_Back.md) |
 | **Student material** | [Printout](Printouts/Lesson_20_Printout.md) · [Homework](Homework/Lesson_20_Homework.md) |
-| **Materials** | Pip, Dot and Bumble puppets; the long thin parcel from Lesson 19 (an umbrella inside); Pip's 4-cube kite tower and Dot's 1-cube tower from Lesson 19 (rebuild if needed); the big heart card; the printout cards: kite bubble, umbrella card, cloud card, snow bubble, window card showing sun, puppy bubble, door card showing Dot, red apple bubble, bowl card showing a red apple; Adult notes box |
+| **Materials** | Pip, Dot and Bumble puppets; the long thin parcel from Lesson 19 (an umbrella inside); Pip's 4-cube kite tower and Dot's 1-cube tower from Lesson 19 (rebuild if needed); the big heart card; a closed gift box with a folded tissue inside (exit ticket); the printout cards: kite bubble, umbrella card, cloud card, snow bubble, window card showing sun, puppy bubble, door card showing Dot, red apple bubble, bowl card showing a red apple; Adult notes box |
 | **Timing** | Gather 2 · Show 3 · Play 6 · Talk 2 · Goodbye 2 = 15 minutes |
 
 ## The idea
@@ -77,13 +77,13 @@ The child answers the two questions ("Did it stick?" "Was it right?") by saying 
 
 ## Goodbye (2 minutes)
 
-**Exit ticket** (with Pip's 4-cube tower, the kite bubble and the umbrella card on the table):
-1. "Did Pip's kite guess stick? Show me the sign."
-2. "Was it right? Point to what was in the parcel."
+**Exit ticket** (a new quick scene): Dot holds the big heart and looks at a closed gift box: "A toy tractor in there!" She says it on three quick turns; build her tower together (3 cubes). Bumble opens the box: a folded tissue.
+1. "Did Dot's tractor guess stick? Show me the sign."
+2. "Was it right? Point to what was in the box."
 
 **Answers**
-1. Fist (stuck: four turns).
-2. Points to the umbrella card: not right.
+1. Fist (stuck: three turns).
+2. Points to the tissue: not right.
 
 Closing sentence: "A guess can stick and still not be right; we only know when we find out." Next lesson, a guess that faded comes back — and we look for what brought it back.
 

@@ -3,6 +3,8 @@
 
 Teacher only.
 
+**Administration.** Own short period after Lesson 20 · 15 minutes · 20 points (about a minute a point). Counted by script: about 570 words to read on the paper (28.4 a point; budget 40) and about 120 words of writing in a compact full-mark answer (5.8 a point; budget 10).
+
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) or convention | What it assesses |
@@ -23,12 +25,14 @@ Teacher only.
 
 ### Item 1 (4 points)
 
+Answer (a full-mark answer can be this short): (a) observed, line 1 (her stated expectation). (b) observed, line 2 (she answered the question); the cards (line 3) were not sampled. (c) inferred, lines 1–2; no signal in Nadia is recorded. (d) inferred, line 4; only her action changed.
+
 | Element | Points |
 |---|---|
-| (a) 2.1 engine: observed, line 1 — Nadia's own statement of how visitors would respond | 1 |
-| (b) 2.2 sampling: observed for the visitor's question, line 2 — she answered it; the comment cards (line 3) were available but posted after she left, so not shown sampled | 1 |
-| (c) 2.3 error detection: inferred — lines 1 and 2 show a gap between her stated expectation and the visitors' response; no line records a signal in Nadia | 1 |
-| (d) 2.4 recalibration: inferred, line 4 — only her action changed; no changed stated expectation is recorded, so the internal update is concluded | 1 |
+| (a) engine: observed, line 1 | 1 |
+| (b) sampling: observed for line 2's question; the cards (line 3) not sampled | 1 |
+| (c) error detection: inferred, lines 1–2; no signal recorded | 1 |
+| (d) recalibration: inferred, line 4; only the action changed | 1 |
 
 Acceptable alternatives: (b) "observed in part" with the card point made. (d) "unmeasured" earns the point only if the student argues that a changed action alone does not bear on the internal model and names a rival cause; "observed" earns no point.
 
@@ -36,28 +40,34 @@ Common errors: counting the comment cards as sampled; marking error detection "o
 
 ### Item 2 (6 points)
 
+Answer (short form): (a) his own smiles, not others' response; mood or camera angle. (b) how sure he says he is, not the simulation or a forecast of others' response; wanting to look confident.
+
 | Element | Points |
 |---|---|
-| (a)(i) Records the host's own facial expression — not anyone else's response | 1 |
-| (a)(ii) Misses the construct entirely: F_t is "External emotional feedback sampled at time t" (Appendix B.1), i.e. others' responses that reached him | 1 |
-| (a)(iii) Other mover: the host's mood, camera angle, a habit of smiling on air, a joke he read | 1 |
-| (b)(i) Records how sure the host says he is of his role, once a week | 1 |
-| (b)(ii) Misses what S_t is: the "Internal identity simulation at time t" (Appendix B.1), the simulation from which, through f, the forecast of others' feedback F̂_t = f(S_t) is made (B.2); Appendix A says the engine generates "internal simulations of expected emotional feedback". A self-rating of certainty is neither that simulation nor a forecast of others' responses; it also misses change within a week | 1 |
-| (b)(iii) Other mover: wanting to look confident, how the question is worded, an unrelated bad week, the rating's 1–10 scale use | 1 |
+| (a) records: the host's own smiles | 1 |
+| (a) misses: others' response that reached him (F_t) | 1 |
+| (a) another mover (mood, camera angle, a habit of smiling on air) | 1 |
+| (b) records: how sure he says he is, once a week | 1 |
+| (b) misses: the simulation and its forecast of others' response (S_t) | 1 |
+| (b) another mover (wanting to look confident, the question's wording, an unrelated bad week) | 1 |
 
-Acceptable alternatives: for (a)(ii), "it does not show whether any feedback was sampled" earns the point only alongside the wrong-person point or a clear statement that smiling is his output.
+Why: F_t is "External emotional feedback sampled at time t" and S_t the "Internal identity simulation at time t" (SST Appendix B.1), the simulation from which the forecast of others' feedback is made (B.2).
+
+Acceptable alternatives: for (a)'s ‘misses’ point, "it does not show whether any feedback was sampled" earns the point only alongside the wrong-person point or a clear statement that smiling is his output. For (b), ‘it also misses change within a week’ may be added; it is not needed.
 
 Common errors: "it's subjective" with no specific content; treating the host's smile as feedback.
 
 ### Item 3 (6 points)
 
+Answer (short form): (a) the fixed-volume loudspeaker, installed the morning the change began. (b) B. (c) Recalibration: loud where she sets the volume herself. Loudspeaker: her quiet match-day-1 volume there.
+
 | Element | Points |
 |---|---|
-| (a) Rival named: the new fixed-volume loudspeaker makes her announcements loud (no change in what she expects the bowlers to want) | 1 |
-| (a) Rival tied to the record and to timing (installed on the morning of match day 2, when the change began) | 1 |
-| (b) Observation B | 2 |
-| (c) Recalibration expects loud announcing even where she sets the volume herself (her expectation of what the bowlers want has changed) | 1 |
-| (c) Loudspeaker rival expects her quiet match-day-1 volume where she sets it herself | 1 |
+| (a) rival: the fixed-volume loudspeaker | 1 |
+| (a) tied to the timing (installed the morning of match day 2) | 1 |
+| (b) observation B | 2 |
+| (c) recalibration: loud where she sets the volume | 1 |
+| (c) loudspeaker: back to her quiet volume there | 1 |
 
 Acceptable alternatives: in (a), "the club's new equipment" tied to the installation date. If a student picks A–D other than B but explains truthfully why it fails to split, award 0 for (b) and mark (c) on what is written.
 
@@ -65,14 +75,16 @@ Common errors: choosing A (both explanations are compatible with clapping); desc
 
 ### Item 4 (4 points)
 
+Answer (short form): (a)(i) weak: one changed plan is one variant, not several. (ii) closest: two alternatives after a high error are compatible with 3.3, but they are a behaviour, not the branches. (iii) not against 3.3: the error was not high, and a silent log is not evidence. (b) The sung versions are outputs; 3.3's branches are internal.
+
 | Element | Points |
 |---|---|
-| (a)(i) Bears on 3.3 only weakly: the condition (a high error) is met, but one changed plan is a single variant, not "multiple parallel" simulations, and a revised warm-up is what plain revision would also produce; whether −3 counts as "high" is a classroom choice | 1 |
-| (a)(ii) The closest of the three: after a high error Dov produced two alternatives, which is compatible with 3.3's exploring "how different expressions, tones, or behaviors might produce better alignment"; but it is an outward behaviour (an indicator), and one record cannot confirm a "may" tendency | 1 |
-| (a)(iii) Does not count against 3.3: the condition (high error) is not met, a "may" claim is not contradicted by one occasion, and a silent log is not evidence that no variants were imagined (unmeasured, Lesson 17) | 1 |
-| (b) Singing two versions is an output (behaviour) and a request for feedback; 3.3 and Appendix A describe internal variants ("multiple identity variants in anticipation of feedback"); the versions are at best an indicator and could have other causes (for example, a normal way of teaching a phrase) | 1 |
+| (a)(i) weak: one changed plan is one variant | 1 |
+| (a)(ii) closest: compatible, but a behaviour, not the branches | 1 |
+| (a)(iii) not against 3.3: condition not met; silence is not evidence | 1 |
+| (b) the versions are outputs, not internal simulations | 1 |
 
-Acceptable alternatives: (a)(i) ‘does not bear on 3.3 at all, because one plan is not several’ earns the point if the single-variant reason is given. (a)(ii) ‘compatible with 3.3’ earns the point only if the student also says the two versions are something Dov did, not the branching itself (or that one record cannot confirm a tendency).
+Acceptable alternatives: (a)(i) ‘does not bear on 3.3 at all, because one plan is not several’ earns the point if the single-variant reason is given; a student who adds that whether −3 counts as ‘high’ is a classroom choice is reading carefully. (a)(ii) ‘compatible with 3.3’ earns the point only if the student also says the two versions are something Dov did, not the branching itself (or that one record cannot confirm a tendency).
 
 Common errors: "record (iii) disproves branching"; treating the two sung versions as the branches; counting the changed warm-up order as ‘two simulations’ (the old order and the new one).
 
@@ -82,17 +94,17 @@ Common errors: "record (iii) disproves branching"; treating the two sung version
 
 **Item 3 (6 points)**
 
-- **Strong (6/6):** "(a) The new loudspeaker could be doing it: it was installed on the morning of match day 2, exactly when her announcements got loud, and its volume is fixed. (b) B. (c) If she recalibrated, she now expects the bowlers to want to hear clearly, so she would announce loudly even on a speaker she controls. If it is the loudspeaker, she would go back to her quiet match-day-1 volume where she sets it herself." Every element present.
-- **Partial (3/6):** "(a) The loudspeaker. (b) B. (c) It shows if she really changed." Rival named but not tied to timing (1 of 2); correct choice (2 of 2); (c) states no expectation for either explanation (0 of 2).
-- **Misconception (0/6):** "(a) There is no rival; the bowler shouted, so she recalibrated. (b) A, because if they clap it worked. (c) Clapping shows it worked." No rival (0); A does not split the explanations, since bowlers could clap under either (0); (c) gives no expectation for either explanation (0). The answer treats the first explanation that fits as the explanation.
-- **Revised after feedback (6/6):** "(a) The fixed-volume loudspeaker — it arrived the morning of the change. (b) B. (c) Recalibration: loud even where she sets the volume. Loudspeaker: quiet, as on match day 1. A doesn't split them because bowlers could clap under either." Full marks; the added last sentence shows the error was understood.
+- **Strong (6/6):** "(a) The fixed-volume loudspeaker: it was installed the morning her announcements got loud. (b) B. (c) Recalibration: loud even on a speaker she controls. Loudspeaker: back to her quiet match-day-1 volume." Rival (1) tied to timing (1); B (2); both expectations (1, 1). Total 6.
+- **Partial (3/6):** "(a) The loudspeaker. (b) B. (c) It shows if she really changed." Rival named (1) but not tied to timing (0); correct choice (2); (c) states no expectation for either explanation (0, 0). Total 3.
+- **Misconception (0/6):** "(a) There is no rival; the bowler shouted, so she recalibrated. (b) A, because if they clap it worked. (c) Clapping shows it worked." No rival (0, 0); A does not split the explanations, since bowlers could clap under either (0); no expectation for either explanation (0, 0). Total 0. The answer treats the first explanation that fits as the explanation.
+- **Revised after feedback (6/6):** "(a) The fixed-volume loudspeaker, which arrived the morning of the change. (b) B. (c) Recalibration: loud where she sets the volume. Loudspeaker: quiet, as on match day 1. A doesn't split them: bowlers could clap under either." Total 6; the last sentence shows the error was understood.
 
 **Item 2 (6 points)**
 
-- **Strong (6/6):** "(a) It records the host's own smiles. F_t is the external feedback that reached him, so this measures the wrong person. His smiling could go up because he's in a good mood or the camera is closer. (b) It records how sure he says he is of his role. S_t is his identity simulation, the thing his forecast of how others will respond is made from through f, and a certainty rating contains neither the simulation nor a forecast. It could drop because of an unrelated bad week." Every element present.
-- **Partial (3/6):** "(a) It counts his smiles, which isn't really feedback. It could change with his mood. (b) People push self-ratings up to look good." (a)(i) 1; (a)(ii) 0 — "isn't really feedback" does not say what F_t is or whose response it concerns; (a)(iii) 1; (b)(i) 0; (b)(ii) 0; (b)(iii) 1. Score 3.
-- **Misconception (0/6):** "(a) Smiling is feedback because the audience can see it. (b) This measures his simulation directly, because he is the one rating it." Both answers treat the indicator as the construct; no element earns a point.
-- **Revised after feedback (6/6):** the student rewrites (a) to say the indicator records the host's own output, not others' responses, names camera angle as another mover, and for (b) writes that a certainty rating is not a forecast of listeners' responses and could be moved by wanting to look confident.
+- **Strong (6/6):** "(a) His own smiles, not others' response, which is what F_t is; mood or camera angle could move it. (b) How sure he says he is of his role, not the simulation or any forecast of listeners' response; wanting to look confident could move it." Records, misses and another mover for each (3 + 3). Total 6.
+- **Partial (3/6):** "(a) It counts his smiles, which isn't really feedback; it could change with his mood. (b) People push self-ratings up to look good." (a) records (1); misses (0): "isn't really feedback" does not say what F_t is or whose response it concerns; another mover (1). (b) records (0); misses (0); another mover (1). Total 3.
+- **Misconception (0/6):** "(a) Smiling is feedback because the audience can see it. (b) This measures his simulation directly, because he is the one rating it." Both answers treat the indicator as the construct; no element earns a point. Total 0.
+- **Revised after feedback (6/6):** the student rewrites (a) to say the indicator records the host's own output, not others' responses, and names camera angle as another mover; for (b) the student writes that a certainty rating is not a forecast of listeners' responses and could be moved by wanting to look confident. Total 6.
 
 ## Use of results
 

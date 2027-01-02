@@ -1,83 +1,86 @@
-# Lesson 15 Student Printout: One Character, Different Contexts - Integrate
+# Lesson 15 Printout — A New Role
 
-**06_Grade_05** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Grade 5** · Patterns Across Encounters · **Quarter 2** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Can expectations differ without contradiction?
+## Opening problem
 
-## What I think before the lesson
+From Market Week 11, Cormac has a second job. At 12:00 every Saturday he reads the noon notices through a megaphone. Mr Yarrow keeps a record of the new job. Which of these could go in the record? Circle them.
 
-Ari expects detailed questions at a planning meeting and brief acknowledgment in casual chat.
-My first answer, before explanation: __________________________________
+(a) how many people gathered to listen · (b) whether Cormac will be a great announcer when he grows up · (c) how many notices he read · (d) whether Cormac likes the megaphone
 
-## Words I need today
+## Key idea
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+**Before-and-after record of a role change (classroom convention).**
 
-## Follow-along notes
+| | Before | After |
+|---|---|---|
+| Role | | |
+| What the role asks | | |
+| What the record shows | | |
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+Then write: *The new role brought ___ (with counts).* · *One new role does not show ___.*
 
-## Worked example : we do this together
+1. A new role brings new kinds of response. Compare kinds, not totals.
+2. Write how many times the new role happened.
+3. One assignment shows that assignment. It does not show a lasting role, the future, or what the person is like.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example
 
-## Guided practice
+| | Before (Market Week 10) | After (Market Weeks 11 and 12) |
+|---|---|---|
+| Role | Helper: the information table, and the honey jars that week | Helper in the mornings, and noon announcer at 12:00 |
+| What the role asks | Answer visitors' questions; hand out maps | The new job: read the noon notices through the megaphone at 12:00 |
+| What the record shows | 14 people asked him something | At noon: 12 people gathered (Week 11); 14 gathered (Week 12) |
 
+- **The new role brought** a new kind of response: people gathering at 12:00 to listen — 12 in Week 11, 14 in Week 12.
+- **One new role does not show** that Cormac is "a born announcer", or what will happen after Week 12.
 
+**Not right:** "Cormac had 14 responses before and 12 after, so the new role made him less popular." The numbers count different things.
 
-### Example one
+## Practice
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+> **The Otters game, Market Week 12, 2:30.** The Otters' goalkeeper could not play, so Coach Dunmore asked Marisol to stand in as goalkeeper for the game. Marisol is usually the team's scorekeeper at Tuesday practice. In the game, the other team took 7 shots at goal, and Marisol saved 3 of them. Afterwards a reader of the Otters' newsletter asked: "Marisol is a goalkeeper now?"
 
-### Example two : this one is different
+| | Before | After (the game in Market Week 12) |
+|---|---|---|
+| Role | | |
+| What the role asks | | |
+| What the record shows | | |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+The new role brought: ______________________________________________
 
-## My own work
+One new role does not show: ______________________________________________
 
-Construct two settings for the same fictional action. Explain the different predictions and identify missing evidence for an identity claim. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## On your own
 
-### My work is complete when
+> **Market Week 12, the closing bell.** At 1:00 Mr Yarrow was at a meeting in the town hall, so he gave Hattie the brass bell. At 1:00 Hattie rang the closing bell. By 1:10 all 12 stalls were packing up. A stallholder called out, "Hattie runs the market now!"
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+(a) What was Hattie's new role, and how many times does the record show it?
 
-## Compare with a partner
+______________________________________________
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+(b) Write what the record shows as a role sentence with a count.
 
-## What my work showed
+______________________________________________
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+(c) Name two things this one assignment does not show.
 
-## Check myself
+1. ______________________________  2. ______________________________
 
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+(d) Why did all 12 stalls start packing up? Explain with the role.
+
+______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+> In Market Week 12, Mr Yarrow asked Mr Kerrow to judge the children's chalk-drawing competition at 11:00. He had never judged it before. He looked at 15 drawings and gave 3 rosettes. A stallholder said, "Mr Kerrow is the market's judge now."
 
-## Carry forward
+1. Write what the record shows as a role sentence with a count.
 
-“We can now distinguish ____. Next we need to know ____.”
+______________________________________________
 
-## After this lesson, I can
+2. Name one thing this one assignment does not show.
 
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+______________________________________________

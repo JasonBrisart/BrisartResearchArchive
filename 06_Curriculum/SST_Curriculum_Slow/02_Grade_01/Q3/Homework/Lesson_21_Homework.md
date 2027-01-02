@@ -1,4 +1,4 @@
-# Lesson 21 Homework — Coco the Koala's Six Days
+# Lesson 21 Homework — Gumnut the Koala's Six Days
 
 **Grade 1** · Different Guesses · **Quarter 3** · **10 minutes** · **5 points**
 
@@ -6,7 +6,7 @@ Name: ______  Date: ______
 
 For the family adult: please read everything aloud. Your child counts, makes tally marks, circles or says; you may write for them. Today's idea: we cut the tries into two equal halves — the **first half** and the **last half** — count the **matches** in each half, say which half had more, and always add "The story does not tell us about next time."
 
-Story: "Every day at the zoo, Coco the Koala guesses, 'The keeper will bring eucalyptus leaves at noon.' Here are Coco's marks for six days."
+Story: "Every day at the zoo, Gumnut the Koala guesses, 'The keeper will bring eucalyptus leaves at noon.' Here are Gumnut's marks for six days."
 
 [Picture: a koala in a tree; a keeper below carrying a bundle of leaves]
 
@@ -36,6 +36,6 @@ first half · last half
 
 | Adult reads | Child does |
 |---|---|
-| "Which sentence is careful? A: 'Coco will always be right now.' B: 'In the last three days, more of Coco's guesses matched. The story does not tell us about next week.'" | Circles A or B. |
+| "Which sentence is careful? A: 'Gumnut will always be right now.' B: 'In the last three days, more of Gumnut's guesses matched. The story does not tell us about next week.'" | Circles A or B. |
 
 A · B

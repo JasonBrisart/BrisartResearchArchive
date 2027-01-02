@@ -6,7 +6,7 @@ Child: ______  Adult: ______
 
 ## For the adult
 
-1. Cut out the six guess cards. Fold the bottom of each card up to make a flap that hides the "what happened" picture.
+1. Cut out the six guess cards and the two exit-ticket cards (7 and 8). Fold the bottom of each card up to make a flap that hides the "what happened" picture.
 2. Make the two mats: stick/fade (fist | wiggle) and right/not right (tick | cross).
 3. Worked example: cards 3 and 2. Practice: cards 1 and 4. On your own: cards 5 and 6 (reuse 1–4 for more children).
 4. Sort 1 uses the tower only (flap closed). Sort 2 uses the flap only (cover the tower).
@@ -31,6 +31,13 @@ Two questions, two sorts:
 | 4 | Dot, bubble with a frog | 1 cube | a grey stone |
 | 5 | Bumble, bubble with a honey jar | 2 cubes | a honey jar |
 | 6 | Pip, bubble with a red sock | 1 cube | a blue sock |
+
+Exit-ticket cards (new cases, used only at Goodbye):
+
+| Card | Top: puppet and guess bubble | Middle: tower | Under the flap: what happened |
+|---|---|---|---|
+| 7 | Dot, bubble with a bowl of strawberries | 3 cubes | a cupcake on a plate |
+| 8 | Pip, bubble with a tricycle | 1 cube | a tricycle by the Little House |
 
 ## Mats
 
@@ -65,7 +72,7 @@ Two questions, two sorts:
 | 5 Bumble "honey" | [   ] | [   ] |
 | 6 Pip "a red sock" | [   ] | [   ] |
 
-## Exit ticket
+## Exit ticket (card 7 or card 8)
 
 1. Place your card on the stick/fade mat.
 2. Place your card on the right/not-right mat.

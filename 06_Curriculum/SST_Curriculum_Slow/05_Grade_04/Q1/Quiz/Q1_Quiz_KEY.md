@@ -4,7 +4,7 @@
 
 Teacher only.
 
-The quiz is sat after Lesson 4, in its own short period. It covers Lessons 1–4. Willow Park Kite Day, Coach Danby, Priya and Marcus appear nowhere else in Grade 4. Every rule an item needs is printed on the paper. Items may be read aloud on request; reading is not what is assessed.
+**Administration:** one paper per student, sat alone in its own 15-minute period after Lesson 4; it covers Lessons 1–4. Items may be read aloud on request; reading is not what is assessed. Reading load (counted by script, not counting the four printed rule boxes): 314 words, 15.7 per point (limit 16). Expected writing (the model answers below, counted by script): 49 words, 2.45 per point (limit 3). Willow Park Kite Day, Coach Danby, Priya and Marcus appear nowhere else in Grade 4. Every rule an item needs is printed on the paper.
 
 ## Alignment and source
 
@@ -27,7 +27,9 @@ The quiz is sat after Lesson 4, in its own short period. It covers Lessons 1–4
 
 ### Item 1 (5 points)
 
-**Answer:** (a) changed · (b) changed · (c) fair · (d) changed · (e) any one of: (a) adds "the best" and drops both his points / puts quotation marks round words he did not say; (b) changes which part flew high (the kite, not the tail) and leaves out "tangled"; (d) leaves out "The tail is tangled."
+**Model answer:** changed, changed, fair, changed; (d) leaves out the tangled tail
+
+Other full-mark answers for (e): (a) adds "the best", drops both his points and puts quotation marks round words he did not say; (b) says the tail flew high (he said the kite did) and leaves out "tangled".
 
 | Element | Points |
 |---|---|
@@ -41,15 +43,7 @@ The quiz is sat after Lesson 4, in its own short period. It covers Lessons 1–4
 
 ### Item 2 (5 points)
 
-**Answer:**
-
-| Channel | Entry |
-|---|---|
-| Words | "Hmm. Will the tape hold?" |
-| Voice | soft / softly |
-| Face | frowned a little |
-| Actions | looked at the kite; pressed the tape with his thumb |
-| Timing | spoke after about 10 seconds of looking |
+**Model answer:** "Hmm. Will the tape hold?" · softly · frowned a little · pressed the tape · about 10 seconds
 
 | Element | Points |
 |---|---|
@@ -63,7 +57,7 @@ The quiz is sat after Lesson 4, in its own short period. It covers Lessons 1–4
 
 ### Item 3 (6 points)
 
-**Answer:** (a) I · (b) O · (c) O · (d) I · (e) I · (f) O.
+**Model answer:** I, O, O, I, I, O
 
 | Element | Points |
 |---|---|
@@ -78,11 +72,7 @@ The quiz is sat after Lesson 4, in its own short period. It covers Lessons 1–4
 
 ### Item 4 (4 points)
 
-**Answer:**
-
-| Time | Who | To what | Exact words | Voice, face, actions, timing |
-|---|---|---|---|---|
-| 11:30 | Priya | Coach Danby handing her a blue ribbon | "Thank you. Can I keep the string too?" | voice: quiet · face: smiled · actions: tied the ribbon to her kite · timing: not recorded |
+**Model answer:** 11:30 · Priya · the blue ribbon · "Thank you. Can I keep the string too?" · quiet, smiled, tied it on
 
 | Element | Points |
 |---|---|
@@ -120,9 +110,9 @@ The quiz is sat after Lesson 4, in its own short period. It covers Lessons 1–4
 
 ## Use of results
 
-- Item 1 (a) or (d) marked fair → Lesson 1 Non-example and Discussion 2; Student_Activities, Reteaching routine M1 ("Exact or changed?", Ms Rook the zoo announcer) before the test.
-- Item 1 (e) vague ("it's wrong") → Lesson 1 three-question table; practise with the Q1 practice set (Seaview Aquarium) retelling items.
+- Item 1 (a) or (d) marked fair → Lesson 1 Non-example and Discussion 2; Student_Activities, Reteaching routine M1 ("Exact or changed?", Ms Whitlock the zoo announcer) before the test.
+- Item 1 (e) vague ("it's wrong") → Lesson 1 three-question table; practise with the Q1 practice set (Gullrock Aquarium) retelling items.
 - Item 2 a meaning in Face or Voice → Lesson 2 Non-example and the voice word bank; Item 2 Timing blank → Lesson 2 Opening Problem (same words, different timing).
 - Item 3 (a), (d) or (e) marked O → Reteaching routine M2 ("Camera and microphone", Mr Bell's school-trip notes).
-- Item 4 *Who* or *To what* wrong → Lesson 4 Discussion 2 and the column checklist strip; Item 4 a meaning in the channels → Lesson 4 Non-example (Ollie's row).
+- Item 4 *Who* or *To what* wrong → Lesson 4 Discussion 2 and the column checklist strip; Item 4 a meaning in the channels → Lesson 4 Non-example (Seb's row).
 - Students secure on all four items → the Q1 Extension task in Student_Activities (three witnesses at a bus stop).

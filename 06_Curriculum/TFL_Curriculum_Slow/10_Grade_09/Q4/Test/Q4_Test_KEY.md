@@ -3,6 +3,8 @@
 
 Teacher only.
 
+**Administration.** One 50-minute period after Lesson 30, 46 points: about a minute a point. Word counts (by script): 1,034 words to read (including the 203-word passage strip; not counting 129 words of printed rule boxes students already know) — 22.5 per point, within the Grade 9 limit of 40; the model answers below total 449 words — 9.8 per point, within the limit of 10. Full marks never need more than the model answer's length.
+
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) or classroom convention | What it assesses |
@@ -16,9 +18,10 @@ Teacher only.
 
 ## Marking rules
 
+- Length earns nothing. A short answer that contains every element earns full marks; the model answers below show the expected length.
 - Points are awarded element by element as in the tables; each element is earned or not.
 - **Error carried forward** in item 6(b): if a contribution is wrong, F(t) computed correctly from the student's contributions earns its point.
-- The paper prints the Core's relation and a strip of six passages, so no element requires recall of exact wording. Where an element asks for a passage, choosing one that supports the point (by its letter, or by quoting it) and applying it to the point earns the element; a faithful paraphrase with the right section earns it too. A passage cited for a point it does not support earns 0 for that element — D (Core 3.1) and E (Core 3.2) support nothing on this paper. A quote attributed to the wrong edition or section earns 0 for that element.
+- The paper prints the Core's relation, a strip of six passages and, for item 3, the Lesson 27 criteria card, so no element requires recall of exact wording or of the criteria. Where an element asks for a passage, choosing one that supports the point (by its letter, or by quoting it) and applying it to the point earns the element; a faithful paraphrase with the right section earns it too. A passage cited for a point it does not support earns 0 for that element — D (Core 3.1) and E (Core 3.2) support nothing on this paper. A quote attributed to the wrong edition or section earns 0 for that element.
 - Nothing is awarded for agreeing with TFL, and nothing is lost for disagreeing with the key's verdict where the student's reasoning is correct and sourced: in item 1, a well-argued verdict that attention should be represented through classroom weight values, or coded into Input(t), can earn full marks.
 - In item 5, if more than four boxes are marked wrong, mark the first four listed.
 
@@ -26,12 +29,9 @@ Teacher only.
 
 ### Item 1 (12 points)
 
-**Answer (model).**
-1. *Change:* a fourth argument, attention A(t), inside the bracket with weight w4, so that F(t) = w1·Input(t) + w2·Minfo(t) + w3·Sim(t) + w4·A(t) in the classroom model (classroom convention).
-2. *Position:* Core 2.5 gives `F(t) = Integration[Input(t), Minfo(t), Sim(t)]` — three arguments. Core 2.1: "The model is fully defined by this declared variable set together with a belief-based prior constraint". Core 2.5 does name "Relative integration weights", which "determine how strongly sensory evidence, retrieved memory content, and predictive simulation contribute to the current state within each window".
-3. *Permitted?* As a fourth argument: not permitted — it adds an undeclared variable; Core 3.4: "It does not extend beyond the declared variables". Absorbed instead: what is attended can be coded into Input(t) ("feature mappings", Core 4.6), or a case can be given weight values chosen before the run ("parameter values", Core 4.6) — though the Core never says that weights represent attention.
-4. *Testability:* as a fourth argument, w4 is one more unknown, so even more weight sets fit any record (Lessons 8, 24); if A(t) were coded after seeing the record, any record would fit (Lesson 11). Absorbed, nothing new is fitted and a record can contradict a run as before.
-5. *Bounded conclusion:* under the classroom conventions (0–10 coding, fixed weights adding to 1), attention should not be a fourth argument; it can be absorbed through Input(t) coding or fixed weight values. This shows where the factor can sit in the model, not how attention works in anyone.
+**Answer.** 1 *Change:* attention, A(t), becomes a fourth argument in the bracket with its own weight w4 (a classroom convention). 2 *Position:* the relation has three arguments; B: the model "is fully defined by this declared variable set"; A's definition of `Input(t)`, or C's weights, is a possible home. 3 *Permitted?* As a fourth argument, no: TFL "does not extend beyond the declared variables" (Core 3.4). Absorbed, yes: code what is attended into `Input(t)` ("feature mappings", F). 4 *Testability:* w4 is one more unknown, so more weight sets fit any record; A(t) coded after the record would fit anything; absorbed, a record can still contradict a run. 5 *Conclusion:* under 0–10 coding and fixed weights (classroom conventions), attention should be absorbed through `Input(t)` coding, not added; this says nothing about how attention works in anyone.
+
+*Teacher note.* In the classroom model the proposal reads F(t) = w1·Input(t) + w2·Minfo(t) + w3·Sim(t) + w4·A(t). Passage C in full: "Relative integration weights determine how strongly sensory evidence, retrieved memory content, and predictive simulation contribute to the current state within each window." A second absorption route is weight values chosen before the run ("parameter values", F) — though the Core never says that weights represent attention. The Lessons behind part 4 are 8 and 24 (extra unknowns) and 11 (a value chosen after the record).
 
 | Element | Points |
 |---|---|
@@ -51,7 +51,9 @@ Acceptable alternatives: the change element earns 1 (not 2) if the student says 
 
 ### Item 2 (6 points)
 
-**Answer (model).** *Form:* θ is fixed within each run, chosen and recorded before the run, and labelled a classroom convention; different runs (different invented cases) may use different values. *Reasons:* Core 2.5 names "A persistence threshold" and gives no value; Core 4.6 permits adaptations at the level of "parameter values"; Core 5.3: "Between-person variation may be understood as differences in how readily simulations persist". *Objection and reply:* ‘Then θ can be chosen to fit any record.’ — ‘Not if it is fixed before the run; a record can still contradict that run.’
+**Answer.** *Form:* θ is fixed within each run, set and recorded before it, and labelled a classroom convention; different cases may use different values. *Reasons:* C names "A persistence threshold" with no value; F permits "parameter values". *Objection and reply:* ‘Then θ can be chosen to fit any record.’ — ‘Not if it is fixed before the run: a record can still contradict that run.’
+
+*Teacher note.* Core 5.3 ("Between-person variation may be understood as differences in how readily simulations persist") is a further reason a supporter may cite from memory; it is not on the strip and is not needed.
 
 | Element | Points |
 |---|---|
@@ -66,14 +68,16 @@ Acceptable alternatives: "Conditions of fading" or Core 3.3's "the point at whic
 
 ### Item 3 (8 points)
 
-**Answer.** Scores (classroom judging scale):
+**Answer.** A: 2, 1, 0, 0, 0 = 3, with lines: ‘"a change of parameter values" — a value is a number, not a rule’ (criterion 3); ‘"easier to check" is not testability’ (4); ‘"TFL would be simpler" does not follow’ (5). B: 2, 2, 2, 2, 2 = 10, with lines: ‘"contradiction-driven revision or release"’ (2); ‘"eliminates affective persistence"’ (3); ‘"could never contradict a run"’ (4). B ranks above A: its passages fit its points and its testability step is right.
+
+*Teacher note.* The key's scores, with reasons:
 
 | | 1 Change | 2 Position | 3 Permitted | 4 Testability | 5 Conclusion | Total |
 |---|---|---|---|---|---|---|
 | A | 2 — "Sim(t+1) is never replaced" is exact | 1 — real quote, misapplied: Core 2.3 itself goes on to say content may be "released, replaced, or allowed to decay" | 0 — removing a rule is not a "parameter value"; it eliminates affective persistence and release | 0 — "easier to check" is not testability, and it misses that E(t) can no longer be contradicted | 0 — "TFL would be simpler" does not follow and overclaims | **3** |
 | B | 2 | 2 | 2 | 2 | 2 | **10** |
 
-Ranking: B above A, because B's quotes support the exact points they are attached to and its testability and permitted steps are correct, whatever one thinks of either conclusion.
+The ranking reason must come from the criteria, whatever one thinks of either conclusion.
 
 | Element | Points |
 |---|---|
@@ -88,7 +92,9 @@ Acceptable alternatives: A criterion 4 scored 1 ("mentions checking"). One justi
 
 ### Item 4 (6 points)
 
-**Answer (model).** Point: *attention is not an environmental feature, so Core 2.1's definition of Input(t) does not cover it*. Reply type: engaging. Reply: ‘Core 2.1 defines sensory evidence as "the information available from the environment during the current cycle" — "what the system is currently taking in". Attention does not add a new kind of information; it changes which of the available information is taken in this cycle, so coding Input(t) from what is attended (the horn rather than the board) changes the value of an existing variable, not the list of variables. That is a "feature mapping" (Core 4.6) on the course's reading; the Core itself does not say where attention goes. Either way the challenge leaves the first step untouched: a fourth argument is still ruled out by closure (Core 3.4).’ A conceding-and-bounding reply is also acceptable: ‘Agreed: the Core does not say that attention belongs to Input(t). I withdraw that step as a Core claim and keep it only as a labelled classroom coding choice; my conclusion is narrowed to what closure settles — attention cannot be a fourth argument.’
+**Answer.** Point: *attention is not in the environment, so Core 2.1's `Input(t)` does not cover it.* Type: engaging. Reply: ‘A defines `Input(t)` as "the information available from the environment during the current cycle". Attention adds no information; it selects what is taken in, so coding `Input(t)` from it is a feature mapping — the course's reading, not the Core's words. Closure still rules out a fourth argument.’
+
+*Teacher note.* Core 2.1 also glosses sensory evidence as "what the system is currently taking in". A conceding-and-bounding reply is also acceptable: ‘Agreed: the Core does not say that attention belongs to `Input(t)`. I keep that step only as a labelled classroom coding choice and narrow my conclusion to what closure settles — attention cannot be a fourth argument.’
 
 | Element | Points |
 |---|---|
@@ -101,7 +107,7 @@ Common errors: restating the original argument ("attention is not a declared var
 
 ### Item 5 (8 points)
 
-**Answer.** Errors in (b), (c), (e), (f); (a), (d), (g) are correct.
+**Answer.** Wrong boxes: (b) affect is not an integration input (Core 2.5); correct: `F(t) = Integration[Input(t), Minfo(t), Sim(t)]`, affect governs persistence only. (c) The prior is not a stage (Core 2.4); correct: a cross-cycle constraint on retrieval and simulation under ambiguity. (e) The sentence is Exploratory 4.3, not Core: relabel it as the Exploratory Edition's claim; Core 5.4 excludes identity formation. (f) Core 2.5 gives no value; θ = 5 is a classroom convention. Boxes (a), (d) and (g) are correct.
 
 | Element | Points |
 |---|---|
@@ -118,7 +124,7 @@ Acceptable alternatives: for (b), quoting Core 2.3 "Affective intensity function
 
 ### Item 6 (6 points)
 
-**Answer.** (a) (i) Input(t), integration input; (ii) Minfo(t), integration input; (iii) Sim(t), integration input; (iv) E(t), persistence control; (v) belief prior, cross-cycle constraint. (b) 0.5·6 = 3.0; 0.25·4 = 1.0; 0.25·8 = 2.0; F(t) = **6.0**.
+**Answer.** (a) (i) `Input(t)`, integration input; (ii) `Minfo(t)`, integration input; (iii) `Sim(t)`, integration input; (iv) `E(t)`, persistence control; (v) belief prior, cross-cycle constraint. (b) 3.0, 1.0, 2.0; `F(t)` = 6.0.
 
 | Element | Points |
 |---|---|

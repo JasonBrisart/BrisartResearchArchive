@@ -1,0 +1,56 @@
+# Grade 5 Vocabulary
+
+**Grade 5** · Patterns Across Encounters · **Quarters 1–4** · **32 lessons of 40 minutes**
+
+Each term is written exactly as the lesson that teaches it defines it. It keeps that meaning on every printout, homework and paper. The examples come from the lesson stories: the Copper Bridge market, the Otters and the story club. None comes from a quiz, test, project or the final. A term marked *classroom convention* is one of the class's record rules, not a claim from any source. All the words are plain words; no word from the theory behind the course is taught this year.
+
+## Quarter 1 — Keeping an encounter record
+
+| Term | Definition | Lesson | Example | Non-example |
+|---|---|---|---|---|
+| expect | say what a story character thinks will happen before it happens | 1 (from Grade 4) | At 7:55 in Market Week 1, Mrs Odum says, "I think the clover honey will run out before noon." | Mrs Odum at 7:50: "I hope it's a red one." — a hope says what she wants, not what she expects. |
+| response | the reply or action actually shown | 1 (from Grade 4) | At 1:00, 3 of the 12 clover jars were still on the stall. | "Catalina was disappointed" — the story shows a sale, not a feeling. |
+| unknown | information this story has not supplied | 1 (from Grade 4) | Why the woman with the trolley chose a green bookmark in Week 1. | "What time the first bookmark sold" — the story says 8:40. |
+| encounter | one time in a story when a character does something and others respond | 1 | At 7:58 Mr Yarrow tells Cormac the first shoppers will come in by the east gate; at 8:02 they come in through the west gate. | "Twelve stalls stand in two rows" — a description; nobody does anything and nobody responds. |
+| encounter card (classroom convention) | three boxes in this order: Said before (what the character said or wrote that they expected, and when; "nothing said" if the story gives none) · Response (what the story shows happened) · Unknown (one thing this story does not tell us) | 1 | Mrs Odum's Week 1 card: 7:55, "I think the clover honey will run out before noon." · 3 of 12 clover jars left at 1:00 · how many lavender jars sold. | A card for Mrs Odum with Catalina's "I hope it lasts till lunch" in Said before — someone else's words, and a hope. |
+| timeline | a list of story events in the order they happened, with times where the story gives them | 2 | Market Week 3 from the 8:00 bell, with the first sale at 8:35 and Catalina's words at 12:50. | The same lines copied in the order a reader remembers them, with no times. |
+| said before / said after | said before: said or written before the response it is about happened; said after: said or written once that response had happened | 2 | Said before: Cormac's 11:00 words in Week 3 about next week's map requests (they belong on the Week 4 card). Said after: Catalina at 12:50, "I knew it would be green." | Putting "I knew it would be green" in Said before because it sounds like an earlier thought. |
+| possible meaning | one way of reading what a response says; one response can have more than one possible meaning | 3 | The man in the yellow raincoat's "Hmm, maybe later": he will come back to buy; or, a polite no. | Writing "a polite no" in the Response box — meanings sit beside the card, never in it. |
+| deciding clue | a later piece of information that would come out differently for two possible meanings (or two reasons), so it could tell them apart | 3 | Whether the man comes back before 1:00 — yes for "will buy", no for "polite no". | "He walked away" — both meanings predict it, so it decides nothing. |
+| encounter table (classroom convention) | a table with one row for each encounter, in time order, and the same columns in every row | 4 | Catalina's colour cards for Weeks 1–5 in week order, with Week 3's "I knew it would be green" in the Said after column. | The five cards in the order they were dealt, or Week 3 left out because she said nothing. |
+| as expected / not as expected / can't tell (classroom convention) | As expected: the response is what the character said before. Not as expected: the response is different from what the character said before. Can't tell: (a) nothing was said before, or (b) the response is unknown, or (c) what was said before and the response cannot be compared (for example, a tie when the character named one winner, or 'lots' when the response is a number) | 5 | Catalina: Week 4 as expected (green, green); Week 1 not as expected (blue, green); Week 3 can't tell (a); Week 6 can't tell (b). Elodie's Week 3 tie: can't tell (c). | Calling Week 6 "not as expected" because nothing sold — the response is unknown. |
+| tally | a count written as "__ out of __ known [encounters]", with the can't-tell encounters named separately | 6 | Catalina, Weeks 1–8: "3 out of 6 known weeks were as expected (2 weeks can't tell)". | "3 out of 8" — it counts the two can't-tell weeks as misses. |
+| known | not labelled can't tell | 6 | Week 1 of Catalina's board (not as expected) is known. | Week 6 (can't tell (b)) is not known, even though the market opened. |
+| gap | a place where the record does not give the information; it is written "unknown", never filled with a guess | 7 | Cormac's Week 3 Said before, on the torn page: "unknown". | The newsletter's "14" for Week 3, copied from the result. |
+| audit | checking a record line by line against the rules and repairing what is wrong | 7 | Checking Cormac's neat copy against his notepad and repairing Weeks 3, 4 and 5. | Rewriting every line of the copy "to be safe" — that replaces the record instead of checking it. |
+| wanted response | a response the story says the character wanted | 8 | Week 5, red sold first; Catalina: "Hooray, someone chose red! I've wanted a red one to go first." | Catalina's "Well played, Herons" — a kind remark, not what she wanted: *story doesn't say*. |
+
+## Quarter 2 — Roles and settings
+
+| Term | Definition | Lesson | Example | Non-example |
+|---|---|---|---|---|
+| role | a job or part in this story setting | 9 (from Grade 4) | Cormac's Saturday job at the information table. | "Cormac is helpful" — a word for what he is like, not a job. |
+| setting | the place and occasion where an encounter happens | 9 | Stall 3 on a Saturday morning; the Otters' Tuesday practice. | "Stall 3" alone — stall 3 being swept at 2:00 is a different occasion. |
+| role duties | what a role asks the person to do in that setting | 10 | The scorekeeper writes down every goal and calls out the score at the end of each quarter. | "Quiet" in the duties column — a quality, not something the role asks for. |
+| fair swap | two different people take the same role in the same setting at similar times, so their responses can be compared | 12 | Market Week 10: Elodie at the honey jars 10:00–11:00, then Cormac 11:00–12:00. | Elodie on honey in Week 10 against Cormac at the information table in Week 9 — different role, setting and time. |
+| whole-person label | a word that claims to say what someone is like everywhere and always, such as "bossy" or "shy" | 13 | "Elodie is bossy" in the Otters newsletter. | "When Elodie was captain at a Tuesday practice, she called out positions 8 times." |
+| role sentence | a sentence that says what happened when someone was in one role in one setting, with a count | 13 | "When Coach Dunmore was the coach at a Tuesday practice, she blew her whistle 15 times." | "When Elodie was captain at practice, she was bossy 8 times" — the label is still inside it. |
+
+## Quarter 3 — When expectations change
+
+| Term | Definition | Lesson | Example | Non-example |
+|---|---|---|---|---|
+| changed expectation / changed action | changed expectation: before the next encounter, the character says something different about what will happen; changed action: the character does something differently | 17 | Expectation: Mrs Odum at 7:55 in Week 16, "I think the clover will go first this time." Action: she put the clover jars at the front. | "I'm hopeless at guessing" (a label about herself), or Catalina's "Mrs Odum thinks clover will win now" (someone else's words). |
+| toward / away / stayed | toward: the next expectation moved in the direction of the last response (down if the response was lower than expected, up if higher); away: it moved the other way; stayed: it did not change | 18 | Cormac's noon crowd: Week 12 toward (after 12 gathered, 30 down to 20); Week 14 stayed (after the as-expected Week 13). | Judging Cormac's Week 16 number against the Week 16 crowd — his 20 was said before that crowd gathered. |
+| try-out | trying a different way of doing the same thing on different occasions and recording the responses to each way | 21 | Elodie's air set at the east gate (Weeks 17 and 19: 9 and 8 stopped) and the west gate (Weeks 18 and 20: 4 and 3). | "The east gate is better" — a verdict the four weeks cannot give. |
+| carried forward | a changed expectation that is said again at the following encounters | 22 | Catalina changed to green in Week 11 and said green again in Weeks 12, 13 and 14: kept 3 weeks (record ends). | Calling Week 13 "dropped" because red sold first — she still said green. |
+| other reason | a different reason, given or possible in the story, that could explain the same change or pattern | 23 (and 29) | Cormac's Week 16 rise to 20: in Week 15 Mr Yarrow announced a noon raffle for Week 16. | "He is a show-off" — a label about Cormac, not a reason the story gives. |
+
+## Quarter 4 — Patterns, not labels
+
+| Term | Definition | Lesson | Example | Non-example |
+|---|---|---|---|---|
+| pattern sentence | a sentence that says what happened, in how many out of how many known encounters, in which setting and over what period, and nothing more | 25 | "In 6 out of 7 known Saturdays at the market, from Market Week 17 to Market Week 24, Marmalade slept on stall 3 (Week 22 unknown)." | "Marmalade always sleeps on stall 3." |
+| one-off / repeated / stable / too few to tell (classroom convention) | applied in this order to known encounters only: too few to tell — fewer than 3 known encounters; one-off — happened in exactly 1; repeated — happened in 2 or more but not all; stable — happened in every known encounter (if it happened in none: "not seen in the record") | 26 | Summer practices 1–6: Cormac's long shot at practice 3 only (one-off); Catalina's scorebook slip at practices 2 and 5 (repeated); Elodie calling positions at all 6 (stable); Lumi late at practices 5 and 6 (too few to tell). | Calling Lumi's 2 out of 2 "stable" — fewer than 3 known encounters comes first. |
+| beyond the record | a claim goes beyond the record when it talks about times, settings or what someone is like that the record does not cover | 28 | "Marmalade always sleeps on stall 3" (time) — and Week 19 shows it is false even inside the record. | The Lesson 25 pattern sentence about Marmalade, which stays inside Weeks 17–24 and names Week 22. |
+| pattern break | a known encounter in which a stable pattern did not happen | 30 | Practice 7: Lumi was captain for the day and Elodie did not call positions — 6 out of 7, now repeated. | Lumi late again at practice 7: 3 out of 3 known, so her label moves up to stable — nothing broke. |

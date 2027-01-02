@@ -1,210 +1,87 @@
-# Lesson 17 Student Printout — Saying It Before
+# Lesson 17 Printout — Guess Before You Look
 
-**Kindergarten** · Noticing and Remembering · **Quarter 3**
+**Kindergarten** · Noticing and Remembering · **Quarter 3** · **20 minutes**
 
-Name: ______________________________    Date: ______________________
+Child: ______  Adult: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## For the adult
 
----
+This page holds every card, mat and strip for Lesson 17. The adult reads and acts everything; children point, place cards and show hand signs. No child reads or writes anything. Cut the cards out before the lesson. Draw each picture simply (or use any clear clip art); no words are needed on the cards.
 
-## Today's question
+The class rule, said the same way every time (classroom convention): **"Guesses go first. Looking goes second."**
 
-**Saying It Before: children commit to a guess aloud before an outcome?**
+## Opening problem
 
-## What I think before the lesson
+Hold up the closed biscuit tin of crayons from Lesson 16 and rattle it. Ask: "Last time the lid was on. What helped Pip guess?" Children say "remembering" or show the Thumb Back sign. Then stand the flap book up with all four doors shut.
 
-Answer this **before** your teacher explains anything.
+## Key idea
 
-My first answer to today's question:
+Adult says: "A guess counts when it goes first. Pip puts his card down, and *then* we look. To **check** is to look to see what really happened. If Pip looks first and talks after, it is not a guess."
 
-____________________________________________________________
+## Worked example — the flap book "What's Behind The Garage Door?"
 
-____________________________________________________________
+Make four pages. Each page shows a garage with a door that lifts up (tape a paper flap along its top edge).
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+| Page | Behind the door | Pip's card for this page |
+|---|---|---|
+| Flap 1 | a blue van | van card — goes down first |
+| Flap 2 | a bike | car card — goes down first |
+| Flap 3 | a scooter | scooter card — goes down first |
+| Flap 4 | a skateboard | no card the first time ("I knew it!" after); skateboard card first on the replay |
 
-Why:
+**Pip's guess cards** (cut out four):
 
-____________________________________________________________
-
-## Words I need today
-
-**notice** — what I see, hear, or feel right now.
-
-My own example: ____________________________________________________________
-
-**remember** — what comes back from before.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Next time we say the guess out loud before we find out."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A child says the wolf appears before the page turns.
-
-| Step | What I write |
-|---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
-
-Why this is a valid example:
-
-____________________________________________________________
-
-## Guided practice
-
-### Example one
-
-The case: Three hands go up before the reveal.
-
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: A child who says I knew that after seeing the page.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Five story stops. Three children guess aloud before each page turn.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
+| [ van ] | [ car ] | [ scooter ] | [ skateboard ] |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| a van in a bubble | a car in a bubble | a scooter in a bubble | a skateboard in a bubble |
 
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
+## Practice — Molly's three tries
 
-____________________________________________________________
+**The two mats** (copy each onto a large card):
 
-____________________________________________________________
+| Counts mat | Does-not-count mat |
+|---|---|
+| a guess card lying on a table next to a lid that is still shut | a lid already open, with a guess card arriving afterwards |
 
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
+**Try-order picture cards** (cut out; lay them in a row as Molly acts):
 
-____________________________________________________________
+| [ eyes peeking ] | [ card down ] | [ lid off ] |
+|---|---|---|
+| two eyes looking through a small gap | a hand putting a card on a table | a lid lifted off a box |
 
-### My work is complete when
+**Molly's guess cards:** [ koala ] · [ phone ] · [ hairbrush ] · [ comb ]
 
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
+| Try | What Molly does (the adult acts it in this order) |
+|---|---|
+| 1 | koala card down → shoebox lid off: a toy koala |
+| 2 | peeks under the wooden box lid → phone card down → lid off: a phone |
+| 3 | hairbrush card down → peeks into the bag → swaps to the comb card → bag opens: a comb |
 
-## Compare with a partner
+Frames the adult starts and the children finish: "Molly's guess counts because her card went down before ___." · "Molly's guess does not count because she looked before ___."
 
-My partner's idea:
+## On your own — three picture strips (one set per group of three)
 
-____________________________________________________________
+Hand the strips out in the order C, A, B. The adult tells each strip, pointing to each panel.
 
-The strongest difference between our answers:
+| Strip | Panel 1 | Panel 2 | Panel 3 |
+|---|---|---|---|
+| A | Pip puts his octopus card down | the flap lifts: an octopus | Pip claps |
+| B | the flap lifts: a pineapple | Pip looks at the pineapple | Pip says "I knew it was a pineapple!" |
+| C | Pip peeks under the corner of the flap | Pip puts his guitar card down | the flap lifts: a guitar |
 
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+The group puts each strip on the Counts mat or the Does-not-count mat; one child tells the adult why.
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+The adult says each item once; each child answers with a sign (Finger Forward = counts; hands on knees = does not count).
 
-____________________________________________________________
+1. Pip puts his cherry card down. Then the flap opens: a cherry.
+2. The flap opens: a parrot. Pip looks. Then he says, "I knew it was a parrot!"
 
-2. Give one example of your own.
+## Adult notes
 
-____________________________________________________________
-
-3. Somebody says: "Noticing means anything I can think of" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "A guess only counts if you say it before."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name something noticed right now and something remembered
-- [ ] Complete 'I remember ___ so I guess ___' with a connected pair
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Kindergarten | Lesson 17 | Student Printout
+| What to note | Notes |
+|---|---|
+| Groups that put strip C (peek, then card) on the Counts mat | |
+| Children who said "it counts because it was right" | |
+| Children who answered by sign or placement only | |

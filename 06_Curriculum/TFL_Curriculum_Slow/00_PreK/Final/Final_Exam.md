@@ -20,13 +20,13 @@ One adult and one child play eight short picnic games with Kiki the cat and Bo t
 | 1 | Item 1 (guess or peek, two short scenes) | 1 | 6 |
 | 1 | Item 2 (the shadow and two before cards) | 1½ | 6 |
 | 1 | Item 3 (three hiding turns, the surprise, then the next guess) | 1½ | 7 |
-| 1 | Item 4 (the sleeping bunny and the duck) | 1½ | 6 |
+| 1 | Item 4 (the sleeping bunny and the crow) | 1½ | 6 |
 | 1 | Goodbye until next time | ½ | — |
 | 2 | Hello, and the sock-and-sunglasses moment (the unscored set-up for item 7) | 1 | — |
 | 2 | Item 5 (two hearts, two turns) | 1½ | 6 |
 | 2 | Item 6 (the bag opened) | 1 | 6 |
 | 2 | Item 7 (the sock again) | 1 | 6 |
-| 2 | Item 8 (two laps from five mixed cards, then "finished?") | 2½ | 7 |
+| 2 | Item 8 (five mixed cards named, two laps, then "finished?") | 2½ | 7 |
 | 2 | Goodbye | ½ | — |
 | Both | | about 6½ + 7½ = 14 | 50 |
 
@@ -56,7 +56,7 @@ A repeat or a supported reattempt adds up to a minute to a sitting. If a child i
 - **Next-guess rule.** After a match, the next guess keeps the same guess; after a surprise, it changes to fit what was found out. The rule is about guessing again about the same thing; a story may then move on to guess about the next thing, and what just happened still feeds that guess. A reason that links the next guess to what just happened earns the reason points even if the other card is picked.
 - **Guessing circle.** Guess (yellow star) → Find out (door) → Guess again (curved arrow), then round again. Three stops is our classroom picture; the Core's own list has more steps.
 
-**Materials.** Kiki the cat and Bo the bunny (puppets or stuffed toys); the picnic cloth, two chairs, two clothes pegs and a desk lamp (the shadow screen); a round melon; a small table cloth; a small picnic basket with a toy sandwich inside; a small cool box (or lunch box) with a juice carton inside; a grey sock; a pair of children's sunglasses; a toy ant, a plastic cup and a plastic plate; a paper bread bag with a toy bread roll inside and a piece of blue paper (the pond); a long thin cloth bag, closed, with a toy cricket bat inside; the big heart and small heart cards; the table circle mat; a low screen (a standing folder); eight numbered trays; the cards below, cut out; a clock the adult can see.
+**Materials.** Kiki the cat and Bo the bunny (puppets or stuffed toys); the picnic cloth, two chairs, two clothes pegs and a desk lamp (the shadow screen); a round melon; a small table cloth; a small picnic basket with a toy sandwich inside; a small cool box (or lunch box) with a juice carton inside; a grey sock; a pair of children's sunglasses; a toy ant, a plastic cup and a plastic plate; a little wooden box with a lid, a toy peach (or a peach card) and a toy tree (or a tree card); a long thin cloth bag, closed, with a toy cricket bat inside; the big heart and small heart cards; the table circle mat; a low screen (a standing folder); eight numbered trays; the cards below, cut out; a clock the adult can see.
 
 | Card | Border | Picture |
 |---|---|---|
@@ -68,7 +68,7 @@ A repeat or a supported reattempt adds up to a minute to a sitting. If a child i
 | F2-cabbage | cloud | a cabbage |
 | F3-cup | cloud | the toy ant under the cup |
 | F3-plate | cloud | the toy ant under the plate |
-| F4-duck | square | a wild duck carrying a bread roll in its beak towards a pond |
+| F4-crow | square | a black crow flying up into a tree with a peach in its beak |
 | F4-Kiki | square | Kiki with a surprised face |
 | F4-Bo | square | Bo with a surprised face |
 | F6-right | square | a tick ("right") |
@@ -95,7 +95,7 @@ Take tray 1. Hold up the closed picnic basket. Bo says: "Sandwiches!" Then he op
 
 **2.** Two guesses from one shadow. *(6 points)*
 
-Take tray 2. Lay F2-before-Kiki under Kiki and F2-before-Bo under Bo: "Kiki plays with balls of yarn every day. Bo eats a cabbage every day." Switch on the lamp: a round shadow on the cloth. "Kiki and Bo both see this round shadow." Hold up F2-yarn and F2-cabbage. Ask: "Put each card by the one who guesses it. Why do they guess different things?" After recording, lift the cloth: a melon. ("Two good guesses. The shadow could be lots of round things.") Nothing is scored after the cloth is lifted. Switch off the lamp.
+Take tray 2. Lay F2-before-Kiki under Kiki and F2-before-Bo under Bo: "Kiki plays with balls of yarn every day. Bo eats a cabbage every day." Switch on the lamp: a round shadow on the cloth. "Kiki and Bo both see this round shadow." Hold up F2-yarn and F2-cabbage. Ask: "Put each card by the one who guesses it. Why do they guess different things?" After recording, lift the cloth to show the melon; nothing is scored after the cloth is lifted. Switch off the lamp.
 
 | Card by Kiki | Card by Bo | Why different (child's words, or the cards the child pointed to) | Points |
 |---|---|---|---|
@@ -111,7 +111,7 @@ Take tray 3. Put the cup and the plate upside down on the table cloth. Hide the 
 
 **4.** A surprise for one, not the other. *(6 points)*
 
-Take tray 4. Put the toy bread roll in the paper bread bag; lay the blue paper a little way off ("the pond"). Lie Bo down with his paws over his eyes: "Bo is asleep." Kiki sits up, watching. Slide F4-duck in, take the bread roll out of the bag and move it, with the duck card, to the pond: "Kiki sees a duck take the bread roll to the pond." Bo wakes up and says: "Now my bread roll!" He opens the bread bag: empty. Ask: "Who is surprised? Why? Why is the other one not surprised?" (Choices: F4-Bo · F4-Kiki.)
+Take tray 4. Put the peach in the little wooden box and close the lid; stand the tree a little way off. Lie Bo down with his paws over his eyes: "Bo is asleep." Kiki sits up, watching. Slide F4-crow in, take the peach out of the box and move it, with the crow card, to the tree: "Kiki sees a crow take the peach." Bo wakes up and says: "Now my peach!" He opens the box: empty. Ask: "Who is surprised? Why? Why is the other one not surprised?" (Choices: F4-Bo · F4-Kiki.)
 
 | Who (said or card chosen) | Why that one is surprised (child's words) | Why the other is not (child's words) | Points |
 |---|---|---|---|
@@ -135,7 +135,7 @@ Take tray 5. Show the long thin bag, closed. Kiki and Bo both look at it. Kiki: 
 
 **6.** Bo says his guess was right. *(6 points)*
 
-Take tray 6. Open the long thin bag: a cricket bat. Bo says: "My fishing-rod guess stuck, so it was right!" Ask: "Was Bo's guess right? Bo says it was right because it stuck. Is that a good reason? How did Bo find out what was in the bag?" (Choices for the first question: F6-right · F6-not.)
+Take tray 6. Open the long thin bag: a cricket bat. Bo says: "My fishing-rod guess stuck, so it was right!" Ask: "Was Bo's guess right? Is 'it stuck' a good reason? How did Bo find out what was in the bag?" (Choices for the first question: F6-right · F6-not.)
 
 | Right or not right (card or words) | Is "it stuck" a good reason? (child's words) | How Bo found out | Points |
 |---|---|---|---|
@@ -151,7 +151,7 @@ Take tray 7. Say: "At the start, Kiki saw a sock and said 'A mouse!'" Let the sa
 
 **8.** Kiki's guessing circle: two laps. *(7 points)*
 
-Take tray 8. Lay F8-a, F8-b, F8-c, F8-d and F8-e face up in a mixed-up row beside the circle mat. Say only: "These are Kiki's cards from the picnic. Cloud cards are her guesses; square cards are what she found out. Kiki went round the circle two times. Put her first lap round the circle mat, and tell me her story." Do not say which guess came first: the child works it out from the pictures. When lap 1 is down, set aside its star and door cards and say: "Now Kiki goes round again. Put her second lap round the mat." (Support after one repeat, once only: "Before the picnic, Kiki guessed a calm day.") When lap 2 is down, ask: "Where was Kiki surprised? Why did her guess change after the first lap, but stay the same after the second? Is Kiki's guessing finished?"
+Take tray 8. Lay the five cards face up in a row beside the circle mat, always in this mixed-up order, and name each one once as you lay it (the names say what each picture shows, not when it happened): F8-d, "Wind. No napkins." F8-a, "Kiki thinks: calm." F8-e, "Kiki thinks: wind." F8-b, "Wind. Napkins blow away." F8-c, "Kiki thinks: wind." Then say only: "Cloud cards are Kiki's guesses; square cards are what she found out. Kiki went round the circle two times. Put her first lap round the circle mat, and tell me her story." Do not say which guess came first: the child works out the order. When lap 1 is down, set aside its star and door cards and say: "Now Kiki goes round again. Put her second lap round the mat." (Support after one repeat, once only: "Before the picnic, Kiki guessed a calm day.") When lap 2 is down, ask: "Where was Kiki surprised? Why did her guess change after the first lap, but stay the same after the second? Is Kiki's guessing finished?" Only if the child does not say it is finished, ask: "What might Kiki guess next?"
 
 | Lap 1: star, door, arrow | Lap 2: star, door, arrow | Surprise: where and why (child's words) | Why it stayed the same in lap 2 | Finished? Next guess | Support used? | Points |
 |---|---|---|---|---|---|---|

@@ -64,10 +64,10 @@ Four-box mat: write P (Pip), L (Lulu), B (Bruno) and T (Tess) in the right boxes
 
 | Adult reads | Child does |
 |---|---|
-| Nia says: "Pip's expectation stuck, so it must have been right." | Circles **right** / **not right**; says whose row shows it. |
-| Mr Fennel says: "Tess's expectation came true, so her because must have been good." | Circles **right** / **not right**; says whose row shows it. |
+| Nia says: "Pip's expectation stuck, so it must have been right." | Circles **right** / **not right**; points to the row that shows it. |
+| Mr Fennel says: "Tess's expectation came true, so her because must have been good." | Circles **right** / **not right**; points to the row that shows it. |
 
-Adult writes the child's words: ______________________________________
+For three or four children only (a different few each lesson), the adult writes the spoken reason: ______________________________________
 
 ## Exit ticket
 

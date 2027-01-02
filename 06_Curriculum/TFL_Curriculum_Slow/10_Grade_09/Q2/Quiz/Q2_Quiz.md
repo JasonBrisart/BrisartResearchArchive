@@ -15,7 +15,7 @@ Closure checklist: `Input(t)`, `Minfo(t)`, `Sim(t)`, `E(t)`, `F(t)`, the belief 
 |---|---|---|
 | (a) Isolde remembers that the plane landed at ten past nine on Monday. | | |
 | (b) Airstrip luck, a separate force that brings planes in when they are expected, is at work. | | |
-| (c) A hidden timing process ticks off the minutes in the background, separate from memory and expectation, and switches the expectation on at nine. | | |
+| (c) A hidden clock process, not part of memory or of the expectation itself, counts the minutes in the background and turns the expectation on at nine. | | |
 | (d) Isolde's long-standing view, built over years at the airstrip, that the mail plane never turns back in cloud shaped which memories came forward while the cloud hid the sky. | | |
 
 **2.** Three factors are proposed. For each, give a verdict (**absorbed**, **partly absorbed**, or **not absorbed — reach limited**) and the mapping: the checklist item it is absorbed into, or the Core 3.4 condition that applies. *(6 points)*

@@ -9,7 +9,7 @@ Teacher only.
 | Item | Lesson(s) | Source | What it assesses |
 |---|---|---|---|
 | 1 | 9 | classroom convention (pointing test) | writing a claim about what a character expected and choosing what in the picture is the evidence |
-| 2 | 10 | classroom convention (pointing test) | separating being sure, repeating and "everyone says" from things that can be pointed at |
+| 2 | 10 | classroom convention (pointing test) | separating being sure, someone agreeing and saying it loudly from things that can be pointed at |
 | 3 | 11 | classroom convention (strong/weak rule) | marking clues strong or weak against a printed other answer, and giving the reason for a weak clue |
 | 4 | 12 | classroom convention (look-first rule; counting line) | counting a whole record against a stated line, writing the honest claim, naming the card-picking error |
 
@@ -17,7 +17,7 @@ The rules assessed are classroom conventions, not rules from the manuscripts. No
 
 ## Marking rules
 
-- **Administration.** Items 1, 2, 3(a) and 4(a)–(b): private sheet behind a folder screen, every item read aloud twice, in the quiz's own 15-minute period after Lesson 12 (about 10 minutes of items). Items 3(b) and 4(c): conference, one-to-one at the conference table. Conference part: one assessing adult, 25 children — items 3(b) and 4(c) about 2 minutes, about 1 minute changeover and about ½ minute for one reattempt, so about 3½ minutes per child and about 88 adult minutes, in work time on the 3 school days after the quiz (about 29 assessing minutes a day, five children a day), finished before the next lesson; no project showing is booked on these days. Every illustrative response below is one child's answer.
+- **Administration.** Items 1, 2, 3(a) and 4(a)–(b): private sheet behind a folder screen, every item read aloud twice, in the quiz's own 15-minute period after Lesson 12 (about 10 minutes of items; each class rule is printed in the item that needs it). Items 3(b) and 4(c): conference, one-to-one at the conference table. Conference part: one assessing adult, 25 children — items 3(b) and 4(c) about 2 minutes, about 1 minute changeover and about ½ minute for one reattempt, so about 3½ minutes per child and about 88 adult minutes, in work time on the 3 school days after the quiz (about 29 assessing minutes a day, five children a day), finished before the next lesson; no project showing is booked on these days. Words by script: on the paper part the adult reads about 310 words (about 19 a point; each item twice, about 5 minutes of reading at about 130 words a minute); the child writes about 10 words (what Nadia expected and the honest claim) and makes 14 circles, ticks or numbers. Item time is estimated at about 10 minutes (about 10 seconds per circle, tick or number and about 10 seconds per written word). At the conference the adult reads about 10 words. Every illustrative response below is one child's answer.
 - **One supported reattempt per item** (the same rule on every Grade 2 paper, the final included). At the conference table, after the first answer is recorded, the adult rereads the item once and may give one of these prompts: "Read the class rule for this item again", "Show me on the card or table where your answer comes from", or "Look at the record again." The prompt never names, points at or narrows down the answer. Record both scores; the higher stands.
 - Answer modes are equal: a circle, a tick, a number, a written word or (at the conference table) spoken words scribed exactly earn the same marks. Ignore spelling.
 - Score each element in the tables below independently; partial credit is by element.
@@ -50,7 +50,7 @@ Answer: evidence = **b, d**; not evidence = **a, c, e**.
 | d. evidence | 1 |
 | e. not evidence | 1 |
 
-Common errors: ticking "everyone says so" as evidence ("lots of people") → reteach M3; ticking the swimmers as not evidence because "they're just swimming" → ask what the swimmers show about the pool.
+Common errors: ticking "her brother agrees" as evidence ("two people think so") or the loud voice → reteach M3; ticking the swimmers as not evidence because "they're just swimming" → ask what the swimmers show about the pool.
 
 ### Item 3 (5 points)
 
@@ -103,6 +103,6 @@ Common errors: counting the 7 cm plant as taller than 7 (big 4 of 4) → 0 for t
 
 ## Use of results
 
-- Item 1 or 2 errors (feelings as claims, "everyone says" as evidence) → Lesson 9 arrow routine and Lesson 10 sorting mats; "Point or pass" (Student_Activities/Reteaching.md, M3).
+- Item 1 or 2 errors (feelings as claims, agreement or loudness as evidence) → Lesson 9 arrow routine and Lesson 10 sorting mats; "Point or pass" (Student_Activities/Reteaching.md, M3).
 - Item 3: clues marked not evidence when they can be pointed at, or reasons that name no other answer → Lesson 11 colour cards with the Other answers card.
 - Item 4: counts from picked cards, 7 counted as "taller than 7", or claims copied from Hugo → Lesson 12 "Cover and count" (Reteaching, M4) and the counting-line strip.

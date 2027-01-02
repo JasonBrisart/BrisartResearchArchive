@@ -10,7 +10,7 @@
 | **Before** | [Lesson 17 — Who Will Be Surprised?](Lesson_17_Who_Will_Be_Surprised.md) |
 | **After** | [Lesson 19 — Which Remember Card?](Lesson_19_Which_Remember_Card.md) |
 | **Student material** | [Printout](Printouts/Lesson_18_Printout.md) · [Homework](Homework/Lesson_18_Homework.md) |
-| **Materials** | Lulu, Pip, Bruno, Nia, Tess and Mr Fennel puppets; a small paddling-pool picture (full and empty versions); a toy clock; a flour-sack picture; the four because-check picture cards (an eye-and-thought-bubble, an open book, a left arrow, a chain link), one set per pair, printed in the printout; tick and cross counters; one printout per child |
+| **Materials** | Lulu, Pip, Bruno, Nia and Tess puppets; a small paddling-pool picture (full and empty versions); a toy clock; a garden-sprinkler picture; the four because-check picture cards (an eye-and-thought-bubble, an open book, a left arrow, a chain link), enlarged for the board and printed in the printout; tick and cross counters; one printout per child |
 | **Timing** | Opening Problem 4 · Mini-Lesson 5 · Workshop 10 · Discussion 4 · Exit and Close 2 = 25 minutes |
 
 ## The idea
@@ -73,33 +73,27 @@ Change only one thing: the pool **is** full, and Lulu says, "The pool will be fu
 
 ### Guided practice
 
-Mr Fennel's flour (printed in the printout). Read aloud:
+Bruno and the garden sprinkler (printed in the printout). Read aloud:
 
-> Every Monday the flour van has come to Fennel's Bakery at 8 o'clock. On Monday morning Mr Fennel opens the back door at 8 o'clock and expects the flour van. The van comes at 10 o'clock. Later the driver tells him the van had a flat tyre.
+> Every morning for weeks, the sprinkler in the Puppet Corner garden has come on at 9 o'clock. On Thursday at 9 o'clock, Bruno steps back from the flower bed and expects the sprinkler to come on. It stays off: the water has been turned off to mend a pipe.
 
-Becauses to check, in pairs with the four picture cards (lay a tick or cross counter on each card):
+Check three becauses together, about 5 minutes, with the four picture cards on the board. The class decides each check aloud; each child lays a tick or cross counter in the matching box of their own printout table.
 
-- (a) "because the van had a flat tyre"
-- (b) "because Mr Fennel phoned the flour man on Sunday"
-- (c) "because the van came at 8 o'clock every Monday"
+- (a) "because the sprinkler stayed off"
+- (b) "because Tess told Bruno on Wednesday"
+- (c) "because the sprinkler came on at 9 every morning for weeks"
 
-Expected: (a) fails "came before" (he only finds out later) and fails "connects" (a flat tyre does not lead to expecting the van at 8). (b) fails "story gives it": mark it "?" as in Lesson 15. (c) passes all four: good because. Came true? No. Say together: "Wrong, but well traced."
+Expected: (a) fails "came before" (he only finds out at 9 o'clock) and fails "connects" (staying off does not lead to expecting it to come on). (b) fails "story gives it": mark it "?" as in Lesson 15. (c) passes all four: good because. Came true? No. Say together: "Wrong, but well traced."
 
 ### Independent application
 
-Nia and the Puppet Corner clock (printed in the printout; the adult reads it twice):
+Nia and the Puppet Corner clock (printed in the printout; the adult reads it twice). It is shorter than the guided case, about 4 minutes, and answered by circling only.
 
-> The Puppet Corner clock chimes at 12 o'clock every day. Today at 12 o'clock Nia stops her work and expects the chime. The clock is silent: its battery has run out. Bruno also says the clock will be silent at 12, "because clocks are boring".
+> The Puppet Corner clock chimes at 12 o'clock every day. Today at 12 o'clock Nia stops her work and expects the chime. The clock is silent: its battery has run out.
 
-Child does: for Nia's three becauses, lays tick or cross counters on the printout check table and circles the good because:
+Child does, on the printout: circles the good because of two — (a) "because the clock was silent" and (b) "because the clock chimed at 12 every day" — circles one check card that (a) fails, and circles whether Nia's expectation came true. While the class works, the adult asks three or four children (a different few each lesson) to say quietly why (a) is not a good because, and writes their words down.
 
-- (a) "because Nia likes the chime"
-- (b) "because the clock chimed at 12 every day"
-- (c) "because the clock was silent"
-
-Then circles "came true / did not come true" for Nia and for Bruno, and finishes the frame: "Nia's expectation was ___ but her because was ___. Bruno's expectation was ___ but his because was ___."
-
-Expected answer: (b) is good (remembered, in the story, before, connects). (a) fails "noticed or remembered" and "connects": liking the chime is not where an expectation about 12 o'clock comes from. (c) fails "came before": it is what happened. Nia: did not come true, good because. Bruno: came true, not a good because ("clocks are boring" is not something he noticed or remembered and does not connect).
+Expected answer: (b) is good (remembered, in the story, before, connects). (a) fails "came before" (the left arrow: it is what happened); the chain link (it does not connect to expecting a chime) is also right. Came true: no.
 
 ## Discussion (4 minutes)
 
@@ -145,9 +139,9 @@ Closing sentence: "We check the because with four questions, and we ask 'did it 
 
 ## Support and extension
 
-**Support.** Give the child only the first and third checks (eye-and-thought-bubble, left arrow) for the guided becauses, then add the book and the chain link. Many children can reject the after-card with the left arrow before they can say why "phoned on Sunday" fails.
+**Support.** Give the child only the first and third checks (eye-and-thought-bubble, left arrow) for the guided becauses, then add the book and the chain link. Many children can reject the after-card with the left arrow before they can say why "told Bruno on Wednesday" fails.
 
-**Extension.** Ask the child to make up a fourth because for Mr Fennel's flour expectation that passes all four checks and is different from (c). (Possible: "because the flour van always parks by the back door at 8" if the story is extended to say so; the child must also say what line the story would need, because the book check fails without it.) This shows that a good because depends on what the story gives.
+**Extension.** Ask the child to make up a fourth because for Bruno's sprinkler expectation that passes all four checks and is different from (c). (Possible: "because he saw the sprinkler head poking up out of the grass" if the story is extended to say so; the child must also say what line the story would need, because the book check fails without it.) This shows that a good because depends on what the story gives.
 
 ## Homework notes
 

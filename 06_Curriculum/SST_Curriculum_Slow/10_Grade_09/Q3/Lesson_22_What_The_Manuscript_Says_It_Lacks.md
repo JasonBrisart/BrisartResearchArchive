@@ -120,7 +120,7 @@ Close: "Section 5 tells us where SST's signs stop. Next lesson we look at sectio
 
 - Support: a four-icon key on the printout (clock = 5.2, two different faces reacting to the same remark = 5.3, old photo album = 5.4, map = 5.6) helps students who cannot hold four sections in mind; remove it for the exit ticket.
 - Support: for the "conclusion blocked" column, give the stem "Without this limit, someone might conclude … ."
-- Extension: SST 5.5 is a fifth limitation, about conditions of identity disruption; it is studied in Lesson 27 as a claim. For now, read 5.4's last sentence ("may be incorporated into a future framework extension or hybrid model") and write what a record would need to contain for a study to separate "current feedback" from "autobiographical memory" as sources of an expectation.
+- Extension: read 5.4's last sentence ("may be incorporated into a future framework extension or hybrid model") and write what a record would need to contain for a study to separate "current feedback" from "autobiographical memory" as sources of an expectation.
 
 ## Homework notes
 

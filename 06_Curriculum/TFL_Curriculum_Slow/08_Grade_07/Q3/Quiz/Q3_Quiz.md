@@ -21,8 +21,8 @@ Answer every item; all cards and sets are invented, and every card in them is pr
 | Proposed counter-result | Label | Reason |
 |---|---|---|
 | (i) At least one short-lived card in the East set is accurate. | | |
-| (ii) The East set turns out messier than expected. | | |
-| (iii) The short-lived row rate in the East set is above 100%. | | |
+| (ii) The short-lived row rate in the East set is above 100%. | | |
+| (iii) The East set turns out messier than expected. | | |
 
 (b) A second claim: *"In the Heron Quay West set, long-running cards are accurate at least as often as short-lived ones."* Write a genuine counter-result for it. (2 points)
 

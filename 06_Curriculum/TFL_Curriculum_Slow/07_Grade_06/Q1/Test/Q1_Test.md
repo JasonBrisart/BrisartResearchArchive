@@ -110,14 +110,14 @@ ______________________________________________________________________
 
 **9.** Read the account and a classmate's map. Two entries are invented. Strike each one, write what should replace it, and give the reason. *(4 points)*
 
-> *The Corner Loaf, 6:20 a.m. Ines lifts a tray from the oven and sees that the loaves on the left side are darker than the rest. The kitchen smells of hot crust. She feels a sharp prickle of annoyance. It all comes together: tray down on the rack, and turn the next tray around before it goes in.*
+> *The Harbourtown bandstand, 9:40 a.m. Elowen, who looks after the park, unlocks the bandstand and sees the music stands blown over in a heap. The floor smells of fresh paint. She feels a sharp prickle of annoyance. It all comes together: stands in a heap, so pick them up one by one.*
 
 | Variable | Classmate's entry |
 |---|---|
-| Input(t) | loaves on the left side darker than the rest; smell of hot crust |
-| Minfo(t) | she remembered the oven has heated unevenly since it was repaired |
-| Sim(t) | she expected the customers to complain about dark loaves |
-| F(t) | left loaves darker — tray on the rack, turn the next tray around |
+| Input(t) | music stands blown over in a heap; smell of fresh paint |
+| Minfo(t) | she remembered the stands blew over last Sunday too |
+| Sim(t) | she expected the band to arrive late |
+| F(t) | stands in a heap — pick them up one by one |
 | E(t) (persistence only) | medium |
 
 First invented entry — row: ______________ Replace with: ______________ Reason: ______________________________

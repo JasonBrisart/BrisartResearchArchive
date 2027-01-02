@@ -41,9 +41,9 @@ Teacher background. SST describes "real-time emotional cues—tone, expression, 
 
 Read both versions aloud. In version B, actually wait about 8 seconds (count on the clock) before reading Theo's answer.
 
-> **Version A.** Juniper asked Theo, "Can you test my crossword?" Theo answered at once: "Sure."
+> **Version A.** Gita asked Theo, "Can you test my crossword?" Theo answered at once: "Sure."
 >
-> **Version B.** Juniper asked Theo, "Can you test my crossword?" Theo kept looking out of the window. About 8 seconds later he said, "Sure."
+> **Version B.** Gita asked Theo, "Can you test my crossword?" Theo kept looking out of the window. About 8 seconds later he said, "Sure."
 
 Ask: "The words are the same. What is different?"
 
@@ -60,9 +60,9 @@ Put the five-channel box on the board.
 
 ### Worked example
 
-Rosa, the editor, looks at Amara's cartoon "The Pond Ducks Go to Lunch" for Issue 2.
+Yasmin, the editor, looks at Amara's cartoon "The Pond Ducks Go to Lunch" for Issue 2.
 
-> Rosa looked at the cartoon for about 6 seconds. Then she said, quietly and flatly, "Okay." Her eyebrows went up. She did not smile. She put the cartoon on the "maybe" pile.
+> Yasmin looked at the cartoon for about 6 seconds. Then she said, quietly and flatly, "Okay." Her eyebrows went up. She did not smile. She put the cartoon on the "maybe" pile.
 
 | Channel | What was seen or heard |
 |---|---|
@@ -86,7 +86,7 @@ Think aloud: "'Okay' sounds fine. No smile doesn't. I don't choose. Both go in. 
 
 ### Guided practice (9 minutes)
 
-> Felix showed Mr Lindqvist his photo of Pebble Pond. Mr Lindqvist laughed as soon as he saw it and said, "Where's the duck?" He pointed at the bottom corner of the photo.
+> Luca showed Mr Lindqvist his photo of Pebble Pond. Mr Lindqvist laughed as soon as he saw it and said, "Where's the duck?" He pointed at the bottom corner of the photo.
 
 Fill the table together. Pairs hold up the channel card for each detail before it is written.
 
@@ -102,7 +102,7 @@ Discuss: "Where's the duck?" could sound like a complaint on paper; the voice ro
 
 ### Independent application (8 minutes)
 
-> Rosa handed Theo Juniper's new crossword. Theo said nothing. He started filling it in at once, humming. He finished it in 3 minutes.
+> Yasmin handed Theo Gita's new crossword. Theo said nothing. He started filling it in at once, humming. He finished it in 3 minutes.
 
 Expected answers:
 
@@ -119,7 +119,7 @@ Accept "Actions: started filling it in" and "Timing: at once" in either order. N
 ## Discussion (6 minutes)
 
 1. "Amara's cartoon: the words say 'Okay', the face shows no smile. Which channel tells the truth?"
-   *Expected reasoning:* The table does not choose. Both are what Rosa showed. What they mean together is a later question, and it may need more clues.
+   *Expected reasoning:* The table does not choose. Both are what Yasmin showed. What they mean together is a later question, and it may need more clues.
    *Common wrong answer:* "The face, because faces don't lie."
    *Response:* "Maybe the face matters more — maybe not. That is a meaning. Today our job is to record both so that anyone can think about them later."
 

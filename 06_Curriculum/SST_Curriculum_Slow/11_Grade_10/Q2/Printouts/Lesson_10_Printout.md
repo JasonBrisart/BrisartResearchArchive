@@ -24,7 +24,7 @@ SST 3.2 says "emotionally intense or unexpected feedback carries greater weight"
 
 **Intensity coding rule (classroom convention C6).** H if the delivery is described as loud, sharp, sustained or emphatic (raised voice, shouting, cheering or groaning aloud, stopping the rehearsal to say it). L if it is described as quiet, calm, brief or murmured. Never use the warmth number or the error to decide intensity.
 
-SST 5.3 says SST "does not predict the valence or intensity of emotional responses in a universal way", which is why the coding rule has to be declared.
+The manuscript gives no rule for coding intensity, and SST 5.3 admits that SST "does not predict the valence or intensity of emotional responses in a universal way". So the coding rule is ours, and it has to be declared.
 
 ## Worked example
 

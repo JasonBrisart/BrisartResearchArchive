@@ -9,14 +9,16 @@ The year's words, each with the definition used in the lesson that teaches it, w
 | Word | Grade 1 definition | Grade 1 lesson | How Grade 2 uses it | Example (Grade 2) | Non-example (Grade 2) |
 |---|---|---|---|---|---|
 | expect | to think something will happen next | 1 | Two characters' expectations are set side by side (Lesson 1) | Pip expects Biscuit will run out of his house | "Biscuit's house" (a thing, not what will happen) |
-| notice | what someone sees, hears, smells, tastes or touches right now | 2 | Becomes the source of a *clue* and the Noticed column (Lessons 3, 25) | Omar smelling pizza by the kitchen door | Tess remembering soup on Mondays |
-| remember | something from before that comes back to help right now | 2 | Becomes the Remembered column, which also holds a usually idea (Lessons 2, 7, 25) | Ivy remembering the "Open 9 o'clock" sign | Ben seeing the sign turned in the café window |
+| notice | what someone sees, hears, smells, tastes or touches right now | 2 | Becomes the source of a *clue* and the Noticed column (Lessons 3, 25) | Pip, at the gate, seeing dark clouds behind the school roof | Pip remembering Mr Reyes's rain rule (that comes from before) |
+| remember | something from before that comes back to help right now | 2 | Becomes the Remembered column, which also holds a usually idea (Lessons 2, 7, 25) | Dot remembering that the Saltby bakery had buns all day | Dot seeing the long bakery queue (that is noticed right now) |
 | because | the word that joins an expectation to where it came from | 9 | Joins the cause sentence (Lesson 2) | "They expect different things because Pip noticed the flag flapping hard…" | "…because Pip is clever" |
 | surprise | when what happens is not what someone expected | 4 | Read on a chart with the surprise rule: the Happened box is different from the Expected box (Lessons 17–18) | The Drum Song first in week 7 when Pip expected the Clapping Song | A day the bus was on time and Pip expected on time |
 | sticks | an expectation sticks when it keeps coming back into someone's thinking later | 20 | Read on a chart: the same Expected box day after day, even through surprises (Lessons 20, 22) | Pip expecting chocolate buns on Fridays 1–4 | Dot, who stopped expecting them after Friday 1 |
 | fades | an expectation fades when it stops coming back | 20 | Read on a chart: the expectation leaves the Expected row soon (Lesson 20) | Dot's chocolate-bun expectation, gone by Friday 2 | Pip's, still there on Friday 4 |
 | reminder | something noticed now that is like something from before and brings an old expectation back | 22 | Sharpened into *come back* with a check on the Happened row (Lesson 21) | The yellow sign going up again on day 30 | The on-time buses on the days before day 13 (the bus had already changed back: a change, not a reminder) |
 | find out | the fourth box: what really happened | 25 | Sharpened into *check* and the three check bins, including "not checked yet" (Lesson 6) | Seeing that story time was in the garden | Moss's sunflower "will not grow", decided before summer comes (not found out yet) |
+| round | one go of notice, remember, expect, find out | 26 | Each day of an Expected / Happened chart is one round (Lesson 18) | Day 5 of the bus chart: Pip expects on time and finds out the bus is late | The whole ten-day bus chart (that is ten rounds) |
+| join | the place where the find-out of one round goes into the Remember box of the next round | 27 | The late buses of days 4–6 are part of what Pip remembers when he updates on day 7 (Lessons 18–19) | Pip's day 7 expectation built on the late buses he saw on days 4–6 | Moss calling out a new bus colour every day with nothing carried from the day before |
 
 ## Grade 2 words
 

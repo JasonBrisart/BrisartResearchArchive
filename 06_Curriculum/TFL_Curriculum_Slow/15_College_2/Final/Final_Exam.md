@@ -5,7 +5,7 @@ Name: ______  Date: ______
 
 Answer every item; clean copies of the Core and Exploratory Editions may be open, notes closed; allow about 1.8 minutes per point.
 
-**The Edgecombe ropewalk study (invented; items 1–8 and 12).** The Edgecombe ropewalk is a quarter-mile rope-making shed. A research team films a rope-maker walking a strand down the shed towards three bell posts (north, middle, south); at the post she chooses, she rings a bell to tell the twisting crew to start. Each clip stops before she reaches the posts. Participants (coded E-01 to E-48; no participant has a name) say which bell she will ring. The team wants to measure Sim(t), E(t), persistence, belief-congruent bias and contradiction outcomes. The **Saltmarsh sheep-gate study and report** (items 9–10) and the **Wythburn two-session study** (item 11) are separate invented studies, described in their items.
+**The Edgecombe ropewalk study (invented; items 1–8 and 12).** The Edgecombe ropewalk is a quarter-mile rope-making shed. A research team films a rope-maker walking a strand down the shed towards three bell posts (north, middle, south); at the post she chooses, she rings a bell to tell the twisting crew to start. Each clip stops before she reaches the posts. Participants (coded E-01 to E-48; no participant has a name) say which bell she will ring. The team wants to measure Sim(t), E(t), persistence, belief-congruent bias and contradiction outcomes. The **Saltmarsh sheep-gate study** (item 9), a **second Saltmarsh report** (item 10) and the **Wythburn two-session study** (item 11) are separate invented studies, described in their items.
 
 **Rules and passages printed for this paper**
 
@@ -33,14 +33,14 @@ Answer every item; clean copies of the Core and Exploratory Editions may be open
 (b) Write a replacement operational definition of simulation strength for the Edgecombe task that meets both strands of Core 5.1 (what is recorded, when, by whom, and how it is scored). *(2)*
 (c) Write the one sentence the Exploratory 5.0 wording would require the team to add about what your operational definition does and does not observe. *(1)*
 
-**2.** *(6 points)* The Edgecombe protocol uses a 5-second spoken-response window after each clip (study convention), an arousal-control condition indexed by heart-rate change, and a "rope-snap" phase in which 0, 1 or 3 cues contradict the expected bell.
-(a) Rule each proposed change permitted or not permitted under Core 4.6 and name the Core 4.6 category it falls under, or say why it cannot be ruled as written. *(1 each)*
-- (i) Replace the filmed clips with line-drawn animations of the same shed, posts and walk.
+**2.** *(6 points)* The Edgecombe protocol uses a 5-second spoken-response window after each clip (study convention), fogged final frames on the ambiguous clips so that either of two posts is possible, an arousal-control condition indexed by heart-rate change during each clip, and a "rope-snap" phase in which 0, 1 or 3 cues contradict the expected bell.
+(a) Each proposed change may look like one kind of change and be another. Rule each permitted or not permitted under Core 4.6 and name the Core 4.6 category that decides it, or say why it cannot be ruled as written. *(1 each)*
+- (i) "Pilot viewers found the fog artificial. On the ambiguous clips, replace it with a final frame in which the rope-maker glances towards the post she will take."
 - (ii) "Replace our 5-second window with the window length TFL specifies, so that the study matches the theory."
-- (iii) Let each participant answer whenever they feel ready, with no response window.
-- (iv) Replace heart-rate change with skin-conductance change as the arousal index.
+- (iii) "At the grey screen, participants point to one of three photographs of the bell posts instead of speaking, inside the same 5-second window; the runner records the post pointed to."
+- (iv) "Replace heart-rate change with each participant's end-of-session rating of how alert they felt, from 1 to 7."
 
-(b) To save eight minutes, a team member proposes dropping the rope-snap phase. Judge the proposal against Core 3.4, quoting the condition it affects, and propose a cut to that phase that would save time without removing the condition. *(2)*
+(b) To save eight minutes, a team member proposes keeping the rope-snap phase but giving every rope-snap trial the same two contradicting cues, in place of the three levels. Judge the proposal against Core 3.4, quoting the condition it bears on, say what the study would lose, and propose a cut to the phase that saves time without that loss. *(2)*
 
 **3.** *(6 points)* (a) A draft Edgecombe prompt reads: *"Will she ring the south bell when she gets to the end?"* Rewrite it as a verbatim, timed elicitation prompt whose responses a blind coder could match against a later response. *(2)*
 (b) In a pilot, 50 participants gave an expectation for one clip. 30 gave it after the clip had finished and the bell had rung; 21 of these matched the bell rung. 20 gave it at the pause and it was sealed before the clip continued; 8 of these matched. The team's report pools all 50 and states: *"Participants' expectations were 58.0% accurate."* Compute the two match rates, and evaluate the team's sentence. *(2)*
@@ -71,11 +71,11 @@ Answer every item; clean copies of the Core and Exploratory Editions may be open
 
 | | Target | Control |
 |---|---|---|
-| Seated | 3.5 | 1.5 |
-| After fast walking | 4.5 | 3.0 |
+| Seated | 2.25 | 0.75 |
+| After fast walking | 3.75 | 2.00 |
 
 State what the arousal-only account predicts for this table, and what the table shows about arousal and about content-specificity, with the numbers. *(2)*
-(c) In a validation pilot (invented, n = 36), the repaired indicator correlates .62 with heart-rate change and .25 with a second intensity indicator. Judge the indicator's convergent and discriminant evidence and write a one-sentence bounded conclusion. *(2)*
+(c) In a validation pilot (invented, n = 36), the repaired indicator correlates .16 with a second intensity indicator and .07 with heart-rate change. Judge the indicator's convergent and discriminant evidence and write a one-sentence bounded conclusion. *(2)*
 
 **7.** *(6 points)* (a) Participant E-14's probe record (probes every 30 seconds, study convention) is **M P M M M N N N**. Score it under C1 and C2 and say whether E-14 is persistent under each. *(2)*
 (b) In a training phase, the strong-prior group saw the rope-maker ring the south bell on 75% of training clips and the weak-prior group on 50%. At test (totals across each group):
@@ -94,14 +94,14 @@ Compute the bias index for each group. *(2)*
 
 (b) A test scene for the delayed-reentry block shares four of the six listed encoding-scene features with E-22's clip; two of those four (the shed's long roof and the coiled rope) appear in every clip of the study. Give its cue overlap score and band, and say what the score cannot tell the team about this scene as a cue for E-22's particular expectation. *(1)*
 
-**9.** *(6 points)* **The Saltmarsh sheep-gate study (invented).** Volunteers watch clips of a shepherd and dog driving a flock across Saltmarsh towards three field gates (east, centre, west) and say which gate the flock will go through. The authors left two persistence criteria (C1, C2) and five exclusion rules open until after the data were in, and probed every 120 seconds (study convention).
+**9.** *(6 points)* **The Saltmarsh sheep-gate study (invented).** Volunteers watch clips of a shepherd and dog driving a flock across Saltmarsh towards three field gates (east, centre, west) and say which gate the flock will go through. The authors left two persistence criteria (C1, C2) and five exclusion rules open until after the data were in, and probed every 75 seconds (study convention).
 (a) Count the analysis paths and compute the chance of at least one false positive when there is no effect. *(2)*
-(b) Using the detection model, compute the probability that a probe catches a recurrence episode of 54 seconds, and of 150 seconds. *(2)*
+(b) Using the detection model, compute the probability that a probe catches a recurrence episode of 48 seconds, and of 96 seconds. *(2)*
 (c) Write a resolution declaration for this design that names one claim it can address and one it cannot, with the scale reason and a section for the claim it cannot address. *(2)*
 
-**10.** *(7 points)* Read the Saltmarsh report summary.
+**10.** *(7 points)* Read the summary of a second Saltmarsh report, on belief-congruent bias.
 
-> **Affective intensity gates the persistence of gate expectations.** Thirty-two volunteers watched 20 clips of a flock being driven across Saltmarsh; each clip stopped before the flock reached the three gates. Expectations were spoken at the pause and sealed. Before the study, the lead author sorted the clips into a high-intensity set (the dog breaks away, a ewe bolts) and a low-intensity set; a research assistant who did no coding also took a 1–7 intensity rating at the pause, before any probe. Probes every 120 seconds (study convention) over ten minutes were coded M/P/N by the lead author, who ran every session and knew which set each clip belonged to; no second coder was used and no agreement figure is reported. Mean C1 runs were 3.4 for high-intensity clips and 1.9 for low-intensity clips, and the encoding rating correlated r = .48 with C1 run. Three participants "who seemed inattentive" were removed before analysis; Table 2 reports N = 30. No control content was used. *Discussion:* "Recurrence was tied to the gate expectation itself, not to general arousal, and these results confirm TFL."
+> **A trained expectation changes what people see at the gate.** Forty volunteers watched clips of a flock being driven across Saltmarsh towards the east, centre and west gates; each clip stopped before the flock reached the gates. The twenty members of the Saltmarsh Graziers' Association who volunteered formed the strong-prior group; twenty visitors recruited in the marsh car park formed the weak-prior group. In training, the strong-prior group saw the flock take the west gate on three clips in four, the weak-prior group on one clip in three. At test, each participant chose a gate by key press on 4 ambiguous clips (the flock bunched between the centre and west gates) and 4 clear clips, shown in one random order for everyone. The strong-prior group chose "west" on 67.5% of ambiguous clips and 30.0% of clear clips, a bias index of 37.5 points. After the results were in, the authors removed four car-park visitors "who answered too quickly to have watched properly"; the remaining sixteen chose "west" on 42.2% of ambiguous clips and 34.4% of clear clips, a bias index of 7.8 points. Table 3 heads its ambiguous-clip column "Ambig." on one page and "Amb." on the next. *Discussion:* "A belief trained in minutes changes what people perceive, confirming TFL's account of belief as a structural prior."
 
 (a) Triage the report: rank the three threats that most alter what it may claim, most consequential first, and justify your first rank. *(3)*
 (b) Write the strongest claim the report's design and data license. *(2)*

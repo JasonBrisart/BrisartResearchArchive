@@ -19,6 +19,7 @@ Teacher only.
 
 ## Marking rules
 
+- **Administration.** One sitting of 45 minutes after Lesson 8, no notes; 46 points, about a minute a point. Word counts: about 800 words to read (about 17 a point); the model answers below (the Answer lines) come to about 315 words, about 6.8 a point (numbers and signs not counted).
 - Marks go to the quality of records and reasoning. No point depends on whether any expectation in the paper came true, and no point is given for agreeing with SST. Item 6 asks what SST is *about*, not whether it is right.
 - Partial credit is by element, as listed. Where a number line ("what counts") is the student's choice, any stated line is accepted, provided it is drawn on an observable *what*. A line on something no record could show ("within 2 points of close", "at least 8 will like the clocks") earns 0 for the line element: it cannot settle anything. This is the same rule as in the Q1 Quiz, item 2.
 - Item 3: the justification point is earned by any correct use of both times for any entry, even if another entry's mark is wrong.
@@ -29,7 +30,7 @@ Teacher only.
 
 ### Item 1 (6 points)
 
-Answer: a expect · b hope · c wish · d neither (past fact) · e neither (judgement, no event anyone could look for) · f mixed — expectation part: "Ravi will finish fourth" (hope part: a trophy for the club).
+**Answer.** a expect · b hope · c wish · d neither · e neither · f mixed — *I expect Ravi to finish fourth*.
 
 | Element | Points |
 |---|---|
@@ -40,14 +41,13 @@ Answer: a expect · b hope · c wish · d neither (past fact) · e neither (judg
 | e neither | 1 |
 | f mixed, with the expectation part copied | 1 |
 
-Acceptable alternatives: f marked "expect" earns the point only if the student copies "Ravi will finish fourth" as the expectation. e marked "expect — not checkable" earns the point (the student has seen why it cannot be settled).
-Common errors: e as expect because it says "will"; f as hope because it opens with "I'd love".
+**Why.** d is a past fact; e is a judgement with no event anyone could look for; f's hope part is the trophy for the club.
+**Acceptable alternatives.** f marked "expect" earns the point only if the student copies "Ravi will finish fourth" as the expectation. e marked "expect — not checkable" earns the point (the student has seen why it cannot be settled).
+**Common errors.** e as expect because it says "will"; f as hope because it opens with "I'd love".
 
 ### Item 2 (6 points)
 
-Model answers:
-(a) **"In the final, Mei and Ravi's game (who), starting at 4:00 pm on Saturday (when), neither player will be more than 2 points of material ahead at move 30 (what) — it counts if the material difference at move 30 is 2 points or fewer (what counts)."** Other observable versions of "close": the game ends in a draw, or is decided while either player's clock shows less than 10 minutes. A weaker version, "the game will go past move 40 (counts if move 41 is played)", is accepted for the *what* point, but note in feedback that it measures how *long* the game is, not how close.
-(b) **"On Saturday's end-of-day form (when), at least 8 of the 12 players (who) will tick 'yes' to keeping the new clocks (what / what counts)."** Other observable versions: no player asks the arbiter to swap a new clock for an old one during rounds 1–3.
+**Answer.** (a) In Mei and Ravi's 4:00 pm final on Saturday (who, when), neither player will be more than 2 points of material ahead at move 30 (what); a difference of 2 or fewer counts (what counts). (b) On Saturday's end-of-day form (when), at least 8 of the 12 players (who, what counts) will tick 'yes' to keep the new clocks (what).
 
 | Element | Points |
 |---|---|
@@ -58,12 +58,13 @@ Model answers:
 | (b) when — rounds 1–3 or the end-of-day form | 1 |
 | (b) who and a stated line (e.g. at least 8 of the 12 players) on an observable *what*; a line on an unobservable *what* earns 0 | 1 |
 
-Acceptable alternatives: any faithful, observable rewrite with all parts. A rewrite of (a) about who wins ("Mei will win") does not keep the idea of "close" — 0 for the *what* element.
-Common errors: keeping "close" or "enjoy" as the *what*; giving a number with no time.
+**Why.** Other observable versions of *close*: the game ends in a draw, or is decided while either player's clock shows less than 10 minutes. *The game will go past move 40 (counts if move 41 is played)* is accepted for the *what* point, but note in feedback that it measures how *long* the game is, not how close. Another observable version of (b): no player asks the arbiter to swap a new clock for an old one during rounds 1–3.
+**Acceptable alternatives.** any faithful, observable rewrite with all parts. A rewrite of (a) about who wins ("Mei will win") does not keep the idea of "close" — 0 for the *what* element.
+**Common errors.** keeping "close" or "enjoy" as the *what*; giving a number with no time.
 
 ### Item 3 (6 points)
 
-Answer: a before-record (1:30 pm; outcome known at 3:30 pm when the semi-finals end) · b before-record (3:50 pm; the final starts at 4:00) · c cannot tell (no time) · d hindsight version (5:20 pm; the final ended at 5:10) · e hindsight version (6:00 pm; after the final).
+**Answer.** a before-record · b before-record · c cannot tell · d hindsight version · e hindsight version. Entry d: written 5:20 pm, after the final ended at 5:10 pm.
 
 | Element | Points |
 |---|---|
@@ -74,14 +75,13 @@ Answer: a before-record (1:30 pm; outcome known at 3:30 pm when the semi-finals 
 | e hindsight version | 1 |
 | Justification uses both times for one entry | 1 |
 
-Acceptable alternatives: for c, "cannot tell — no time written" or "not usable as a before-record because there is no time". For e, "hindsight, also not checkable ('close')" is fine.
-Common errors: d marked before-record because it says "expected"; e marked before-record because "always thought" claims an earlier belief.
+**Why.** a was written at 1:30 pm, before the semi-finals ended at 3:30 pm; b at 3:50 pm, before the 4:00 pm final; c has no time; e at 6:00 pm, after the final.
+**Acceptable alternatives.** for c, "cannot tell — no time written" or "not usable as a before-record because there is no time". For e, "hindsight, also not checkable ('close')" is fine.
+**Common errors.** d marked before-record because it says "expected"; e marked before-record because "always thought" claims an earlier belief.
 
 ### Item 4 (4 points)
 
-Answer — two flaws:
-1. **Being sure does not make an expectation right.** The label records how firmly a card was held; it does not change the outcome. Four cards each are far too few to show that "sure" cards come true more often (3 of 4 against 2 of 4 is a difference of one card).
-2. **A better record means a more complete record, not a surer or more often correct one.** If all eight cards were checkable, written before the rounds and labelled, they are equally good records, whatever the outcomes or labels.
+**Answer.** Flaw 1: being sure does not make a card right; four cards each (3 against 2) are too few to show a pattern. Flaw 2: a better record is a complete one; all eight cards can be equally complete records (checkable, written before, labelled).
 
 | Element | Points |
 |---|---|
@@ -90,15 +90,13 @@ Answer — two flaws:
 | Flaw 2: record quality is completeness, not label or outcome | 1 |
 | Flaw 2 applied: both coaches' cards can be equally complete records | 1 |
 
-Acceptable alternatives: "the coaches wrote about different games, so their cards are not comparable" can replace the support element of flaw 1.
-Common errors: "Ben's cards were worse because only 2 came true" — judges records by outcome.
+**Why.** The label records how firmly a card was held; it does not change the outcome, and a difference of one card shows nothing about the labels.
+**Acceptable alternatives.** "the coaches wrote about different games, so their cards are not comparable" can replace the support element of flaw 1.
+**Common errors.** "Ben's cards were worse because only 2 came true" — judges records by outcome.
 
 ### Item 5 (5 points)
 
-Model answers:
-- Tuesday: **"At Tuesday's 7:00 pm club night, in my friendly game against Jonah, when I offer a draw Jonah will accept it within 1 minute."**
-- Saturday: **"In Saturday's 4:00 pm final against Ravi, with about 30 spectators, when I offer a draw Ravi will accept it."**
-- (b) "My opponent" means a different person in a different setting each time; the two games could give different answers, so one card would be right and wrong at once.
+**Answer.** (a) *Tuesday 7:00 pm club night, friendly game against Jonah: Jonah will accept my draw offer within 1 minute.* *Saturday's 4:00 pm final against Ravi, about 30 spectators: Ravi will accept my draw offer.* (b) *My opponent* is a different person in a different setting each time, so the two games could settle it differently.
 
 | Element | Points |
 |---|---|
@@ -108,12 +106,12 @@ Model answers:
 | Saturday card is checkable | 1 |
 | (b) the original names no context, so the two games could settle it differently | 1 |
 
-Acceptable alternatives: any clear line for "accept" (says "draw agreed", shakes hands on the draw, stops the clocks). The two cards may set different lines; the point of the item is that each is tied to its own game.
-Common errors: one card naming both games; using the Tuesday result to settle the Saturday card.
+**Acceptable alternatives.** any clear line for "accept" (says "draw agreed", shakes hands on the draw, stops the clocks). The two cards may set different lines; the point of the item is that each is tied to its own game.
+**Common errors.** one card naming both games; using the Tuesday result to settle the Saturday card.
 
 ### Item 6 (5 points)
 
-Answer: a others' responses (the arbiter frowning at Jonah's talking) · b things or events (batteries) · c others' responses (Ravi looking relieved at Mei's draw offer) · d things or events (round start time) · e others' responses (spectators clapping at Ravi's resignation).
+**Answer.** a others' responses (*frown if I talk*) · b things or events (*batteries*) · c others' responses (*Ravi will look relieved*) · d things or events (*start late*) · e others' responses (*clap when I resign*).
 
 | Element | Points |
 |---|---|
@@ -123,12 +121,12 @@ Answer: a others' responses (the arbiter frowning at Jonah's talking) · b thing
 | d things or events, with deciding words | 1 |
 | e others' responses, with deciding words | 1 |
 
-Acceptable alternatives: for d, "others' responses" is not accepted; a student who notes that people cause a late start but that it is not a response to the arbiter's own action has reasoned correctly and earns the point for "things or events".
-Common errors: b as others' responses because "players use the clocks".
+**Acceptable alternatives.** for d, "others' responses" is not accepted; a student who notes that people cause a late start but that it is not a response to the arbiter's own action has reasoned correctly and earns the point for "things or events".
+**Common errors.** b as others' responses because "players use the clocks".
 
 ### Item 7 (5 points)
 
-Answer: (a) Expected response: the spectators go quiet when Mei sits down at the board (semi-final) · Stakes: 3 ("It matters a lot to me"). (b) Expected response: the arbiter checks Ravi's scoresheet twice · Stakes: not stated. (c) The story says nothing about how much it matters to Ravi; a rating of 2 is the classmate's guess, and the record must hold only what the story states.
+**Answer.** (a) The spectators go quiet when Mei sits down; stakes 3. (b) The arbiter checks the scoresheet twice; stakes not stated. (c) The story does not state the stakes, so 2 is the classmate's guess.
 
 | Element | Points |
 |---|---|
@@ -138,12 +136,13 @@ Answer: (a) Expected response: the spectators go quiet when Mei sits down at the
 | (b) stakes not stated | 1 |
 | (c) the rating is a reader's guess; only stated stakes are recorded | 1 |
 
-Acceptable alternatives: (a) "3 — she says it matters a lot" is ideal; "3" alone earns the point.
-Common errors: putting "it matters a lot" into the expected response; giving (b) a number.
+**Why.** The record holds only what the story states; *It matters a lot to me* gives (a) its 3.
+**Acceptable alternatives.** (a) "3 — she says it matters a lot" is ideal; "3" alone earns the point.
+**Common errors.** putting "it matters a lot" into the expected response; giving (b) a number.
 
 ### Item 8 (5 points)
 
-Answer: 1 not an expectation (event) · 2 stated expectation — Ravi · 3 inferred — by his coach · 4 not an expectation (hope) · 5 stated expectation — Mei.
+**Answer.** 1 not an expectation · 2 stated, Ravi · 3 inferred, by his coach · 4 not an expectation (hope) · 5 stated, Mei.
 
 | Element | Points |
 |---|---|
@@ -153,12 +152,12 @@ Answer: 1 not an expectation (event) · 2 stated expectation — Ravi · 3 infer
 | Line 4 not an expectation (hope) | 1 |
 | Line 5 stated, Mei | 1 |
 
-Acceptable alternatives: line 1 "inferred" is not accepted (no one in the line claims what Ravi expects). Line 5 without "Mei" earns the point only if the student writes "stated" and the line is clearly attributed in the next column.
-Common errors: line 3 as stated because it uses the word "expected"; line 5 attributed to Ravi because it is about him.
+**Acceptable alternatives.** line 1 "inferred" is not accepted (no one in the line claims what Ravi expects). Line 5 without "Mei" earns the point only if the student writes "stated" and the line is clearly attributed in the next column.
+**Common errors.** line 3 as stated because it uses the word "expected"; line 5 attributed to Ravi because it is about him.
 
 ### Item 9 (4 points)
 
-**Answer.** **No — not as it stands.** The time field says Monday 8:30 am, which is after the 8:15 bus was due, so as typed the card looks like a hindsight version; Tess's words were written in her text at 9:00 pm on Sunday, before the outcome, and that is the time the card must show. The card itself cannot be checked: *late* has no line, and *on Monday* does not say which bus. The confidence label is wrong: Tess wrote *I'm sure of it*, so the label is **sure**, not *likely*. (The context field, the Mill Road stop, is right.) Model rewrite: **"Written Sunday 9:00 pm (Tess's text). On Monday at the Mill Road stop, the Route 12 bus due at 8:15 am will arrive after 8:20 am (counts if it arrives at 8:21 or later). — sure."**
+**Answer.** No: 8:30 am Monday is after the 8:15 bus was due, but Tess wrote at 9:00 pm Sunday. *Late* has no line; the label should be *sure*. Rewrite: *Written Sunday 9:00 pm (Tess's text). On Monday at the Mill Road stop, the Route 12 bus due at 8:15 am will arrive after 8:20 am. — sure.*
 
 | Element | Points |
 |---|---|
@@ -167,6 +166,7 @@ Common errors: line 3 as stated because it uses the word "expected"; line 5 attr
 | Rewrite is checkable: the 8:15 am bus on Monday and a stated lateness line | 1 |
 | Rewrite shows the time written as Sunday 9:00 pm, the Mill Road context and the label *sure* | 1 |
 
+**Why.** As typed, the card looks like a hindsight version; Tess's words were written before the outcome, and that is the time the card must show. *On Monday* does not say which bus, and Tess wrote *I'm sure of it*, so *likely* is wrong. The context field, the Mill Road stop, is right.
 **Acceptable alternatives.** Any stated lateness line (after 8:15, after 8:20, more than 5 minutes late). A student who says the card *could* go on the record once the three fields are mended, and then mends them, has made the same judgement and earns full marks. A student who names all three faulty fields in the justification earns nothing extra.
 **Common errors.** *Yes — it has all four fields filled in* (filled is not correct); keeping 8:30 am because that is when the card was typed (the record must show when Tess's words were written); *likely* kept because it sounds careful (Tess's own word was *sure*, Lesson 4); a lateness line with no time (*very late*); adding a stakes rating the story does not give (note it in feedback; stakes are not an element here).
 

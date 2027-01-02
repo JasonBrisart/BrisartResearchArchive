@@ -1,6 +1,6 @@
 # Quarter 3 Quiz — Birdie and Boris at the Ice-Cream Van
 
-**Pre-Kindergarten** · Before and After · **Quarter 3** · **One-to-one, about 9 minutes per child** · **20 points**
+**Pre-Kindergarten** · Before and After · **Quarter 3** · **One-to-one, about 9½ minutes per child** · **20 points**
 
 Child: ______  Adult: ______  Date: ______
 
@@ -9,7 +9,7 @@ One adult plays four short puppet scenes at a pretend ice-cream van with one chi
 ## How the quiz is given
 
 - **One child, one adult.** Every item is given by one recording adult to one child at a small table. Each item's cards wait on their own numbered tray behind a low screen (a standing folder) and come out only when the item starts. The other children carry on with the lesson's play at the play stations with the class teacher, out of sight and hearing of the table. Nothing is scored from answers given in a group or in turn.
-- **Window and adult time (one assessing adult, class of 16).** The first 4 school days after Lesson 20, in play-time blocks; Lesson 21 follows when the window closes, and the lesson periods are not shortened. Per child: about 9 minutes: about 1 minute to settle and for the changeover, then item 1 about 1½ minutes, items 2 and 4 about 2 minutes each, item 3 (swap and repair) about 2½ minutes; a short stretch after item 2. Total: 16 children × 9 minutes = 144 adult minutes, which is 4 school days at about 36 assessing minutes a day (four children a day). The class teacher keeps the list and ticks each child off; every adult reads this script word for word.
+- **Window and adult time (one assessing adult, class of 16).** The first 4 school days after Lesson 20, in play-time blocks; Lesson 21 follows when the window closes, and the lesson periods are not shortened. Per child: about 9½ minutes: about 1 minute to settle and for the changeover, then item 1 about 1½ minutes, items 2 and 4 about 2 minutes each, item 3 (swap and repair) about 2½ minutes, and a half-minute stretch after item 2. Total: 16 children × 9½ minutes = 152 adult minutes, which is 4 school days at about 38 assessing minutes a day (four children a day). The class teacher keeps the list and ticks each child off; every adult reads this script word for word.
 - **Pace.** Never hurry an item. A child who tires stops after the current item and finishes, with the same script, the next day.
 - **One grid per child.** The adult writes 2, 1 or 0 for each element on that child's own grid (at the end of this paper), with a short note of exactly what the child did or said.
 - **What the quiz asks for.** Items 2, 3 and 4 each end with a "How do you know?" or a muddle to put right: the child links the prop to the job and the job to the reply, not just one card to one box.
@@ -28,6 +28,8 @@ One adult plays four short puppet scenes at a pretend ice-cream van with one chi
 
 *Adult says:* "We are playing the Pretend Ice-Cream Van. One job is the seller. One job is the customer." Point to each real prop in turn: "Here are the white hat, the scoop, the purse and the coin. Put each thing with its job."
 
+*Child does:* sorts the four props by job.
+
 | Element | 2 / 1 / 0 |
 |---|---|
 | (a) White hat and scoop both under the seller card. Two-choice prompt, for each of the two props not yet placed right: hold up the prop card: "With this job, or this job?" (customer, seller) | |
@@ -39,6 +41,8 @@ One adult plays four short puppet scenes at a pretend ice-cream van with one chi
 
 *Adult says:* Boris puts on the white hat and holds the scoop; he stands at the van window. Birdie holds the coin up to the window. "Birdie is going to guess what Boris will do. Which guess fits Boris's job? Put it in BEFORE." Record (a). "Why that one? How do you know? Point to what tells you." Record (b). Then put the cone cloud in BEFORE (replacing any other) and say: "Birdie's guess was: Boris will hand me a cone." Act: Boris takes the coin and hands Birdie an **ice lolly** on a stick. "Is what happened the same as Birdie's guess, or different?" Record (c).
 
+*Child does:* chooses the guess that fits Boris's job, explains how they know by pointing to what shows the job, and compares what happened with the guess.
+
 | Element | 2 / 1 / 0 |
 |---|---|
 | (a) The cone cloud in BEFORE. Two-choice prompt: "This cloud or this cloud?" (flies away, cone) | |
@@ -47,9 +51,11 @@ One adult plays four short puppet scenes at a pretend ice-cream van with one chi
 
 **3.** Swap the hat. *(6 points)*
 
-*Materials (tray 3):* the swap strip (before the swap / after the swap); one Birdie card and one Boris card side by side; the four prop cards in a row (coin, white hat, purse, scoop).
+*Materials (tray 3):* the swap strip (before the swap / after the swap); one Birdie card and one Boris card side by side; the four prop cards in a row (coin, white hat, purse, scoop); a second Boris card and a second Birdie card, kept behind the screen until (b).
 
-*Adult says:* "Watch: they swap." Boris gives Birdie the white hat and the scoop; Birdie gives Boris the purse and the coin. Boris holds up the coin at the van window. "Who will hand the ice cream now? Put their picture on 'after the swap', and put the thing that tells you next to it." Record (a). "Before the swap, who handed the ice cream? Put their picture on 'before the swap'." (Give the child a second copy of the picture they need.) Record (b). Then Boris says: "I always hand the ice cream! I'm the seller!" "Help Boris. Who is the seller now? Why?" Record (c).
+*Adult says:* "Watch: they swap." Boris gives Birdie the white hat and the scoop; Birdie gives Boris the purse and the coin. Boris holds up the coin at the van window. "Who will hand the ice cream now? Put their picture on 'after the swap', and put the thing that tells you next to it." Record (a). "Before the swap, who handed the ice cream? Put their picture on 'before the swap'." (Lay the second Boris card and the second Birdie card side by side, Boris first, so the child chooses between two pictures whatever is left from (a).) Record (b). Then Boris says: "I always hand the ice cream! I'm the seller!" "Help Boris. Who is the seller now? Why?" Record (c).
+
+*Child does:* follows the white hat across the swap, shows who had the job before, and repairs Boris's claim with a reason.
 
 | Element | 2 / 1 / 0 |
 |---|---|
@@ -62,6 +68,8 @@ One adult plays four short puppet scenes at a pretend ice-cream van with one chi
 *Materials (tray 4):* the game-circle mat; three picture cards in a pile in this order from the top: P2, P3, P1 (see the card list).
 
 *Adult says:* "Another day. Boris is the seller in the white hat. Then I say: the ice-cream game is over." Hang the white hat on the van's hook. "Here are three pictures of Boris. Put each one in the circle if he is doing the game job, or outside if the game is over." Hold up the copy of each picture in turn and name it; wait after each. Record (a). Then Birdie says: "Boris is the seller, so he'll sell me ice cream in the sandpit!" "Help Birdie. Will he? Why not?" Record (b).
+
+*Child does:* decides whether each picture shows the game job or a time after the game, and explains to Birdie why Boris will not sell ice cream in the sandpit.
 
 | Element | 2 / 1 / 0 |
 |---|---|

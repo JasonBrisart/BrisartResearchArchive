@@ -23,7 +23,7 @@ Grade 1 children learned that a reply is not the whole story: after a reply, som
 
 So one response can make one expectation a match and leave another not a match or can't tell yet. A friendly response is a match only for expectations about what is said.
 
-Teacher background. SST's glossary describes the Recursive Simulation Loop as "A repeated internal process where identity simulations are generated, tested against feedback, and revised." and adds that "The loop is ongoing and adjusts over time based on accumulated feedback congruence." (SST Appendix A). The plain point used here: one response is one moment in something that keeps going; later pages can show more. Children are not told about SST.
+Teacher background. SST's glossary describes the Recursive Simulation Loop as "A repeated internal process where identity simulations are generated, tested against feedback, and revised." and adds that "The loop is ongoing and adjusts over time based on accumulated feedback congruence." (SST Appendix A). The plain point used here: one response is one moment in something that keeps going; later pages can show more.
 
 **Classroom conventions, not from the manuscript:** the check words (C5), applied page by page.
 

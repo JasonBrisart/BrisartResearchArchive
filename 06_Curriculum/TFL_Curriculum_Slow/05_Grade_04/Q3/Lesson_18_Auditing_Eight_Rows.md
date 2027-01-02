@@ -44,7 +44,7 @@ Then: "So where did 'the boat has stopped dead' come from? Hold that question �
 
 ## Mini-Lesson (9 minutes)
 
-Script: "Today's traces are eight rows long. The audit is the same as in Lesson 13 — our class rule: every row from row 2 down, link test, ✗ and a reason, circle the first break, never mark a wrong expectation. What is new is what we do after we find a 'not in the row above' break: we look in the story. If the story describes a moment in between that the trace skipped, the break comes from a **missing moment**. If the story has no such moment, the entry was made up."
+Script: "Today's traces are eight rows long. The audit is the same as in Lesson 13 — our class rule: every row from row 2 down, link test, ✗ and a reason, circle the first break, never mark a wrong expectation. What is new is what we do after we find a 'not in the row above' break: we look in the story. If the story describes a moment in between that the trace skipped, the break comes from a **missing moment**. If the story has no such moment, the entry was invented, or it belongs in that row's own Notices."
 
 ### Worked example
 

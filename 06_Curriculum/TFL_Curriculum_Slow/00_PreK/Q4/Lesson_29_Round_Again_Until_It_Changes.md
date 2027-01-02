@@ -10,7 +10,7 @@
 | **Before** | [Lesson 28 — The Circle Picture](Lesson_28_The_Circle_Picture.md) |
 | **After** | [Lesson 30 — Telling The Whole Circle](Lesson_30_Telling_The_Whole_Circle.md) |
 | **Student material** | [Printout](Printouts/Lesson_29_Printout.md) · [Homework](Homework/Lesson_29_Homework.md) |
-| **Materials** | Pip, Dot and Bumble puppets; Pip's red scarf; the Little House with a doll's bed and a small toy box; the table circle mat; the big heart and small heart cards; ten lap tokens (large flat counters or bottle tops) and a token strip (a card with a row of four squares); the Lesson 29 printout (guess cards, four token stories, Adult notes box) |
+| **Materials** | Pip, Dot and Bumble puppets; Pip's red scarf; the Little House with a doll's bed and a small toy box; for the exit ticket, a doll's quilt (or any small blanket) and a cloth hung as a curtain; the table circle mat; the big heart and small heart cards; ten lap tokens (large flat counters or bottle tops) and a token strip (a card with a row of four squares); the Lesson 29 printout (guess cards, four token stories, Adult notes box) |
 | **Timing** | Gather 2 · Show 3 · Play 6 · Talk 2 · Goodbye 2 = 15 minutes |
 
 ## The idea
@@ -87,13 +87,13 @@ Story B is the contrast: with the small heart, Pip changes after one lap. Note i
 
 ## Goodbye (2 minutes)
 
-**Exit ticket** (each child, with the strip):
-1. Put three tokens on the strip. "Pip went round with 'under the bed' this many times. How many?"
-2. "What made Pip change to 'in the toy box'?"
+**Exit ticket** (each child, with the strip; a new story, told once with Bumble on the circle mat): Bumble holds the big heart. Lap 1: "My quilt is on my chair!" Not there. "On my chair!" Lap 2: "On my chair!" Not there. "On my chair, I'm sure!" Lap 3: "On my chair!" Not there, and Bumble sees a corner of the quilt poking out behind the curtain: "Behind the curtain!" Lap 4: "Behind the curtain!" There it is.
+1. "Put down a token for every lap Bumble started with 'on my chair'. How many?"
+2. "What made Bumble change his guess?"
 
 **Answers**
 1. Three.
-2. Bumble told him to look in the toy box (any answer naming Bumble's words or what Pip found out at the door).
+2. He saw a corner of the quilt poking out behind the curtain (any answer naming what Bumble found out at the lap 3 door).
 
 Closing sentence: "A sticking guess can go round and round until something we find out changes it — and going round does not make it right." Next lesson we tell a whole story round the circle to Dot.
 
@@ -105,4 +105,4 @@ Closing sentence: "A sticking guess can go round and round until something we fi
 
 ## Homework notes
 
-Home play: a hide-the-spoon game. A soft toy keeps guessing the spoon is in the same place lap after lap; the child puts down a pasta shell or button for each lap the toy keeps the same guess, until the grown-up at home gives a clue and the toy changes its guess. Optional, about 5 minutes. Not scored; nothing to mark and nothing to return.
+Home play: the child hides a toothbrush and is the one who finds out for the soft toy. The toy keeps guessing "under the cushion" go after go, and the child says "not there" and puts down a pasta shell for each go; when the child chooses, the child gives the toy a clue, the toy guesses again, and they find it. The child counts the shells and says what made the toy change (the child's own clue). Optional, about 5 minutes. Not scored; nothing to mark and nothing to return.

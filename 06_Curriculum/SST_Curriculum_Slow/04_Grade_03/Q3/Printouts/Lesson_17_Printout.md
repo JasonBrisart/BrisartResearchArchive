@@ -6,10 +6,10 @@ Name: ______  Date: ______
 
 ## Opening problem
 
-> Wednesday, 3:30 pm, Kettle Square Library: Tobias sat in the big reading chair and read *Pond Tales* aloud.
-> Saturday, 9:30 am, Saturday Market: Tobias sold a green stone at the Painted Stones table.
+> Wednesday, 3:30 pm, at the library: Tobias sat in the big chair. He read *Pond Tales* aloud.
+> Saturday, 9:30 am, at the market: Tobias sold a green stone at his stone table.
 
-Is Tobias a reader or a seller? ______________________________
+Is Tobias a reader or a seller? Can he be both? ______________________________
 
 ## Key idea
 
@@ -21,18 +21,18 @@ Is Tobias a reader or a seller? ______________________________
 ## Story pages — Week 1 in Kettle Square
 
 **Page 1 — Wednesday Story Hour (3:30–4:00 pm, Kettle Square Library)**
-1. At 3:30, Mr Lark rang the little library bell and the four ducklings sat on the rug.
-2. Tobias sat in the big reading chair and read the first page of *Pond Tales* aloud.
+1. At 3:30, Mr Lark rang the little bell. The four ducklings sat on the rug.
+2. Tobias sat in the big chair. He read the first page of *Pond Tales* aloud.
 3. Mr Lark held up the pictures after each page.
 
 **Page 2 — Thursday Drum Class (4:00–4:45 pm, Kettle Square Hall)**
-4. Before 4:00, Tobias carried the six drums out of the cupboard and set them in a circle.
+4. Before 4:00, Tobias took the six drums out of the cupboard. He set them in a ring.
 5. Ms Quill played a beat and said, "Beginners, copy me."
 6. Juniper copied the beat on the small drum.
 
 **Page 3 — Saturday Market (Kettle Square)**
-7. At stall 4, Juniper poured lemonade and took the coins.
-8. Dot sat beside her and wrote each sale in the market notebook.
+7. At stall 4, Juniper poured lemonade. She took the coins.
+8. Dot sat next to her. She wrote each sale in the notebook.
 9. At the Painted Stones table, Tobias sold a green stone.
 
 **Page 4 — Sunday Kestrels practice (10:00–11:00 am, Kettle Square Park)**
@@ -46,9 +46,9 @@ Page 1: Tobias reads the book to the others (line 2).
 
 **In Wednesday Story Hour, Tobias is the reader (line 2).**
 
-Juniper and Dot are not on page 1 → **not in this setting**.
+Juniper and Dot are not on page 1. So we write **not in this setting**.
 
-Not a role sentence: "Tobias is the reader." (Where? When? The setting is missing.)
+Not a role sentence: "Tobias is the reader." Where? When? The setting is missing.
 
 ## Practice — the role chart
 
@@ -72,8 +72,12 @@ In ______________________, Dot is the ______________________ (line ___).
 
 ## Exit ticket
 
-1. "Thursday, 4:45 pm, Kettle Square Hall: Tobias put the six drums back in the cupboard." Write a role sentence for Tobias.
+1. "Thursday, 4:45 pm, drum class: Tobias put the six drums back in the cupboard."
+
+   Write a role sentence for Tobias.
 
 ______________________________________________________________
 
-2. A friend wrote: "Juniper is the goalkeeper." What part of a role sentence is missing? ______________________
+2. A friend wrote: "Juniper is the goalkeeper."
+
+   What part of a role sentence is missing? ______________________

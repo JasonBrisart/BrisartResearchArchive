@@ -1,210 +1,80 @@
-# Lesson 19 Student Printout — The Guess Jar
+# Lesson 19 Printout — Pip's Guess Jar
 
-**Kindergarten** · Noticing and Remembering · **Quarter 3**
+**Kindergarten** · Noticing and Remembering · **Quarter 3** · **20 minutes**
 
-Name: ______________________________    Date: ______________________
+Child: ______  Adult: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## For the adult
 
----
+Every card for Lesson 19 is on this page. The adult says every word and does all the drawing; children watch, point, move cards and hold up tokens. No child reads or writes. The Mystery Parcel is never opened in this lesson.
 
-## Today's question
+The Guess Jar (classroom convention): a puppet's guess is drawn by the adult, shown to everyone, sealed, and opened only on the labelled day. On that day the drawing, not anyone's remembering, settles what the guess was.
 
-**The Guess Jar: children make a guess checked much later?**
+## Opening problem
 
-## What I think before the lesson
+Hold up the two match tokens from Lesson 18. Ask: "Pip guessed 'a duck' and the bag had a yellow duck. Which token?" Then: "Pip guessed 'a big duck' and the bag had a tiny duck. Which token?"
 
-Answer this **before** your teacher explains anything.
+## Key idea
 
-My first answer to today's question:
+Adult says: "Some guesses have to wait a long time before we can check them. So we keep the guess in a drawing. On the check day, the drawing tells us what the guess was."
 
-____________________________________________________________
+## Worked example — the Mystery Parcel and the Guess Jar
 
-____________________________________________________________
+**The jar label** (copy onto a sticky label for the jar):
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+| Guess Jar label |
+|---|
+| Open in Lesson 29 |
 
-Why:
+**Pip's guess drawing** (the adult draws it live in the lesson on a white card): a drum, with Pip's paw-print sticker in the corner.
 
-____________________________________________________________
+**Molly's tin (non-example):** Molly guesses "a bead"; nobody draws it; after one verse of the Tidy-Up Song she says "I guessed a button!". Then she guesses again, the adult draws a bead, it is sealed in the envelope, and the envelope settles it. The tin holds a glass marble.
 
-## Words I need today
+## Practice — the five step cards (cut out; lay them down in the order 4, 1, 5, 3, 2)
 
-**notice** — what I see, hear, or feel right now.
-
-My own example: ____________________________________________________________
-
-**remember** — what comes back from before.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Drawing it first means nobody can change it after."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: A child records fifty and the jar is opened ten weeks later.
-
-| Step | What I write |
+| Step card | Picture |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| 1 | Molly speaking, her little box still shut in front of her |
+| 2 | an adult's hand drawing on a card |
+| 3 | children looking at the drawing; Molly nodding |
+| 4 | the drawing going into an envelope with a round sticker |
+| 5 | the envelope being opened, with the box still shut beside it |
 
-Why this is a valid example:
+Molly's guess: "a coin". Her box holds a hair slide (opened at the end of Play).
 
-____________________________________________________________
+## On your own — two picture stories (one set per group of three)
 
-## Guided practice
+**Story 1 — Molly's Birthday Box**
 
-### Example one
+| Card | Picture |
+|---|---|
+| 1 | an envelope with a drawing of a jigsaw puzzle peeking out, and a small calendar page torn off ("a week ago") |
+| 2 | Molly with a speech bubble showing a book, next to a wrapped box |
+| 3 | the box open: a jigsaw puzzle inside |
 
-The case: A child draws a quantity instead of writing a number.
+For question A, lay the speech-bubble picture on the **left** and the envelope picture on the **right**.
 
-What was there before: ____________________________________________________________
+**Story 2 — Pip's Paint Mix**
 
-What happened: ____________________________________________________________
+| Card | Picture |
+|---|---|
+| 1 | a pot of blue paint, a pot of yellow paint, and an envelope with a drawing of a purple blob |
+| 2 | Pip with a speech bubble showing a green blob, next to a mixed pot of green paint |
+| 3 | the mixed pot of paint: green |
 
-How they relate: ____________________________________________________________
+For question A, lay the envelope picture on the **left** and the speech-bubble picture on the **right**.
 
-### Example two — this one is different
-
-The case: A guess made and checked in the same session.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Guesses recorded and sealed. Revisited in Lesson 29.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+Questions for both stories: A — "How can we find out what the puppet really guessed? Point: the puppet's words now, or the envelope?" B — "Check the guess." (The group places a green circle or an orange triangle.)
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
+1. "Where is Pip's parcel guess kept?" (The child points.)
+2. "When we open the parcel in Lesson 29, what will show what Pip guessed today: the drawing, or what Pip says that day?"
 
-____________________________________________________________
+## Adult notes
 
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Noticing means anything I can think of" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "We will find out much later. Your guess is safe in there."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name something noticed right now and something remembered
-- [ ] Complete 'I remember ___ so I guess ___' with a connected pair
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Kindergarten | Lesson 19 | Student Printout
+| What to note | Notes |
+|---|---|
+| Groups that chose the puppet's words over the envelope (story 1 or 2) | |
+| Groups that put a green circle on the paint story | |
+| Children who answered by pointing only | |

@@ -44,7 +44,7 @@ Steps 3–5: a congruent run under our convention. The record ends at week 5, so
 
 ## Practice
 
-Dov, Larch Hill Choir, five February rehearsals. The choir librarian codes the section's response. S_1 = −1, F = 0 at every rehearsal, α = 0.5, f(S) = S, feedback scale −3 to +3 (all classroom conventions, not manuscript values).
+Dov, Larch Hill Choir, five February rehearsals in his second year. The choir librarian codes the section's response. S_1 = −1, F = 0 at every rehearsal, α = 0.5, f(S) = S, feedback scale −3 to +3 (all classroom conventions, not manuscript values).
 
 | t | S_t | F̂_t | F_t | ε_t | ΔS_t | S_{t+1} | \|ε_t\| ≤ 0.5? |
 |---|---|---|---|---|---|---|---|

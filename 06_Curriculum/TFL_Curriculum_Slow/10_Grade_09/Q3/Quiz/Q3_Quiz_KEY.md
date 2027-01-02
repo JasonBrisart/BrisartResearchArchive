@@ -3,6 +3,8 @@
 
 Teacher only.
 
+**Administration.** One 15-minute period after Lesson 20, 20 points: short items at about three-quarters of a minute a point. Word counts (by script): 406 words to read — 20.3 per point, within the Grade 9 limit of 40; the model answers below total 155 words — 7.8 per point, within the limit of 10. Full marks never need more than the model answer's length.
+
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) or classroom convention | What it assesses |
@@ -14,6 +16,7 @@ Teacher only.
 
 ## Marking rules
 
+- Length earns nothing. A short answer that contains every element earns full marks; the model answers below show the expected length.
 - Mark each element in the tables below; partial credit is element by element, never by impression.
 - Item 2: error carried forward. If a series is wrong, the release cycle earns its point when it follows correctly from the student's series.
 - No points are given for agreeing with TFL, and none are lost for disagreeing with it. A student who argues, with the passages, that a sign belongs in a different bin can earn full marks for that part if the argument uses the bin definitions correctly.
@@ -24,7 +27,9 @@ Teacher only.
 
 ### Item 1 (5 points)
 
-(a) R1 → relative integration weights; R2 → persistence threshold; R3 → none (a choice about the length of a run, not a Core 2.5 dimension); R4 → none (a coding procedure, a choice at the level Core 4.6 calls "coding labels", not a dimension).
+**Answer.** (a) R1 relative integration weights; R2 persistence threshold; R3 none; R4 none. (b) Any two of: conditions of fading, conditions of revision, belief-based constraint.
+
+*Teacher note.* (a) R1 → relative integration weights; R2 → persistence threshold; R3 → none (a choice about the length of a run, not a Core 2.5 dimension); R4 → none (a coding procedure, a choice at the level Core 4.6 calls "coding labels", not a dimension).
 (b) Any two of: conditions of fading; conditions of revision; belief-based constraint.
 
 | Element | Points |
@@ -35,11 +40,13 @@ Teacher only.
 | (b) first missing dimension | 1 |
 | (b) second missing dimension | 1 |
 
-Acceptable alternatives: Core 2.5's own wording ("relative influence in integration", "a persistence boundary for simulation carry-over"); for R2, "persistence threshold, set at a strict 'above 6'". Common errors: calling R3 or R4 ‘parameters’ because they are on the card; calling R4 "relative integration weights" because it averages numbers; naming "E(t)" as a missing dimension (it is a declared variable, not a Core 2.5 dimension).
+Acceptable alternatives: Core 2.5's own wording ("relative influence in integration", "a persistence boundary for simulation carry-over"); for R2, "persistence threshold, set at a strict 'greater than 6'". Common errors: calling R3 or R4 ‘parameters’ because they are on the card; calling R4 "relative integration weights" because it averages numbers; naming "E(t)" as a missing dimension (it is a declared variable, not a Core 2.5 dimension).
 
 ### Item 2 (5 points)
 
-(a) 8, 5, 2 → E(2) = 5 persists; released after cycle 3. (b) 8, 4 → released after cycle 2. (c) Yes: E(2) = 5 and the rule is E(t) ≥ 5, so 5 persists.
+**Answer.** (a) 8, 5, 2: released after cycle 3. (b) 8, 4: released after cycle 2. (c) Yes: `E(2)` = 5, and the rule is `E(t)` ≥ 5.
+
+*Teacher note.* (a) 8, 5, 2 → E(2) = 5 persists; released after cycle 3. (b) 8, 4 → released after cycle 2. (c) Yes: E(2) = 5 and the rule is E(t) ≥ 5, so 5 persists.
 
 | Element | Points |
 |---|---|
@@ -53,7 +60,9 @@ Acceptable alternatives: ‘released at the end of cycle 3’ or ‘cycle 4 star
 
 ### Item 3 (6 points)
 
-(a) **A**, tendency (iii) the role of contradiction in redirecting an active simulation: the message contradicts a ship expectation, and the item compares responses to ambiguous flashes before and after it. (b) **B**: recordable (a setting of the equipment) but shows no tendency. (c) **C**: `F(t)` is a value in the classroom model; nothing a volunteer presses is a reading of it.
+**Answer.** (a) A — tendency (iii), contradiction redirecting a simulation: the message contradicts a ship expectation, and presses on ambiguous flashes are compared before and after it. (b) B — a screen setting, not any volunteer's response. (c) C — `F(t)` is a classroom-model quantity; nothing pressed is a reading of it.
+
+*Teacher note.* (a) **A**, tendency (iii) the role of contradiction in redirecting an active simulation: the message contradicts a ship expectation, and the item compares responses to ambiguous flashes before and after it. (b) **B**: recordable (a setting of the equipment) but shows no tendency. (c) **C**: `F(t)` is a value in the classroom model; nothing a volunteer presses is a reading of it.
 
 | Element | Points |
 |---|---|
@@ -68,7 +77,9 @@ Acceptable alternatives: for (a), tendency (ii) earns the tendency point only if
 
 ### Item 4 (4 points)
 
-Model answer: In this invented record, V4 reported not keeping a ship expectation but pressed ‘ship’ on 9 of 12 ambiguous flashes, so report and choices disagree. Under Core 5.2 the report "cannot bear the full interpretive weight of the model on its own", so it does not settle the question — and the presses do not automatically overrule it. The record shows one of the two things Core 5.1 describes simulation strength through (influence on ambiguity-sensitive behaviour); there is no persistence-across-windows record, so strength is only partly visible. The record is invented and says nothing about a real person.
+**Answer.** ‘V4's report (no) and choices (9 of 12 ‘ship’) disagree. Core 5.2: the report "cannot bear the full interpretive weight of the model on its own", and the presses do not overrule it either. With no persistence record, strength is only partly visible (Core 5.1). It is one invented record, about no real person.’
+
+*Teacher note.* In this invented record, V4 reported not keeping a ship expectation but pressed ‘ship’ on 9 of 12 ambiguous flashes, so report and choices disagree. Under Core 5.2 the report "cannot bear the full interpretive weight of the model on its own", so it does not settle the question — and the presses do not automatically overrule it. The record shows one of the two things Core 5.1 describes simulation strength through (influence on ambiguity-sensitive behaviour); there is no persistence-across-windows record, so strength is only partly visible. The record is invented and says nothing about a real person.
 
 | Element | Points |
 |---|---|

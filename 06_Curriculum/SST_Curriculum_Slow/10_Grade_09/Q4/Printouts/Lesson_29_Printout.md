@@ -62,7 +62,7 @@ Rate each candidate observation.
 
 ## On your own
 
-Dov, Larch Hill Choir, three April rehearsals in the church hall. The choir librarian codes the section's response F = 0, 0, 1. S_1 = 1, α = 0.5, f(S) = S (classroom conventions). Rival: a room-acoustics model, in which S_t is only Dov's estimate of how the section responds to his note-giving in this hall.
+Dov, Larch Hill Choir, three April rehearsals of his second year, in the church hall. The choir librarian codes the section's response F = 0, 0, 1. S_1 = 1, α = 0.5, f(S) = S (classroom conventions). Rival: a room-acoustics model, in which S_t is only Dov's estimate of how the section responds to his note-giving in this hall.
 
 (a) Compute the table (t · S_t · F̂_t · F_t · ε_t · ΔS_t · S_{t+1}).
 

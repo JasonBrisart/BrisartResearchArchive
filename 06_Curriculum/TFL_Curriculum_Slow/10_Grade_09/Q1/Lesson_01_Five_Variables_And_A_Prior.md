@@ -110,7 +110,7 @@ Card set A (Pier 3, a different moment from the worked example — the fog has t
 | A6 | a settled expectation, built over many trips, that Pier 3 sailings keep to the timetable even in fog | belief prior · Cross-cycle constraint, not a momentary variable |
 | A7 | "a sixth number: Tamsin's belief this cycle" | Does not belong on the board. The belief prior is not recomputed each cycle (Core 2.1 role column; Core 2.4). |
 
-Circulate with one question per pair: *Which card was hardest? What test question settled it?* Most pairs hesitate between A2 and A6. Settle it with the test: A2 is one remembered item brought forward now; A6 is a settled constraint that shapes which items get brought forward.
+Circulate with one question per pair: *Which two cards in set A are easiest to mix up, and what test question tells them apart?* Most pairs name A2 and A6. Settle it with the test: A2 is one remembered item brought forward now; A6 is a settled constraint that shapes which items get brought forward.
 
 ### Independent application
 

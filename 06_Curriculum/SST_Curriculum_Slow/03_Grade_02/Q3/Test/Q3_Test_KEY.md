@@ -13,7 +13,7 @@ Teacher only.
 | 3 | 19 | Teacher background SST Appendix A (Recursive Simulation Loop) | The page that checks "say" and "do" expectations, including no page yet |
 | 4 | 20 | Teacher background SST 2.5 (second paragraph), SST 2.3; try frame (classroom convention) | A three-try record and the clue a later try answered |
 | 5 | 21 | Teacher background SST 3.3 | Using a response clue (busy) to choose other ways; rejecting the same try louder |
-| 6 | 22 | Teacher background SST 2.1, SST 2.4 | Naming what changed between rows; "can't tell which" when two things changed |
+| 6 | 22 | Teacher background SST 2.1, SST 2.4 | Naming what changed between rows; "can't tell which" when two things changed; choosing the pair that lets us name the place |
 | 7 | 23 | Teacher background SST 5.3; check words (classroom convention) | Can't tell yet for an unclear response; meanings versus what was shown; a finding-out try |
 | 8 | 24 | Teacher background SST Appendix A; story map (classroom convention) | Finding and fixing the boxes of a story map that break a rule |
 | 9 | 18, 19 | Teacher background SST 2.2 | A two-part expectation with one part not shown |
@@ -22,7 +22,8 @@ Teacher only.
 
 ## Marking rules
 
-- **Administration.** Part A (items 1–9) is a private written response: each child answers on his or her own sheet behind a folder screen in the test's own 30-minute period, every item read aloud twice; score only what is on the sheet. Part B (items 10–11) is a one-to-one conference at the conference table during work time on the two school days after the test, about 2 minutes per child; score only the adult's word-for-word record.
+- **Administration.** Part A (items 1–9) is a private written response: each child answers on his or her own sheet behind a folder screen in the test's own 30-minute period, every item read aloud twice; score only what is on the sheet. Part B (items 10–11) is a one-to-one conference with one assessing adult at the conference table, in work time on the four school days after the test: about 2 minutes for each item plus 1 minute to change over, so 5 minutes a child and about 125 adult minutes for 25 children, over four days of about 31 minutes; score only the adult's word-for-word record.
+- **Words by script (counted).** Part A: the adult reads 573 words of items (their stories included) twice and 171 words of class rules — about 1,320 words, about 11 minutes of reading at 120 words a minute inside the 30-minute period. Children read nothing unaided and write only ticks and circles. Part B: prompts of 36 and 28 words, each read twice; the model answers are about 60 and 65 words, said by the child and written by the adult.
 - **One reattempt, without hints.** In Part B the adult may say "Tell me again" once per item and nothing else; score the better answer. Part A has no reattempt during the test.
 - **Partial credit** is by the element tables; each element is scored on its own.
 - **Reasons in the child's words** earn an element when they give what it requires about this story. Spelling and handwriting are never scored.
@@ -72,16 +73,16 @@ Teacher only.
 
 ### Item 4 (4 points)
 
-**Answer:** (a) try 1 not a match; try 2 not a match; try 3 match. (b) "in the middle of a tune".
+**Answer:** (a) try 1 not a match; try 2 not a match; try 3 match. (b) "I'm in the middle of a tune." — try 1's response, the clue try 3 used.
 
 | Element | Points |
 |---|---|
 | try 1: not a match | 1 |
 | try 2: not a match | 1 |
 | try 3: match | 1 |
-| (b) circles "in the middle of a tune" (or the whole response) | 1 |
+| (b) circles "I'm in the middle of a tune." | 1 |
 
-**Acceptable alternatives:** none needed. **Common errors:** try 1 can't tell yet "because he said wait" — "Wait" is a clear not-now: the turn was not given.
+**Acceptable alternatives:** none needed. **Common errors:** try 1 can't tell yet "because he said wait" — "Wait" is a clear not-now: the turn was not given; (b) "My turn?" — Kiki's own try, not a response; (b) "Yes, your turn." — the response to try 3, not the clue it used.
 
 ### Item 5 (4 points)
 
@@ -98,16 +99,16 @@ Teacher only.
 
 ### Item 6 (4 points)
 
-**Answer:** (a) the setting; (b) who responded; (c) both — can't tell which; (d) the first sentence.
+**Answer:** (a) both — can't tell which (the hall and Beans, then the music room and Mr Oak); (b) who responded (the same hall at playtime; Beans, then Mr Oak); (c) the setting (Mr Oak both times; the music room, then the hall); (d) B and C — the only pair where just the place changed.
 
 | Element | Points |
 |---|---|
-| (a) the setting | 1 |
+| (a) both — can't tell which | 1 |
 | (b) who responded | 1 |
-| (c) both — can't tell which | 1 |
-| (d) ticks "In the music room, Mr Oak said, 'Feet still in music, please.'" | 1 |
+| (c) the setting | 1 |
+| (d) ticks B and C | 1 |
 
-**Acceptable alternatives:** none needed. **Common errors:** (c) "the setting" — the responder changed too; (d) "Hopping is naughty" (the same hop got "Great hopping!" in the hall).
+**Acceptable alternatives:** none needed. **Common errors:** (a) "the setting" — the responder changed too; (d) A and B — two things changed there, so we cannot tell which one made the difference (Lesson 22).
 
 ### Item 7 (4 points)
 
@@ -199,5 +200,5 @@ Teacher only.
 - Item 3 C or D → Lesson 19 say/do trays; Reteaching R5 "What happened next?".
 - Item 4 or item 11 errors → Lesson 20 three-row record; item 8 row 2 errors → Lesson 20 non-example and Lesson 24 broken-map exit ticket.
 - Item 5 B or D → Lesson 21 list-first routine.
-- Item 6 (c) "the setting" → Lesson 22 discussion prompt 1.
+- Item 6 (a) "the setting", or (d) A and B → Lesson 22 discussion prompt 1 (name a difference only when one thing changed).
 - Item 7 or item 10 "not a match" → Lesson 23 three steps; Reteaching R6.

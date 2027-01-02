@@ -41,7 +41,7 @@ Why is outing 2 a match? Check the response against the expectation stated *befo
 
 **Not like this:** ‘Outing 3 was a match, so Ilse's identity simulation has stabilized.’
 
-## Practice — Dov, Larch Hill Choir (the three rehearsals of the spring term)
+## Practice — Dov, Larch Hill Choir (the three rehearsals of the spring term in his first year)
 
 | Rehearsal | Stated expectation (before) | Action | Self-description (choir noticeboard) | Recorded response | Match? |
 |---|---|---|---|---|---|

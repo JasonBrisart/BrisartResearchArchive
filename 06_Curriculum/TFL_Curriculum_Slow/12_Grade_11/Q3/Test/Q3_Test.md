@@ -60,11 +60,11 @@ Order 1 sessions were all run in the morning and Order 2 sessions all in the aft
 
 | Point | The team's response |
 |---|---|
-| (a) Uncertainty side: *"Gauze 7 has never been checked with control trials. It may not be high ambiguity on your screen."* | Answer with reason: *"Gauze 7 is the maker's 'high' setting, so it is high ambiguity."* |
-| (b) Arousal side: *"A 5-token stake may simply raise general arousal; you cannot tell that from support for a particular prediction."* | Accept and change: *"We will add a heart-rate band."* |
-| (c) Any side: *"Will a 5-token stake matter to participants at all?"* | Cannot yet answer: *"We will look at the manipulation check after the study and decide then whether it worked."* |
+| (a) Arousal side: *"Your side token sits in a dish beside the bag, well away from the gauze screen. If participants never look at it, it cannot recur for any reason, so 'no extra side-token recurrence after 5-token rounds' would separate nothing."* | Answer with reason: *"We record the side token's recurrence in every round, so the arousal-only account is covered."* |
+| (b) Any side: *"Asking 'how much does this round matter?' before every token may itself make participants dwell on their prediction."* | Accept and change: *"We will drop the rating."* |
+| (c) Any side: *"S01–S15 all play one block order and S16–S30 the mirror order. If the two groups differ, you cannot tell the order from the people."* | Answer with reason: *"Participants were assigned to the two orders at random before the first session, and every participant plays both stakes, so each stake comparison is made within participants, in both orders."* |
 
-For each, judge whether the team's response is adequate, say why, and write a better response (category, and the change, reason or plan).
+For each, judge whether the team's response is adequate and say why; where it is not, write a better response (category, and the change, reason or plan).
 
 **7.** Two labs disagree. *(6 points)* Saltmarsh's revised study and the Hollin Bank study ran the same comparison:
 
@@ -74,14 +74,14 @@ For each, judge whether the team's response is adequate, say why, and write a be
 | Stakes | 1 or 5 tokens, fixed schedule | 1 or 5 tokens, fixed schedule |
 | Participants | 30 | 12 |
 | Token colours | fresh set in each block | fresh set in each block |
-| Coding | blind | blind |
-| Persistence rule | course rule (uncodeable ends a run) | a run continues through an uncodeable round |
-| Uncodeable responses | 3% of high-stake rounds, 11% of low-stake rounds | 4% of high-stake rounds, 15% of low-stake rounds |
+| How a prediction is made | written on a slip | said aloud; an assistant types it |
+| Coding | blind; course rule (uncodeable ends a run) | blind; course rule (uncodeable ends a run) |
+| Uncodeable responses | 3% of rounds at each stake | 19% of rounds at each stake |
 | Manipulation check, high versus low | 6.1 versus 2.6 | 5.9 versus 2.8 |
-| Mean persistence run, high versus low | 2.1 versus 1.2 | 2.2 versus 2.0 |
+| Mean persistence run, high versus low | 2.1 versus 1.2 | 1.2 versus 0.8 |
 
 (a) Check candidate explanation 1, a weak manipulation at Hollin Bank, against the table.
-(b) Check candidate 2, the difference in persistence rules: what does it predict about each lab's runs, and does the table fit?
+(b) Check candidate 2, the way predictions were made: what does it predict about each lab's runs, and does the table fit?
 (c) Check candidate 3, chance, given the sample sizes.
 (d) Name a resolving observation that needs no new participants, and say what each possible outcome would show.
 

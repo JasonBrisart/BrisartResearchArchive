@@ -8,7 +8,7 @@ Name: ______  Date: ______
 
 **Tally rule (classroom convention, not from SST):** "Count the ✓, ✗ and ? marks. Each part of a two-part expectation counts as one try. Write: '__ out of the __ tries that could be checked' (✓ out of ✓ + ✗), and say how many were ?."
 
-Hector the hen sells eggs. His card each day: "Mr Whisk the cat, the baker, will buy six eggs before 9:00."
+Hector the hen sells eggs. Mr Whisk the cat is a baker. Hector's card each day says, "Mr Whisk will buy six eggs before 9:00." The marks are done for you.
 
 | Day | Record | Mark |
 |---|---|---|
@@ -33,6 +33,6 @@ The record does not show _______________________________________________.
 
 ## Task 3 — Fix an overclaim (1 point)
 
-"Mr Whisk never buys Hector's eggs." Rewrite it so it says only what the record shows.
+"Mr Whisk never buys Hector's eggs." Rewrite it. Say only what the record shows.
 
 ____________________________________________________________________

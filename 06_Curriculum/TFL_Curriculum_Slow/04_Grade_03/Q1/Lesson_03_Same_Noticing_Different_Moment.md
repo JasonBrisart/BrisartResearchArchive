@@ -18,6 +18,8 @@ Two characters can take in exactly the same thing and still have different momen
 
 The moment card is our classroom recording format; the manuscripts do not give it. Today's tool is the **side-by-side comparison**: two cards next to each other with a same/different column. When line 2 is the same and line 5 is different, students look up the card for the first line that differs.
 
+**Starting from Grade 2.** Grade 2 Lesson 2 ("Why They Differed") taught that two characters can expect different things because they remember different things. Students arrive with that idea, so today opens with it rather than re-teaching it. What is new is the record: two whole five-line cards side by side, read down from line 2 (line 1 always names a different person) to the first line that differs, with that difference traced on to lines 4 and 5.
+
 No new term today. Students use notice, remember, expect, moment card and right now exactly as defined in Lessons 1–2.
 
 **The misunderstanding this lesson exists to prevent (M1):** "Right now is just what you see." If that were true, Mr Okafor and Kenji, who hear the same bell, would have the same moment. They do not. A second trap sits beside it: "Kenji's expectation was wrong, so his card is wrong." A card records the moment a character had. It is not a score for whether the character guessed right.

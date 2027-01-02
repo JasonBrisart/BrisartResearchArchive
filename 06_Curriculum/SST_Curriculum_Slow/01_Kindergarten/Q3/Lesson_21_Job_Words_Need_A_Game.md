@@ -107,4 +107,4 @@ Close: "A job is for its game, and a careful job sentence names the game. Next t
 
 ## Homework notes
 
-Home play (optional, about 5 minutes, not scored, nothing to return): the family makes a paper badge for Sock Puppet Sam for a pretend café ("For this game, Sam is the waiter"). At the end someone rings a spoon on a cup 3 times, and the badge comes off. Then Teddy says "Sam is a waiter" and the child helps say it carefully: "In the café game, Sam was the waiter." Nothing is written down; the child is not asked about their own jobs.
+Home play (optional, about 5 minutes, not scored, nothing to return): the family makes a paper camera badge for Sock Puppet Sam for a pretend photo game ("For this game, Sam is the photographer"). At the end someone rings a spoon on a cup 3 times, and the badge comes off. Then Teddy says "Sam is a photographer" and the child helps say it carefully: "In the photo game, Sam was the photographer." Sam then pretends to eat lunch: is he the photographer at lunch? (No — the game is over.) Nothing is written down; the child is not asked about their own jobs.

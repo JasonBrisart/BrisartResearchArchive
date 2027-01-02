@@ -6,8 +6,8 @@ Name: ______  Date: ______
 
 ## Opening problem
 
-> Issue 1: Rosa's sign said **FREE PAPER** in black pen. It was taped on the left of the Room 4B door.
-> Issue 2: Rosa's sign said **FREE PAPER — TAKE ONE** in red pen. It was taped on the left of the Room 4B door.
+> Issue 1: Yasmin's sign said **FREE PAPER** in black pen. It was taped on the left of the Room 4B door.
+> Issue 2: Yasmin's sign said **FREE PAPER — TAKE ONE** in red pen. It was taped on the left of the Room 4B door.
 
 What is different? ______________________________________________
 
@@ -57,7 +57,7 @@ The answer cards are the readers' response, not part of the crossword. "Harder" 
 | Duck's name | | | |
 | How the pond was drawn | | | |
 
-## On your own — Felix's photo wall
+## On your own — Luca's photo wall
 
 > **Friday 1:** 12 photos. No captions. The bottom of the board was 1 metre from the floor. The wall was outside Room 4B. All the photos were in colour. 2 people stopped to look.
 > **Friday 2:** 8 photos. A handwritten caption under each photo. The bottom of the board was 1 metre from the floor. The wall was outside Room 4B. Nobody wrote down whether the photos were in colour. 3 people stopped to look.
@@ -76,7 +76,7 @@ ______________________________________________
 
 ## Exit ticket
 
-> Rosa's planning board for Issue 4 had 6 sticky notes, all yellow, pinned by the window. Her board for Issue 5 had 6 sticky notes, yellow and green, pinned by the window.
+> Yasmin's planning board for Issue 4 had 6 sticky notes, all yellow, pinned by the window. Her board for Issue 5 had 6 sticky notes, yellow and green, pinned by the window.
 
 1. Fill the table.
 

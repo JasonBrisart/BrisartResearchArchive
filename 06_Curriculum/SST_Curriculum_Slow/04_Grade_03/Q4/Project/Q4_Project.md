@@ -8,9 +8,9 @@ Name: ______  Date: ______
 
 ## The task
 
-Kip the crab entered the Pebble Beach Sandcastle Contest on two Sundays. Mrs Tuttle the turtle was the judge. Kip wrote a report about it, and his report has six problems. Your job: find more than one reason for what happened on Sunday 1, choose a clue that would help decide, chart what Kip changed on Sunday 2, write a careful ending, and fix Kip's report.
+Kip the crab entered the Pebble Beach Sandcastle Contest on two Sundays. Mrs Tuttle the turtle was the judge. Kip wrote a report about it, and his report has six problems. Your job has five parts. Find more than one reason for what happened on Sunday 1. Design a clue that would help decide. Chart what Kip changed on Sunday 2. Write a careful ending. Fix Kip's report.
 
-Everything you need is on these pages. You can do Part A after Lesson 25, Part B after Lesson 27, Part C after Lesson 28, Part D after Lesson 29 and Part E after Lesson 30.
+Everything you need is on these pages. Each part says which lesson it follows.
 
 ## The story: The Pebble Beach Sandcastle Contest
 
@@ -70,7 +70,7 @@ These are classroom conventions, not from SST.
 1. Write at least two reasons that could explain why Mrs Tuttle walked past castle 1 on Sunday 1. For each, write the line that gives it or "The story doesn't say."
 
 **Part B — A telling clue (after Lesson 27)**
-2. Choose two of your reasons. Describe a clue — a Sunday you would want to see — that would tell which reason fits better. Under each reason, what would you expect to see on that Sunday?
+2. Choose two of your reasons. Design a telling clue: a Sunday you would want to see. What would you expect to see that Sunday under each reason?
 3. Does Sunday 2 decide between your two reasons? Write the reason that fits better and the line that shows it, or "Can't decide yet. We would need ___."
 
 **Part C — Kip's change chart (after Lesson 28)**
@@ -83,7 +83,7 @@ These are classroom conventions, not from SST.
 | Words about self | | |
 
 **Part D — A careful ending (after Lesson 29)**
-5. Mark each part of Kip's card ("Mrs Tuttle will stop at my castle and point at my tower") on both Sundays, write the tally sentence, and write a careful ending.
+5. Kip's card was "Mrs Tuttle will stop at my castle and point at my tower." Mark each part on both Sundays. Write the tally sentence. Then write a careful ending.
 
 | Sunday | Part 1: stop at my castle | Part 2: point at my tower |
 |---|---|---|
@@ -91,7 +91,7 @@ These are classroom conventions, not from SST.
 | 2 | | |
 
 **Part E — Fix Kip's report (after Lesson 30)**
-6. For each of Kip's six sentences, name the idea it breaks, say why (which line of the story or record shows the problem), and rewrite it.
+6. Check each of Kip's six sentences. Name the idea it breaks. Give the line that shows the problem. Then rewrite the sentence.
 
 ## What to hand in
 
@@ -103,4 +103,8 @@ These are classroom conventions, not from SST.
 
 ## What is never scored
 
-Whether you agree with Mrs Tuttle's judging, which castle you think was best, and whether Kip's expectation came true. Nothing about you is asked for or marked — only your reasoning about Kip's story and report.
+- Whether you agree with Mrs Tuttle's judging.
+- Which castle you think was best.
+- Whether Kip's expectation came true.
+
+Nothing about you is asked for or marked. We mark only your thinking about Kip's story and report.

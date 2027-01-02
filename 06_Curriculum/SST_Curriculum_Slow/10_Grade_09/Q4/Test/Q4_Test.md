@@ -23,11 +23,11 @@ Answer every item; classroom conventions (feedback scale −3 to +3, f(S) = S so
 (b) Is there a congruent run? State the step where it starts and the step where it ends.
 (c) Explain why this record cannot show that "the prediction error approaches zero over successive iterations" (SST Appendix B.3).
 
-**3.** An invented phone app advertises: *‘Built on SST Appendix C.3! Answer ten questions and we will tell you your α and whether you are an anxious person.’* SST Appendix C.3 is titled "Emotional Feedback Learning Rate Calibration"; its goal is to "Quantify the affective learning rate", and its hypothesis links a higher α to "trait anxiety". *(5 points)*
+**3.** An invented phone app advertises: *‘Built on SST Appendix C.1! Post a short self-introduction video, get reactions from our members, and we will tell you how fast your identity updates.’* SST Appendix C.1's goal is to "Measure real-time identity simulation updating in response to varying emotional feedback." Its design: "Participants engage in a task where they present short video or text self-descriptions and receive randomized emotional feedback (positive, negative, neutral) from simulated peers." *(5 points)*
 
-(a) State in your own words what C.3 actually proposes, and one way the app's description differs from it.
-(b) State C.3's status as the manuscript itself reports it, naming the part of the manuscript that shows that status.
-(c) Give one reason neither C.3 nor the app may be used to say anything about any person.
+(a) State in your own words what C.1 actually proposes, and one way the app's description differs from it.
+(b) State C.1's status as the manuscript itself reports it, naming the part of the manuscript that shows that status.
+(c) Give one reason neither C.1 nor the app may be used to say anything about any person.
 
 **4.** Cobble Row Bakery (invented). Bryony is the new counter supervisor; the bakery's owner keeps this log and codes customers' response at the counter. *(10 points)*
 
@@ -51,21 +51,27 @@ Answer every item; classroom conventions (feedback scale −3 to +3, f(S) = S so
 **5.** A rival model for item 4. A ‘customer-taste’ model keeps B.2 and every number in your item 4 table, but reads S_t as nothing more than Bryony's estimate of how much customers like the bakery's current range of bread. *(10 points)*
 
 (a) State what S_t stands for under SST's reading and what it stands for under the customer-taste model.
-(b) Design one observation on which the two models would disagree. (Hint: change one thing that the two meanings of S_t disagree about, and keep Bryony's job the same.) Be specific about what is recorded and by whom, and name one other factor that must be recorded or held fixed so the result can be read.
-(c) Complete the table for your observation, then answer below it.
+(b) Which one of these observations could tell the two models apart? Say briefly why each of the other three cannot.
+
+- P. The owner codes customers' response for three more days.
+- Q. The owner asks ten customers whether they like the bread.
+- R. The bakery replaces its whole bread range while Bryony stays supervisor; before the first new-range day, the owner codes the response Bryony says she expects.
+- S. Bryony runs the counter for a day while the owner is away; nothing is coded.
+
+(c) Complete the table for the observation you chose, then answer below it.
 
 | | Customer-taste model | SST's reading |
 |---|---|---|
-| What it expects your observation to show | | |
+| What it expects the observation to show | | |
 | Where that expectation comes from (stated in SST, or an inference from a section you name) | | |
 
-What can your observation settle, and what can it not settle?
+What can this observation settle, and what can it not settle?
 
-**6.** Write a bounded verdict on SST 4.1's prediction, using the invented record below. *(10 points)*
+**6.** Write a bounded verdict on this claim from SST 2.4, using the invented record below. *(10 points)*
 
-SST 4.1 Prediction: "Individuals exposed to environments with stable, affirming feedback will show reduced variability in self-concept over time and increased affective coherence during social tasks"
+SST 2.4: "Successful minimization of prediction error over time leads to the stabilization of a perceived social identity."
 
-> Line 1. Saltgate Lighthouse Museum: over twelve weeks the volunteer coordinator codes visitor response to the guide Tobin at +2 every week.
-> Line 2. Tobin's variability score (the range of the weekly self-description codes in the volunteer newsletter, comparing weeks 1–4 with weeks 9–12 as in Lesson 24; classroom convention, not a manuscript value) is 4 for weeks 1–4 and 2 for weeks 9–12.
+> Line 1. Whitmore Barn Dance Club: Orla is the new caller. Each week the club secretary logs the size of her error, |ε_t| (the code of the dancers' response minus her stated expectation, sign ignored): weeks 1–4: 2, 2, 1, 2; weeks 9–12: 0, 0.5, 0, 0.
+> Line 2. The newsletter editor codes Orla's weekly line about her role from 1 to 7. Her variability score (the range of a four-week block's codes, as in Lesson 24; classroom convention, not a manuscript value) is 3 for weeks 1–4 and 5 for weeks 9–12.
 
-Your verdict must state: (a) what the claim proposes; (b) its formal counterpart in Appendix B, or that there is none; (c) the evidence the manuscript reports, with sections; (d) whether Tobin's record is contrary to, compatible with, or indeterminate for the prediction, and what record would count against the claim; (e) where your verdict stops.
+Your verdict must state: (a) what the claim proposes; (b) its formal counterpart in Appendix B, or that there is none; (c) the evidence the manuscript reports, with sections; (d) whether Orla's record is contrary to, compatible with, or indeterminate for the claim, and what record would count against the claim; (e) where your verdict stops.

@@ -1,228 +1,141 @@
-# Seminar 1 Student Printout — The Framework As Object Of Study
+# Seminar 1 Printout — The Specification and Its Purpose
+**Doctoral Year 1** · Specification Audit · **Quarter 1** · **3 hours**
 
-**Doctoral Year 1** · Specification Audit · **Quarter 1**
+Name: ______  Date: ______
 
-Name: ______________________________    Date: ______________________
+## Opening problem
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+*Preparation question (bring your answer):* Copy Core 1.0's problem sentence and list its five verbs; copy the Exploratory Abstract's first sentence.
 
----
+Core 1.0 problem sentence: ____________________________________________
 
-## Today's question
+The five verbs: 1. ______ 2. ______ 3. ______ 4. ______ 5. ______
 
-**The Framework As Object Of Study: participants establish the seminar's stance and its limits?**
+Exploratory Abstract, first sentence: ____________________________________________
 
-## What I think before the seminar
+## Entry check
 
-Answer this **before** your teacher explains anything.
+Write alone. Items 1–3 during the Reading Check; items 4–5 at the start of Workshop. A miss is a signal for reteaching, not a grade.
 
-My first answer to today's question:
+**Caldersyke entry sheet** (invented protocol excerpt; six lines)
 
-____________________________________________________________
+1. Hypothetical volunteers watch a harbour scene with two cranes, north and south, partly hidden by sea mist, and type a prediction of which crane will swing next.
+2. A correct prediction earns 1 or 10 points; the two stakes alternate within each volunteer.
+3. During a filler task after each prediction, four probes ask what is on the volunteer's mind; an answer naming the predicted crane is coded 'match'.
+4. Persistence is the number of probes coded 'match' in a trial (0–4).
+5. After the fourth probe of each trial, volunteers rate how much the prediction mattered to them (1–7).
+6. The draft's conclusion line: 'Persistence was longer at 10 points, which shows that TFL is true.'
 
-____________________________________________________________
+1. Write one located finding on the stake rating (section and text, problem, consequence, repair).
+2. An examiner says: 'Your stake rating could track effort.' The author replies: 'We now predict persistence may rise or stay level.' Name what the reply is.
+3. Arousal rises with the stakes in this task. Are TFL and an arousal-only account observationally equivalent for this design? Say why.
+4. Sort each statement as Core claim, Exploratory-only claim, or protocol (classroom) convention:
+   - (a) Affect governs whether a simulation persists from one cycle to the next.
+   - (b) Groups exposed to a shared ambiguous situation converge on shared expectations.
+   - (c) The stakes are 1 and 10 points.
+5. Write the inference ceiling for a Caldersyke result in which persistence is longer at 10 points than at 1 point.
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+## Key idea
 
-Why:
+- A **specification** is the full set of statements an edition makes about the loop's variables, rules, conditions and predictions, read as a description that any model of TFL must satisfy.
+- A **purpose statement** is the question an audit holds a specification to, quoted with its section. For the Core, by default, it is Core 1.0's structural problem, whose five verbs give the audit five sub-questions: *generated, maintained, recur, bias, resolve*.
+- An **audit entry** records one specification point: section · anchor · edition · status · consequence. The **anchor** is the exact manuscript words, at most 25, in quotation marks.
+- Statuses: **declared**, **open**, **excluded**, **underdetermined** — applied in the order of Card 1's test, and given separately for each edition (**edition-indexed status**). Open and underdetermined differ in one thing: whether a passage acknowledges that the point is left free.
 
-____________________________________________________________
+> **Card 1 — Audit entry and status test**
+> *Classroom convention: the manuscripts give no such rule.*
+>
+> **Audit entry (Convention 1).** An audit entry gives, in this order: Section · Anchor (the exact words, at most 25, in quotation marks) · Edition · Status (declared, open, excluded or underdetermined, by the status test) · Consequence (which part of the stated purpose cannot be settled unless the point is fixed, or 'none for this purpose'). The default purpose for the Core is Core 1.0's structural problem.
+>
+> **Status test (Convention 2).** Apply in order. (1) Excluded: a passage places the point outside what the edition explains or specifies. (2) Declared: a passage commits the edition to one answer, in prose or in a definition table, so every admissible rendering must agree. (3) Open: the edition leaves the point unfixed and a passage says so: it names the point as a parameter without a value (Core 2.5), lists it or a class containing it among permitted adaptations (Core 4.6), says it is not fixed (Core 4.4, 4.6), says a formula commits to nothing beyond the prose (Core 2.5), or calls it an open problem (Exploratory 5.0). (4) Underdetermined: the edition uses or needs the point, no passage acknowledges it as unfixed, and two admissible renderings can differ on it with a different consequence (from Seminar 4, shown by a witness). A point the edition neither uses nor needs is silent and is not an entry. Give the status separately for each edition. Where a passage has two plain readings, state both, classify under each, and name the reading adopted.
 
-## Words I need today
+"Admissible rendering" is made exact in Seminar 3. Until Seminar 4, an underdetermined entry carries a witness idea in words: two renderings that agree on everything except the point, and what would differ between them.
 
-**specification audit** — a documented catalogue of what has not been said.
+## Worked example
 
-My own example: ____________________________________________________________
+Two entries from the Orrell draft (below), taken through the test in order.
 
-**deliberate exclusion** — a scoped absence the specification states.
+| Step | E3: Core 5.4 consciousness sentence, marked 'underdetermined gap' | E4: Core 2.5 "TFL is governed by a minimal parameter structure.", marked 'underdetermined: no numbers' |
+|---|---|---|
+| Location | The words are in Core 5.4, second paragraph. Pass. | The words open Core 2.5. Pass. Orrell's point is the absence of values. |
+| Excluded? | Yes: Core 5.4 places the point outside what the Core explains. Stop. | No passage places parameter values outside TFL. |
+| Declared? | — | No passage commits the Core to a value. |
+| Open? | — | Yes: Core 2.5 names each parameter without a value, and Core 4.6 lists parameter values among permitted adaptations. Stop. |
+| Status | excluded | open |
+| Consequence | none for this purpose: Core 1.0's problem does not ask what consciousness is | the amounts in the *maintained* and *resolve* sub-questions cannot be settled until a rendering sets the values |
 
-My own example: ____________________________________________________________
+In both entries Orrell called a deliberate feature of the text a gap: a boundary (E3) and an acknowledged freedom (E4).
 
-**acknowledged open** — something the specification flags as undetermined.
+**Non-example.** 'The Core is vague about emotion.' No section, anchor, edition, status or consequence: an impression, not an entry. Converted, it splits into an excluded point (Core 5.4: "Affective intensity is modeled here only in the minimal form required for persistence and reentry, not as a full theory of emotion or phenomenology.") and a declared one (Core 2.3: "Affective intensity functions exclusively as a persistence condition.").
 
-My own example: ____________________________________________________________
+## Practice
 
+**The Orrell audit draft** (invented; by Dr Henrike Orrell). Every anchor in the draft is offered as the manuscript's exact words; check each one.
 
-## Follow-along notes
+*Purpose line:* 'Purpose: to find what TFL leaves out.'
 
-This is the first seminar of the year.
+| Entry | Section | Anchor | Edition | Status | Consequence |
+|---|---|---|---|---|---|
+| E1 | Core 2.5 | 'the weights decide how much each input counts' | Core | open | 'bias under ambiguity: its size cannot be fixed from the Core' |
+| E2 | Core 2.4 | 'It does not contribute representational content to the integrated state and does not alter integration weighting.' | Core | declared | 'generated: affect plays no part in what the current state contains' |
+| E3 | Core 5.4 | 'It does not explain what consciousness is, why awareness exists, or how subjectivity arises' | Core | underdetermined gap | 'the Core cannot say what experience is' |
+| E4 | Core 2.5 | 'TFL is governed by a minimal parameter structure.' | Core | underdetermined: no numbers | 'how long a simulation lasts cannot be computed' |
+| E5 | Core 2.5 | 'Affective state is deliberately absent from this relation.' | Core | open | 'none — the relation is only a summary' |
+| E6 | Core 3.2 | 'Within TFL, reentry is expected to depend on the affective intensity attached to the earlier simulation together with the degree of cue overlap at reactivation.' | Core | declared | (none given) |
+| E7 | 4.3 | 'Identity is the convergence of recursively reinforced self-referential simulation.' | Core | declared | 'maintained: self-referential simulations are maintained longest' |
+| E8 | Core 2.4 | 'when input remains underdetermined' | Core | underdetermined | 'whether the belief constraint engages gradually as ambiguity rises or only beyond some degree of it is not fixed, so bias under ambiguity cannot be settled for moderately ambiguous input' |
 
-Today's idea, in my teacher's words:
+**Guided (in pairs): E1, E2, E5, E6.** For each entry, ask the questions in order and write the repaired entry in the template.
 
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: An objection that the threshold is unspecified in a load-bearing way.
-
-| Step | What I write |
+| Part of the entry | Question to ask |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Section | Is the anchor at this section, in this edition? |
+| Anchor | Are these the manuscript's exact words, at most 25? |
+| Edition | Which edition's text is this? |
+| Status | Which is the first status in the test's order that applies? |
+| Consequence | Which of Core 1.0's five sub-questions cannot be settled unless the point is fixed — or is it 'none for this purpose'? |
 
-Why this is a valid example:
+**Entry template**
 
-____________________________________________________________
+| Entry | Section | Anchor (exact words, at most 25) | Edition | Status (by the test) | Consequence for the purpose |
+|---|---|---|---|---|---|
+| E1 | | | | | |
+| E2 | | | | | |
+| E5 | | | | | |
+| E6 | | | | | |
 
-## Guided practice
+*If you stall on E5:* what would a rendering have to do to break this sentence? Is a rendering free to do that?
 
-### Example one
+## On your own
 
-The case: An objection that the gating claim is unseparable from arousal.
+1. Judge E7 and E8 with the template. Say what, if anything, is wrong and give the repaired entry, with a separate status for each edition where the editions differ.
+2. Write two new entries on Core 3.1:
+   - (a) the three regimes as possibilities;
+   - (b) where sustained recurrence ends and escalation begins — with a witness idea in words (two renderings that agree on everything except this point, and what would differ between them).
 
-What was there before: ____________________________________________________________
+| Entry | Section | Anchor (exact words, at most 25) | Edition | Status (by the test) | Consequence for the purpose |
+|---|---|---|---|---|---|
+| E7 | | | | | |
+| E8 | | | | | |
+| (a) | | | | | |
+| (b) | | | | | |
 
-What happened: ____________________________________________________________
+Witness idea for (b): ____________________________________________
 
-How they relate: ____________________________________________________________
+## Critique round
 
-### Example two — this one is different
+Each author presents the On your own work. Critics choose from these cards; the author answers each challenge with a named defence move.
 
-The case: An objection that the framework has not been validated.
+- 'Your anchor is a paraphrase.'
+- 'That point is excluded by Core 5.4, not underdetermined.'
+- 'Your consequence line does not refer to the Core 1.0 purpose.'
 
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Each participant writes their strongest objection, specific enough to be addressed.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Limits of what I found
-
-One other explanation that would produce the same result:
-
-____________________________________________________________
-
-Something my method could not have detected:
-
-____________________________________________________________
-
-What would have to be observed to settle it:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
+> **Defence moves (Convention 21; recalled from Master's 2)**
+> *Classroom convention: the manuscripts give no such rule.*
+>
+> Concede and narrow the claim; cite evidence (here: a location, a witness or a derivation); change the analysis (reclassify an entry, replace a witness, re-file a critique); hold the position with a reason. Changing a hypothesis, Δ, outcome or decision rule after a challenge so that the claim can no longer fail is post-hoc rescue, not a defence move.
 
 ## Exit ticket
 
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Every gap is fatal" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Saying it is unvalidated is a status, not an objection."
-
-In the next seminar I will need this because:
-
-____________________________________________________________
-
-## After this seminar, I can
-
-- [ ] Produce an audit document with textual locations for every finding
-- [ ] Classify absences as deliberate, acknowledged, or undocumented
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Doctoral Year 1 | Seminar 1 | Student Printout
+1. The draft's purpose line reads: 'Purpose: to find what TFL leaves out.' Rewrite it as a purpose statement for an audit of the Core.
+2. E4's anchor, "TFL is governed by a minimal parameter structure.", supports a second point besides the parameter values. Name it and give its status.

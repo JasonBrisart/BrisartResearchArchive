@@ -3,6 +3,8 @@
 
 Teacher only.
 
+**Administration.** Its own period after Lesson 24: 46 points in 45 minutes (about a minute a point). Counted by script: the paper has 1062 words to read outside the printed rules box (23.1 per point; the limit for Grades 6–8 is 30), and the model answers below total 322 words (7.0 per point; the limit is 7).
+
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) or classroom convention | What it assesses |
@@ -11,7 +13,7 @@ Teacher only.
 | 2 | 18 | Classroom convention (row rates; pooled table) | Pooling three sets by adding counts; how a pool differs from its parts |
 | 3 | 19 | Core 2.3 (why a deck gap is not evidence about content); classroom conventions | Honest report of a set that seems to go against the argument; alternative explanation; selection |
 | 4 | 20 | Classroom convention (accuracy rule) | Which pattern and case claims follow from row rates |
-| 5 | 21 | Core 2.1 (second table, Predictive simulation row); Core 2.3; Core 2.5; Core 3.1 (phrase only, background) | Marking mismatch; revising an overstatement so it matches the Core; keeping mismatch apart from accuracy |
+| 5 | 21 | Core 2.1 (second table, Predictive simulation row); Core 2.3; Core 2.5; Core 3.1 (phrase only, background) | Marking mismatch; correcting an overclaim that turns one mismatch into a certain revision and a wrong outcome; keeping mismatch apart from accuracy |
 | 6 | 22 | Core 3.4 (Simulation coding row) and Core 5.2 as background; classroom conventions C1, C8, C9 | Repairing a record design with reasons |
 | 7 | 23 | Core 2.3; Core 5.4 | Evaluating an outside claim with the distinction and a scope limit; bounded rewrite |
 | 8 | 24 | Classroom conventions C9, C11; Lesson 20 rule on causes | Auditing a report: back-filled cards, denominator, causal conclusion |
@@ -31,8 +33,7 @@ Every set, record, sheet, leaflet and report on this paper (Slipway, Mooring, Cr
 
 ### Item 1 (6 points)
 
-(a) Model: *Fewer than half of the long-running cards in the Slipway set are accurate* (equivalently: the long-running row rate is below 50%).
-(b) Long-running row rate 3/9 = 33%. The counter-result is **met**. The keeper's claim fails for the Slipway set; that says nothing about other sets, and nothing about why.
+**Model answer.** (a) Fewer than half the long-running Slipway cards are accurate (rate below 50%). (b) 3/9 = 33%: met. The claim fails for this set, and that is all it shows.
 
 | Element | Points |
 |---|---|
@@ -49,7 +50,7 @@ Common errors: counter-result "the long rate is 50% or below" (an exactly-half r
 
 ### Item 2 (6 points)
 
-Pooled long-running: 2 + 1 + 2 = 5 accurate; 1 + 4 + 0 = 5 inaccurate; 10 cards; 5/10 = 50%. Pooled short-lived: 1 + 2 + 3 = 6 accurate; 3 + 1 + 4 = 8 inaccurate; 14 cards; 6/14 = 43%.
+**Model answer.** (a) Long 5 accurate, 5 inaccurate (10); short 6 and 8 (14). (b) 5/10 = 50%; 6/14 = 43%. (c) The pool shows a small lead for long cards and hides that the middle mooring went the other way.
 
 | Element | Points |
 |---|---|
@@ -60,15 +61,15 @@ Pooled long-running: 2 + 1 + 2 = 5 accurate; 1 + 4 + 0 = 5 inaccurate; 10 cards;
 | (c) says which sets point which way: North (67% against 25%) and South (100% against 43%) favour long-running cards; Middle (20% against 67%) favours short-lived | 1 |
 | (c) says the pool shows a smaller gap (7 points) than North or South and hides that Middle points the other way | 1 |
 
+Teacher note: North 2/3 against 1/4 and South 2/2 against 3/7 favour long-running cards; Middle 1/5 against 2/3 favours short-lived cards.
+
 Acceptable alternatives: (c) without exact percents if the directions are right and supported by counts.
 
 Common errors: averaging percents (long (67 + 20 + 100) ÷ 3 = 62%; short (25 + 67 + 43) ÷ 3 = 45%) — 0 for that rate element; "the pool proves long runs are a bit more accurate" — second (c) element 0.
 
 ### Item 3 (6 points)
 
-(a) Model: *In the Crane set (16 invented prospective cards, all reported), 6 of 7 long-running cards (86%) and 2 of 9 short-lived cards (22%) were accurate. The set does not show that running long made any card accurate, and it says nothing about real people.*
-(b) Model: *Job type. 5 of the 7 long-running cards were scheduled lifts, but only 1 of the 9 short-lived cards was; scheduled lifts were accurate 6 times out of 6 whatever their run, other jobs only 2 times out of 10. That mix would produce the gap.*
-(c) Model: *Scheduled lifts are all in the set, but only some other jobs got in, and we are not told which or why. So the set is weighted towards scheduled lifts, and its result may depend on which other jobs were kept; it cannot speak for the crane's other work.*
+**Model answer.** (a) All 16 reported: 6 of 7 long (86%) and 2 of 9 short (22%) were accurate; no sign that runs made cards accurate. (b) Job type: scheduled lifts were 6 of 6 accurate whatever their run, other jobs 2 of 10; 5 of 7 long cards were scheduled lifts. (c) Only some other jobs got in, so the set leans to scheduled lifts.
 
 | Element | Points |
 |---|---|
@@ -85,7 +86,7 @@ Common errors: dropping the set as "unusual" or "proof" language — second (a) 
 
 ### Item 4 (4 points)
 
-(i) pattern; follows. (ii) case; does not follow (only H5's outcome record can settle it). (iii) pattern; follows (9 − 3 = 6). (iv) case; does not follow.
+**Model answer.** (i) pattern; follows. (ii) case; does not follow (only SW5's outcome record settles it). (iii) pattern; follows. (iv) case; does not follow.
 
 | Element | Points |
 |---|---|
@@ -100,30 +101,23 @@ Common errors: (ii) "follows, because most long cards were inaccurate"; (iii) "d
 
 ### Item 5 (6 points)
 
-(a) Window 1 fits; 2 fits; 3 no bearing; 4 mismatch; 5 fits.
-(b) Model: *In TFL's Core, E(t) decides whether a Sim(t) is carried into the next window — "Affective intensity functions exclusively as a persistence condition." (Core 2.3) — and it adds no content. But the Core does link fit with what happens next: "when they diverge, revision becomes more likely" (Core 2.1). In the dredger record, window 4 was a mismatch, yet the simulation was accurate: mismatch is about the input during the run, accuracy is about the outcome record. "More likely" is not "always", and a long run is still not, by itself, evidence that a simulation was accurate.*
+**Model answer.** (a) fits, fits, no bearing, mismatch, fits. (b) Not "must": Core 2.1 makes revision "more likely", and it is still active in window 5. Not wrong: it moored at berth 4, so it was accurate. E(t) kept it active (Core 2.3).
 
 | Element | Points |
 |---|---|
 | (a) all five marks correct (3 or 4 correct: 1 of the 2 points) | 2 |
-| (b) keeps the true part: E(t) governs persistence / adds no content, with Core 2.3 | 1 |
-| (b) adds the Core 2.1 link (diverge → revision more likely), with section | 1 |
-| (b) uses the record to separate mismatch (window 4) from accuracy (accurate, from the outcome record) | 1 |
-| (b) stays bounded: "more likely" not "always", or a long run still not by itself evidence of accuracy | 1 |
+| (b) first half: Core 2.1 gives "more likely", not "must", with the section | 1 |
+| (b) first half: the record shows the same simulation still active after window 4 (E(5) = 6, at or above θ) | 1 |
+| (b) second half: the outcome record (berth 4 at 11:20) makes it accurate; a mismatch during the run is not inaccuracy | 1 |
+| (b) Core 2.3 used correctly: what keeps a simulation active is E(t), "exclusively" a persistence condition | 1 |
 
-Acceptable alternatives: (b) may say that fit with incoming input matters to whether the expectation is maintained, instead of quoting, if Core 2.1 is named.
+Acceptable alternatives: (b) may paraphrase Core 2.1 if the section is named; "it was not dropped, because it is still there in window 5" earns the second (b) element without the E(t) value. A student who adds that the Core 2.1 row is about what happens next, not about whether a prediction comes true, has written a correct extra.
 
-Common errors: replacing the overstatement with its opposite ("TFL says accurate simulations last longer") — last element 0; calling window 4 "the inaccurate window" — third element 0. Any answer that teaches what contradiction does in detail is not required and earns nothing extra.
+Common errors: correcting only one half; replacing the overclaim with its opposite ("fit never matters in TFL") — first (b) element 0; calling window 4 "the inaccurate window" — third (b) element 0. Any answer that teaches what contradiction does in detail is not required and earns nothing extra.
 
 ### Item 6 (6 points)
 
-Any three of these, each with a reason (2 points per change: 1 for the change, 1 for the reason):
-- Add **written at** and **outcome known at** clock times — so the prospective rule can be applied and back-filled entries found (M7).
-- Split "How strongly felt / how sure" — keep **E(t) by window** coded 0–10 for intensity only, because intensity is not confidence (M3); confidence, if kept at all, goes in a separate labelled column.
-- Add an **outcome record** written separately, and an **accuracy label** by the accuracy rule — so "came true" is judged from what happened, not from memory or from the run (M1).
-- Write **Sim(t)** so it passes the identifiability rule — otherwise entries cannot be judged.
-- Add **θ** (labelled as a convention) and a **run** counted from the E(t) column — so runs can be checked.
-- Add **selection notes** — which episodes went on the sheet, and why.
+**Model answer.** Add written-at and outcome-known times, to find back-filled entries. Split the mixed column: E(t) 0–10 for intensity only, confidence apart. Add an outcome record and an accuracy label, so "came true" comes from what happened.
 
 | Element | Points |
 |---|---|
@@ -134,15 +128,15 @@ Any three of these, each with a reason (2 points per change: 1 for the change, 1
 | Change 3 stated | 1 |
 | Change 3 reason | 1 |
 
+Teacher note: any three of these, each with its reason (1 for the change, 1 for the reason): the two clock times (M7); E(t) by window kept apart from sureness (M3); an outcome record with an accuracy label by the accuracy rule (M1); a Sim(t) that passes the identifiability rule; θ labelled and a run counted from the E(t) column; selection notes (which episodes went on the sheet, and why).
+
 Acceptable alternatives: any distinct change that fixes a real fault of the sheet, with a correct reason. Two times count as one change.
 
 Common errors: "make the 0–10 scale 0–100" (not a fault of the design; 0 unless the reason shows a real problem); "add the person's name" (no reason this makes the record fairer).
 
 ### Item 7 (6 points)
 
-(a) The leaflet treats how long a note stays in mind as evidence that it is correct. The year's distinction: how long something persisted is not, by itself, evidence that it was accurate; in the Core, what governs persistence — E(t) — "functions exclusively as a persistence condition" (Core 2.3) and adds no content.
-(b) Core 5.4: TFL is a "local mechanistic framework describing short-timescale recursive integration" — remembering notes for an hour is not short-timescale windows, and the leaflet uses "stays with you" in the everyday sense. Or: "Nor does it prescribe therapeutic methods, behavioral interventions, or clinical protocols." (Core 5.4) — a study method is a behavioral intervention the Core does not prescribe. Also: the course never applies the framework to real people's thoughts.
-(c) Model: *How long a note stays in your head is not, by itself, a sign that it is correct; TFL's Core Edition does not offer a study method.*
+**Model answer.** (a) It treats staying in mind as evidence of being correct; E(t) "functions exclusively as a persistence condition" (Core 2.3). (b) Core 5.4: TFL is "short-timescale"; an hour is not windows. (c) How long a note stays with you is not, by itself, a sign it is correct.
 
 | Element | Points |
 |---|---|
@@ -153,29 +147,30 @@ Common errors: "make the 0–10 scale 0–100" (not a fault of the design; 0 unl
 | (c) removes the lasting → correct claim (keeps "not, by itself") | 1 |
 | (c) makes no claim about how anyone should study or about real minds based on TFL | 1 |
 
+Teacher note: for (b) the other Core 5.4 sentence is equally good: "Nor does it prescribe therapeutic methods, behavioral interventions, or clinical protocols." — a study method is an intervention the Core does not prescribe. The course also never applies the framework to real people's thoughts.
+
 Acceptable alternatives: (a) "revision notes are not Sim(t) entries with outcome records, so there is no accuracy to judge" earns the second (a) point if linked to the lasting → correct step.
 
 Common errors: "the leaflet is wrong because faded notes are sometimes right" (examples only: second (a) point only if a reason beyond examples is given); the mirror rewrite "notes that stay are wrong" — first (c) point 0.
 
 ### Item 8 (6 points)
 
-Faults and fixes:
-- **Back-filled cards included.** K4 (10:15 written, 10:00 outcome) and K9 (14:40 and 14:40 — same minute counts as back-filled) are in the long row. Fix: list them separately; long row 1 of 3 = 33%.
-- **Wrong denominator.** Short row divided by 11 (the whole set). Fix: divide by the 6 short-lived cards: 4 of 6 = 67%.
-- **Causal conclusion.** "Long runs make the keeper's expectations come true" claims a cause from counts. Fix: a bounded conclusion, e.g. *In the 9 prospective Chandlery cards, 1 of 3 long-running and 4 of 6 short-lived cards were accurate (K4 and K9 set aside); this small invented set does not show what makes an expectation come true.*
+**Model answer.** CH4 and CH9 are back-filled: set them aside; long 1/3 = 33%. The short row was divided by 11: divide by 6, 4/6 = 67%. "Make … come true" is causal: report only what these 9 cards show.
 
 | Element | Points |
 |---|---|
-| Fault: back-filled K4 and K9 included | 1 |
+| Fault: back-filled CH4 and CH9 included | 1 |
 | Fix: set them aside (listed, not deleted); long 1/3 = 33% | 1 |
 | Fault: short row divided by the whole set | 1 |
 | Fix: 4/6 = 67% | 1 |
 | Fault: causal conclusion from a table | 1 |
 | Fix: a bounded conclusion with no cause | 1 |
 
-Acceptable alternatives: a student who misses K9 (same-minute) but sets aside K4 earns the first element but not the second (long row would be 2 of 4 = 50%). Faults may be listed in any order.
+Teacher note: CH4 was written at 10:15 after its 10:00 outcome; CH9 at the same minute as its outcome (14:40), which also counts as back-filled.
 
-Common errors: deleting K4 and K9 "because they are wrong" (they are accurate; the fault is when they were written); fixing the conclusion to "long runs make expectations wrong" (no cause either way).
+Acceptable alternatives: a student who misses CH9 (same-minute) but sets aside CH4 earns the first element but not the second (long row would be 2 of 4 = 50%). Faults may be listed in any order.
+
+Common errors: deleting CH4 and CH9 "because they are wrong" (they are accurate; the fault is when they were written); fixing the conclusion to "long runs make expectations wrong" (no cause either way).
 
 ## Illustrative responses
 
@@ -190,17 +185,17 @@ Common errors: deleting K4 and K9 "because they are wrong" (they are accurate; t
 
 **Item 5 (6 points)**
 
-- **Strong.** (a) 'fits, fits, no bearing, mismatch, fits.' (b) 'E(t) decides whether the simulation is carried forward — "Affective intensity functions exclusively as a persistence condition" (Core 2.3). But the Core does say fit matters: "when they diverge, revision becomes more likely" (Core 2.1). Window 4 was a mismatch, but the dredger moored at berth 4, so the simulation was accurate — mismatch is about the input, accuracy is about the outcome. More likely isn't always.' — (a) 2; (b) 1 + 1 + 1 + 1 = **6/6**.
-- **Partial.** (a) 'fits, fits, mismatch, mismatch, fits.' (b) 'The Core says when input and the expectation diverge, revision becomes more likely (Core 2.1), so accuracy does matter.' — (a) 4 of 5 correct = 1; (b) true part 0 (E(t)'s role not kept); Core 2.1 link 1; mismatch versus accuracy 0; bounded 0 ('accuracy does matter' overstates the row, which is about input) = **2/6**.
-- **Misconception.** (a) 'fits, fits, no bearing, inaccurate, fits.' (b) 'TFL says accurate simulations last longer, because wrong ones get revised.' — (a) 4 of 5 correct (window 4 not marked mismatch) = 1; (b) 0 + 0 + 0 + 0 = **1/6**.
-- **Revised after feedback** (the misconception response, after the teacher asked 'what does the outcome record say, and is "inaccurate" a window mark?'). (a) 'fits, fits, no bearing, mismatch, fits.' (b) 'In the Core E(t) only decides carry-over (Core 2.3). Fit does matter: when input and expectation diverge, revision becomes more likely (Core 2.1). Window 4 was a mismatch but the dredger moored at berth 4, so it was accurate. "More likely" doesn't mean accurate ones last longer.' — (a) 2; (b) 1 + 1 + 1 + 1 = **6/6**.
+- **Strong.** (a) 'fits, fits, no bearing, mismatch, fits.' (b) 'Core 2.1 only says revision becomes "more likely" when they diverge, not that it must happen, and the same simulation is still there in window 5 with E(t) = 6. It was not wrong either: the dredger moored at berth 4, so it was accurate; the mismatch in window 4 was about the input, not the outcome. What kept it going was E(t): "Affective intensity functions exclusively as a persistence condition" (Core 2.3).' — (a) 2; (b) 1 + 1 + 1 + 1 = **6/6**.
+- **Partial.** (a) 'fits, fits, no bearing, mismatch, fits.' (b) 'The Core says revision becomes more likely, not certain (Core 2.1). But it was probably wrong, because the input didn't fit.' — (a) 2; (b) "more likely" with section 1; still active 0; accuracy 0 (still "probably wrong", against the outcome record); Core 2.3 0 = **3/6**.
+- **Misconception.** (a) 'fits, fits, no bearing, inaccurate, fits.' (b) 'The pupil is right: in TFL, input that doesn't fit stops a simulation, so it was wrong.' — (a) 4 of 5 correct (window 4 not marked mismatch) = 1; (b) 0 + 0 + 0 + 0 = **1/6**.
+- **Revised after feedback** (the partial response, after the teacher asked 'Which window shows it still active?' and 'What does the outcome record say?'). (b) 'Core 2.1 says revision becomes more likely, not certain, and the simulation is still active in window 5 (E(t) = 6). The dredger moored at berth 4, so it was accurate: the window 4 mismatch was about the input, not the outcome. E(t) is what kept it going (Core 2.3: it functions exclusively as a persistence condition).' — (a) 2; (b) 1 + 1 + 1 + 1 = **6/6**.
 
 ## Use of results
 
 - Items 1 and 3 weak together → Lesson 17 and Lesson 19; Reteaching routine M1 ("Two dials") for any "proves / makes" language.
 - Item 2: averaging percents → Lesson 18 non-example and Practice Set Q3 ("Swim Gala Records") pooling section.
 - Item 4: case claims judged from rates → Lesson 20; Reteaching routine M6 ("Which claim?").
-- Item 5: window 4 called "inaccurate", or "accurate simulations last longer" → Lesson 21 Prompts 2–3; Reteaching routine M4 ("Before the outcome").
+- Item 5: window 4 called "inaccurate", or "a mismatch means it was dropped and wrong" → Lesson 21 Prompts 2–3; Reteaching routine M4 ("Before the outcome").
 - Item 6: mixed column kept or no times → Lesson 22; Reteaching routines M3 ("Two columns") and M7 ("Clock check").
 - Item 7: mirror overclaim or no section → Lesson 23 headline task; Reteaching routine M5 ("Dictionary versus course").
-- Item 8: same-minute K9 not set aside, or cards deleted → Lesson 24 worked example and Reteaching routine M7.
+- Item 8: same-minute CH9 not set aside, or cards deleted → Lesson 24 worked example and Reteaching routine M7.

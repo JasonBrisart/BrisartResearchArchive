@@ -1,68 +1,67 @@
-# Quarter 1 Test
+# Quarter 1 Test — Handed On
 **Grade 4** · Carry Forward · **Quarter 1** · **40 minutes** · **46 points**
 
 Name: ______  Date: ______
 
-Answer every item; about one minute for each point is a good pace. All the people in this test are invented.
+Answer every item.
 
 **Our class rules for this test**
 
-- **Trace:** columns Moment · Handed on · Notices · Remembers · Expects next · Right now. Right now is one combined sentence. If the story does not say, write "? (the story does not say)".
+- **Trace:** columns Moment · Handed on · Notices · Remembers · Expects next · Right now. Right now is one sentence that combines what is noticed, remembered and expected. In a printed trace, "?" means "? (the story does not say)"; write "?" when the story does not say.
+- **Handed on:** the specific part of one moment's right now that the next moment starts from. **Brought back:** something from longer ago that the character remembers now; it goes in the Remembers column.
 - **Specific test:** "A Handed on entry is specific if it names one particular thing — an object, a word, a number or an event — that you could point to in the row above. Entries such as 'what happened before', 'everything', 'the last moment', or a feeling word alone ('still nervous') are generic."
 - **Link test:** "Ask two questions. (1) Is the Handed on entry specific? (2) Can you find that thing in the Right now of the row above? Two yeses: the row is linked. Any no: the row is broken." Row 1 does not get the link test.
 - **Wrong vs broken:** "A wrong expectation is about the story: the next row shows it did not happen. A broken row is about the trace: its Handed on fails the link test. A row can be wrong and linked, right and broken, both, or neither. A wrong expectation never makes a row broken."
 
 ---
 
-**1.** Harriet at the Fernhill bowling alley. Moment 2 is the same in both versions. Write Harriet's expectation in each version. *(4 points)*
+**1.** Harriet is bowling. Moment 2 is the same in both versions. *(4 points)*
 
 | | Version A | Version B |
 |---|---|---|
-| Moment 1 | Harriet's first ball knocks down 9 of the 10 pins. | Harriet's first ball rolls into the gutter. |
-| Moment 2 (same) | She picks up her second ball. | She picks up her second ball. |
+| Moment 1 | Ball 1 knocks down 9 of the 10 pins. | Ball 1 rolls into the gutter. |
+| Moment 2 | She picks up ball 2. | She picks up ball 2. |
 
-Version A — Harriet expects: ______________________________________________
+What does Harriet expect in moment 2?
 
-Version B — Harriet expects: ______________________________________________
+Version A: ______________________________ *(2)*
+
+Version B: ______________________________ *(2)*
 
 ---
 
-**2.** Read the account, then fill the four empty cells of Milo's trace. *(8 points)*
-
-*Milo is building a den in Fernhill Wood. He has leant five long branches against a fallen tree trunk when the fifth branch slides down and knocks two others flat. Milo remembers that branches stay put if their ends are pushed into the soil. He expects them to stay up this time if he digs their ends in. He pushes each end into the soft soil and lets go. All five branches stay standing. He expects the den to be ready for a roof of ferns. He fetches an armful of ferns and lays them across the top, but a gap is left at the back. Milo remembers that rain gets in through any gap. He expects to need one more armful.*
+**2.** Milo builds a den in the wood. Fill cells (a) to (d). *(8 points)*
 
 | Moment | Handed on | Notices | Remembers | Expects next | Right now |
 |---|---|---|---|---|---|
-| 1 | ? (the story does not say) | the fifth branch slides down and knocks two others flat | branches stay put if their ends are pushed into the soil | they will stay up if he digs their ends in | Two branches knocked flat by the fifth — dig the ends in and they'll stay up. |
-| 2 | (a) | he pushes each end into the soil and lets go; all five branches stay standing | ? (the story does not say) | the den will be ready for a roof of ferns | (b) |
-| 3 | (c) | the ferns cover the top but leave a gap at the back | rain gets in through any gap | he will need one more armful | (d) |
+| 1 | ? | two branches fall flat | dug-in ends stay put | dug in, they will stay up | "Two fell flat — dig the ends in so they stay up." |
+| 2 | (a) | all five branches stay up | ? | ferns will make a roof | (b) |
+| 3 | (c) | a gap in the fern roof | rain gets in through gaps | he needs more ferns | (d) |
 
-(a) ______________________________________________ (2 points)
+(a) ______________________________ *(2)*
 
-(b) ______________________________________________ (2 points)
+(b) ______________________________________________ *(2)*
 
-(c) ______________________________________________ (2 points)
+(c) ______________________________ *(2)*
 
-(d) ______________________________________________ (2 points)
+(d) ______________________________________________ *(2)*
 
 ---
 
-**3.** More of Harriet's bowling. Each line shows the Right now of one row and the Handed on entry written in the row below it. Write **specific** or **generic** for each Handed on entry. *(6 points)*
+**3.** More bowling. Write S (specific) or G (generic) for each Handed on entry. *(6 points)*
 
-| | Right now of the row above | Handed on entry in the next row | Specific or generic? |
+| | Right now of the row above | Handed on | S or G? |
 |---|---|---|---|
-| a | Seven pins down — the two on the left are still standing. | the two on the left | |
-| b | A strike! The scoreboard flashes "X". | everything | |
-| c | The lane is oily near the end — aim a little left. | fed up | |
-| d | My ball is stuck in the return machine — wave to the attendant. | my ball is stuck | |
-| e | The pink ball is the lightest — use it for this frame. | what happened before | |
-| f | Frame 9 and I'm 12 points behind — I need a strike. | 12 points behind | |
+| a | "Seven down — two left on the right." | two left on the right | |
+| b | "The pink ball is the lightest — use it." | the pink ball | |
+| c | "A strike! The screen flashes X." | fed up | |
+| d | "My ball is stuck in the machine." | everything | |
+| e | "Frame 9, and I'm 12 points behind." | 12 points behind | |
+| f | "The lane is oily — aim left." | what happened before | |
 
 ---
 
-**4.** A pupil wrote: *"Carrying forward only happens when you try to remember."* Explain why this is not TFL's idea. Use this case in your answer: Harriet's first ball has just rolled into the gutter. She does not try to remember anything. She picks up her second ball. *(4 points)*
-
-______________________________________________________________
+**4.** A pupil wrote: *"Carrying forward only happens when you try to remember."* Harriet's ball has just gone in the gutter. She picks up ball 2 without trying to remember anything. Use her case to argue that the pupil's sentence is not TFL's idea. *(4 points)*
 
 ______________________________________________________________
 
@@ -70,91 +69,74 @@ ______________________________________________________________
 
 ---
 
-**5.** Clem is hanging tea towels on the line behind the Fernhill village hall kitchen on a windy morning. *(6 points)*
+**5.** Clem hangs tea towels on a windy morning. *(6 points)*
 
-(a) Write **handed on** or **brought back** for each card. (4 points)
+(a) Write **H** (handed on) or **B** (brought back) for each card. *(4)*
 
-| Card | Handed on or brought back? |
+| Card | H or B |
 |---|---|
-| Last week a whole tablecloth blew into the hedge. | |
 | A tea towel blew off the line a moment ago. | |
-| Just now a peg pinged off and landed in the flowerbed. | |
-| Two winters ago the washing line snapped in a storm. | |
+| Last week a tablecloth blew into the hedge. | |
+| Two winters ago the line snapped in a storm. | |
+| Just now a peg landed in the flowerbed. | |
 
-(b) Choose one card. Explain your answer using its time clue. (2 points)
+(b) Choose one card. Which words tell you when it happened? *(2)*
 
 ______________________________________________________________
 
 ---
 
-**6.** Read "The Paper Boat", then fill the eight empty cells of the trace. *(8 points)*
+**6.** Read the story. Then fill cells (a) to (h). *(8 points)*
 
-**The Paper Boat**
-
-After the rain, water runs fast along the gutter outside Fernhill Primary.
-① Jasper folds a paper boat from an old comic and sets it in the gutter. It spins round once, then shoots off along the kerb. Jasper remembers that the gutter runs downhill to a drain by the bus stop. He expects the boat to reach the drain.
-② The boat bumps into a leaf and stops. Jasper expects it to stay stuck there.
-③ He pokes the leaf with a twig, and the boat slides free and races on. He expects it to go down the drain.
-④ At the drain the boat jams sideways across the metal grid, too wide to fall through. Jasper remembers that the bars of the grid are narrow. He expects to be able to rescue it.
+① After rain, Jasper's paper boat shoots off along the gutter. He remembers that the gutter runs to a drain, and he expects the boat to reach it.
+② The boat hits a leaf and stops. He expects it to stay stuck.
+③ He pokes the leaf with a twig, and the boat races on.
+④ At the drain the boat jams across the grid. He remembers that the bars are narrow, and he expects to rescue it.
 
 | Moment | Handed on | Notices | Remembers | Expects next | Right now |
 |---|---|---|---|---|---|
-| 1 | ? (the story does not say) | the boat spins once and shoots off along the kerb | the gutter runs downhill to a drain by the bus stop | the boat will reach the drain | (a) |
-| 2 | (b) | the boat bumps into a leaf and stops | (c) | it will stay stuck there | (d) |
-| 3 | (e) | (f) | ? (the story does not say) | it will go down the drain | Free of the leaf and racing again — it'll go down the drain. |
-| 4 | (g) | the boat jams sideways across the drain grid | the bars of the grid are narrow | (h) | Jammed across the narrow bars — I can rescue it. |
+| 1 | ? | the boat shoots off | the gutter runs to a drain | it will reach the drain | (a) |
+| 2 | (b) | the boat hits a leaf and stops | (c) | it will stay stuck | (d) |
+| 3 | (e) | (f) | ? | ? | "Free of the leaf and racing again." |
+| 4 | (g) | the boat jams across the grid | the bars are narrow | (h) | "Jammed on the narrow bars — I can rescue it." |
 
-(a) ______________________________________________
+(a) ______________________________ (b) ______________________________
 
-(b) ______________________________________________
+(c) ______________________________ (d) ______________________________
 
-(c) ______________________________________________
+(e) ______________________________ (f) ______________________________
 
-(d) ______________________________________________
-
-(e) ______________________________________________
-
-(f) ______________________________________________
-
-(g) ______________________________________________
-
-(h) ______________________________________________
+(g) ______________________________ (h) ______________________________
 
 ---
 
-**7.** Della is queueing at the Fernhill bakery on a Saturday morning. Here is a trace of her moments. *(6 points)*
+**7.** Della is in the bakery queue. *(6 points)*
 
-| Moment | Handed on | Notices | Remembers | Expects next | Right now |
-|---|---|---|---|---|---|
-| 1 | ? (the story does not say) | a full tray of cheese scones on the counter; six people ahead of her | ? (the story does not say) | the queue will move fast | A full tray of cheese scones and six ahead of me — this queue will move fast. |
-| 2 | a full tray of cheese scones | the man at the front buys the whole tray, and the queue moves up quickly | ? (the story does not say) | the baker will bring out another tray | The man at the front took the whole tray — the baker will bring another. |
-| 3 | the baker will bring another | the baker puts up a sign: "Cheese scones sold out" | the bakery sells out of cheese scones by 9:30 on Saturdays | there will still be cheese twists | Sold out of scones, like every Saturday — I'll have a cheese twist instead. |
-| 4 | nervous | she reaches the counter; there are four cheese twists left | ? (the story does not say) | ? (the story does not say) | Four cheese twists left — one for me. |
+| Moment | Handed on | Notices | Expects next | Right now |
+|---|---|---|---|---|
+| 1 | ? | a full tray of scones | the queue will move fast | "Full tray — the queue will move fast." |
+| 2 | full tray | a man buys the whole tray | another tray will come | "He took it all — another tray will come." |
+| 3 | another tray will come | a sign: "Scones sold out" | cheese twists are left | "Sold out — I'll have a cheese twist." |
+| 4 | nervous | four cheese twists are left | ? | "Four twists left — one for me." |
 
-(a) Which row has a wrong expectation? Row ______ (2 points)
-
-(b) Which row is broken? Row ______ (2 points)
-
-(c) Give the reason for each of your answers. (2 points)
-
-Wrong: ______________________________________________
-
-Broken: ______________________________________________
-
----
-
-**8.** Read the story. Then judge two pupils' row 3 Handed on entries. *(4 points)*
-
-*Posy picks a dandelion clock on Fernhill Common and blows. Half the seeds float off; half stay on the stalk. She blows again, harder. All but three seeds fly away towards the pond. She counts the three that are left. She expects one more blow to clear them.*
-
-Row 2 Right now (both traces): *"All but three seeds have gone towards the pond — three left on the stalk."*
-
-Row 3 Handed on — Robin: "three left on the stalk" · Ned: "Posy was happy"
-
-(a) Whose entry is supported? ______ (1 point)
-
-(b) Quote the words in the story that show it: "______________________________" (2 points)
-
-(c) Give one reason the other entry is weaker. (1 point)
+(a) Which row has a wrong expectation? Row ____ Why? *(3)*
 
 ______________________________________________
+
+(b) Decide which row is broken, and justify it. Row ____ *(3)*
+
+______________________________________________
+
+---
+
+**8.** Posy blows a dandelion clock. All but three seeds fly off. She counts the three that are left. *(4 points)*
+
+Row 2 Right now: "All but three seeds have gone — three left on the stalk."
+
+Row 3 Handed on: Robin wrote "three left on the stalk"; Ned wrote "Posy was happy".
+
+(a) Whose entry is supported by the story? ________ *(1)*
+
+(b) Quote the story words that support it. *(2)* "______________________________"
+
+(c) Judge the other entry: why is it weaker? *(1)* ______________________________

@@ -115,7 +115,7 @@ Point out the assumption in Record B: we are treating "engaged" as the approving
 | 6 | 2 | 1 | |
 | 7 | — | 0 | Teodor wrote no expectation |
 
-**Record E** (invented): Larch Hill Choir, Dov, two rehearsals in January (numbered 1–2). Dov's expectation: "the altos will clap about 3 times when I give the note". The choir librarian's code for the altos' response: +1.
+**Record E** (invented): Larch Hill Choir, Dov, two rehearsals in January of his second year (numbered 1–2). Dov's expectation: "the altos will clap about 3 times when I give the note". The choir librarian's code for the altos' response: +1.
 
 Tasks: (a) run the pre-flight check on D, compute every ε that exists and the mean of the existing errors; (b) a club member says the mean for D is 0 because "the two blanks count as nothing happening". Say what is wrong in one sentence. (c) Decide for Record E: compute, repair or refuse? Give the reason.
 

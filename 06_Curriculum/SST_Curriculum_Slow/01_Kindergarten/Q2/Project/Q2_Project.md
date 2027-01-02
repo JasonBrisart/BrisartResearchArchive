@@ -4,7 +4,7 @@
 
 Child: ______  Adult: ______
 
-**For the adult.** This project is adult-led from start to finish. The child does not read or write anything. The adult reads the story; the child acts it with two sock puppets and places cards. Only the one-to-one sitting after Lesson 16 is scored, from the adult's notes on this child alone. Nothing goes home.
+**For the adult.** This project is adult-led from start to finish. The child does not read or write anything. The adult reads the story; the child acts it with two sock puppets and places cards. Only the one-to-one sitting on Days 9–12 after Lesson 16 is scored, from the adult's notes on this child alone. Nothing goes home.
 
 ## The task in plain words
 
@@ -17,7 +17,7 @@ The child acts a six-card story about Ollie the owl (he) and Bix the beaver (she
 | Lesson 9, Goodbye | The adult shows the six cards once and reads the story. | 1 minute |
 | After Lesson 13 (centre time) | Play session 1, small group: the children act cards 1, 2 and 6 with the puppets and try the colour clouds. Nothing is recorded or scored. | 10 minutes |
 | After Lesson 15 (centre time) | Play session 2, small group: the children act cards 3, 4 and 5 and try the ear and nodding-head cards. Nothing is recorded or scored. | 10 minutes |
-| The week after Lesson 16 | Due: one-to-one sitting with the adult at a small table with a low screen. This is the only scored part. | about 5 minutes |
+| Days 9–12 after Lesson 16 (the four school days straight after the Quarter 2 Test's eight-day window), play-time blocks | Due: one-to-one sitting with the adult at a small table with a low screen. This is the only scored part. With about 1 minute to change over: about 8 adult minutes a child, about 128 adult minutes for a class of 16 with one assessing adult — four children a day, about 32 assessing minutes a day, for four days; the second adult runs the play stations and never assesses. | about 7 minutes per child |
 
 ## The story cards (invented; print and cut out)
 
@@ -32,7 +32,7 @@ Ollie's clouds are purple; Bix's clouds are orange (the first-named character's 
 | 5 | Bix holding out the long pushing stick to Ollie; no speech bubble. | Bix hands Ollie the pushing stick. |
 | 6 | The boat resting against the rocks. | The boat stops at the rocks. |
 
-Also print: a **dock picture** and a **rocks picture** (for the clouds), a 6-box story strip, and per child one purple cloud, one orange cloud, one eye card, two question cards, two same cards, two different cards, one ear card, one nodding-head card and one shaking-head card. Two sock puppets (any colours) stand for Ollie and Bix.
+Also print: a **dock picture** and a **rocks picture** (for the clouds), a 6-box story strip, and per child one purple cloud, one orange cloud, one eye card, two question cards, an ear card, a nodding-head card, a shaking-head card, and two each of the same and different cards. Two sock puppets (any colours) stand for Ollie and Bix.
 
 ## The one-to-one sitting (due)
 

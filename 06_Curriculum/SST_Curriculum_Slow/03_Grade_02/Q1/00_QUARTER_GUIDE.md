@@ -21,13 +21,13 @@ Grade 1 left children able to tell a guess from what happened, keep both guesses
 
 ## Assessments
 
-Every paper follows one model. **Part A** is the child's own sheet behind a standing folder screen: the adult reads every item aloud twice and waits, and children answer only on the sheet (circle, tick, write a number or a word, glue a card); nobody answers aloud. **Part B** items need an explanation and are taken one-to-one at a conference table, out of earshot, in the work-time window named on the paper; the adult may say "Tell me again" once and writes the child's words exactly.
+Every paper follows one model. **Part A** is the child's own sheet behind a standing folder screen: the adult reads every item aloud twice and waits, and children answer only on the sheet (circle, tick, write a number or a word, glue a card); nobody answers aloud. **Part B** items need an explanation and are taken one-to-one at a conference table, out of earshot, in the work-time window named on the paper; the adult may say "Tell me again" once and writes the child's words exactly. **One assessing adult** runs every conference and project talk for a class of 25: about 2 minutes per Part B item plus 1 minute per child to change over — about 75 adult minutes for a quiz (two days of about 38 minutes) and about 125 for a test (four days of about 31 minutes); each project names its own talk minutes. No two one-to-one windows share a day; if lessons come closer together than these windows, move the later window back.
 
 | Assessment | When | Length | Points | Paper | Key / rubric |
 |---|---|---|---|---|---|
-| Quiz — Tilly's Picnic Basket | after Lesson 4, own short period | Part A 15 minutes (items 1–5, 16 points); Part B conference item 6 (4 points), about 1 minute per child, on the day of the quiz and the next school day | 20 | [Q1_Quiz](Quiz/Q1_Quiz.md) | [Q1_Quiz_KEY](Quiz/Q1_Quiz_KEY.md) |
-| Test — Bo's Toy Chest | after Lesson 8, own period | Part A 30 minutes (items 1–9, 36 points); Part B conference items 10–11 (10 points), about 2 minutes per child, on the two school days after the test | 46 | [Q1_Test](Test/Q1_Test.md) | [Q1_Test_KEY](Test/Q1_Test_KEY.md) |
-| Project — Juniper's Mystery Jar Book | set in Lesson 1; three 10-minute sessions with an adult after Lessons 2, 5 and 7; due after Lesson 8 | three 10-minute sessions, one child at a time | 25 | [Q1_Project](Project/Q1_Project.md) | [Q1_Project_RUBRIC](Project/Q1_Project_RUBRIC.md) |
+| Quiz — Tilly's Picnic Basket | after Lesson 4, own short period | Part A 15 minutes (items 1–5, 16 points); Part B conference item 6 (4 points), about 3 minutes a child with changeover (about 75 adult minutes) on the day of the quiz and the next school day | 20 | [Q1_Quiz](Quiz/Q1_Quiz.md) | [Q1_Quiz_KEY](Quiz/Q1_Quiz_KEY.md) |
+| Test — Bo's Toy Chest | after Lesson 8, own period | Part A 30 minutes (items 1–9, 36 points); Part B conference items 10–11 (10 points), about 5 minutes a child with changeover (about 125 adult minutes) on the four school days after the test | 46 | [Q1_Test](Test/Q1_Test.md) | [Q1_Test_KEY](Test/Q1_Test_KEY.md) |
+| Project — Juniper's Mystery Jar Book | set in Lesson 1; three 10-minute class sessions after Lessons 2, 5 and 7; project talk on the three school days after session 3; due after Lesson 8 | three 10-minute class sessions at own places; one-to-one talk about 4 minutes a child (about 100 adult minutes, three days) | 25 | [Q1_Project](Project/Q1_Project.md) | [Q1_Project_RUBRIC](Project/Q1_Project_RUBRIC.md) |
 | Homework | after each lesson | about 10 minutes; an adult reads and may scribe | 5 each | in [Homework](Homework/Lesson_01_Homework.md) (one file per lesson) | answers in each lesson's Homework notes |
 
 No item depends on a child's own guess or experience.
@@ -54,13 +54,13 @@ All rules used with children (card colours, Keep-it rule, = and → marks, guess
 - Pip's blue tin and its contents by lesson: pine cone (L1), wooden block (L2), crayon (L3–L4). Two more tins for Hazel (toy car in L1) and Moss (spoon in L1); Hazel's cloth bag with a slipper and Moss's box with a scarf (L2).
 - Objects: paper cup and paper clip (L1 entry check); Moss's bag with a paper cup, Hazel's box with a woolly hat, Pip's sock with a small key (L4); lunch box with a toy banana, a coat with a small bell in the pocket, a drawer or shoebox with a woolly glove (L5); a flat wrapped parcel with a toy tambourine, a long box with a recorder, a paper bag with a beanbag (L6); a box with an orange and a cloth bag with a small cushion (L7); a bell, a toy mouse, a sponge, five Story Rug place cards (coat peg · shelf · basket · rug corner · window sill) and a beanbag (L8).
 - Coloured card: yellow (guess), blue (clue), green (reveal); "=" and "→" mark cards; next-guess choice cards (L4); numbered counters 1–4; a shoebox-lid tray per pair; a class three-zone mat (L1).
-- For the quiz and the test: one standing folder screen per child (two pieces of card taped into a three-sided stand), a pencil each, and a conference table set apart from the work tables. Every picture an item needs is printed on the paper.
+- For the quiz, the test and the project sessions: one standing folder screen per child (two pieces of card taped into a three-sided stand), a pencil each, and a conference table set apart from the work tables. Every picture an item needs is printed on the paper. For the project, one set of cut-out cards per child (three blue clue cards, five blank yellow cards, one green card, a star).
 
 ## Printing
 
 | Lesson | Print per child | Print per pair or group |
 |---|---|---|
-| 1 | Printout 1 (zone mat and bubbles); Homework 1; the project sheet | — |
+| 1 | Printout 1 (zone mat and bubbles); Homework 1; the project sheet and its cut-out cards | — |
 | 2 | Printout 2 (cards and ladder strip); Homework 2 | Hazel's records A, B, C as posters (one set for the class) |
 | 3 | Printout 3; Homework 3 | picture cards cut out (one set per pair) |
 | 4 | Printout 4 (with = and → cards); Homework 4 | next-guess choice cards |

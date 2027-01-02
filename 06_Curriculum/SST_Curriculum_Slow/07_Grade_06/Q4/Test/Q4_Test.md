@@ -10,7 +10,7 @@ Answer every item; show your working, and give the section number beside every q
 
 Classroom conventions used in this paper (not values from the manuscript): difference = observed minus expected; size = the difference without its sign; average size = total size ÷ number of comparable rows; *toward* = the next card moved in the direction of the last observed score, *away* = it moved the opposite way, *stayed* = same number.
 
-**Quotation box.** When an item asks for the manuscript's words, choose the right quotation from this box and copy it exactly, with its section. Some quotations are not needed for any item.
+**Quotation box.** When an item asks for the manuscript's words, choose the right quotation from this box and copy the words that make your point exactly, with its section. Some quotations are not needed for any item.
 
 - "When the prediction error approaches zero over successive iterations" (SST Appendix B.3)
 - "presents a coherent and empirically grounded model of identity formation through affective feedback loops" (SST 5.0)
@@ -93,15 +93,20 @@ A visitor's review says: *Eight matches out of ten — Hollis's expectations fol
 - (vi) "Future studies using techniques with higher temporal resolution—such as EEG or MEG—may better isolate prediction error signals during social feedback processing" (SST 5.2)
 
 (b) Which column is empty? Say what that shows about SST, and what it does not show.
-(c) SST 5.0 and SST 5.1 are both in the quotation box. Explain how they might sit together, or why they pull against each other, quoting both with their sections.
+(c) SST 5.0 and SST 5.1 are both in the quotation box. Complete the frame to explain how they might sit together, or why they pull against each other:
 
-**7.** The invented Westbrook school newsletter printed two sentences about SST. For each, say what it claims beyond its support, copy the words from the quotation box that limit it (with the section), and rewrite it as a bounded claim. *(6 points)*
+- *SST 5.0 says "________" (SST 5.0).*
+- *SST 5.1 says "________" (SST 5.1).*
+- *They might fit together, or pull against each other, because ________.*
+- *What the manuscript does not settle is ________.*
+
+**7.** The invented Westbrook school newsletter printed two sentences about SST. For each, say what it claims beyond its support, then complete a bounded rewrite with the words from the quotation box that limit it: *SST's manuscript says "________" (SST ___); it does not ________.* *(6 points)*
 
 - (a) *SST explains how every pupil remembers each school trip they have ever been on: its loop stores each piece of feedback for good.*
 - (b) *SST has found its loop in the medial prefrontal cortex, so scientists now know where in the brain it happens.*
 
 **8.** An invented magazine article says: *Appendix C of SST reports that participants' error signals shrank.* *(5 points)*
 
-(a) What does Appendix C actually contain? Copy the right quotation from the quotation box, with its section.
+(a) What does Appendix C actually contain? Copy the words from the quotation box that show it, with the section.
 (b) Which word in the article's sentence is the problem, and why?
 (c) Write a corrected sentence.

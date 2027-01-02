@@ -29,7 +29,7 @@ Answer every item on this paper; all rules and data you need are printed below, 
 - (c) *The 6 points attached to the expectation "bell 2" kept that particular expectation going.* — labelled TFL
 - (d) *Groove theory: a bell a player has named many times wears a groove, so it keeps being named, whatever the points or the noise.* — labelled "a new, fourth account"
 
-(i) For (a)–(c), say whether the author's label is right; where it is wrong, give the right account and the phrase that decides it. (ii) Is (d) a genuine fourth alternative? Explain, and say what a genuine new alternative would need. (iii) Run the rule cards on rounds 12–15: which card alone predicts what was observed, chime included, and what does that mean for the author's list of explanations?
+(i) For (a)–(c), say whether the author's label is right; where it is wrong, give the right account and the phrase that decides it. (ii) Judge whether (d) is a genuine fourth alternative, and say what a genuine new alternative would need. (iii) Run the rule cards on rounds 12–15: which card alone predicts what was observed, chime included, and what does that mean for the author's list of explanations?
 
 **2.** A rival at its strongest. *(6 points)* A Brightwater newsletter says: *"The arousal-only account says every 6-point round makes players repeat everything, so one player who switches bells after a 6-point round refutes it."*
 
@@ -62,7 +62,7 @@ The 5 rounds with 6 points at low muffle all came from two players, B03 (3 round
 (a) What percentage of rounds fall in the TFL-versus-uncertainty cell, and what percentage in the mirror cell?
 (b) Name the pattern the table shows, and give a reason why players in this game might produce it.
 (c) Give two separate reasons why the 5 rounds in the TFL-versus-uncertainty cell are a weak test of TFL against the uncertainty-only account.
-(d) Brightwater's alternative is a crossed design: 16 players, 32 test rounds each, split equally across the four cells (6 or 1 points × muffle 2 or 8), with points set from a fixed schedule. How many rounds fall in each cell in total, and what share of all test rounds is in the TFL-versus-uncertainty cell? Name one cost of the crossed design compared with open play.
+(d) Brightwater's alternative sets the points from a fixed schedule and uses muffle 2 or 8: 18 players, 28 test rounds each — 10 in the TFL-versus-uncertainty cell, 10 in the mirror cell and 4 in each of the other two cells. How many rounds fall in the TFL-versus-uncertainty cell in total, and what share of all test rounds is that? Is this still a crossed design, although its cells are unequal? Name one cost of this design compared with open play.
 
 **6.** Verdicts, one at a time and added up. *(7 points)* Three episodes from the Brightwater main study:
 
@@ -73,7 +73,7 @@ The 5 rounds with 6 points at low muffle all came from two players, B03 (3 round
 | B16 | 6 | 6 | 4 | yes | no |
 
 (a) Give the verdict for each episode by the verdict rule, with the column or columns that decide it.
-(b) A Brightwater summary reports: *"Of 30 episodes, 12 were 'none of the three alone', 6 habit-based, 5 uncertainty-only, 3 arousal-only and 4 not decidable. So TFL is the operative explanation in 40% of episodes and the best of the four accounts."* Give two distinct reasons why this does not follow; at least one must rest on the wording of a source extract, named by edition and section.
+(b) A Brightwater summary reports: *"Of 30 episodes, 12 were 'none of the three alone', 6 habit-based, 5 uncertainty-only, 3 arousal-only and 4 not decidable. So TFL is the operative explanation in 40% of episodes and the best of the four accounts."* Evaluate the summary: give two distinct reasons why its conclusion does not follow; at least one must rest on the wording of a source extract, named by edition and section.
 
 **7.** A fourth alternative. *(7 points)* In the draft Brightwater procedure, players had 4 seconds to write their prediction in 6-point rounds ("to raise the tension") and 10 seconds in 1-point rounds. The draft found more repetition after 6-point rounds. A reviewer proposes a *time-pressure* alternative: with little time to decide, players write their previous prediction again as a shortcut.
 

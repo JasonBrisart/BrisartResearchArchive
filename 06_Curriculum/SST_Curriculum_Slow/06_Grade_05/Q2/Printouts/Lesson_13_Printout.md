@@ -1,83 +1,77 @@
-# Lesson 13 Student Printout: One Character, Different Contexts - Audit
+# Lesson 13 Printout — A Label Is Not a Whole Person
 
-**06_Grade_05** · Quarter 2 · SST
-Learner code: __________  Date/order: __________
+**Grade 5** · Patterns Across Encounters · **Quarter 2** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Can expectations differ without contradiction?
+## Opening problem
 
-## What I think before the lesson
+> **Otters' newsletter — Who's Who on Saturdays.** "Hattie is bossy." · "Coach Dunmore is strict." · "Mrs Odum is chatty."
 
-Ari expects detailed questions at a planning meeting and brief acknowledgment in casual chat.
-My first answer, before explanation: __________________________________
+Pick one. What record would you need to check it?
 
-## Words I need today
+______________________________________________
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+## Key idea
 
-## Follow-along notes
+- **Whole-person label:** a word that claims to say what someone is like everywhere and always, such as "bossy" or "shy".
+- **Role sentence:** a sentence that says what happened when someone was in one role in one setting, with a count.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**Role sentence frame (classroom convention):** *When [name] was [role] at [setting], [what happened, with a count].*
 
-## Worked example : we do this together
+Three rules for a rewrite:
+1. The label word goes.
+2. Every setting in the record gets its own sentence.
+3. Settings the record does not cover stay uncovered — and we say so.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example
 
-## Guided practice
+> **Hattie's record.** As captain at a Tuesday Otters practice, she called out positions 8 times. On one Saturday she played at the east gate from 9:00 to 11:00 — her two sets and then more tunes. In those 2 hours she spoke to Mr Yarrow once.
 
+Label: "Hattie is bossy."
 
+1. When Hattie was captain at a Tuesday Otters practice, she called out positions 8 times.
+2. When Hattie was busking at the east gate one Saturday, she spoke to Mr Yarrow once in 2 hours.
 
-### Example one
+**Not right:** "When Hattie was captain at a Tuesday practice, she was bossy 8 times." The label is still inside. What happened was calling out positions.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+## Practice
 
-### Example two : this one is different
+> **Coach Dunmore's record.** As coach at the Tuesday practice after Market Week 9, she blew her whistle 15 times. On the Saturday of Market Week 9 she came to stall 3 as a customer and chatted with Mrs Odum for 10 minutes.
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+Label: "Coach Dunmore is strict."
 
-## My own work
+| When [name] | was [role] | at [setting], | [what happened, with a count] |
+|---|---|---|---|
+| When Coach Dunmore | was | at | |
+| When Coach Dunmore | was | at | |
 
-Construct two settings for the same fictional action. Explain the different predictions and identify missing evidence for an identity claim. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+## On your own
 
-### My work is complete when
+> **Mrs Odum's record.** As the honey seller at stall 3 one Saturday, she talked with 30 customers. The record has nothing about Mrs Odum anywhere else.
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+Label: "Mrs Odum is chatty."
 
-## Compare with a partner
+(a) Write one role sentence.
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+______________________________________________
 
-## What my work showed
+(b) Write one sentence about what the record does not cover.
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+______________________________________________
 
-## Check myself
+(c) Does "talked with 30 customers" show that Mrs Odum is chatty at the stall? Explain.
 
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+> The newsletter also says: "Mr Yarrow is fussy." Record: when Mr Yarrow was the market manager in Market Week 11, he walked round all 12 stalls at 7:40 and checked that each one had a price board.
 
-## Carry forward
+1. Rewrite the label as a role sentence.
 
-“We can now distinguish ____. Next we need to know ____.”
+______________________________________________
 
-## After this lesson, I can
+2. Name one setting this record does not cover.
 
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+______________________________________________

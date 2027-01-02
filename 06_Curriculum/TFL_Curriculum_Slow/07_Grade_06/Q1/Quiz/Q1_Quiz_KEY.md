@@ -52,7 +52,7 @@ Answer: (a) Input(t) — *reads* (now): the note is in front of her in this wind
 | (b) time clue: *recalls* or *last spring* | 1 |
 
 Acceptable alternatives: a clue written as an explanation ("she is hearing it now") instead of copied words.
-Common errors: calling (a) Minfo(t) because the note is about the past (sorting by topic, not time — Lesson 2); calling (b) Input(t) because the fan is in the kitchen now.
+Common errors: calling (a) Minfo(t) because the note is about the past (sorting by topic, not time — Lesson 2); calling (b) Input(t) because the gate is in front of her now.
 
 ### Item 3 (4 points)
 

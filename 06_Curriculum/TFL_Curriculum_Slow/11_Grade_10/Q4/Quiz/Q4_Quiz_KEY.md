@@ -3,13 +3,15 @@
 
 Teacher only.
 
+**Administration.** 15 minutes in its own short period after Lesson 28, for 20 points: about a minute a point, reading included. Counted by script (words and numbers): about 582 words to read, 29.1 a point; the model answers total 173 words, 8.7 a point. The model answer is the italic *Model answer* line under each item, worded as a full-credit student would write it; the paragraph after it explains the answer for the teacher. Grade 9–12 limits: 40 words to read and 10 to write per point.
+
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) or classroom convention | What it assesses |
 |---|---|---|---|
 | 1 | 25 | Core 3.2 | Applying the "previously identified simulation" test when the wording changes but the content does not, and when a related but different expectation appears |
 | 2 | 26 | Core 3.2; numbers invented | 2×2 percentages, differences, interaction; bounded conclusion that cannot confirm a form |
-| 3 | 27 | Exploratory 5.0; extended Gate Box and token costs (classroom conventions) | Planning a probe: miss chances at each overlap, the cheapest set of cues that reaches a stated level, and what a run of misses can and cannot show when no cue is certain |
+| 3 | 27 | Exploratory 5.0; extended Gate Box and token costs (classroom conventions) | Planning a probe: stored E read from the card (the start E, not the E at release), miss chances at each overlap, the cheapest set of cues that reaches a stated level, and what a run of misses can and cannot show when no cue is certain |
 | 4 | 28 | Core 3.2; extended Gate Box (classroom convention) | Spotting unfixed cue timing and unfixed stopping; writing a fixed run plan and an outcome definition |
 
 ## Marking rules
@@ -24,6 +26,8 @@ Teacher only.
 
 ### Item 1 (4 points)
 
+*Model answer (23 words):* (a) Delayed reentry: the same content in new words, inactive Wednesday and Thursday. (b) New simulation: nothing with this content was identified earlier.
+
 (a) **Delayed reentry.** The Friday expectation is the same content as Monday's in different words (the lower gate and the bottom gate are the same gate; jam and stick are the same failure), so it is a previously identified simulation; it was not active on Wednesday or Thursday; it reappears Friday. (b) **New simulation.** Nothing with this content was identified earlier in the log: "slow to fill" is a different expectation about the same lock, so the "previously identified" test fails.
 
 | Element | Points |
@@ -36,6 +40,8 @@ Teacher only.
 Acceptable alternatives: (a) *not classifiable* earns both marks if the student argues that the coding scheme must say whether rewordings count as the same simulation and that this record does not settle it (Core 3.4: the active simulation "must remain identifiable so later cycles can be compared against it"). (b) a student who adds that "slow to fill" might have been revised into "flood" has given extra correct information, provided the label stays *new simulation* for this record. Common errors: (a) as new simulation because the words differ; (b) as delayed reentry because it is "about the same lock".
 
 ### Item 2 (7 points)
+
+*Model answer (54 words):* (a) 80%, 30%, 45%, 25%. (b) Tense +50, flat +20. (c) High +35, low +5. (d) 30: overlap mattered more for tense endings. (e) In this invented study, high overlap was followed by more mentions for both endings, most for tense; 20 per cell, invented, and it cannot show the form of the dependence.
 
 (a) Tense/high 16/20 = **80%**; tense/low 6/20 = **30%**; flat/high 9/20 = **45%**; flat/low 5/20 = **25%**. (b) Cue difference: tense 80 − 30 = **+50** points; flat 45 − 25 = **+20** points. (c) Intensity difference: high 80 − 45 = **+35**; low 30 − 25 = **+5**. (d) Interaction: 50 − 20 = **30** points (or 35 − 5 = 30): the overlap difference is larger for tense endings. (e) For example: *In this invented study, high-overlap word lists were followed by mentions of the ending more often than low-overlap lists for both endings (by 50 points for tense, 20 for flat), and tense endings more often than flat ones; the overlap difference was 30 points larger for tense endings. The data are invented, 20 per cell; the table cannot show what form the dependence takes, and no reader's feelings were measured — tense and flat describe the recording.*
 
@@ -52,20 +58,24 @@ Percentages: three of four correct earns 1. Common errors: comparing counts with
 
 ### Item 3 (4 points)
 
-(a) A low cue at stored E 5 needs 5 + 2 + die ≥ 13, a die of 6, so a dormant run re-enters with chance 1/6 and misses with chance **5/6**. A high cue needs 5 + 5 + die ≥ 13, a die of 3 or more, so a dormant run misses on a 1 or a 2: **2/6 = 1/3**.
-(b) Misses at separate cues multiply. **Two high cues and one low cue, 7 tokens**: 1/3 × 1/3 × 5/6 = **5/54 ≈ 0.093**, below 0.1. The 6-token sets fail: two highs give 1/3 × 1/3 = 1/9 ≈ 0.11; one high and three lows give 1/3 × (5/6)³ = 125/648 ≈ 0.19; six lows give (5/6)⁶ ≈ 0.33. (Every cheaper set is weaker still, for example one high alone 1/3 or five lows (5/6)⁵ ≈ 0.40. The other 7-token sets also fail: one high and four lows ≈ 0.16; seven lows ≈ 0.28.)
-(c) Three misses would make *dormant* unlikely in this model: a dormant run leaves this log about 1 time in 11 (5/54). They cannot show *resolved*: at stored E 5 no cue is certain to bring a dormant run back (even a high cue misses 1 time in 3), so no set of misses, however long, can settle it. Only a reentry would settle the question, and it would show *dormant*.
+*Model answer (43 words):* (a) Low 2/3, high 1/6. (b) One high and two lows, 5 tokens: 1/6 × 4/9 = 2/27; the 4-token sets give 1/9 and 16/81, both above 0.1. (c) Dormant becomes unlikely, but resolved is not shown: no cue at stored E 6 is certain.
+
+(a) Stored E is the start E, **6** (not the 2 at release: card rule 2). A low cue needs 6 + 2 + die ≥ 13, a die of 5 or 6, so a dormant run re-enters with chance 2/6 and misses with chance **4/6 = 2/3**. A high cue needs 6 + 5 + die ≥ 13, a die of 2 or more, so a dormant run misses only on a 1: **1/6**.
+(b) Misses at separate cues multiply. **One high cue and two low cues, 5 tokens**: 1/6 × 2/3 × 2/3 = 4/54 = **2/27 ≈ 0.074**, below 0.1. The 4-token sets fail: one high and one low give 1/6 × 2/3 = 1/9 ≈ 0.11; four lows give (2/3)⁴ = 16/81 ≈ 0.20. (Every cheaper set is weaker still: one high alone 1/6 ≈ 0.17; three lows (2/3)³ = 8/27 ≈ 0.30. The other 5-token set, five lows, also fails: (2/3)⁵ = 32/243 ≈ 0.13.)
+(c) Three misses would make *dormant* unlikely in this model: a dormant run leaves this log only 2 times in 27 (about 7%). They cannot show *resolved*: at stored E 6 no cue is certain to bring a dormant run back (even a high cue misses 1 time in 6), so no set of misses, however long, can settle it. Only a reentry would settle the question, and it would show *dormant*.
 
 | Element | Points |
 |---|---|
-| (a) both miss chances: low 5/6, high 1/3 | 1 |
-| (b) cheapest set: two high cues and one low cue, 7 tokens, with its chance 5/54 (≈ 0.093) | 1 |
-| (b) shows the 6-token sets fail (1/9 ≈ 0.11, 125/648 ≈ 0.19 and (5/6)⁶ ≈ 0.33) | 1 |
-| (c) misses lower the chance of *dormant* but cannot show *resolved*, because no cue at stored E 5 is certain | 1 |
+| (a) both miss chances at stored E 6: low 2/3, high 1/6 | 1 |
+| (b) cheapest set: one high cue and two low cues, 5 tokens, with its chance 2/27 (≈ 0.074) | 1 |
+| (b) shows the 4-token sets fail (1/9 ≈ 0.11 and 16/81 ≈ 0.20) | 1 |
+| (c) misses lower the chance of *dormant* but cannot show *resolved*, because no cue at stored E 6 is certain | 1 |
 
-Error carried forward: a student who uses wrong miss chances in (a) but multiplies them correctly and searches the sets by cost earns both (b) marks if the set chosen is the cheapest under their own chances. Acceptable alternatives: the cues may be placed at any quiet steps, in any order (the chance does not depend on order). For the second (b) mark, a student may instead show that one high cue beats three low cues for the same 3 tokens (1/3 against (5/6)³ ≈ 0.58), so two highs is the best 6-token set, and that it fails (1/9 ≈ 0.11). (c) *the run is probably resolved, but it is not certain* earns the mark only if the student says why no cue at stored E 5 could make it certain. Common errors: adding miss chances instead of multiplying them; stopping at two high cues because 1/9 is "about 1 in 10" (it is above 0.1); choosing three high cues (9 tokens) without checking cheaper mixed sets; (c) "three misses prove it is gone".
+Error carried forward: a student who uses wrong miss chances in (a) — for example from the E at release — but multiplies them correctly and searches the sets by cost earns both (b) marks if the set chosen is the cheapest under their own chances. Acceptable alternatives: the cues may be placed at any quiet steps, in any order (the chance does not depend on order). For the second (b) mark, a student may instead argue that the only 4-token sets are one high with one low and four lows, and show both fail. (c) *the run is probably resolved, but it is not certain* earns the mark only if the student says why no cue at stored E 6 could make it certain. Common errors: using the E at release (2) as stored E; adding miss chances instead of multiplying them; stopping at one high and one low because 1/9 is "about 1 in 10" (it is above 0.1); choosing two high cues (6 tokens, 1/36) without checking the cheaper mixed set; (c) "three misses prove it is gone".
 
 ### Item 4 (5 points)
+
+*Model answer (53 words):* Flaws: cue timing not fixed; run number not fixed. (a) Stored E 6 or 8 × low or high cue; cue at quiet step 3; exactly 15 runs each in order A, B, C, D. (b) At the step-3 cue, add stored E, overlap and die; 13 or more is reentry; record the die.
 
 Flaws: (1) **cue timing is not fixed** — "long enough" is the runner's judgement, so the quiet interval can differ between runs and between conditions; (2) **the number of runs is not fixed in advance** — "more if the results look unclear" lets the results decide when to stop. Repair: (a) four conditions, stored E 6 or 8 × low or high cue; one cue at quiet step 3 in every run; exactly 15 runs per condition, in the fixed rotation A, B, C, D, A, B, …; the 30-roll stop for the active phase (classroom conventions). (b) *Outcome: at the cue on quiet step 3, add stored E, the overlap value (2 or 5) and the die; record "reentry" if the total is 13 or more, otherwise "no reentry", and write the die face.*
 
@@ -101,5 +111,5 @@ Acceptable alternatives: any fixed cue step; any fixed number of runs with a sta
 
 - Item 1 errors (wording treated as identity; related content treated as the same simulation) → Lesson 25 three-box strip; Student_Activities Reteaching routine for misconception 8.
 - Item 2 errors in conversion or differences → Lesson 26 printout grid; an unbounded or *proves* conclusion → Lesson 26 Non-example and Lesson 23 bounded-conclusion frame.
-- Item 3 answers that add miss chances, stop at the first set that works, or treat misses as proof of resolution → Lesson 27 independent application (the probe plan) and probe table; Reteaching routine for misconception 8.
+- Item 3 answers that take the E at release as stored E → Lesson 27 card rule 2; answers that add miss chances, stop at the first set that works, or treat misses as proof of resolution → Lesson 27 independent application (the probe plan) and probe table; Reteaching routine for misconception 8.
 - Item 4 answers that leave timing or stopping to the runner → Lesson 28 worked design and Team Merlin non-example.

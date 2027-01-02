@@ -3,7 +3,7 @@
 
 Name: ______________________  Date: ______________
 
-Answer every item; all cases are invented, and every number is a classroom convention, not a manuscript value, unless it is quoted with a section; where an item asks for a passage, give its letter from the strip below (you may also cite any other section you know), and note that not every passage is needed.
+Answer every item. All cases are invented, and every number is a classroom convention unless it is quoted with a section. Where an item asks for a passage, give its letter from the strip below, or another section you know. Not every passage is needed.
 
 **The Core's relation (Core 2.5).** `F(t) = Integration[Input(t), Minfo(t), Sim(t)]`
 
@@ -29,7 +29,17 @@ Answer every item; all cases are invented, and every number is a classroom conve
 - Best reasons (with a passage): _________________________________________
 - Most obvious objection, and the supporters' answer: ____________________
 
-**3.** Two invented arguments about the proposal ‘remove the release rule from the classroom model’ are printed below, each with its conclusion after the fold line. Fold the conclusions under. Score each argument 0, 1 or 2 on the five criteria (change stated; manuscript position; permitted or not; testability; bounded conclusion — criterion 5 after unfolding), justifying at least three scores per argument with a line from the argument. Then rank the two and give the reason from the criteria. *(8 points)*
+**3.** Two invented arguments about the proposal ‘remove the release rule from the classroom model’ are printed below, each with its conclusion after the fold line. Fold the conclusions under. Score each argument 0, 1 or 2 on each criterion of the card below; score criterion 5 only after unfolding. Justify at least three scores per argument with a line from the argument. Then rank the two and give the reason from the criteria. *(8 points)*
+
+**Criteria card (as in Lesson 27; classroom judging scale).**
+
+| Criterion | 2 | 1 | 0 |
+|---|---|---|---|
+| 1. Change stated | Exactly what is added and where | Vague | None |
+| 2. Manuscript position | Exact Core quote, right section, applied to the right point | Quote misapplied, or position without a quote | Missing or invented |
+| 3. Permitted or not | Core 4.6 level or Core 3.4 condition used correctly | Verdict with a weak or partly wrong reason | Missing |
+| 4. Testability | Says what records could still contradict the changed model, or why none could | Mentions testability without saying how it changes | Missing, or claims no cost where there is one |
+| 5. Bounded conclusion | Follows, names conventions, says what is not shown | Follows but not bounded | Does not follow, or overclaims |
 
 > **Argument A.** (1) Remove C4: Sim(t+1) is never replaced by F(t); the simulation simply persists. (2) Core 2.3: "Affective intensity functions exclusively as a persistence condition." So release is not part of the Core. (3) Removing a rule is a change of parameter values, which Core 4.6 permits. (4) Traces become shorter, so they are easier to check.
 >
@@ -43,7 +53,7 @@ Answer every item; all cases are invented, and every number is a classroom conve
 >
 > (5) Under the classroom conventions, removing the release rule is not a permitted adaptation; a different release rule could be argued for, and this shows nothing about any real mind.
 
-**4.** Invented student Kit argued that attention cannot be added as a fourth argument, because Core 2.5's relation has three arguments and Core 3.4 says TFL "does not extend beyond the declared variables"; Kit added that what a person attends to can instead be coded inside Input(t). A challenger says: ‘Where someone is looking is not a feature of the environment — it is a choice about the environment. So Core 2.1's definition of Input(t) does not cover it, and your "code it inside Input(t)" step fails.’ Underline (or write) the point of the challenge, say which kind of reply you are giving, and write Kit's reply. *(6 points)*
+**4.** Invented student Kit argued that attention cannot be added as a fourth argument. Kit's reasons: Core 2.5's relation has three arguments, and Core 3.4 says TFL "does not extend beyond the declared variables". Kit added that what a person attends to can be coded inside Input(t) instead. A challenger says: ‘Where someone is looking is not a feature of the environment — it is a choice about the environment. So Core 2.1's definition of Input(t) does not cover it, and your "code it inside Input(t)" step fails.’ Underline the point of the challenge, or write it out. Then say which kind of reply you are giving, and write Kit's reply. *(6 points)*
 
 **5.** Invented student Rowan drew this map of the formal system. Four boxes contain an error. For each wrong box, name the passage or fact it breaks and write the correction. *(8 points)*
 
@@ -58,5 +68,10 @@ Answer every item; all cases are invented, and every number is a classroom conve
 | (g) | Closure: the model is fully defined by its declared variables together with a belief-based prior constraint (Core 2.1). |
 
 **6.** Invented beekeeper **Lin** watches the hive entrance in drizzle (0 = "the drizzle is certainly not turning to rain now", 10 = "certainly turning to rain now"). *(6 points)*
-(a) Give the role (integration input — which variable / persistence control / cross-cycle constraint) of each card: (i) bees streaming back to the hive entrance now; (ii) Lin recalls that yesterday morning's drizzle had turned to rain by nine; (iii) expecting heavy rain within minutes; (iv) how intensely the moment registers; (v) a long-held expectation that drizzle always turns to rain at this hive.
+(a) Give the role of each card: integration input (say which variable), persistence control, or cross-cycle constraint.
+- (i) Bees stream back to the hive entrance now.
+- (ii) Lin recalls that yesterday morning's drizzle had turned to rain by nine.
+- (iii) Lin expects heavy rain within minutes.
+- (iv) How intensely the moment registers.
+- (v) A long-held expectation that drizzle always turns to rain at this hive.
 (b) With weights (0.5, 0.25, 0.25), Input 6, Minfo 4, Sim 8, give the three contributions and F(t).

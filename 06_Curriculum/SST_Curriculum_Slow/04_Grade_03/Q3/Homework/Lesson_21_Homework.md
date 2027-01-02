@@ -4,7 +4,7 @@
 
 Name: ______  Date: ______
 
-Moss is a frog. On Wednesdays she hands out nets at the Saltby pond-dipping club. On Saturday she will start helping at the Saltby Harbour Aquarium. **It is Thursday in the story.**
+Moss is a frog. On Wednesdays she hands out nets at the pond club. On Saturday she will start to help at the Saltby Harbour Aquarium. **It is Thursday in the story.** So the aquarium has not happened yet.
 
 | Bin | What it is |
 |---|---|
@@ -23,6 +23,6 @@ Moss is a frog. On Wednesdays she hands out nets at the Saltby pond-dipping club
 | d. "Children at the aquarium will listen to Moss because the pond-club children do." | |
 | e. "Moss fed the starfish on Saturday." | |
 
-For the bin D statement, write what goes in the record today:
+Look at the bin D line. What goes in the record today?
 
 ______________________________________________________________

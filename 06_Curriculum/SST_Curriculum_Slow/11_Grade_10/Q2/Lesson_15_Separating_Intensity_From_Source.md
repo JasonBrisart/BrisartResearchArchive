@@ -31,7 +31,7 @@ The fix is a **crossed design**: arrange the rounds so that every combination oc
 
 Three working rules for building such a record:
 
-1. **Fix the codes before looking at the changes.** Intensity is coded from the description (convention C6); if coders look at ΔS first, they can make intensity follow the result. SST itself gives no universal coding: it "does not predict the valence or intensity of emotional responses in a universal way" (SST 5.3).
+1. **Fix the codes before looking at the changes.** Intensity is coded from the description (convention C6); if coders look at ΔS first, they can make intensity follow the result. The manuscript gives no coding rule anywhere, and SST 5.3 admits that SST "does not predict the valence or intensity of emotional responses in a universal way".
 2. **Balance the cells.** Equal numbers of rounds per cell, so no cell dominates a mean.
 3. **Use ratios, not changes.** Errors differ in size from round to round; the ratio removes that difference (Lesson 12).
 
@@ -148,7 +148,7 @@ Expected answer: ratios H-new 0.6, 0.6; H-known 0.2, 0.2; L-new 0.6, 0.6; L-know
 
 3. **Why must intensity be coded before the changes are seen?**
 
-   *Expected reasoning:* Otherwise a coder who expects intense rounds to move more can code the big movers as H, and the test confirms itself; SST 5.3 gives no universal coding, so the rule must be our declared convention.
+   *Expected reasoning:* Otherwise a coder who expects intense rounds to move more can code the big movers as H, and the test confirms itself; the manuscript gives no coding rule (SST 5.3 admits intensity is not universal), so the rule must be our declared convention.
 
    *Common wrong answer:* "coders are honest."
 

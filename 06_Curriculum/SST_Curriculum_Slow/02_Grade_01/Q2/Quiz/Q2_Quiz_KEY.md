@@ -4,7 +4,7 @@
 
 Teacher only.
 
-**Administration.** Items 1–4 are a private written response: each child circles, draws lines or writes a number on their own sheet behind a folder screen while the adult reads each item two times (about 2 minutes per item, about 10 minutes in all, inside the quiz period). Item 5 is a conference item: one child at a time at the conference table, about 1 minute per child, during the quiz period for early finishers and in work time on the two school days after it. Every score is one child's own sheet or words.
+**Administration.** Items 1–4 are a private written response: each child circles, draws lines or writes a number on their own sheet behind a folder screen while the adult reads each item two times (about 2 minutes per item, about 10 minutes in all, inside the quiz period). Item 5 is a conference item: one child at a time at the conference table, about 1½ minutes per child, during the quiz period for early finishers and in work time on the two school days after it. **Adult time:** one assessing adult, class of 25: (1½ minutes + 1 minute changeover) × 25 = about 63 adult minutes, in the last minutes of the quiz period and the two school days after it (about 30 minutes a day); no project session runs on those days. **Words read aloud, counted by script:** rules box 63 (read once); items 1–4: 75, 32, 59, 61 (each read two times, about 4 minutes of reading); item 5: 45. Every score is one child's own sheet or words.
 
 ## Alignment and source
 

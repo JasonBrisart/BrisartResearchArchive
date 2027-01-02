@@ -39,10 +39,10 @@ Teacher background. SST says: "When the observed emotional feedback deviates fro
 
 Board:
 
-> Felix's card: "Four people will stop at the photo wall every half hour."
-> 11:00 to 11:30: not recorded. (Felix was carrying raffle tables.)
+> Luca's card: "Four people will stop at the photo wall every half hour."
+> 11:00 to 11:30: not recorded. (Luca was carrying raffle tables.)
 
-Ask: "Did Felix's expectation come true from 11:00 to 11:30?"
+Ask: "Did Luca's expectation come true from 11:00 to 11:30?"
 
 Likely answers and what to do:
 - "No — nobody stopped." — "Who counted? Quarter 1: when nobody recorded, what do we write?"
@@ -61,7 +61,7 @@ Show the check order as a ladder on the board:
 
 ### Worked example
 
-Felix's card: "Four people will stop at the photo wall every half hour." The Fair ran 10:00 am–1:00 pm, six half-hours.
+Luca's card: "Four people will stop at the photo wall every half hour." The Fair ran 10:00 am–1:00 pm, six half-hours.
 
 | Row | Half hour | Expected | Recorded | Ladder | Label |
 |---|---|---|---|---|---|
@@ -83,10 +83,10 @@ Students show a coloured card for each row before anyone speaks, then say the la
 
 | Row | Card | Expected | Recorded | Label | Reason |
 |---|---|---|---|---|---|
-| 4 | Felix, 11:30–12:00 | 4 | 4 | match | same number |
-| 5 | Felix, 12:00–12:30 | 4 | 3 | mismatch | different number (3 is not 4) |
-| 6 | Felix, 12:30–1:00 | 4 | 4 | match | same number |
-| 7 | Rosa: "We'll give out 30 copies at the fair." | 30 | 24 given out | mismatch | different number |
+| 4 | Luca, 11:30–12:00 | 4 | 4 | match | same number |
+| 5 | Luca, 12:00–12:30 | 4 | 3 | mismatch | different number (3 is not 4) |
+| 6 | Luca, 12:30–1:00 | 4 | 4 | match | same number |
+| 7 | Yasmin: "We'll give out 30 copies at the fair." | 30 | 24 given out | mismatch | different number |
 
 For row 5, expect someone to hold up green ("it's nearly 4"). Point at the rule's second sentence: "For numbers, match means exactly the same number."
 
@@ -94,8 +94,8 @@ For row 5, expect someone to hold up green ("it's nearly 4"). Point at the rule'
 
 Students complete row 8 and then classify one more pair from Lesson 18.
 
-- **Row 8.** Juniper's card: "The puzzle will go well." Record: 15 answers in the Fair puzzle box.
-- **Extra pair.** Felix's card: "Four people will stop at the photo wall every half hour." Record: "The photo wall got 2 compliments."
+- **Row 8.** Gita's card: "The puzzle will go well." Record: 15 answers in the Fair puzzle box.
+- **Extra pair.** Luca's card: "Four people will stop at the photo wall every half hour." Record: "The photo wall got 2 compliments."
 
 Then they total the eight-row table.
 
@@ -107,12 +107,12 @@ Expected answers:
 ## Discussion (6 minutes)
 
 1. "Row 8: 15 answers sounds like a lot. Why isn't the puzzle row a match?"
-   *Expected reasoning:* Juniper never said how many answers would mean "well". 15 could count as well or not well; the card can't tell us which. A vague expectation cannot be checked, so it is not enough information.
+   *Expected reasoning:* Gita never said how many answers would mean "well". 15 could count as well or not well; the card can't tell us which. A vague expectation cannot be checked, so it is not enough information.
    *Common wrong answer:* "15 is good, so it went well — match."
-   *Response:* "Would 5 answers be 'well'? Would 50? If the card can't tell us where 'well' starts, who decided 15 was a match — Juniper or us?"
+   *Response:* "Would 5 answers be 'well'? Would 50? If the card can't tell us where 'well' starts, who decided 15 was a match — Gita or us?"
 
-2. "Row 5 was 3 instead of 4. Is calling that a *mismatch* unfair to Felix?"
-   *Expected reasoning:* *Mismatch* only says the response was different from what was expected. It is not a mark against Felix. The rule says numbers match only when exactly the same, so 3 and 4 are a mismatch.
+2. "Row 5 was 3 instead of 4. Is calling that a *mismatch* unfair to Luca?"
+   *Expected reasoning:* *Mismatch* only says the response was different from what was expected. It is not a mark against Luca. The rule says numbers match only when exactly the same, so 3 and 4 are a mismatch.
    *Common wrong answer:* "It's nearly right, so it should count as a match."
    *Response:* "Read the rule's second sentence. A mismatch is not a mistake by anyone. It just says what the record shows. Lesson 20 will say *how far* apart."
 
@@ -127,8 +127,8 @@ Expected answers:
 
 Label each row and give the reason.
 1. Theo's card: "Eight people will ask me about the lunchbox story." Theo's tally: 8.
-2. Juniper's card: "We'll get 12 answers in the fair puzzle box." Record: "Juniper gave out 20 pencils."
-3. Rosa's card on Monday: "Ten letters to the editor will come in by Friday." Record: Rosa counted 6 letters on Wednesday. Then the letters box was moved, and nobody counted on Thursday or Friday.
+2. Gita's card: "We'll get 12 answers in the fair puzzle box." Record: "Gita gave out 20 pencils."
+3. Yasmin's card on Monday: "Ten letters to the editor will come in by Friday." Record: Yasmin counted 6 letters on Wednesday. Then the letters box was moved, and nobody counted on Thursday or Friday.
 
 **Answers**
 
@@ -142,7 +142,7 @@ Close: "We can say whether a row matched. We can't yet say how far apart a misma
 
 - Support: students run each row down the four-step ladder with a finger, ticking each step before choosing a colour.
 - Support: a "not recorded" stamp (a grey sticky dot) for any cell with no count. Students place it before they think about the label.
-- Extension: "Rewrite Juniper's card 'The puzzle will go well' in two different ways so it can be checked, each with one exact number. Classify both against the record (15 answers)." Two rewrites can get different labels from the same record (e.g. "We'll get 15 answers" → match; "We'll get 20 answers" → mismatch). Students then explain why the vague card could not be given either label: the record stayed the same; only the card changed.
+- Extension: "Rewrite Gita's card 'The puzzle will go well' in two different ways so it can be checked, each with one exact number. Classify both against the record (15 answers)." Two rewrites can get different labels from the same record (e.g. "We'll get 15 answers" → match; "We'll get 20 answers" → mismatch). Students then explain why the vague card could not be given either label: the record stayed the same; only the card changed.
 
 ## Homework notes
 

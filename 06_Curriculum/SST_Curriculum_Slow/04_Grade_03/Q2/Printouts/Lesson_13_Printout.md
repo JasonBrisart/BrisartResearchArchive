@@ -16,7 +16,8 @@ What mark does Saturday 1 get? ______ What is different about Tobias's next card
 
 - **Next expectation**: the expectation the character says before the next try.
 - **Changed**: it is different from the one before. **Stayed the same**: it is the same.
-- Compare card with card. Neither "changed" nor "stayed the same" is good or bad.
+- Compare card with card.
+- "Changed" is not good or bad. "Stayed the same" is not good or bad.
 
 ## Worked example
 
@@ -26,7 +27,8 @@ What mark does Saturday 1 get? ______ What is different about Tobias's next card
 
 "After a ✗ on Saturday 1, Tobias's next card changed."
 
-Not fair: "Tobias's card changed because he was upset." The story does not say he was upset or why he changed it.
+Not fair: "Tobias's card changed because he was upset."
+The story does not say he was upset. It does not say why he changed his card.
 
 ## Practice
 
@@ -60,7 +62,8 @@ Saturday 3: After a ___ on Saturday 3, Dot's next card ______________.
 ## Exit ticket
 
 Marisol's 9:00 card.
-**Saturday 3**: "When I ring the 9:00 bell, eleven animals will clap." Record: "9:00 Nine animals clapped."
+**Saturday 3** card: "When I ring the 9:00 bell, eleven animals will clap."
+Record: "9:00 Nine animals clapped."
 **Saturday 4** card: "When I ring the 9:00 bell, eleven animals will clap."
 
 1. Mark for Saturday 3: ______

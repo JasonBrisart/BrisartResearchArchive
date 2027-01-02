@@ -48,11 +48,11 @@ Not this: "Priya's E(t) was 8 and she said she was certain, so E(t) measures how
 Correct heading for the E(t) column: ______________________ What should happen to the 'Said' column? ______________________
 
 4. Write **I** (about intensity), **C** (about confidence) or **M** (mixing the two):
-(a) 'Felix's E(t) was 9 in the final round.' ___
-(b) 'Arlo said he was certain.' ___
-(c) 'Priya's moment was so intense that she must have been certain.' ___
-(d) 'Otto's E(t) was low, so he must have doubted his simulation.' ___
-(e) 'Marisol said she was fairly sure.' ___
+(a) 'Otto's E(t) was low, so he must have doubted his simulation.' ___
+(b) 'Marisol said she was fairly sure.' ___
+(c) 'Felix's E(t) was 9 in the final round.' ___
+(d) 'Priya's moment was so intense that she must have been certain.' ___
+(e) 'Arlo said he was certain.' ___
 
 ## Exit ticket
 

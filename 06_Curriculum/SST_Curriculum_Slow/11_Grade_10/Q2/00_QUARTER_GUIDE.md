@@ -37,7 +37,7 @@ Teacher reading before the quarter (students meet each passage on the printout o
 | SST 3.2 Affective Weighting of Feedback | 9–16 | "emotionally intense or unexpected feedback carries greater weight and leads to stronger recalibration of the simulation engine": two conditions joined by "or", two effects, no stated comparison |
 | SST Appendix A: Defined Terms and Concepts (Emotional Salience Modulation; Affective Prediction Error) | 9 | The entry names intensity only and compares with "neutral feedback" |
 | SST 2.3 Prediction Error Detection | 9 | Classroom reading: we treat "unexpected" (3.2) as a large error in 2.3's sense |
-| SST 5.3 Ambiguity in Subjective Valence | 10, 15 | SST "does not predict the valence or intensity of emotional responses in a universal way": the reason intensity coding is a declared convention |
+| SST 5.3 Ambiguity in Subjective Valence | 10, 15 | SST "does not predict the valence or intensity of emotional responses in a universal way": the manuscript's own admission that intensity is not universal; since the manuscript gives no coding rule anywhere, intensity coding is a declared convention |
 | SST Appendix B.1 Core Loop Variables | 11, 13 | α: "Learning rate (affective sensitivity or emotional weighting factor)", with no round index |
 | SST Appendix B.2 Loop Dynamics | 11–16 | S_{t+1} = S_t + α·ε_t with one α |
 | SST Abstract | 13 | {S(t), R(t), E(t), F(t), A(t)} with A(t) "Affective weight"; no crosswalk to B.1 (tension 6) |

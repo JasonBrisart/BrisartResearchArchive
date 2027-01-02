@@ -9,7 +9,7 @@
 | **Source** | Teacher background: story-listening practice (whole retell); no SST claim is taught. |
 | **Before** | [Lesson 29 — Trimming an Ending](Lesson_29_Trimming_An_Ending.md) |
 | **After** | [Lesson 31 — Practice Final](Lesson_31_Practice_Final.md) |
-| **Student material** | [Printout](Printouts/Lesson_30_Printout.md) · [Home play](Homework/Lesson_30_Homework.md) · [Quarter 4 Test](Test/Q4_Test.md) — window opens after this lesson · [Project](Project/Q4_Project.md) due: one-to-one reading after this lesson |
+| **Student material** | [Printout](Printouts/Lesson_30_Printout.md) · [Home play](Homework/Lesson_30_Homework.md) · [Quarter 4 Test](Test/Q4_Test.md) — window opens after this lesson (eight school days) · [Project](Project/Q4_Project.md) due: one-to-one reading on Days 9–12 after this lesson |
 | **Materials** | Puppets Pip, Momo, Tavi, Rosa, Gus; a 6-box story strip per child (printout); the five Garden picture cards and a blank last-page card; Pip's blue clouds (two), Tavi's green cloud; eye cards (three per child), same card, different card, question card; for the independent story, three picture cards and a blank card |
 | **Timing** | Gather 3 · Show 4 · Play 8 · Talk 3 · Goodbye 2 = 20 minutes |
 
@@ -109,7 +109,7 @@ A child who reaches for a second cloud: "Was it different? No — it was the sam
 
 Close: "A whole story keeps every guess, shows what happened, says same or different, and leaves the end open when the story stops. Next time we practise for the big end-of-year game."
 
-**Quarter 4 Test** window opens after this lesson: two one-to-one sittings of about 5 minutes per child, on different days, in the play-time blocks of the next four days; see [the test](Test/Q4_Test.md). The **project** is due after this lesson: a one-to-one "reading" of the book, about 6 minutes per child; see [the project](Project/Q4_Project.md).
+**Quarter 4 Test** window opens after this lesson: two one-to-one sittings of about 8 minutes per child, on different days, in the play-time blocks of the next eight school days; see [the test](Test/Q4_Test.md). The **project** is due after this lesson: a one-to-one "reading" of the book, about 8 minutes per child, on Days 9–12; see [the project](Project/Q4_Project.md). Lesson 31 follows when those twelve days are over.
 
 ## Support and extension
 

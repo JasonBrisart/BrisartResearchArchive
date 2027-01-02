@@ -5,7 +5,7 @@ Name: ______________________  Date: ______________
 
 ## Opening problem
 
-Invented student Kit writes: ‘Under weights (0.2, 0.3, 0.5), Tamsin's F is 5.8, so TFL says her simulation dominates.’ (Input 2, Minfo 8, Sim 6.) Find two errors.
+Invented student Kit writes about Rhodri, an invented boatman at the Harbour Town slipway: ‘Under weights (0.2, 0.3, 0.5), Rhodri's F is 5.6, so TFL says his simulation dominates.’ (Input 3, Minfo 5, Sim 7.) Find two errors.
 
 1. ______________________________________________________________________________
 2. ______________________________________________________________________________

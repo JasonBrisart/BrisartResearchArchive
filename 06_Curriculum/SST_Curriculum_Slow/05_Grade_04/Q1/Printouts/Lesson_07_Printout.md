@@ -25,34 +25,34 @@ If exact words disagree, do not use either one as exact words.
 
 ## Worked example
 
-> **Theo's record:** Rosa read the headline. Everyone loved it. Juniper clapped. Mr Lindqvist said "Nice."
+> **Theo's record:** Yasmin read the headline. Everyone loved it. Gita clapped. Mr Lindqvist said "Nice."
 >
-> **Felix's record:** Rosa read the headline "Ducks Return to Pebble Pond" at 2:31. Juniper clapped twice. Mr Lindqvist said "Nice and short." Amara didn't look up from her drawing.
+> **Luca's record:** Yasmin read the headline "Ducks Return to Pebble Pond" at 2:31. Gita clapped twice. Mr Lindqvist said "Nice and short." Amara didn't look up from her drawing.
 
-| Both records say | Only Theo's says | Only Felix's says | The records disagree |
+| Both records say | Only Theo's says | Only Luca's says | The records disagree |
 |---|---|---|---|
-| Rosa read the headline | "Everyone loved it" (an interpretation) | the time, 2:31 | Mr Lindqvist's exact words: "Nice." or "Nice and short." |
-| Juniper clapped | | the headline's words | |
+| Yasmin read the headline | "Everyone loved it" (an interpretation) | the time, 2:31 | Mr Lindqvist's exact words: "Nice." or "Nice and short." |
+| Gita clapped | | the headline's words | |
 | Mr Lindqvist said something beginning "Nice" | | "twice" | |
 | | | Amara didn't look up from her drawing | |
 
-**What both records support:** At the Tuesday meeting Rosa read the Issue 2 headline. Juniper clapped. Mr Lindqvist spoke; the records disagree on his exact words.
+**What both records support:** At the Tuesday meeting Yasmin read the Issue 2 headline. Gita clapped. Mr Lindqvist spoke; the records disagree on his exact words.
 
 **Not right:** "Both records say: Mr Lindqvist said 'Nice.' Everyone loved it." Only Theo wrote those.
 
 ## Practice and On your own
 
-On Friday at 12:10, Felix set up his photo wall outside Room 4B.
+On Friday at 12:10, Luca set up his photo wall outside Room 4B.
 
-> **Juniper's record:** Friday 12:10. Felix pinned up 12 photos. Rosa said, "Move the gate photo up one." Felix moved it. He was happy with the wall.
+> **Gita's record:** Friday 12:10. Luca pinned up 12 photos. Yasmin said, "Move the gate photo up one." Luca moved it. He was happy with the wall.
 >
-> **Amara's record:** 12:10. Felix pinned up 12 photos. Mr Lindqvist held the box of pins. At 12:14 Rosa said, "Move the gate photo up one, please." Felix moved it.
+> **Amara's record:** 12:10. Luca pinned up 12 photos. Mr Lindqvist held the box of pins. At 12:14 Yasmin said, "Move the gate photo up one, please." Luca moved it.
 
 Sentence starters: Both records say ___. Only ___'s record says ___.
 
 **Practice:** fill the first two columns. **On your own:** fill the last two columns.
 
-| Both records say | Only Juniper's says | Only Amara's says | The records disagree |
+| Both records say | Only Gita's says | Only Amara's says | The records disagree |
 |---|---|---|---|
 | | | | |
 | | | | |
@@ -68,6 +68,6 @@ ______________________________________________
 
 Write the column each pair belongs in.
 
-1. Record 1: "Juniper laughed at 2:45." Record 2: "Juniper laughed at 2:48." ______________
+1. Record 1: "Gita laughed at 2:45." Record 2: "Gita laughed at 2:48." ______________
 
-2. Record 1: "Rosa wrote on the board." Record 2: "Rosa wrote 'Issue 3: Friday' on the board." ______________
+2. Record 1: "Yasmin wrote on the board." Record 2: "Yasmin wrote 'Issue 3: Friday' on the board." ______________

@@ -1,37 +1,39 @@
-# Lesson 24 Homework: Carrying a Revised Expectation Forward - Review
+# Lesson 24 Homework — The Kelling Road Bird-Watch Newsletter
 
-**06_Grade_05** · Quarter 3 · **Points: 5**
+**Grade 5** · Patterns Across Encounters · **Quarter 3** · **15 minutes** · **5 points**
 
-Learner code: __________  Date set: ________  Due: ________
+Name: ______  Date: ______
 
-Use fictional cases. A willing reader may scribe; independent work is an alternative. Prediction accuracy is never graded.
+The Kelling Road bird-watch club counts birds at its feeder every Sunday at 9:00. Before each count, the club leader, Mrs Tansley, says how many goldfinches will come.
 
-## 1. Recall *(1 point)*
+| Sunday | Mrs Tansley said | Goldfinches that came |
+|---|---|---|
+| 1 | 6 | 3 |
+| 2 | 6 | 2 |
+| 3 | 4 | 4 |
+| 4 | 4 | 5 |
+| 5 | 5 | 5 |
 
-Recall the distinction from memory: What persists into the next encounter? Write or say the first answer before checking the class record; mark a revision rather than erasing it.
+The club newsletter printed three sentences:
 
-## 2. The task *(2 points)*
+(a) After two low counts, Mrs Tansley lowered her number.
 
-Specify immediate, delayed same-context, and delayed different-context measurement occasions. Produce an independent new case, a non-example, and one justified unknown without consulting the worked example.
+(b) On Sunday 4 her number moved away.
 
-Use a new invented case, not the worked example. Include explicit information, reasoning, and a bounded conclusion.
+(c) Goldfinches only like Mrs Tansley's feeder.
 
-## 3. Explain it *(1 point)*
+## Task 1 — Sound or fault? (3 points)
 
-Explain the distinction to a willing listener or write a possible objection independently. Record one unanswered question and what evidence would address it. Do not require personal disclosure or record a listener’s identity.
-
-## 4. Carry forward *(1 point)*
-
-Complete: The record shows ____. It does not show ____. Next we need ____. Preserve this for the next opening retrieval.
-
-## How this is marked
-
-| Element | Points |
+| Sentence | Sound or fault? |
 |---|---|
-| Attempted and handed in | 2 |
-| Initial record preserved before revision or reveal where applicable | 1 |
-| Reasoning shown rather than asserted | 2 |
-| Total | 5 |
+| (a) | |
+| (b) | |
+| (c) | |
 
-You may revise and resubmit once. Do not score whether the prediction came true.
+## Task 2 — Repair (2 points)
 
+Choose one fault. Write a repair that the record supports.
+
+______________________________________________
+
+______________________________________________

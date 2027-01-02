@@ -21,17 +21,15 @@ Quarters 1 and 2 taught children to tell a guess from what the story showed, to 
 
 ## Assessments
 
-Every quiz and test item is given by one adult to one child at a small table, with the item's objects behind a low screen until the item starts; the other children are at play stations with a second adult. Nothing is scored from answers given in a group or in turn. The lesson periods are not shortened.
+Every quiz, test and project sitting is given by one assessing adult to one child at a small table, with the item's objects behind a low screen until the item starts; the other children are at play stations with a second adult, who never assesses. Nothing is scored from answers given in a group or in turn. Each paper names its window, in play-time blocks; the lesson periods are not shortened. Budgets assume a class of 16 and one assessing adult with about 30–40 assessing minutes a day, each item at its real length plus about 1 minute per child to change over.
 
-| Assessment | When (window) | Length | Points | Paper |
-|---|---|---|---|---|
-| Quiz — Opal and Rufus at Seashell Beach | play-time blocks of the four days after Lesson 20 | 4 items, about 5 minutes per child, one-to-one | 20 | [Q3 Quiz](Quiz/Q3_Quiz.md) · [Key](Quiz/Q3_Quiz_KEY.md) |
-| Test — Lotus and Fitz at the Thistle Hill Castle Game | play-time blocks of the week after Lesson 24 | two one-to-one sittings on different days (items 1–4 trying again; 5–8 jobs), about 5 minutes each | 46 | [Q3 Test](Test/Q3_Test.md) · [Key](Test/Q3_Test_KEY.md) |
-| Project — The Try-Again Strip (Minty and Tumble, Bluebell Music Tent) | set in Lesson 17; small-group play sessions after Lessons 19 and 22 (not scored); one-to-one sitting in the week after Lesson 24 (scored) | about 6 minutes per child scored | 25 | [Q3 Project](Project/Q3_Project.md) · [Rubric](Project/Q3_Project_RUBRIC.md) |
+| Assessment | When (window) | Per child | Adult minutes and days | Points | Paper |
+|---|---|---|---|---|---|
+| Quiz — Opal and Rufus at Seashell Beach | play-time blocks of the four school days after Lesson 20, before Lesson 21 | 4 items of about 2 minutes + 1 minute changeover = about 9 minutes, one-to-one | about 144 · 4 days (4 children a day, about 36 minutes) | 20 | [Quiz](Quiz/Q3_Quiz.md) · [Key](Quiz/Q3_Quiz_KEY.md) |
+| Test — Lotus and Fitz at the Thistle Hill Castle Game (Sitting A trying again; Sitting B jobs) | play-time blocks of the eight school days after Lesson 24 (Lesson 25 is taught as usual if it falls inside) | two one-to-one sittings on different days: Sitting A items 1–4 (Days 1–4), Sitting B items 5–8 (Days 5–8); each 4 items of about 2 minutes + 1 minute changeover = about 9 minutes | about 288 · 8 days (4 sittings a day, about 36 minutes) | 46 | [Test](Test/Q3_Test.md) · [Key](Test/Q3_Test_KEY.md) |
+| Project — The Try-Again Strip (Minty and Tumble, Bluebell Music Tent) | set in Lesson 17; small-group play sessions after Lessons 19 and 22 (not scored); scored one-to-one sitting on Days 9–12 after Lesson 24 | about 8 minutes + 1 minute changeover | about 144 · 4 days (4 children a day, about 36 minutes) | 25 | [Project](Project/Q3_Project.md) · [Rubric](Project/Q3_Project_RUBRIC.md) |
 
-Time budget: about 1 minute per item per child; one adult sees about five children in a 25-minute play-time block (a class of 20: four blocks for the quiz, four for each test sitting; half that with two adults at two tables).
-
-Home play after every lesson is optional, about 5 minutes, never scored, and nothing comes back to school.
+Home play after every lesson is optional, about 5 minutes, never scored, with nothing to return.
 
 ## Reading
 
@@ -75,5 +73,5 @@ The quarter's rules are classroom conventions, not manuscript content: the next-
 | 22 | Printout (game pictures, new badges) — one per child; Home play |
 | 23 | Printout ("last games" strips, today boxes, new badges) — one per child; Home play |
 | 24 | Printout (job charts, badges) — one per child plus one enlarged for the group; Home play |
-| Quiz and test | One paper per child (it is the child's record grid); one set of each paper's pictures and badges per station; key for the adult |
+| Quiz and test | One paper per child (it is the child's record grid); one set of each paper's pictures and badges at the assessing table; key for the adult |
 | Project | Project sheet (adult copy) with the seven cards and way cards printed large; rubric for the adult |

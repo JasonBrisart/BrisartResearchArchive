@@ -1,83 +1,102 @@
-# Lesson 21 Student Printout: Carrying a Revised Expectation Forward - Audit
+# Lesson 21 Printout — Trying a Different Way
 
-**06_Grade_05** · Quarter 3 · SST
-Learner code: __________  Date/order: __________
+**Grade 5** · Patterns Across Encounters · **Quarter 3** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-What persists into the next encounter?
+## Opening problem
 
-## What I think before the lesson
+> Week 17: Hattie played her air set at the **east** gate. 9 people stopped.
+> Week 18: she played it at the **west** gate. 4 people stopped.
+> Mr Yarrow says, "So the west gate is bad for music."
 
-Ari repeats a revised expectation at the next club meeting. No other setting is observed.
-My first answer, before explanation: __________________________________
+What else would you want to know before you agree? Write two things.
 
-## Words I need today
+1. ______________________________________________
+2. ______________________________________________
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+## Key idea
 
-## Follow-along notes
+- **Try-out:** trying a different way of doing the same thing on different occasions and recording the responses to each way.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+**Try-out sentence (classroom convention):** "On the __ weeks at/with __, __; on the __ weeks at/with __, __." Then name at least one unknown.
 
-## Worked example : we do this together
+- Write every count. Do not add them up.
+- Do not write "better" or "because".
+- Ways tried on different weeks are not a fair comparison. The week changed too.
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+## Worked example
 
-## Guided practice
+In Weeks 17–20 Hattie played only her air set. Mr Yarrow counted the people who stopped for a whole tune.
 
+| Way | Week | People who stopped |
+|---|---|---|
+| east gate | 17 | 9 |
+| east gate | 19 | 8 |
+| west gate | 18 | 4 |
+| west gate | 20 | 3 |
 
+**Try-out sentence:** On the 2 east-gate weeks, 9 and 8 people stopped; on the 2 west-gate weeks, 4 and 3.
 
-### Example one
+**Unknown:** how many people walked past each gate; the weather each week.
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+**Not right:** "Hattie's music works better at the east gate." The record does not show how many people walked past, or why anyone stopped.
 
-### Example two : this one is different
+## Practice
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+In Weeks 13–16, Marisol tried two ways of showing her bookmarks. She counted the bookmarks sold before 10:00.
 
-## My own work
+| Week | Way | Bookmarks sold before 10:00 |
+|---|---|---|
+| 13 | standing in a jam jar | 7 |
+| 14 | lying flat in rows | 4 |
+| 15 | standing in a jam jar | 6 |
+| 16 | lying flat in rows | 5 |
 
-Specify immediate, delayed same-context, and delayed different-context measurement occasions. Audit an intentionally overconfident conclusion. Underline each claim that lacks a supporting record.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+Try-out table:
 
-### My work is complete when
+| Way | Week | Bookmarks sold |
+|---|---|---|
+| | | |
+| | | |
+| | | |
+| | | |
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+On the ___ weeks with ______________, ___ and ___ bookmarks sold; on the ___ weeks ______________, ___ and ___.
 
-## Compare with a partner
+Two unknowns: ______________________________________________
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+## On your own
 
-## What my work showed
+In Weeks 13–16, from 9:00 to 10:00, Mrs Odum tried two ways of offering tastes of honey. She counted the people who tasted.
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+| Week | Way | People who tasted |
+|---|---|---|
+| 13 | spoons left on the table | 6 |
+| 14 | Mrs Odum handed out tastes | 13 |
+| 15 | spoons left on the table | 5 |
+| 16 | Mrs Odum handed out tastes | not counted — a long queue, and no hand free to count |
 
-## Check myself
+Try-out table:
 
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Way | Week | People who tasted |
+|---|---|---|
+| | | |
+| | | |
+| | | |
+| | | |
+
+Try-out sentence: ______________________________________________
+
+______________________________________________
+
+Two unknowns: ______________________________________________
+
+Why is this not a fair comparison? ______________________________________________
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+A stall tried two signs. Red sign, Weeks 1 and 3: 5 and 7 sales. Blue sign, Weeks 2 and 4: 6 and 2 sales.
 
-## Carry forward
-
-“We can now distinguish ____. Next we need to know ____.”
-
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+1. Try-out sentence: ______________________________________________
+2. One unknown: ______________________________

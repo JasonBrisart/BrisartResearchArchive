@@ -30,5 +30,5 @@ Points within a band: award the higher number when the work is runnable from the
 - Coding criterion low because the test prompt mentions the earlier scene, or cue features are counted as reentry: Session 25 non-example and guided practice (D2).
 - Analysis criterion low (open plan, T3 used): Session 26 non-example; Session 25 exit ticket item 1.
 - Compliance criterion low (contradiction or ambiguity removed to meet the budget): Session 27 worked example; Reteaching routine for misconception 5.
-- Card 2 accepted: Reteaching routine for misconception 7 (day-3 cue probe); Session 24 worked example.
+- Card 2 accepted: Reteaching routine for misconception 7 (the Ribblehead viaduct records and the day-5 picture); Session 24 worked example.
 - Strong packages go into the Portfolio (Student_Activities Portfolio_Guide) with the student's earlier Corrin Bay map for comparison of how components were completed.

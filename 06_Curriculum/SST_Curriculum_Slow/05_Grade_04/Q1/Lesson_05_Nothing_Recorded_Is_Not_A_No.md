@@ -46,7 +46,7 @@ Teacher background. SST says "The system is especially sensitive to disconfirmat
 
 ## Opening Problem (5 minutes)
 
-> On Wednesday Felix pinned a sign-up sheet on the Room 4B door: "Want a photo of your pet in the Post? Write your name here." On Thursday morning the sheet had no names.
+> On Wednesday Luca pinned a sign-up sheet on the Room 4B door: "Want a photo of your pet in the Post? Write your name here." On Thursday morning the sheet had no names.
 
 Ask: "List every reason you can think of for no names."
 
@@ -59,16 +59,16 @@ Likely answers and what to do:
 
 Script: "Before we read a zero, we ask two questions. Was anyone recording? Could anyone respond?" Hold up the two cards. "Then we choose one label."
 
-> Juniper's crossword for Issue 2 asks readers to post their answers in the puzzle box. The box sits just inside the library door. Rosa empties it and counts the answers every day at 3:00.
+> Gita's crossword for Issue 2 asks readers to post their answers in the puzzle box. The box sits just inside the library door. Yasmin empties it and counts the answers every day at 3:00.
 > - **Monday:** 0 answers. The library was locked all day for a book delivery.
 > - **Tuesday:** 7 answers.
 > - **Wednesday:** 3 answers.
-> - **Thursday:** Rosa emptied the box but forgot to count the answers.
+> - **Thursday:** Yasmin emptied the box but forgot to count the answers.
 
 ### Worked example
 
 Monday. Hang the "Library closed" card on the box.
-- Was anyone recording? Yes — Rosa counted at 3:00.
+- Was anyone recording? Yes — Yasmin counted at 3:00.
 - Could anyone respond? No — the library was locked, so nobody could reach the box.
 - Label: **nobody could respond**. Entry: "0 — nobody could respond (library locked all day)."
 - What it tells us about the crossword: nothing.
@@ -91,7 +91,7 @@ Thursday together, then Tuesday and Wednesday quickly. Pairs hold up a label car
 | Wednesday | yes | yes | response recorded | 3 answers |
 | Thursday | no — the answers were not counted | yes | not recorded | not recorded |
 
-For Thursday, if a pair writes 0: "Were there no answers, or no count?" (No count. Rosa emptied the box without counting, so we don't know whether it held 0 answers or 20.)
+For Thursday, if a pair writes 0: "Were there no answers, or no count?" (No count. Yasmin emptied the box without counting, so we don't know whether it held 0 answers or 20.)
 
 ### Independent application (9 minutes)
 
@@ -109,7 +109,7 @@ Accept for Monday a student who argues "a few pupils might have passed at 3:15, 
 
 ## Discussion (6 minutes)
 
-1. "Rosa says: 'Thursday we got 0 answers — I didn't count any.' Is she right?"
+1. "Yasmin says: 'Thursday we got 0 answers — I didn't count any.' Is she right?"
    *Expected reasoning:* No. She didn't count, so the number is not recorded. There may have been many answers. Writing 0 would tell the next reader that nobody answered.
    *Common wrong answer:* "Yes — if she didn't count any, it's 0."
    *Response:* "'I counted none' and 'I didn't count' are different. Which one happened on Thursday? Which one does 0 say?"

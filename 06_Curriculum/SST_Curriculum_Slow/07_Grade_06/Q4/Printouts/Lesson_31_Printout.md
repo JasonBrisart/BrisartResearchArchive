@@ -16,7 +16,7 @@ Name: ______  Date: ______
 
 ## Key idea
 
-The final has one case and seven items, and most items join ideas from more than one quarter. Before each item, ask: *Which lessons does this item need?* The quotations you need are printed in a quotation box: choose the one that fits and copy it with its section. Show every step — marks are given for each step.
+The final has one case and seven items, and most items join ideas from more than one quarter. Before each item, ask: *Which lessons does this item need?* The quotations you need are printed in a quotation box: choose the one that fits and copy the words that make your point, with the section. Show every step — marks are given for each step.
 
 After a paper, check every lost mark with the **error-check routine**:
 1. **Find** — a mark you circled.
@@ -77,7 +77,14 @@ Together: read the case and the ledger (1 minute).
 
 **5.** What does the −2 (or whatever you found for show 2) tell you on the warmth scale? What does it not tell you? *(2 practice points)*
 
-**6.** (a) Which SST part could the difference column stand in for, and what does it not show? (b) Arlo writes: *Kit got 4 matches, so Kit's loop is synchronized.* SST Appendix B.3 says the simulation is synchronized "When the prediction error approaches zero over successive iterations" (SST Appendix B.3). Find the flaw and write a bounded conclusion. *(4 practice points)*
+**Quotation box** (as in the final: choose the quotation that fits and copy the words that make your point, with the section; some are not needed)
+
+- "This error signal is not purely cognitive—it is encoded in physiological and emotional responses" (SST 2.3)
+- "The simulation engine adapts by updating the internal model of self-in-context." (SST 2.4)
+- "When the prediction error approaches zero over successive iterations" (SST Appendix B.3)
+- "it has not yet been validated through direct neural tracing studies" (SST 5.1)
+
+**6.** (a) Which SST part could the difference column stand in for? Use words from the box to say what it does not show. (b) Arlo writes: *Kit got 4 matches, so Kit's loop is synchronized.* Use B.3's words from the box to find the flaw, then write a bounded conclusion. *(4 practice points)*
 
 **Self-check (4 minutes).** When the timer ends, put your pencil away. Use the answer page and a coloured pen: tick each mark you earned, write your points beside each item, and **circle every mark you lost**.
 
@@ -118,22 +125,22 @@ Partner check: swap tables. Is every cell filled? Does *Say* give an idea rather
 
 | Item | Answer | Points | Lesson |
 |---|---|---|---|
-| 1(a) | usable before-record: written 9:50, before the 10:00 show; who, what, when and what counts are all there | 1 | 2, 3 |
-| 1(b) | hope: it says what Kit wants | 1 | 1 |
-| 1(c) | hindsight version: written 10:50, after show 2 ended (10:30 start + 15 minutes = 10:45) | 1 | 3 |
+| 1(a) | usable before-record: written 9:50, before the 10:00 show; all four parts | 1 | 2, 3 |
+| 1(b) | hope (*I hope*) | 1 | 1 |
+| 1(c) | hindsight version: written 10:50, after show 2 ended at 10:45 | 1 | 3 |
 | 1(d) | not checkable: no who, no when, nothing that would count | 1 | 2 |
 | 2, show 1 | 4 | 1 | 13 |
 | 2, show 1 | anchor ‘smiles and chats briefly’ | 1 | 13 |
 | 2, show 2 | 2, anchor ‘stops, looks, no words’ | 1 | 14 |
-| 2, extra show | ‘not recorded’ — nobody watched, so no score (not 1) | 1 | 11 |
-| 3 | +1, −2, 0, 0, +1, 0, 0, +1 (½ each; if your item 2 scores differ, check your subtraction with your own scores) | 4 | 19 |
+| 2, extra show | not recorded — nobody watched (not 1) | 1 | 11 |
+| 3 | +1, −2, 0, 0, +1, 0, 0, +1 (½ each; use your own item 2 scores) | 4 | 19 |
 | 4 | matches: 4 out of 8 (shows 3, 4, 6, 7) | 1 | 18 |
 | 4 | total size: 1 + 2 + 0 + 0 + 1 + 0 + 0 + 1 = 5 | 1 | 22 |
 | 4 | average size: 5 ÷ 8 = 0.625 (accept 0.63, 0.6 or 5/8 with the working) | 1 | 22 |
-| 5 | −2: the observed score was 2 steps lower than expected on the warmth scale | 1 | 20 |
-| 5 | it does not mean bad or mean: on the coolness scale the same row is +2 | 1 | 20 |
+| 5 | −2: observed 2 steps lower than expected on the warmth scale | 1 | 20 |
+| 5 | not bad or mean: on the coolness scale the same row is +2 | 1 | 20 |
 | 6(a) | SST 2.3 Prediction Error Detection | 1 | 25 |
-| 6(a) | the column is our subtraction; it does not show a signal "encoded in physiological and emotional responses" (SST 2.3) | 1 | 23 |
-| 6(b) | flaw: the 4 matches are not even an unbroken run, and B.3's "over successive iterations" (printed in the item) cannot be shown by 8 rows (or: a rival explanation is not ruled out) | 1 | 27, 28 |
-| 6(b) | bounded: *Kit's cards matched in 4 of 8 shows; the record does not show synchronization or what happens at later fairs* | 1 | 27 |
+| 6(a) | our subtraction, not a signal "encoded in physiological and emotional responses" (SST 2.3) | 1 | 23 |
+| 6(b) | flaw: 8 rows cannot show "over successive iterations" (SST Appendix B.3), and the 4 matches are not even a run (or: a rival is not ruled out) | 1 | 27, 28 |
+| 6(b) | bounded: *Kit's cards matched in 4 of 8 shows; this does not show synchronization or later fairs* | 1 | 27 |
 | | **Total** | **21** | |

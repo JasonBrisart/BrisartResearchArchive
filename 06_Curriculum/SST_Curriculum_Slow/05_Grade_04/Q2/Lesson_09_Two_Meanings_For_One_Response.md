@@ -10,7 +10,7 @@
 | **Before** | [Lesson 8 — Fixing a Muddled Record](../Q1/Lesson_08_Fixing_A_Muddled_Record.md) |
 | **After** | [Lesson 10 — Which Clue Fits Which Meaning?](Lesson_10_Which_Clue_Fits_Which_Meaning.md) |
 | **Student material** | [Printout](Printouts/Lesson_09_Printout.md) · [Homework](Homework/Lesson_09_Homework.md) · Project set today: [Two Meanings, One Message](Project/Q2_Project.md) |
-| **Materials** | Printout (one per student); a copy of Theo's draft page with Rosa's two question marks and her note, enlarged for the board; two strips per pair labelled *Meaning A* and *Meaning B*; a "because" arrow card per pair; copies of the Q2 Project sheet |
+| **Materials** | Printout (one per student); a copy of Theo's draft page with Yasmin's two question marks and her note, enlarged for the board; two strips per pair labelled *Meaning A* and *Meaning B*; a "because" arrow card per pair; copies of the Q2 Project sheet |
 | **Timing** | Opening Problem 5 · Mini-Lesson 9 · Workshop 17 · Discussion 6 · Exit and Close 3 = 40 minutes |
 
 ## The idea
@@ -38,7 +38,7 @@ Link to Quarter 1. Lesson 3's camera-and-microphone test sorted observation from
 
 Write on the board:
 
-> Juniper left a sticky note on Felix's camera bag. It said: "Ask me about Friday."
+> Gita left a sticky note on Luca's camera bag. It said: "Ask me about Friday."
 
 Ask: "What could this note mean? Give me one meaning." Take three or four answers quickly and write them up.
 
@@ -54,29 +54,29 @@ Script: "A response can mean more than one thing. Today we write two meanings fo
 
 ### Worked example
 
-> **Wednesday morning.** On Tuesday after school, Theo left his draft interview with Ms Varga on Rosa's desk. On Wednesday morning it was back on his chair. Rosa had drawn two question marks beside paragraph 2. At the bottom she had written: "Hmm. Let's talk tomorrow."
+> **Wednesday morning.** On Tuesday after school, Theo left his draft interview with Ms Varga on Yasmin's desk. On Wednesday morning it was back on his chair. Yasmin had drawn two question marks beside paragraph 2. At the bottom she had written: "Hmm. Let's talk tomorrow."
 
 **Step 1 — Record the response.**
 
 | Time | Who | To what | Exact words | Voice, face, actions, timing |
 |---|---|---|---|---|
-| Tuesday evening or Wednesday morning (not recorded exactly) | Rosa | Theo's draft interview with Ms Varga | "Hmm. Let's talk tomorrow." | actions: drew two question marks beside paragraph 2; put the draft back on Theo's chair · voice, face: not recorded |
+| Tuesday evening or Wednesday morning (not recorded exactly) | Yasmin | Theo's draft interview with Ms Varga | "Hmm. Let's talk tomorrow." | actions: drew two question marks beside paragraph 2; put the draft back on Theo's chair · voice, face: not recorded |
 
 **Step 2 — Find the clues.** Two details are printed: the question marks beside paragraph 2, and the words "Let's talk" instead of a correction written on the page.
 
 **Step 3 — Two meanings, each with a because.**
-- **Meaning A:** Rosa has a question about paragraph 2, *because* she drew two question marks beside paragraph 2.
-- **Meaning B:** Rosa wants to talk about bigger changes, *because* she wrote "Let's talk tomorrow" instead of writing a quick fix on the page.
+- **Meaning A:** Yasmin has a question about paragraph 2, *because* she drew two question marks beside paragraph 2.
+- **Meaning B:** Yasmin wants to talk about bigger changes, *because* she wrote "Let's talk tomorrow" instead of writing a quick fix on the page.
 
 Check: each meaning fits the note; each "because" points to a printed detail; the meanings differ (one is about one paragraph, the other about bigger changes). We have not chosen one.
 
 ### Non-example
 
-> "Rosa is angry with Theo."
+> "Yasmin is angry with Theo."
 
 Ask the rule's question: what is the "because"? Nothing in the story points to anger. There is no frown, no sharp word, no clue at all. It is a feeling the reader brought, so it is not a possible meaning. (Return to the Opening Problem's "She's cross with him" — same fault.)
 
-Also not acceptable: "Rosa has a question, because editors always have questions." The "because" points to an idea about editors in general, not to a clue in this story.
+Also not acceptable: "Yasmin has a question, because editors always have questions." The "because" points to an idea about editors in general, not to a clue in this story.
 
 ## Workshop (17 minutes)
 
@@ -84,39 +84,39 @@ Also not acceptable: "Rosa has a question, because editors always have questions
 
 Pairs, with the *Meaning A* and *Meaning B* strips and the "because" arrow.
 
-> **Thursday, 12:40, the newsroom table.** The lunchtime planning meeting must finish at 12:55, when the bell rings. Juniper had been explaining her new crossword for five minutes. Rosa's list on the board still had two items left: "Photos" and "Letters". Earlier, at 12:35, Felix had said, "That clock has stopped again." Mr Lindqvist looked up at the wall clock. He tapped it twice with his pen. He did not say anything.
+> **Thursday, 12:40, the newsroom table.** The lunchtime planning meeting must finish at 12:55, when the bell rings. Gita had been explaining her new crossword for five minutes. Yasmin's list on the board still had two items left: "Photos" and "Letters". Earlier, at 12:35, Luca had said, "That clock has stopped again." Mr Lindqvist looked up at the wall clock. He tapped it twice with his pen. He did not say anything.
 
 Support written on the printout:
 - Record first: Who? To what? Exact words? Other channels?
 - Sentence starters: *Meaning A: Mr Lindqvist … because the story says …* / *Meaning B: Mr Lindqvist … because the story says …*
 
-Expected record: 12:40 · Mr Lindqvist · the wall clock, while Juniper explained her crossword · exact words: none — said nothing · actions: looked up at the wall clock, tapped it twice with his pen · voice, face: not recorded.
+Expected record: 12:40 · Mr Lindqvist · the wall clock, while Gita explained her crossword · exact words: none — said nothing · actions: looked up at the wall clock, tapped it twice with his pen · voice, face: not recorded.
 
 Expected meanings:
-- **A:** He is showing that time is nearly up, *because* the meeting must end at 12:55, Juniper had talked for five minutes, and two items were left on the list.
-- **B:** He is checking whether the clock has stopped, *because* Felix had said "That clock has stopped again", and he tapped the clock itself.
+- **A:** He is showing that time is nearly up, *because* the meeting must end at 12:55, Gita had talked for five minutes, and two items were left on the list.
+- **B:** He is checking whether the clock has stopped, *because* Luca had said "That clock has stopped again", and he tapped the clock itself.
 
-Accept any other meaning with a printed clue. Do not accept "He thinks Juniper is boring" (no clue — the same fault as the Non-example).
+Accept any other meaning with a printed clue. Do not accept "He thinks Gita is boring" (no clue — the same fault as the Non-example).
 
 ### Independent application (9 minutes)
 
-> **Friday, 10:15, Room 4B.** Felix was across the room, pinning his new photo of the school garden on the class board. Amara was at the corner table with Rosa. A minute before, Rosa had asked her, "Is the cartoon finished?" Amara looked across the room, towards the board, and gave a thumbs-up.
+> **Friday, 10:15, Room 4B.** Luca was across the room, pinning his new photo of the school garden on the class board. Amara was at the corner table with Yasmin. A minute before, Yasmin had asked her, "Is the cartoon finished?" Amara looked across the room, towards the board, and gave a thumbs-up.
 
 Task: record the response, then write two possible meanings, each with a because.
 
 Expected answer:
-- Record: 10:15 · Amara · not clear — Rosa's question, or Felix's photo (see the meanings) · exact words: none — said nothing · actions: looked across the room towards the board, gave a thumbs-up · voice, face: not recorded.
-- **Meaning A:** Amara is telling Felix his photo looks good, *because* she looked towards the board where Felix had just pinned his photo.
-- **Meaning B:** Amara is answering Rosa — yes, the cartoon is finished, *because* Rosa had just asked, "Is the cartoon finished?"
+- Record: 10:15 · Amara · not clear — Yasmin's question, or Luca's photo (see the meanings) · exact words: none — said nothing · actions: looked across the room towards the board, gave a thumbs-up · voice, face: not recorded.
+- **Meaning A:** Amara is telling Luca his photo looks good, *because* she looked towards the board where Luca had just pinned his photo.
+- **Meaning B:** Amara is answering Yasmin — yes, the cartoon is finished, *because* Yasmin had just asked, "Is the cartoon finished?"
 
 A student who writes *To what* as "can't tell yet" has done exactly the right thing; Lesson 14 returns to this kind of response.
 
 ## Discussion (6 minutes)
 
-1. "Juniper says: 'Rosa's note means she has a question. The question marks prove it. That's the answer.' Is she right?"
+1. "Gita says: 'Yasmin's note means she has a question. The question marks prove it. That's the answer.' Is she right?"
    *Expected reasoning:* The question marks are a clue for Meaning A, so A is a possible meaning. But "Let's talk tomorrow" is a clue for Meaning B too. One clue makes a meaning possible; it does not make it the only meaning.
    *Common wrong answer:* "Yes — question marks mean questions, so there's only one meaning."
-   *Response:* "Read the whole note again. What does 'Let's talk' add? Could Rosa have drawn question marks *and* want bigger changes? If both could be true, we keep both for now."
+   *Response:* "Read the whole note again. What does 'Let's talk' add? Could Yasmin have drawn question marks *and* want bigger changes? If both could be true, we keep both for now."
 
 2. "Theo writes: 'Mr Lindqvist was rude to tap the clock.' Is that a possible meaning?"
    *Expected reasoning:* No. "Rude" is a judgement of Mr Lindqvist, not a meaning of the tap, and nothing in the story points to it. A possible meaning says what the tap might be about (time, or the stopped clock) and names a clue.

@@ -142,5 +142,5 @@ Homework: Mossgiel shuttle-gate task (invented). A shuttle bus arrives at gate A
 
 - **Task 1 (4 points).** Strong: 72.5% (0.5), 57.5% (0.5), index 15.0 points (1). Weak: 52.5% (0.5), 47.5% (0.5), index 5.0 points (1).
 - **Task 2 (2 points).** The report's 72.5 − 50 = 22.5 uses an assumed 50% instead of the clear-trial rate (1), counting the 7.5-point plain lean toward "B" on clear trials as bias under ambiguity (1).
-- **Task 3 (2 points).** Bounded conclusion: strong group 15.0 against weak 5.0 points, consistent with Core 4.2's expectation in invented data (1); a limit named — frequency-induced prior not shown to be "affectively stabilized", no spread, habit under ambiguity not ruled out (1).
+- **Task 3 (2 points).** Bounded conclusion: strong group 15.0 against weak 5.0 points, consistent with Core 4.2's expectation in invented data (1); a limit named — frequency-induced prior not shown to be "affectively stabilized" (Core 2.4), no spread, habit under ambiguity not ruled out (1).
 - **Task 4 (2 points).** Habit-based reading: training made "B" a practised answer (1); the clear-trial rate catches a habit that shows on every trial, but not one that appears only under unclear input (1).

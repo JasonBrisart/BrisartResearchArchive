@@ -1,83 +1,155 @@
-# Lesson 31 Student Printout: Stable Predictions and Favorable Predictions - Integrate
+# Lesson 31 Printout — Practice Final: The Mossbank Butterfly House
 
-**06_Grade_05** · Quarter 4 · SST
-Learner code: __________  Date/order: __________
+**Grade 5** · Patterns Across Encounters · **Quarter 4** · **40 minutes**
 
-## Today's question
+Name: ______  Date: ______
 
-Does matching mean good?
+## Opening problem
 
-## What I think before the lesson
+Which rule? Which lesson? Write both.
 
-Ari expects a proposal to be declined and it is declined. The prediction matches an unwanted outcome.
-My first answer, before explanation: __________________________________
+| | Situation | Rule | Lesson |
+|---|---|---|---|
+| (a) | A character says something at 12:50 about a sale at 8:35. Where does it go? | | |
+| (b) | A character said "lots", and 15 people came. | | |
+| (c) | It happened in 2 out of 2 known encounters. | | |
+| (d) | After an as-expected week, the next expectation changed. | | |
+| (e) | "She is a bossy person." | | |
 
-## Words I need today
+## Key idea
 
-- **expect:** say what a story character thinks will happen before it happens.
-- **role:** a job or part in this story setting.
-- **response:** the reply or action actually shown.
-- **unknown:** information this story has not supplied.
+**The final:** one new case, 11 items, 50 points, 40 minutes. That is 4 minutes for every 5 points.
+- Read the rule box above each item first.
+- Show each step. Marks are given for steps.
+- Stuck? Put a dot in the margin. Move on. Come back.
 
-## Follow-along notes
+**After any paper, for each lost mark:**
+1. **Find** the mark.
+2. **Name** the lesson.
+3. **Say** the lesson's idea in one line.
+4. **Fix** the answer.
 
-Explicit information: __________________
-Possible interpretation: __________________
-Missing information: __________________
+## Worked example
 
-## Worked example : we do this together
+Weeks 1–5 were labelled: as expected, not as expected, can't tell (a), as expected, not as expected.
+The right tally: **2 out of 4 known weeks were as expected (1 week can't tell).**
+An answer said: *2 out of 5 weeks were as expected.*
 
-Read the fictional case above. Record the stated facts, apply the distinction, and write only the conclusion those facts support.
-My evidence: __________________
-My reasoning: __________________
-My bounded conclusion: __________________
+| Find | Name | Say | Fix |
+|---|---|---|---|
+| Tally, 1 mark lost | Lesson 6 | Can't-tell weeks are left out of "out of" and named separately. | 2 out of 4 known weeks were as expected (1 week can't tell). |
 
-## Guided practice
+**Your turn.** An answer said: *It happened in 2 out of 2 known encounters, so it's stable.*
 
+| Find | Name | Say | Fix |
+|---|---|---|---|
+| Label, 1 mark lost | | | |
 
+**Not right:** *Find: tally. Name: —. Say: careless mistake.* It names no lesson and no idea.
 
-### Example one
+## Practice — the practice paper (15 points, 12 minutes)
 
-Retell the case with a different fictional character. Does the same distinction apply? Explain using the stated facts, not a framework label.
-Response: __________________
+Ffion is a volunteer guide at the Mossbank Butterfly House. At 9:45 each Sunday she tells the manager how many visitors will join her 10:00 tour. He counts them. She keeps tour notes.
 
-### Example two : this one is different
+| Sunday | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Ffion said at 9:45 | 8 | 6 | 6 | 5 | nothing said | 8 |
+| Visitors who joined | 5 | 6 | 9 | 7 | 8 | not counted |
+| Butterfly landed on a visitor | yes | yes | line blank | yes | yes | yes |
+| Blue morpho came out | yes | no | line blank | yes | yes | yes |
 
-Remove the last sentence or a needed measurement. Which part of the original conclusion becomes unknown?
-Response: __________________
+**1.** Fill the card for Sunday 1. She said, "I think 8 visitors will join my 10:00 tour." *(3 points)*
 
-## My own work
+**Encounter card (classroom convention):** three boxes in this order — Said before (what the character said or wrote that they expected, and when; "nothing said" if the story gives none) · Response (what the story shows happened) · Unknown (one thing this story does not tell us).
 
-Fill all four cells of a matched/mismatched by favorable/unfavorable grid. Connect the result to the other concept strand in this quarter or band. Keep their meanings separate.
-Complete an application, a contrasting non-example, and an insufficient-information case. Use separate paper or oral/diagram responses as needed.
+| Said before | Response | Unknown |
+|---|---|---|
+| | | |
 
-### My work is complete when
+**2.** (a) Label Sundays 4–6 (give the can't-tell letter). (b) Write the tally for Sundays 1–6. *(4 points)*
 
-Each item has explicit information, reasoning, and a bounded conclusion. I preserved the first response and labeled revisions. I did not invent missing facts.
+**Outcome labels (classroom convention):**
+- **As expected:** the response is what the character said before.
+- **Not as expected:** the response is different from what the character said before.
+- **Can't tell:** (a) nothing was said before, or (b) the response is unknown, or (c) what was said before and the response cannot be compared (for example, a tie when the character named one winner, or 'lots' when the response is a number).
+- **For numbers,** as expected only if exactly the same number — no "close enough".
 
-## Compare with a partner
+**Tally (classroom convention):** "__ out of __ known [weeks] were as expected (__ [weeks] can't tell)." Known = not labelled can't tell.
 
-Compare records, not personal experiences. Ask which exact detail supports each answer. A partner may disagree without either record being altered for agreement. Independent written comparison is an alternative.
+| Sunday | 4 | 5 | 6 |
+|---|---|---|---|
+| Label | | | |
 
-## What my work showed
+(b) ____ out of ____ known Sundays were as expected (____ Sundays can't tell).
 
-The distinction I can demonstrate: __________________
-The supporting detail: __________________
+**3.** Write the direction at Sundays 2, 4 and 5. *(3 points)*
 
-## Check myself
+**Direction labels (classroom convention),** judged against the last response before the new expectation:
+- **toward** — moved in the direction of that response (down if it was lower than expected, up if higher);
+- **away** — moved the other way;
+- **stayed** — did not change.
+- After an as-expected encounter: "stayed" if unchanged, "moved after an as-expected result" if changed.
+- If the old expectation or the last response is unknown, or there is no next expectation: **can't tell**.
 
-- I separated what was stated from what I inferred.
-- I marked missing information rather than treating it as zero or rejection.
-- I did not claim the activity validates SST.
+| Sunday | 2 | 4 | 5 |
+|---|---|---|---|
+| Direction | | | |
+
+**4.** Fill the pattern sentence for the butterflies, then label it. *(3 points)*
+
+**Pattern sentence frame (classroom convention):** "In __ out of __ known [encounters] at [setting], from [first] to [last], [what happened] ([unknowns named])."
+**Pattern labels (classroom convention),** applied in this order to known encounters only:
+- **too few to tell** — fewer than 3 known encounters;
+- **one-off** — happened in exactly 1;
+- **repeated** — happened in 2 or more but not all;
+- **stable** — happened in every known encounter.
+- If it happened in none: "not seen in the record".
+
+In ____ out of ____ known Sundays at the butterfly house, from Sunday ____ to Sunday ____, a butterfly landed on a visitor (______________).
+
+Label: ______________
+
+**5.** The visitors' book says: "The blue morpho always comes out." *(2 points)*
+
+(a) Which Sunday proves it wrong? Sunday ____
+
+(b) Rewrite it inside the record:
+
+In ____ out of ____ known Sundays at the butterfly house, from Sunday ____ to Sunday ____, the blue morpho came out (______________).
+
+## On your own — error check
+
+Fill one row for a mark you circled in items 1–3. No circled marks? Use answer A or B below.
+
+| Find | Name | Say | Fix |
+|---|---|---|---|
+| | | | |
+| | | | |
+
+**Invented answers** (*Illustrative, not real student work*):
+- **A** (item 2b): *1 out of 6 Sundays were as expected.*
+- **B** (item 3, Sunday 4): *Toward — 7 joined and she said 5, so she was heading for 7.*
+- **C** (item 4): *In 5 out of 6 Sundays … (no Sundays unknown). Repeated.*
+- **D** (item 5b): *The blue morpho came out on most Sundays.*
 
 ## Exit ticket
 
-Answer today’s question using a new fictional case. Include the exact supporting detail and one limit.
+An answer says: *"Week 4 was not written down, so the pattern is 5 out of 6 — repeated."*
+Which lesson's idea does it break? ______________________________
 
-## Carry forward
+## Answer slip
 
-“We can now distinguish ____. Next we need to know ____.”
+*Printed on a separate sheet and handed out at the self-check. Items 1–3 only.*
 
-## After this lesson, I can
-
-Apply today’s distinction without copying the worked example and explain what would change my conclusion.
+| Item | Answer | Points | Lesson |
+|---|---|---|---|
+| 1 | Said before: 9:45, "I think 8 visitors will join my 10:00 tour." | 1 | 1 |
+| 1 | Response: 5 visitors joined. | 1 | 1 |
+| 1 | Unknown: any real gap, such as why only 5 joined, or how many people were in the butterfly house. | 1 | 1 |
+| 2(a) | Sunday 4: not as expected (said 5, 7 joined). | 1 | 5 |
+| 2(a) | Sunday 5: can't tell (a) — nothing said before. | 1 | 5 |
+| 2(a) | Sunday 6: can't tell (b) — the response is unknown. | 1 | 5 |
+| 2(b) | 1 out of 4 known Sundays were as expected (2 Sundays can't tell). | 1 | 6 |
+| 3 | Sunday 2: toward — after Sunday 1 (said 8, 5 joined: lower) she moved down to 6. | 1 | 18 |
+| 3 | Sunday 4: away — after Sunday 3 (said 6, 9 joined: higher) she moved down to 5. | 1 | 18 |
+| 3 | Sunday 5: can't tell — no expectation was said. | 1 | 18 |

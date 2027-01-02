@@ -21,13 +21,13 @@ Quarter 1 kept a character's guesses and clues in order. Quarter 2 turns to the 
 
 ## Assessments
 
-Every paper follows one model. **Part A** is the child's own sheet behind a standing folder screen: the adult reads every item aloud twice and waits, and children answer only on the sheet (tick, circle, write a number); nobody answers aloud. **Part B** items need an explanation and are taken one-to-one at a conference table, out of earshot, in the work-time window named on the paper; the adult may say "Tell me again" once and writes the child's words exactly.
+Every paper follows one model. **Part A** is the child's own sheet behind a standing folder screen: the adult reads every item aloud twice and waits, and children answer only on the sheet (tick, circle, write a number); nobody answers aloud. **Part B** items need an explanation and are taken one-to-one at a conference table, out of earshot, in the work-time window named on the paper; the adult may say "Tell me again" once and writes the child's words exactly. **One assessing adult** runs every conference and project talk for a class of 25: about 2 minutes per Part B item plus 1 minute per child to change over — about 75 adult minutes for a quiz (two days of about 38 minutes) and about 125 for a test (four days of about 31 minutes); each project names its own talk minutes. No two one-to-one windows share a day; if lessons come closer together than these windows, move the later window back.
 
 | Assessment | When | Length | Points | Paper | Key / rubric |
 |---|---|---|---|---|---|
-| Quiz — Ferris and Lulu at Lily Pond | after Lesson 12, own short period | Part A 15 minutes (items 1–4, 16 points); Part B conference item 5 (4 points), about 1 minute per child, on the day of the quiz and the next school day | 20 | [Q2_Quiz](Quiz/Q2_Quiz.md) | [Q2_Quiz_KEY](Quiz/Q2_Quiz_KEY.md) |
-| Test — Clover and Dot at the Farm Market | after Lesson 16, own period | Part A 30 minutes (items 1–9, 36 points); Part B conference items 10–11 (10 points), about 2 minutes per child, on the two school days after the test | 46 | [Q2_Test](Test/Q2_Test.md) | [Q2_Test_KEY](Test/Q2_Test_KEY.md) |
-| Project — Otto and Wren's River Picnic Board | set in Lesson 9; three 10-minute sessions with an adult after Lessons 10, 14 and 15; due after Lesson 16 | three 10-minute sessions, one child at a time | 25 | [Q2_Project](Project/Q2_Project.md) | [Q2_Project_RUBRIC](Project/Q2_Project_RUBRIC.md) |
+| Quiz — Ferris and Lulu at Lily Pond | after Lesson 12, own short period | Part A 15 minutes (items 1–4, 16 points); Part B conference item 5 (4 points), about 3 minutes a child with changeover (about 75 adult minutes) on the day of the quiz and the next school day | 20 | [Q2_Quiz](Quiz/Q2_Quiz.md) | [Q2_Quiz_KEY](Quiz/Q2_Quiz_KEY.md) |
+| Test — Clover and Dot at the Farm Market | after Lesson 16, own period | Part A 30 minutes (items 1–9, 36 points); Part B conference items 10–11 (10 points), about 5 minutes a child with changeover (about 125 adult minutes) on the four school days after the test | 46 | [Q2_Test](Test/Q2_Test.md) | [Q2_Test_KEY](Test/Q2_Test_KEY.md) |
+| Project — Otto and Wren's River Picnic Board | set in Lesson 9; three 10-minute class sessions after Lessons 10, 14 and 15; project talk on the three school days after session 3; due after Lesson 16 | three 10-minute class sessions at own places; one-to-one talk about 4½ minutes a child (about 115 adult minutes, three days) | 25 | [Q2_Project](Project/Q2_Project.md) | [Q2_Project_RUBRIC](Project/Q2_Project_RUBRIC.md) |
 | Homework | after each lesson | about 10 minutes; an adult reads and may scribe | 5 each | in [Homework](Homework/Lesson_09_Homework.md) (one file per lesson) | answers in each lesson's Homework notes |
 
 No item depends on a child's own guess or experience.
@@ -57,7 +57,7 @@ Classroom conventions used this quarter (each is a class rule, not from the manu
 - Lesson 14: Pip's blue tin; the five tin-of-the-week cards, two with paper flaps and one in an envelope; a bead bag with flap cards; the library-cart cards with a cloth flap.
 - Lesson 15: a bus-stop sign "Bus 4 — 9:00" and a toy clock at 9:20; a paintbrush in a paper bag; a jar of marbles labelled "about 20".
 - Lesson 16: a pot, soil, a dried bean, a seed packet "Sprouts in 3 to 10 days"; a paper label over the sprout's leaves on Page 3; a Day 1–7 strip and clothes pegs.
-- For the quiz and the test: one standing folder screen per child, a pencil each, and a conference table set apart from the work tables. Every picture an item needs is printed on the paper.
+- For the quiz, the test and the project sessions: one standing folder screen per child, a pencil each, and a conference table set apart from the work tables. Every picture an item needs is printed on the paper. For the project, each child's own board with three headings and a last-picture box, the ten cards cut out, and the who-knew-what chart.
 
 ## Printing
 

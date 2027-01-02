@@ -1,79 +1,38 @@
-# Seminar 6 Homework — Auditing The Audit
+# Seminar 6 Homework — The Dallowgill Modelling Note
+**Doctoral Year 1** · Specification Audit · **Quarter 2** · **about 2 hours** · **10 points**
 
-**Doctoral Year 1** · Specification Audit · **Quarter 2**
-**Follows:** Seminar 6 — Auditing The Audit · **Points:** 5 · **Optional:** yes
+Name: ______  Date: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+Work alone. Use Card 3, Card 4, Card 6 with its check table, and the reading register from the Seminar 6 printout. Show every computation.
 
-Name: ______________________   Date set: ________   Due: ________
+## The Dallowgill modelling note
 
----
+*Invented for this course: a modelling group's note on a proving call, X = 'the dough has risen at the next check'.*
 
-## 1. Recall *(1 point)*
+> 'Our base rendering is below. From the Core's mechanism we derived three predictions, and our base confirms all three. (a) A simulation contradicted twice in a row is always released. (b) Under ambiguous input, a stronger prior never makes simulations less belief-consistent. (c) Higher affective support behind a simulation that anticipates X always raises the rate of X calls. By contradicted twice in a row we mean two successive cycles with m(t) ≥ 0.5 for the loop's active simulation, whether or not its content was revised in between.'
 
-Write the sentence Seminar 6 ended on, from memory:
+**The Dallowgill base rendering** (every number a rendering convention; cycles numbered only)
 
-> "An audit that survives this room is worth circulating."
+- *Inputs:* Input(t) takes the values 0.1, 0.2, ..., 0.9.
+- *Integration:* F(t) = 0.4·Input(t) + 0.4·Minfo(t) + 0.2·Sim(t).
+- *The prior:* 0.4, so it leans toward not-X (the group's trainees expect the dough to be slow). It engages on cycles with a(t) of at least 0.6, where retrieval returns 0.4; on other cycles retrieval returns the record value, 0.5.
+- *Forming a simulation:* only on a cycle into which no simulation was carried; on an engaged cycle the new simulation is the mean of F(t−1) and 0.4, otherwise it equals F(t−1); one decimal, with halves rounded up.
+- *Affect:* E(t) is the stake the schedule attaches to the simulated outcome; nothing else fades.
+- *Carry-over:* a simulation is carried into t + 1, content unchanged, exactly when E(t) ≥ 6.
+- *Contradiction:* when m(t) ≥ 0.5, the content becomes Input(t) (one decimal) at the end of the cycle if E(t) ≥ 6; if E(t) < 6 the simulation is dropped.
+- *Storage:* a dropped simulation is not kept.
+- *Calls:* X when F(t) exceeds 0.5, not-X when it falls below, none at exactly 0.5.
 
-Write it from memory first, then check it against your notes and mark what you
-missed.
+## Task 1 (6 points)
 
-____________________________________________________________
+For each of the note's predictions (a), (b) and (c), give a verdict (rendering-invariant or rendering-dependent, with any reading you rely on) and its demonstration: a witness in the format of Card 4, with the traces computed, or a proof sketch from named Constraint Sheet statements. For a witness you may use the base as one member; your second rendering must differ from it in one point only. Two points per prediction: one for the verdict, one for the demonstration.
 
-____________________________________________________________
+## Task 2 (4 points)
 
-## 2. The task *(2 points)*
+(1) Name the two premises prediction (c) needs before it can hold, and say for each whether it is a mechanism setting the Core leaves free or an observational choice (2 points).
 
-Audit a colleague's document and mark every unsupported entry.
-
-Use material nobody chose for you. Not the example worked through in class.
-
-**Your teacher is looking for:** every audit receives at least one marked entry
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-____________________________________________________________
-
-## 3. Explain it *(1 point)*
-
-Explain today's seminar to **one person who was not there**.
-
-1. Who you explained it to: ____________________________________________________________
-
-2. The one question they asked that you could not answer:
-
-____________________________________________________________
-
-3. What you would need to know to answer it:
-
-____________________________________________________________
-
-If they asked nothing, you explained it too quickly. **The question is the graded
-part, not the explanation.**
-
-## 4. Carry forward *(1 point)*
-
-Write today's closing sentence from memory:
-
-____________________________________________________________
-
-Seminar 7 is **Your Field's Rivals**, which assumes you arrive holding it. Write one thing you expect it to be about:
-
-____________________________________________________________
+(2) Rewrite (c) as a conditional consequence that holds in every admissible rendering meeting your premises, in the directional form of Card 6 (2 points).
 
 ---
 
-## How this is marked
-
-| Element | Points |
-|---|---|
-| Attempted and handed in | 2 |
-| Written before the outcome was known, where that applies | 1 |
-| Reasoning shown rather than asserted | 2 |
-| **Total** | **5** |
-
-You may revise and resubmit this once.
+**Optional, not scored.** For one of your Q2 project points, write the Consequence List item the Exploratory's setting is most likely to change, and the check-table row you would use.

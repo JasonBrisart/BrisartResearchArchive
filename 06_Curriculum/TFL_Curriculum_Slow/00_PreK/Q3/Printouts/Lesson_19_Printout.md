@@ -62,8 +62,10 @@ Point: is the guess still a pillow? [ pillow bubble ]
 
 ## Exit ticket
 
-1. Whose kite guess kept going longer? [ Pip ] [ Dot ]
-2. What chose "kite"? [ big heart ] [ long thin shape ]
+New scene (a small box that rattles): both puppets guess "a maraca"; Dot has the big heart and says it on three turns; Pip has the small heart and says it once.
+
+1. Whose maraca guess kept going longer? [ Dot ] [ Pip ]
+2. What chose "maraca"? [ big heart ] [ the rattle ]
 
 ## Adult notes
 

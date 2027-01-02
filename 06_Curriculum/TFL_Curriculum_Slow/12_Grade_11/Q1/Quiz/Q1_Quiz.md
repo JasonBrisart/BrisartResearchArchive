@@ -5,7 +5,7 @@ Name: ______  Date: ______
 
 Answer every item in the space below it; every case is invented, and every rule you need is printed here.
 
-**The Tidewater Dominoes Task (invented).** Before each turn, a player names the domino they expect next (for example "double six", written 6–6, or "three–five", written 3–5). The dealer sets the chip stake for each turn, 1 or 4 chips, from a schedule shuffled and fixed before the game; players never choose it. The domino is first shown half-covered and the player picks one of two readings the dealer offers; then it is turned face up. Players are codes T01–T16.
+**The Tidewater Dominoes Task (invented).** Before each turn, a player names the domino they expect next (for example "double six", written 6–6, or "three–five", written 3–5). The dealer sets the chip stake for each turn, 1 or 4 chips, from a schedule shuffled and fixed before the game; players never choose it. The domino is first shown half-covered, and the dealer offers two readings of it, of which the player chooses one; then it is turned face up. Players are codes T01–T16.
 
 The six Core 4.4 items: T1 the strengthening of affective support · T2 the biasing force of prior interpretation · T3 the role of contradiction in redirecting an active simulation · K1 recurrence of content · K2 ambiguity-sensitive response · K3 shifts in affective intensity.
 

@@ -6,9 +6,9 @@ Name: ______  Date: ______
 
 ## Opening problem
 
-> Felix's photo-wall table (Lesson 23): 3 match · 4 mismatch · 1 not enough information (Friday 3). 3 out of 7 comparable rows matched.
-> Sentence A: "Felix is bad at expecting."
-> Sentence B: "Felix's expectations matched 3 of the 7 Fridays that were recorded."
+> Luca's photo-wall table (Lesson 23): 3 match · 4 mismatch · 1 not enough information (Friday 3). 3 out of 7 comparable rows matched.
+> Sentence A: "Luca is bad at expecting."
+> Sentence B: "Luca's expectations matched 3 of the 7 Fridays that were recorded."
 
 Which sentence could you prove from the table, row by row? ______________________
 
@@ -30,7 +30,7 @@ Five problems in unfair sentences:
 
 ## Worked example
 
-Felix's table:
+Luca's table:
 
 | Friday | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|
@@ -38,7 +38,7 @@ Felix's table:
 | Recorded | 2 | 3 | not recorded | 4 | 6 | 4 | 3 | 4 |
 | Label | mismatch | mismatch | not enough information | match | mismatch | match | mismatch | match |
 
-Fair conclusion: "In Felix's photo-wall counts for Fridays 1 to 8, his expectation matched on 3 of the 7 Fridays that were recorded; Friday 3 was not recorded. The records do not show why the other 4 Fridays were different, or what will happen on later Fridays."
+Fair conclusion: "In Luca's photo-wall counts for Fridays 1 to 8, his expectation matched on 3 of the 7 Fridays that were recorded; Friday 3 was not recorded. The records do not show why the other 4 Fridays were different, or what will happen on later Fridays."
 
 **Not right:** "He got 3 out of 8 right, so he isn't very good at it yet. The records do not show everything." Wrong count. A person label. And "everything" does not name anything.
 
@@ -46,11 +46,11 @@ Fair conclusion: "In Felix's photo-wall counts for Fridays 1 to 8, his expectati
 
 | Sentence | Fair or unfair? | Problem |
 |---|---|---|
-| (a) "Felix always expects too many." | | |
-| (b) "Felix's expectations matched 3 of the 7 Fridays that were recorded." | | |
-| (c) "Felix matched every week after Friday 3." | | |
+| (a) "Luca always expects too many." | | |
+| (b) "Luca's expectations matched 3 of the 7 Fridays that were recorded." | | |
+| (c) "Luca matched every week after Friday 3." | | |
 | (d) "On Friday 3 nobody stopped." | | |
-| (e) "Felix's expectations will match from now on." | | |
+| (e) "Luca's expectations will match from now on." | | |
 
 Rewrite sentence (a) with the frame.
 
@@ -58,14 +58,14 @@ ______________________________________________
 
 ## On your own
 
-Rosa's draft tray (Lesson 23):
+Yasmin's draft tray (Lesson 23):
 
 | Tuesday | 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|---|---|
 | Expected | 4 | 4 | 3 | 3 | 4 | 4 |
 | Drafts in the tray | 4 | 2 | 3 | not recorded | 4 | 4 |
 
-1. Rewrite: "Rosa always knows how many drafts will come."
+1. Rewrite: "Yasmin always knows how many drafts will come."
 
 ______________________________________________
 

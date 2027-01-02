@@ -7,9 +7,10 @@ Child: ______  Adult: ______  Date: ______
 The adult runs each item with one child at a time and writes on this child's own grid what the child says, points to, moves or places; the child reads and writes nothing.
 
 **How this quiz is given.**
-- **One child at a time.** Every item is given by one adult to one child at a small table beside the floor spots. Each item's cards and Fern's token wait behind a low screen (a standing folder) and come out only when the item starts. No other child is at the table or within earshot, so every answer is the child's own; the other children are at play stations with a second adult. Nothing is scored from answers spoken in a group or in turn. If another child hears an item, write "heard" beside it, do not score that answer, and give the item again later in the window.
-- **Window.** The four play-time blocks after Lesson 28, one a day. Lessons go on as usual; no lesson period is shortened.
-- **Time per child.** About 5½ minutes: hello and meet Fern ½ minute · items 1, 2 and 4 about a minute each, item 3 about a minute and a half (walking the floor spots), including laying out and putting away each item's cards · goodbye ½ minute. A repeat or the supported reattempt adds up to a minute. With a minute to reset, one adult gives about seven sittings in a 45-minute play-time block.
+- **One child at a time.** Every item is given by one adult to one child at a small table beside the floor spots. Each item's cards and Fern's token wait behind a low screen (a standing folder) and come out only when the item starts. No other child is at the table or within earshot, so every answer is the child's own; the other children are at play stations with a second adult. Nothing is scored from answers spoken in a group or in turn. If another child hears an item, write "heard" beside it, do not score that answer, and give the item again later in the window; a re-given item keeps its supported reattempt.
+- **Time per child (each item at its real length, including laying out and putting away its cards).** About 5½ minutes: hello and meet Fern ½ minute · item 1 (three cards in circle order) 1 · item 2 (the next guess after a match) 1 · item 3 (walking the floor spots, then the next lap's guess) 1½ · item 4 (the missing card) 1 · goodbye ½ minute. A repeat or the supported reattempt adds up to a minute.
+- **Adult-minute budget (class of 16, one assessing adult, about 35 assessing minutes in each day's play-time block).** Each child takes 5½ minutes plus 1 minute to change over: 16 × 6½ = 104 adult minutes, given on days 1–3, with day 4 spare for absences, "heard" items and reattempts. Total: 104 of 140 available adult minutes, over 4 days.
+- **Window.** The play-time blocks of the four days after Lesson 28, one block a day. Lessons go on as usual; no lesson period is shortened. For every five children over 16, add one day; never count on a second assessing adult.
 
 **Rules the adult uses (classroom conventions).**
 - Questions first, choices second (Quarter 4 fading): ask each question first; offer an item's printed picture choices (named in brackets in the item) only after one repeat with no answer.
@@ -29,7 +30,7 @@ The adult runs each item with one child at a time and writes on this child's own
 | Q4-star | cloud | Fern thinking of the train going over the hill |
 | Q4-arrow | cloud | Fern thinking of the train going into the tunnel next time |
 | Q4-choice 1 | square | the train going into the tunnel |
-| Q4-choice 2 | square | a sandwich on a plate |
+| Q4-choice 2 | square | the train going over the hill |
 
 ---
 
@@ -59,7 +60,7 @@ The child holds Fern's train token and stands beside the floor spots. Tell the l
 
 **4.** Repair Fern's circle: find the missing step. *(5 points)*
 
-Lay Q4-star on the star space and Q4-arrow on the arrow space; leave the door space empty. Say: "Fern guessed the train would go over the hill. Then she guessed it would go into the tunnel next time. One card is missing. Show me where." Then hold up Q4-choice 1 and Q4-choice 2: "Which card goes there? How do you know?"
+Lay Q4-star on the star space and Q4-arrow on the arrow space; leave the door space empty. Say: "Fern guessed the train would go over the hill. Then she changed her guess: next time it will go into the tunnel, not over the hill. One card is missing. Show me where." Then hold up Q4-choice 1 and Q4-choice 2: "Which card goes there? How do you know?"
 
 | Pointed to | Card placed | How the child knew (words or the card pointed to) |
 |---|---|---|

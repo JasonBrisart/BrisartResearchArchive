@@ -29,7 +29,7 @@ If the story does not show it was noticed, write **not shown**, not "no".
 >
 > **Top row:** "More ducks please" · "Can the duck have a name?" · "Too many words" · "Draw the pond too" · "Best page!"
 >
-> Amara said to Rosa, "I read the four by the door."
+> Amara said to Yasmin, "I read the four by the door."
 >
 > In Issue 3, Amara's cartoon had bigger words (6 mm high instead of 3 mm). One duck now had a name: "Captain Quack".
 
@@ -70,7 +70,7 @@ because the story shows she noticed it: ______________________________
 
 ## Exit ticket
 
-> Juniper found three notes in the puzzle box with the crossword answers: A "Use bigger squares", B "Add a joke", C "Put the answers on page 4". Juniper said, "I only read the one about the answers." In Issue 3, the answers were on page 4.
+> Gita found three notes in the puzzle box with the crossword answers: A "Use bigger squares", B "Add a joke", C "Put the answers on page 4". Gita said, "I only read the one about the answers." In Issue 3, the answers were on page 4.
 
 1. How many notes were available? ____ How many were noticed? ____
 2. Could note A explain any change? Why or why not?

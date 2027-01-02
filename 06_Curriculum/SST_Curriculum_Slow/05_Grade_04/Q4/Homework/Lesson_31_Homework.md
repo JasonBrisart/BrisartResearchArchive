@@ -4,11 +4,11 @@
 
 Name: ______  Date: ______
 
-Mrs Moss runs the Seabright Kite Shop. Ian helps in the shop on Saturdays and in the holidays.
+Mrs Haig runs the Seabright Kite Shop. Ian helps in the shop on Saturdays and in the holidays.
 
 ## Task 1 — Exact words (1 point)
 
-On Monday Mrs Moss said to Ian: "The window looks bright. The price cards are crooked."
+On Monday Mrs Haig said to Ian: "The window looks bright. The price cards are crooked."
 Ian told a customer: "She said the window was crooked."
 
 Fair or changed? Say what is different.
@@ -28,7 +28,7 @@ Ian wrote: "We will sell 5 kites each morning."
 
 ## Task 3 — An overclaim (1 point)
 
-A customer wrote: **"Ian is careless with price cards."** The record only shows Mrs Moss's words on Monday (Task 1).
+A customer wrote: **"Ian is careless with price cards."** The record only shows Mrs Haig's words on Monday (Task 1).
 
 Name the type of overclaim, and rewrite it.
 
@@ -36,7 +36,7 @@ ______________________________________________
 
 ## Task 4 — Why? (1 point)
 
-On Thursday the price cards were straight. On Monday Mrs Moss had said they were crooked. On Tuesday the shop got a new card holder.
+On Thursday the price cards were straight. On Monday Mrs Haig had said they were crooked. On Tuesday the shop got a new card holder.
 
 Does the story say why the cards were straight? Explain.
 

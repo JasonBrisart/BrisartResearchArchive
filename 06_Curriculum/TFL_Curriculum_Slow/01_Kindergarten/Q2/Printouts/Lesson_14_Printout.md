@@ -1,210 +1,66 @@
-# Lesson 14 Student Printout — Where The Guess Comes From
+# Lesson 14 Printout — I Remember, So I Guess
 
-**Kindergarten** · Noticing and Remembering · **Quarter 2**
+**Kindergarten** · Noticing and Remembering · **Quarter 2** · **20 minutes**
 
-Name: ______________________________    Date: ______________________
+Child: ______  Adult: ______
 
-> You are never graded on whether a prediction turned out correct. You are graded on recording it and reasoning about it. A wrong answer with reasoning scores well. A blank page scores nothing.
+## For the adult
 
----
+1. Print the large frame card: **"Pip remembers ___, so Pip guesses ___."** The first slot carries the Remember picture (a cloud with an arrow pointing back); the second carries the Guess picture (a cloud with an arrow pointing forward). Frame and slots are classroom conventions.
+2. Hand signs (classroom convention): **Thumb Back** = "I remember"; **Finger Forward** (pointing ahead) = "I guess".
+3. Cut out the picture cards below. For each pair: the coat remember card, the three guess cards (lunch, outdoor time, bath time) and a small frame strip.
+4. You say every frame aloud; children place cards, show signs and finish frames out loud.
 
-## Today's question
+## Opening problem (Gather)
 
-**Where The Guess Comes From: children connect a remembered thing to the guess it produces?**
+"Pip remembered the plums and Molly remembered the drizzle. Was one of them wrong?" (No.)
 
-## What I think before the lesson
+## Key idea (say it)
 
-Answer this **before** your teacher explains anything.
+**Guess:** what someone thinks will happen next. Pip's guess comes from what he remembers: "Pip remembers ___, so Pip guesses ___." A guess fits when it comes from the remembering.
 
-My first answer to today's question:
+## Worked example (Show): the bell
 
-____________________________________________________________
+| Remember slot | Guess slot | Fits? |
+|---|---|---|
+| the bell ringing, then children on the story mat | an open story book ("story time is next") | yes |
+| Non-example: the same remember card | a puppy | no — nothing about the bell points to a puppy |
 
-____________________________________________________________
+## Practice (Play, whole group): the tower
 
-How sure am I?   Not sure  /  Fairly sure  /  Very sure
+| Remember slot | Now | Guess slot |
+|---|---|---|
+| Pip's six-block tower falling down ("yesterday") | a seven-block tower, wobbling | the seven-block tower falling ("this tower will fall") |
 
-Why:
+Frame: "Pip remembers his tower fell at six blocks, so Pip guesses this tower will fall."
 
-____________________________________________________________
+## On your own (Play, pairs): the coat
 
-## Words I need today
+Remember card: the grown-up putting her coat on, then children playing outside.
 
-**notice** — what I see, hear, or feel right now.
+Guess cards, laid in this order: **lunch** (a plate and spoon) · **outdoor time** (children on the climbing frame) · **bath time** (a bath with bubbles).
 
-My own example: ____________________________________________________________
+Fix-it strip: "Pip remembers the grown-up puts her coat on before outdoor time, so Pip guesses it will be bath time."
 
-**remember** — what comes back from before.
-
-My own example: ____________________________________________________________
-
-
-## Follow-along notes
-
-Last lesson ended on this sentence: "Same day. Different memories."
-
-Today's idea, in my teacher's words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-Today's idea, in my own words:
-
-____________________________________________________________
-
-____________________________________________________________
-
-One thing this idea does **not** cover:
-
-____________________________________________________________
-
-## Worked example — we do this together
-
-The case: I remember music is next, so I guess we go to the hall.
-
-| Step | What I write |
+| Task | Expected |
 |---|---|
-| What was there before the outcome | |
-| What actually happened | |
-| How the two are related | |
+| Put the guess that comes from the remembering in the slot | outdoor time |
+| Fix the strip | swap bath time for outdoor time |
 
-Why this is a valid example:
+Spare remember cards for the extension (Molly): Molly holding her spade by a patch of soft earth · Molly's tunnel door creaking as it opens · Molly's lunch bell ringing.
 
-____________________________________________________________
+## Exit ticket (adult asks; every child answers at the same moment)
 
-## Guided practice
+Pip: "I remember the music box plays a tune when the lid opens." Start to lift the lid.
 
-### Example one
+1. Cards: tune card (musical notes) on the left, rain-cloud card on the right. "Point to what Pip guesses." (Tune card.)
+2. "…so I guess it will rain." Fits? (Thumbs down.)
 
-The case: I remember the bell rings, so I guess we pack up.
+## Adult notes
 
-What was there before: ____________________________________________________________
-
-What happened: ____________________________________________________________
-
-How they relate: ____________________________________________________________
-
-### Example two — this one is different
-
-The case: I remember lunch, so I guess we get ice cream — a wish, not a guess.
-
-Is this an example of today's idea?    YES  /  NO
-
-What is missing:
-
-____________________________________________________________
-
-What would have to change for it to count:
-
-____________________________________________________________
-
-## My own work
-
-**Instructions.** Every child completes the frame aloud about the school day.
-
-Use your own material. Do not use my examples or your teacher's.
-
-| # | What I observed | My reasoning | What it shows |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Did any of these not fit?** Write it here exactly as it happened. A result that
-does not fit is a real result, not a mistake.
-
-____________________________________________________________
-
-____________________________________________________________
-
-**Could not determine.** If you cannot classify one of your examples, write it
-here and say why. This is a complete answer.
-
-____________________________________________________________
-
-### My work is complete when
-
-- [ ] I have three of my own examples
-- [ ] Each one has reasoning, not just an answer
-- [ ] I recorded anything that did not fit
-- [ ] I did not change an answer after seeing how it turned out
-
-## Compare with a partner
-
-My partner's idea:
-
-____________________________________________________________
-
-The strongest difference between our answers:
-
-____________________________________________________________
-
-One question we still have:
-
-____________________________________________________________
-
-## What my work showed
-
-My evidence showed:
-
-____________________________________________________________
-
-The pattern I found was:
-
-____________________________________________________________
-
-One result that did not fit was:
-
-____________________________________________________________
-
-This supports the limited conclusion that:
-
-____________________________________________________________
-
-This does **not** prove:
-
-____________________________________________________________
-
-## Check myself
-
-- [ ] I answered today's question
-- [ ] I showed my reasoning, not just my answer
-- [ ] I recorded a result that did not fit, if I had one
-- [ ] I did not change an answer after seeing the outcome
-- [ ] I stayed inside what this activity can actually show
-- [ ] I used only the words we have been given so far
-
-## Exit ticket
-
-1. What was today's idea, in one sentence?
-
-____________________________________________________________
-
-2. Give one example of your own.
-
-____________________________________________________________
-
-3. Somebody says: "Noticing means anything I can think of" What would you tell them?
-
-____________________________________________________________
-
-____________________________________________________________
-
-## Carry forward
-
-> "Guesses come out of remembering."
-
-In the next lesson I will need this because:
-
-____________________________________________________________
-
-## After this lesson, I can
-
-- [ ] Name something noticed right now and something remembered
-- [ ] Complete 'I remember ___ so I guess ___' with a connected pair
-- [ ] Say one thing this idea does not cover
-
----
-
-TFL Curriculum | Kindergarten | Lesson 14 | Student Printout
+| Child or pair | Task | Cards placed / words said |
+|---|---|---|
+| | | |
+| | | |
+| | | |
+| | | |

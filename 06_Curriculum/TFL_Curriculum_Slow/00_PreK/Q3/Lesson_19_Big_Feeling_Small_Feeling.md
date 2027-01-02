@@ -10,7 +10,7 @@
 | **Before** | [Lesson 18 — Cube Towers](Lesson_18_Cube_Towers.md) |
 | **After** | [Lesson 20 — Stuck But Wrong](Lesson_20_Stuck_But_Wrong.md) |
 | **Student material** | [Printout](Printouts/Lesson_19_Printout.md) · [Homework](Homework/Lesson_19_Homework.md) |
-| **Materials** | Pip, Dot and Bumble puppets; Bumble's long thin parcel (an umbrella wrapped in brown paper so the shape is long and thin; it stays wrapped until Lesson 20); a flat square parcel (a picture book wrapped in paper); a soft squashy cloth bag (a small cushion inside); the big heart and small heart cards from the printout; linking cubes; the thought-bubble card |
+| **Materials** | Pip, Dot and Bumble puppets; Bumble's long thin parcel (an umbrella wrapped in brown paper so the shape is long and thin; it stays wrapped until Lesson 20); a flat square parcel (a picture book wrapped in paper); a soft squashy cloth bag (a small cushion inside); a small closed box with a few beads inside that rattle (exit ticket); the big heart and small heart cards from the printout; linking cubes; the thought-bubble card |
 | **Timing** | Gather 2 · Show 3 · Play 6 · Talk 2 · Goodbye 2 = 15 minutes |
 
 ## The idea
@@ -84,13 +84,13 @@ Record both answers in the Adult notes box. A child who says the big-heart puppe
 
 ## Goodbye (2 minutes)
 
-**Exit ticket** (point with the kite bubble, both puppets and both heart cards on the table):
-1. "Whose kite guess kept going longer?"
-2. "Did the big heart choose 'kite', or did the long thin shape?"
+**Exit ticket** (a new quick scene, with both puppets and both heart cards on the table): Bumble shakes a small closed box: rattle-rattle. Pip: "A maraca!" Dot: "A maraca!" Give Dot the big heart and Pip the small heart. Act three quick turns: Dot says "maraca!" on all three; Pip on turn 1 only.
+1. "Whose maraca guess kept going longer?"
+2. "Did the big heart choose 'maraca', or did the rattle?"
 
 **Answers**
-1. Pip's (big heart, 4 turns).
-2. The long thin shape (both puppets guessed a kite; the heart did not choose it).
+1. Dot's (big heart, three turns).
+2. The rattle (both puppets guessed a maraca; the heart did not choose it, it kept Dot saying it).
 
 Closing sentence: "A big feeling helps a guess keep going, but it does not choose the guess." Next lesson, Bumble finally opens the long thin parcel, and we find out whether a guess that sticks is a right guess.
 

@@ -1,6 +1,6 @@
 # Quarter 3 Test — Taro and Bea in the Snowy Garden
 
-**Pre-Kindergarten** · Guessing Games · **Quarter 3** · **Two sittings of about 5½ and 6 minutes per child** · **46 points**
+**Pre-Kindergarten** · Guessing Games · **Quarter 3** · **Two sittings of about 5½ and 6½ minutes per child** · **46 points**
 
 Child: ______  Adult: ______  Date: ______
 
@@ -10,16 +10,16 @@ Instructions for the adult: work with one child at a time; act each scene for th
 
 - **One child at a time.** Every item is given by one adult to one child at a small table. Each item's objects and cards wait behind a low screen (a standing folder) and come out only when the item starts. No other child is at the table or within earshot, so every answer is the child's own; the other children are at play stations with a second adult. Nothing is scored from answers spoken in a group or in turn. If another child hears an item, write "heard" beside it, do not score that answer, and give the item again later in the window; a re-given item keeps its supported reattempt.
 - **Two sittings, on different days.** Sitting A: items 1–3 (20 points). Sitting B: items 4–7 (26 points). A child's sitting B is always on a later day than their sitting A.
-- **Time per child (each item at its real length, including taking out and putting away its objects).** Sitting A, about 5½ minutes: hello ½ · item 1 (three turns acted while the child builds two towers, then signs) 2 · item 2 (two days with the white lump) 1½ · item 3 (finding out) 1 · goodbye ½. Sitting B, about 6 minutes: hello ½ · item 4 (the scarf story) 1½ · item 5 (two sorts of three cards) 1½ · item 6 (helping Bea) 1 · item 7 (the open shed) 1 · goodbye ½. A repeat or a supported reattempt adds up to a minute.
+- **Time per child (each item at its real length, including taking out and putting away its objects).** Sitting A, about 5½ minutes: hello ½ · item 1 (three turns acted while the child builds two towers, then signs) 2 · item 2 (two days with the white lump) 1½ · item 3 (finding out) 1 · goodbye ½. Sitting B, about 6½ minutes: hello ½ · item 4 (the scarf story) 1½ · item 5 (two sorts of three cards) 1½ · item 6 (Taro says it three times, then helping Bea) 1½ · item 7 (the open shed) 1 · goodbye ½. A repeat or a supported reattempt adds up to a minute.
 - **Adult-minute budget (class of 16, one assessing adult, about 35 assessing minutes in each day's play-time block).**
 
 | Part of the window | Per child (with 1 minute to change over) | Adult minutes for 16 | Days |
 |---|---|---|---|
 | Poppy showings (the quarter project, in its own sitting) | 5 + 1 = 6 | 96 | 3 (days 1–3) |
 | Sitting A | 5½ + 1 = 6½ | 104 | 3 (days 4–6) |
-| Sitting B | 6 + 1 = 7 | 112 | 4 (days 7–10) |
+| Sitting B | 6½ + 1 = 7½ | 120 | 4 (days 7–10) |
 | Spare day: absences, "heard" items, reattempts | — | — | 1 (day 11) |
-| Total | | 312 of 385 available | 11 |
+| Total | | 320 of 385 available | 11 |
 
 - **Window.** The play-time blocks of the eleven days after Lesson 24, one block a day, as in the table. Lessons go on as usual; no lesson period is shortened, and the Quarter 4 quiz window does not open until this window has closed. For every five children over 16, add one day to each sitting; never count on a second assessing adult.
 - **Quarter 3 support.** Ask each question first and wait. The printed choices named in an item ("printed choices, if needed") are offered only after one repeat with no answer.

@@ -3,6 +3,8 @@
 
 Teacher only.
 
+**Administration.** Own period after Lesson 16 · 50 minutes · 46 points (about a minute a point). Counted by script: about 700 words to read on the paper (15.3 a point; budget 40) and about 220 words of writing in a compact full-mark answer, most of it numbers in tables (4.8 a point; budget 10).
+
 ## Alignment and source
 
 | Item | Lesson(s) | Manuscript section(s) or convention | What it assesses |
@@ -81,18 +83,18 @@ Acceptable alternatives for the third element: any rule giving f(1) = 0. Common 
 
 ### Item 5 (6 points)
 
-Answer. (a) F̂ = 1.5; ε = −0.5 − 1.5 = −2; ΔS = −1; S_{t+1} = 0.5. (b) F̂ = 2.5; ε = 0 − 2.5 = −2.5; ΔS = −1.25; S_{t+1} = 1.25.
+Answer. (a) F̂ = −2.5; ε = 1 − (−2.5) = 3.5; ΔS = 1.75; S_{t+1} = −0.75. (b) F̂ = 2.5; ε = 0 − 2.5 = −2.5; ΔS = −1.25; S_{t+1} = 1.25.
 
 | Element | Points |
 |---|---|
-| (a) ε = −2 | 1 |
-| (a) ΔS = −1 | 1 |
-| (a) S_{t+1} = 0.5 | 1 |
+| (a) ε = 3.5 | 1 |
+| (a) ΔS = 1.75 | 1 |
+| (a) S_{t+1} = −0.75 | 1 |
 | (b) ε = −2.5 | 1 |
 | (b) ΔS = −1.25 | 1 |
 | (b) S_{t+1} = 1.25 | 1 |
 
-Common errors: α = 1 used (S_{t+1} = −0.5 in (a) and 0 in (b)); adding ΔS to F instead of S.
+Common errors: α = 1 used (S_{t+1} = 1 in (a) and 0 in (b)); adding ΔS to F instead of S (2.75 in (a)); ε = −2.5 − 1 = −3.5 in (a) (order reversed).
 
 ### Item 6 (8 points)
 
@@ -117,13 +119,13 @@ Error carried forward applies row to row. Common errors: restarting each row fro
 
 ### Item 7 (7 points)
 
-Answer. (a) α = 0.25: ε_1 = −1, ΔS = −0.25, S_2 = 0.75; ε_2 = −0.75, ΔS = −0.1875, S_3 = 0.5625. α = 1.5: ε_1 = −1, ΔS = −1.5, S_2 = −0.5; ε_2 = 0.5, ΔS = 0.75, S_3 = 0.25. (b) The α = 1.5 run: S goes from 1 past the feedback 0 to −0.5, then back past 0 to 0.25; the errors alternate in sign (−1, then 0.5). (c) In B.2 the update is ΔS = α·ε with one α for every step, so the size of the update depends only on the size of the error; two feedback events with the same error give the same update however intense they were. The formula contains no term for the intensity of feedback, so SST 3.2's claim that intense feedback "carries greater weight" is not expressed by B.2 as written; B.1's gloss of α as "emotional weighting factor" names weighting but gives one fixed number.
+Answer. (a) α = 0.25: ε_1 = −2, ΔS = −0.5, S_2 = −0.5; ε_2 = −1.5, ΔS = −0.375, S_3 = −0.875. α = 1.5: ε_1 = −2, ΔS = −3, S_2 = −3; ε_2 = 1, ΔS = 1.5, S_3 = −1.5. (b) The α = 1.5 run: S goes from 0 past the feedback −2 to −3, then back past −2 to −1.5; the errors alternate in sign (−2, then +1). (c) In B.2 the update is ΔS = α·ε with one α for every step, so the size of the update depends only on the size of the error; two feedback events with the same error give the same update however intense they were. The formula contains no term for the intensity of feedback, so SST 3.2's claim that intense feedback "carries greater weight" is not expressed by B.2 as written; B.1's gloss of α as "emotional weighting factor" names weighting but gives one fixed number.
 
 | Element | Points |
 |---|---|
-| (a) α = 0.25: S_2 = 0.75 and S_3 = 0.5625 | 1 |
-| (a) α = 1.5: S_2 = −0.5 | 1 |
-| (a) α = 1.5: S_3 = 0.25 | 1 |
+| (a) α = 0.25: S_2 = −0.5 and S_3 = −0.875 | 1 |
+| (a) α = 1.5: S_2 = −3 | 1 |
+| (a) α = 1.5: S_3 = −1.5 | 1 |
 | (b) identifies the α = 1.5 run | 1 |
 | (b) evidence: S passes F / sign of ε alternates | 1 |
 | (c) one fixed α: same-size error gives same update | 1 |
@@ -161,8 +163,8 @@ Acceptable alternatives: the bounded element is earned by any response that avoi
 
 **Item 7 (7 points)**
 
-- **Strong** (7/7): correct values for both runs; "the α = 1.5 run overshoots: S jumps from 1 to −0.5, past the feedback 0, and the error flips from −1 to +0.5"; "B.2 has one α, so an error of −1 always moves S by the same amount whether the feedback was a loud complaint or a mild one; 3.2 says intense feedback should carry greater weight, and nothing in the formula measures intensity."
-- **Partial** (4/7): α = 0.25 values correct (1); α = 1.5 S_2 = −0.5 (1) but S_3 computed as −0.5 + 0.5 × 0.5 = −0.25 using α = 0.5 by mistake (0); (b) correct run named (1) and "it goes negative" (0: going negative is not the same as passing F); (c) "α is fixed so it can't change with intensity" (1), no mention of what 3.2 says (0). Score 4.
+- **Strong** (7/7): correct values for both runs; "the α = 1.5 run overshoots: S jumps from 0 to −3, past the feedback −2, and the error flips from −2 to +1"; "B.2 has one α, so an error of −2 always moves S by the same amount whether the feedback was a loud complaint or a mild one; 3.2 says intense feedback should carry greater weight, and nothing in the formula measures intensity."
+- **Partial** (4/7): α = 0.25 values correct (1); α = 1.5 S_2 = −3 (1) but S_3 computed as −3 + 0.5 × 1 = −2.5 using α = 0.5 by mistake (0); (b) correct run named (1) and "it changes faster" (0: a faster change is not overshoot, which needs S to pass F); (c) "α is fixed so it can't change with intensity" (1), no mention of what 3.2 says (0). Score 4.
 - **Misconception** (1/7): α = 0.25 values correct (1); α = 1.5 written as "impossible, α can't be more than 1" with no values (0, 0); (b) "the α = 0.25 run, because it doesn't reach the feedback" (0, 0); (c) "α is the emotional weighting factor, so B.2 already gives intense feedback more weight" (0); the student also notes that B.2 uses one α but never draws the consequence that a same-size error gives the same update (0). Score 1.
 - **Revised after feedback** (7/7): after being asked "Does B.2 forbid α = 1.5?", the student computed the run, identified the alternating signs as overshoot, and rewrote (c): "B.1 calls α a weighting factor, but B.2 uses the same α for every step, so two errors of the same size always give the same update; a weighting by intensity, which 3.2 describes, would need something B.2 doesn't have."
 

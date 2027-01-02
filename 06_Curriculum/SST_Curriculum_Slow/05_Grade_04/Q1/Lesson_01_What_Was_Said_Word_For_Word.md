@@ -77,7 +77,7 @@ Every word inside these quotation marks is exact. But the record leaves out "The
 
 ### Guided practice (9 minutes)
 
-Rosa, the editor, wrote a note on Juniper's crossword draft for Issue 2:
+Yasmin, the editor, wrote a note on Gita's crossword draft for Issue 2:
 
 > "Clue 7 has two answers. The grid is neat. Can you fix clue 7 by Thursday?"
 
@@ -85,12 +85,12 @@ Do retelling (a) together. Pairs do (b)–(d), using the three-question table on
 
 | Retelling | Expected answer |
 |---|---|
-| (a) Rosa said clue 7 has two answers, the grid is neat, and she asked Juniper to fix clue 7 by Thursday. | Fair: nothing added, left out or changed; no quotation marks, correctly. |
-| (b) Rosa said, "Clue 7 is wrong." | Changed: the quotation marks are around words Rosa did not write; "has two answers" became "is wrong"; it leaves out the grid and Thursday. |
-| (c) Rosa said the crossword is messy. | Changed: "the grid is neat" became its opposite; it leaves out clue 7 and Thursday. |
-| (d) Rosa asked Juniper to fix clue 7. | Changed: it leaves out why (two answers), the neat grid, and "by Thursday". |
+| (a) Yasmin said clue 7 has two answers, the grid is neat, and she asked Gita to fix clue 7 by Thursday. | Fair: nothing added, left out or changed; no quotation marks, correctly. |
+| (b) Yasmin said, "Clue 7 is wrong." | Changed: the quotation marks are around words Yasmin did not write; "has two answers" became "is wrong"; it leaves out the grid and Thursday. |
+| (c) Yasmin said the crossword is messy. | Changed: "the grid is neat" became its opposite; it leaves out clue 7 and Thursday. |
+| (d) Yasmin asked Gita to fix clue 7. | Changed: it leaves out why (two answers), the neat grid, and "by Thursday". |
 
-If pairs call (d) fair "because she did ask that", ask: "Would Juniper know she has until Thursday? Would she know her grid was praised?"
+If pairs call (d) fair "because she did ask that", ask: "Would Gita know she has until Thursday? Would she know her grid was praised?"
 
 ### Independent application (8 minutes)
 
@@ -126,7 +126,7 @@ Expected answers:
 
 **Exit ticket**
 
-Mr Lindqvist told Felix, the Post's photographer: "Your photo is sharp. Put the date on the back."
+Mr Lindqvist told Luca, the Post's photographer: "Your photo is sharp. Put the date on the back."
 1. Retelling: *He said to put the date on the back.* Fair or changed? If changed, what changed?
 2. Which sentence uses quotation marks correctly? (A) Mr Lindqvist said, "Your photo is great." (B) Mr Lindqvist said, "Your photo is sharp."
 

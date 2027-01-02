@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Question** | After the game ends, is the job still true? |
-| **By the end** | After a game has ended, children sort sentences about a puppet into "right", "not right now" and "the story doesn't say", and change an "is" job sentence into a "was … in the game" sentence. |
+| **By the end** | After a game has ended, children sort sentences about a puppet into "right", "not right now" and "the story doesn't say", sort the two parts of a two-part sentence separately, change an "is" job sentence into a "was … in the game" sentence, and say why the same words can be right before the bell and not right after it. |
 | **Source** | Teacher background: SST Abstract — the Abstract says "feedback valence modulates whether projected roles are confirmed, revised, or rejected". A pretend game ending is an everyday event, not SST's "role" being revised. This lesson practises saying what is true about a puppet after a pretend game is over; it does not teach or test SST. |
 | **Before** | [Lesson 27 — Guessing What the Job Will Do](Lesson_27_Guessing_What_The_Job_Will_Do.md) |
 | **After** | [Lesson 29 — What the Story Did Not Tell](Lesson_29_What_The_Story_Did_Not_Tell.md) |
@@ -24,6 +24,8 @@ So after the game ends, every sentence about the job goes in one of three places
 - **The story doesn't say** — the story stops before we could know: "Lulu will be the shopkeeper tomorrow".
 
 The small word that does the work is **was**: "Lulu *was* the shopkeeper in the game."
+
+Kindergarten already turned a job sentence into a careful one with its game ("In the circus game, Rosa was the ringmaster"). Grade 1 asks for more at once: every sentence said after the bell goes to one of three cards, including a sentence that is true before, during and after the game ("Lulu is a llama") and one about tomorrow; a two-part sentence can need two different cards; the same words can be right before the bell and not right now after it, so the time of the sentence is checked as well as its words (Lesson 5).
 
 Two opposite mistakes are both wrong. One keeps the job on after the game ("Lulu is the shopkeeper"). The other wipes the game out ("Lulu was never the shopkeeper"). The game happened; it is over.
 
@@ -85,7 +87,7 @@ Then fix Zara's words together: "Benny, pass the crackers!" or "You were the goa
 
 Adult reads: "Zara is the captain in the Pirate game. She calls, 'Sail to the island!' Then Ms Tully rings the tidy-up bell. Zara puts the captain's hat in the dress-up box."
 
-Children sort four sentences on the printout and point to the fix for sentence D.
+Children sort five sentences on the printout (E part by part) and point to the fix for sentence D.
 
 | Sentence | Expected card |
 |---|---|
@@ -93,8 +95,9 @@ Children sort four sentences on the printout and point to the fix for sentence D
 | B. "Zara is a zebra." | Right |
 | C. "Zara will play pirates again next week." | The story doesn't say |
 | D. "Captain Zara is giving orders at snack time." | Not right now |
+| E. "Zara was the captain in the Pirate game, and she is still the captain now." (two parts, sorted one at a time) | first part: Right · second part: Not right now |
 
-Fix for D: "Zara was the captain in the Pirate game."
+Fix for D: "Zara was the captain in the Pirate game." For E, a child who puts the whole sentence under one card is sorting only one part: cover the second part with a hand, sort the first, then uncover and sort the second (Lesson 25's two-part split).
 
 ## Discussion (4 minutes)
 
@@ -110,6 +113,12 @@ Fix for D: "Zara was the captain in the Pirate game."
 *Common wrong answer:* "Right — she's always the shopkeeper."
 *Response:* "Did our story show tomorrow?" Turn to the last page: tidy-up. "The story stops here. So it doesn't say."
 
+**Prompt 3.** "Before the bell, Pip said, 'Lulu is the shopkeeper.' After the bell, Pip said the same words. Was Pip right both times?"
+
+*Expected reasoning:* Before the bell the shop game was on, so the words were right. After the bell the game is over, so the same words are not right now. We check when a sentence is said, not only its words.
+*Common wrong answer:* "Right both times — they are the same words." (or "Wrong both times.")
+*Response:* Move Pip to each side of the tape line in turn. "Here the game is on: is Lulu the shopkeeper?" (Yes.) "Here the bell has rung: is she the shopkeeper now?" (Not right now.) "Same words, different time, different card."
+
 ## Exit and Close (2 minutes)
 
 **Exit ticket** (adult reads; child points to a card)
@@ -124,7 +133,7 @@ Close: "When the game ends, we say 'was … in the game'. Next time we look at w
 ## Support and extension
 
 - Support: let the child physically hang the apron (or hat) on a hook when the bell rings; for each sentence ask, "Is the apron on Lulu or on the hook?"
-- Extension: "Before the bell, Pip said 'Lulu is the shopkeeper.' After the bell, Pip said the same words." Ask: was Pip right both times? (Before the bell: in the game, yes. After: not right now. The same words can be right at one time and not at another.)
+- Extension: the child makes up one sentence for each card about Benny after snack is called (the adult writes them down): one that is right, one that is not right now, and one the story doesn't say, and says why each goes where it does. (For example: "Benny was the goalkeeper in the Ball Game" — it happened; "Benny is the goalkeeper" — the game is over; "Benny will play on Friday" — the story stops at snack.)
 
 ## Homework notes
 
