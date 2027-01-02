@@ -17,6 +17,8 @@ separate, explicit action.
 Public interface:
 - DEFAULTS; load() -> dict; save(values) -> dict; update(**changes) -> dict;
   path() -> Path of the settings file.
+- calibration(values) -> the camera's height, tilt and field of view when all three are set, else None; CALIBRATION
+  -- the range each may take.
 - location(values) -> Path of the storage folder (the default when unset).
 - open_store(values) -> IdentityStore of automatic profiles
   (<location>/profiles).
@@ -52,6 +54,12 @@ Settings / parameters
   under; off until a lab turns it on, like every other switch here; also read
   by ``enroll`` and the desktop's Enroll; see
   biometrics/engine/photo_library.py),
+  read_traits False (Live View reads each face's look -- eye and hair colour,
+  glasses, height and the rest of biometrics/engine/appearance.py -- and keeps
+  it on the profile's history; off until turned on),
+  camera_height_cm / camera_pitch_deg / camera_vfov_deg None (the camera's
+  height above the floor, tilt below horizontal and vertical field of view:
+  all three, or height is not measured; calibration(values) gives them),
   location "" (DATA_DIR/auto_profiles), folders [], paused [].
 - MAX_FOLDERS = 50; MAX_SYNC_FILES = 2000 files per sync.
 - Ledger: <location>/ingested.json, SHA-256 digests of file contents only.
@@ -88,6 +96,7 @@ Examples
 
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 
@@ -98,9 +107,13 @@ from common.atomic_io import atomic_write_json
 MAX_FOLDERS = 50
 MAX_SYNC_FILES = 2000
 MAX_TEXT = 1000
-FLAGS = ("enabled", "agreed", "ask_each", "strengthen", "by_folder", "sync_on_unlock", "keep_pictures")
+FLAGS = ("enabled", "agreed", "ask_each", "strengthen", "by_folder", "sync_on_unlock", "keep_pictures", "read_traits")
 DEFAULTS = {"enabled": False, "agreed": False, "ask_each": False, "strengthen": False, "by_folder": False,
-            "sync_on_unlock": False, "keep_pictures": False, "location": "", "folders": [], "paused": []}
+            "sync_on_unlock": False, "keep_pictures": False, "read_traits": False, "camera_height_cm": None,
+            "camera_pitch_deg": None, "camera_vfov_deg": None, "location": "", "folders": [], "paused": []}
+# The camera's own geometry, for measuring a standing person's height (appearance.estimate_height): set all
+# three or none. (low, high) is the range each may take.
+CALIBRATION = {"camera_height_cm": (30.0, 400.0), "camera_pitch_deg": (-30.0, 60.0), "camera_vfov_deg": (15.0, 120.0)}
 
 
 def path() -> Path:
@@ -120,6 +133,10 @@ def _clean(raw) -> dict:
         if isinstance(raw.get(key), bool):
             values[key] = raw[key]
     values["location"] = _text(raw.get("location", ""))
+    given = {key: raw.get(key) for key in CALIBRATION}
+    if all(isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) and CALIBRATION[k][0] <= v <= CALIBRATION[k][1]
+           for k, v in given.items()):
+        values.update({k: float(v) for k, v in given.items()})         # all three or none: a partial set is dropped
     for key, limit in (("folders", MAX_FOLDERS), ("paused", 10000)):
         items = raw.get(key)
         if isinstance(items, list):
@@ -128,6 +145,12 @@ def _clean(raw) -> dict:
                 if item and item not in values[key] and len(values[key]) < limit:
                     values[key].append(item)
     return values
+
+
+def calibration(values: dict):
+    """{"camera_height_cm", "camera_pitch_deg", "camera_vfov_deg"} when all three are set, else None."""
+    found = {key: values.get(key) for key in CALIBRATION}
+    return found if all(v is not None for v in found.values()) else None
 
 
 def load() -> dict:

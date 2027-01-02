@@ -63,6 +63,9 @@ shows only what is still outstanding.
 | [KI-060](#ki-060-the-hand-finder-has-only-ever-seen-drawn-hands) | The hand finder has only ever seen drawn hands | High | Open: Official only |
 | [KI-061](#ki-061-a-palm-print-is-cut-from-whichever-side-of-the-hand-faces-the-camera) | A palm print is cut from whichever side of the hand faces the camera | Medium | Open: Official only |
 | [KI-062](#ki-062-palm-prints-read-from-the-camera-were-compared-only-with-each-other) | Palm prints read from the camera were compared only with each other | Medium | Open: Official only |
+| [KI-063](#ki-063-the-appearance-readings-have-only-ever-seen-drawn-heads) | The appearance readings have only ever seen drawn heads | High | Open: Official only |
+| [KI-064](#ki-064-the-weight-guess-is-a-statement-about-people-in-general-until-profiles-teach-it-otherwise) | The weight guess is a statement about people in general until profiles teach it otherwise | High | Open: Official only |
+| [KI-065](#ki-065-height-needs-a-calibrated-camera-a-standing-person-facing-it-and-enough-pixels-between-the-eyes) | Height needs a calibrated camera, a standing person facing it, and enough pixels between the eyes | Medium | Open: Official only |
 | [KI-051](#ki-051-eye-iris-and-ear-boxes-are-placed-by-face-proportions-and-iris-rarely-reads-from-a-webcam) | Eye, iris and ear boxes are placed by face proportions, and iris rarely reads from a webcam | Medium | Open: Official only |
 | [KI-052](#ki-052-camera-resolution-and-frame-rate-choices-were-not-run-on-physical-cameras) | Camera resolution and frame-rate choices were not run on physical cameras | Medium | Open: Official only |
 | [KI-050](#ki-050-automatic-profiles-and-live-strengthening-were-not-run-on-a-real-camera) | Automatic profiles and live strengthening were not run on a real camera | Medium | Open: Official only |
@@ -1539,6 +1542,86 @@ are reported privately instead; see [SECURITY.md](SECURITY.md).
   camera palms still match camera palms.
 - **Next step:** Enrol and read the same real palm by scanner and by camera with
   consent, and fix the crop's size, offset and handedness from those.
+
+## KI-063: The appearance readings have only ever seen drawn heads
+
+- **Reported date:** 2027-01-01
+- **Severity:** High (for any claim about a real camera)
+- **Environment:** Official 1.57.0; Live View with "Read appearance" on; `appearance.measure()`.
+- **Component:** `biometrics/engine/appearance.py`
+- **Steps to Reproduce:**
+  1. Turn on "Read appearance" in Live View (or `biometrics traits read on`) and sit in front of a real camera.
+- **Expected behavior:** Eye and hair colour, hair length, facial hair, glasses, smile, teeth, earrings, a nose ring,
+  freckles and face width are read as they are.
+- **Actual behavior:** Not known. Every reading was built and tested on flat-colour drawn heads and hands, with at
+  most added sensor noise, a colour cast, a brightness gain and a 3 x 3 blur. On those, across 315 combinations of eye
+  colour (5), hair colour (7), hair length (3) and skin tone (3), eye colour and hair colour were each right 315 times and
+  the 30 wrong hair lengths were all gray hair against a gray wall, flagged with a confidence of 0.16. On twelve scenes at
+  each of three face sizes (eyes 90, 55 and 42 px apart) every trait was right under sensor noise of 16 levels, a warm and a
+  cool cast, and dim and bright light. A 3 x 3 blur removed what is only a few pixels wide: the nose ring at every size, and
+  at 42 px also earrings and freckles; at 55 px earrings were also lost under noise plus blur. A real face has shadows,
+  specular highlights on glasses, beards that are not one flat colour, hair with a parting and a fringe, make-up, jewellery of
+  every size, sunglasses, a hat, a mask, JPEG blocking and the camera's own sharpening and white balance, none of which were
+  tried. How often any reading is wrong on real video is unmeasured. In Live View the eyes come from the face finder, which
+  found the eyes of three of four drawn heads to within 1 to 3 px and no face at all on the darkest-skinned one (its skin-colour
+  range, KI-053), although the readers are right on that head when given its eyes.
+- **Tried / Ruled out:** A trained model: it needs model files and real training pictures, and this tree carries neither.
+  A fixed skin-colour range for the hairline, which calls blond hair skin: each person's forehead and cheeks are the reference
+  instead. Reading the weak traits (earrings, nose ring, freckles) as firmly as the strong: their confidence is capped at 0.3
+  to 0.4 and the history treats them as hints.
+- **Next step:** With consent, read a range of real people under real light, record every miss and false reading, and set the
+  thresholds, confidence ceilings and the weights in `trait_history.WEIGHTS` from those.
+
+## KI-064: The weight guess is a statement about people in general until profiles teach it otherwise
+
+- **Reported date:** 2027-01-01
+- **Severity:** High (for anything that treats it as a measurement)
+- **Environment:** Official 1.57.0; `biometrics traits show`, Live View's weight guess, `traits learn`.
+- **Component:** `biometrics/engine/trait_history.py` (`estimate_weight`, `fit_model`)
+- **Steps to Reproduce:**
+  1. Let Live View read a person's height for a while, then `biometrics traits show <id>`.
+- **Expected behavior:** The weight of the person.
+- **Actual behavior:** A guess. A camera cannot see weight. With no profile told a weight, the guess is a body-mass-index
+  prior (26.5, sd 5) times the height squared: about 81 kg give or take 15 at 1.75 m, the same for everyone of that height and
+  saying nothing about this person's build. With eight or more profiles told a weight (`biometrics traits tell <id> --weight-kg N`)
+  a ridge regression on height and face width replaces it, and the interval is its leave-one-out error, widened for a person
+  unlike the fitted ones and cut with Student's t. On a simulated population built to contain a relationship between weight, height
+  and face width (200 independent training sets, each tested on 100 strangers), the mean error against the prior's 9.4 to 9.6 kg was
+  5.9 kg with 8 profiles, 5.6 with 12, 5.2 with 20, 5.1 with 40 and 4.9 with 80; the stated 90% interval held 89% of the time on
+  average at 8 and 12 profiles and 90% at 20, 40 and 80 -- but in the worst tenth of training sets only 71%, 77%, 81%, 83% and 85%: a
+  small fit can be badly wrong about strangers and the interval cannot know it. An earlier version of this interval used 1.645 and
+  held only 79% at 8 profiles and 89% at 80. That proves the method recovers a relationship that exists; it does not show that face
+  width says anything reliable about a real person's weight (published work finds only a modest link), that height and face width are
+  enough, or that the prior fits children, athletes, or anyone far from average. A wrong weight told to the tool biases every guess
+  fitted on it.
+- **Tried / Ruled out:** Averaging old guesses for one person to sharpen them: it cannot remove a model's bias, so the guess is
+  recomputed from the aggregated measurements and the guesses are kept only as a history. A body-silhouette input (shoulder and
+  waist width): a camera picture of a clothed person does not give it without a background model, which is not built.
+- **Next step:** With consent, collect real weights against the camera's readings and check whether height and face width add anything
+  over the prior; add inputs only if they do.
+
+## KI-065: Height needs a calibrated camera, a standing person facing it, and enough pixels between the eyes
+
+- **Reported date:** 2027-01-01
+- **Severity:** Medium
+- **Environment:** Official 1.57.0; `biometrics traits calibrate` and Live View.
+- **Component:** `biometrics/engine/appearance.py` (`estimate_height`)
+- **Steps to Reproduce:**
+  1. Run `biometrics traits calibrate` with the camera's real height, tilt and field of view and stand in front of it.
+- **Expected behavior:** The person's height.
+- **Actual behavior:** The geometry is exact against a pinhole camera (0.000 cm with exact inputs). The inputs are not: the distance to the
+  face comes from the pixel distance between the eyes against a typical 63 mm (the real gap varies by about 3.5 mm, 5.5%), the camera's
+  height, tilt and field of view are whatever the user typed, and standing stature is taken as the eyes' height plus 11.5 cm (sd 1.2 cm).
+  With a realistic eye gap and 0.7 px of error in finding each eye the spread was about 1.1 cm when the calibration was exact; the stated
+  uncertainty (4 to 5 cm) is wider on purpose, because it assumes the tilt may be a degree and the camera height 1.5 cm out -- a tilt a degree
+  out moves a person 2 m away by about 3.5 cm -- so 98 to 99% of those readings fell inside one stated sd. It assumes the person is standing
+  and facing the camera: a seated, stooped or leaning person reads wrong without saying so, and a turned head shortens the gap between the
+  eyes. It refuses when the eyes are under 24 px apart: at 1280 x 720 with a 50 degree lens that is a person beyond about 2.6 m (431 of 600
+  random positions 1.5 to 3.5 m away refused), at 1920 x 1080 130 of 600.
+- **Tried / Ruled out:** Height from the size of the head alone: it needs the distance, which the head cannot give. A ground-plane height
+  from the feet: a clothed body cannot be found by skin colour, and no body finder is built.
+- **Next step:** Measure real people against the camera at known distances to see how far the typical gap and the three typed numbers are
+  really out, and add a way to calibrate from a person of known height instead of typed numbers.
 
 ---
 

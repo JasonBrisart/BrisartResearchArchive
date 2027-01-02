@@ -20,7 +20,9 @@ Public interface:
   skin test find_faces uses, for a copy of any width (hand_finder uses 320);
   skin_pixel(r, g, b) -> bool, the same test for one pixel; full_rgb(frame)
   -> (w, h, RGB bytes) of every pixel, kept on the frame (hand_finder reads a
-  hand's silhouette from it at full resolution).
+  hand's silhouette from it at full resolution); rgb_window(frame, box) ->
+  (x0, y0, w, h, RGB bytes) of just one box at full resolution (appearance
+  reads the regions of a face from it).
 - class Tracker -- update(boxes) -> [(track_id, box), ...] for every face
   still followed: a box near where a face was last time keeps that face's
   number and moves smoothly; a face missed by a search keeps its box for
@@ -152,6 +154,43 @@ def full_rgb(frame: dict):
         from hardware.connectors import pixel_formats
         frame["_rgb"] = pixel_formats.sample_rgb(frame, 1)
     return frame["_rgb"]
+
+
+def rgb_window(frame: dict, box: tuple):
+    """(x0, y0, width, height, RGB bytes) of the pixels inside ``box`` (left, top, right, bottom),
+    clamped to the picture, at full resolution; None for a frame with no colour or an empty box.
+    Packed colour frames are read row by row from just the window (about a hundredth of the cost
+    of full_rgb); other colour frames are cut from the whole picture."""
+    width, height = frame.get("width", 0), frame.get("height", 0)
+    left, top = max(0, int(box[0])), max(0, int(box[1]))
+    right, bottom = min(width, int(box[2])), min(height, int(box[3]))
+    if right <= left or bottom <= top:
+        return None
+    from hardware.connectors import pixel_formats
+    fmt = frame.get("pixel_format")
+    if fmt not in pixel_formats.COLOUR_FORMATS:
+        return None
+    if fmt in pixel_formats.PACKED:
+        size, _, (r, g, b), _ = pixel_formats.PACKED[fmt]
+        buf = frame.get("raw_samples", frame.get("samples", b""))
+        stride = frame.get("stride") or width * size
+        if len(buf) < stride * (height - 1) + width * size:
+            return None
+        out = bytearray()
+        for y in range(top, bottom):
+            row = buf[y * stride + left * size:y * stride + right * size]
+            line = bytearray((right - left) * 3)
+            line[0::3], line[1::3], line[2::3] = row[r::size], row[g::size], row[b::size]
+            out += line
+        return left, top, right - left, bottom - top, bytes(out)
+    full = full_rgb(frame)
+    if full is None:
+        return None
+    fw, _fh, data = full
+    out = bytearray()
+    for y in range(top, bottom):
+        out += data[(y * fw + left) * 3:(y * fw + right) * 3]
+    return left, top, right - left, bottom - top, bytes(out)
 
 
 def skin_mask(frame: dict, work_width: int = WORK_WIDTH):

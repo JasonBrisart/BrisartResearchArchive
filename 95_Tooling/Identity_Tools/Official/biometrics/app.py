@@ -15,6 +15,8 @@ Public interface:
 - command_fuzz(args) -- Fuzz readers and matchers; exit 1 on findings.
 - command_spoof_trials(args) -- Try to fool each reader; exit 1 on defects.
 - command_photos(args) -- List or export a profile's sealed pictures.
+- command_traits(args) -- Calibrate the camera, switch trait reading on, show a profile's look history, tell it
+  what is true, or fit the weight model from every profile.
 - command_unlock(args) -- Clear an identity's failed-attempt lockout.
 - command_make_dataset(args) / command_check_dataset(args) -- Write a
   synthetic data set, and check one against its manifest
@@ -93,7 +95,7 @@ Depends on (project modules):
 - biometrics.config.settings (biometrics/config/settings.py)
 - biometrics.engine.enrollment (biometrics/engine/enrollment.py)
 - biometrics.engine.attempt_guard, benchmark, evaluation, fusion, fuzzing,
-  photo_library, spoof_trials, verification (biometrics/engine/)
+  photo_library, spoof_trials, verification; appearance, trait_history (biometrics/engine/)
 - biometrics.samples.dataset, sample_generator (biometrics/samples/)
 - biometrics.features.capture_quality, presentation_attack
   (biometrics/features/)
@@ -213,6 +215,14 @@ Commands (each takes the options listed under it):
   attack screen and compare() (biometrics/engine/fuzzing.py); exits 1 if
   anything fails the wrong way. --modalities, --iterations (200), --seed,
   --time-limit (5 s), --workers (1; one modality per process), --report-json.
+- traits calibrate --camera-height-cm H --pitch-deg P --vfov-deg F | --clear; traits read on|off; traits show
+  ID_OR_NAME; traits tell ID_OR_NAME [--weight-kg N] [--height-cm N] [--trait NAME=VALUE ...] [--forget NAME ...];
+  traits learn -- the camera's look-readings of a profile (biometrics/engine/appearance.py, trait_history.py).
+  calibrate and read only change settings; show, tell and learn ask for the passphrase, because the history is sealed
+  on the profile. show lists each trait with how sure it is and how many times it was seen, and a weight guess with
+  its interval and basis; tell records a real weight, height or trait (a known weight is what teaches the weight model);
+  learn fits the weight model across every profile told a weight and the camera's height correction from every profile
+  told a height, and reports how wrong it expects to be.
 - photos list [ID_OR_NAME] / photos export ID_OR_NAME OUTPUT_DIR [--part P ...]
   -- a profile's sealed pictures (biometrics/engine/photo_library.py), for an
   enrolled identity or an automatic profile, found by id or exact name.
@@ -436,8 +446,8 @@ import time
 from pathlib import Path
 
 from biometrics.config import settings
-from biometrics.engine import (attempt_guard, benchmark, enrollment, evaluation, fusion, fuzzing,
-                               modalities, photo_library, spoof_trials, verification)
+from biometrics.engine import (appearance, attempt_guard, benchmark, enrollment, evaluation, fusion, fuzzing,
+                               modalities, photo_library, spoof_trials, trait_history, verification)
 from biometrics.engine import attachments as attachment_engine
 from biometrics.engine import bulk_attachments
 from biometrics.engine import catalogue
@@ -766,6 +776,109 @@ def command_photos(args) -> int:
     except OSError as exc:
         raise AppError(f"cannot write the pictures: {exc}") from exc
     print(photo_library.export_notice(written))
+    return 0
+
+
+def _every_profile() -> list:
+    """[(store, record)] for every enrolled identity and automatic profile."""
+    from biometrics.engine import profile_storage
+    stores = (_store(), profile_storage.open_store(profile_storage.load()))
+    return [(store, record) for store in stores for record in store.list_records()]
+
+
+def _model_from(master_key) -> tuple:
+    """(fitted model or None, number of profiles told a weight, {id: history}) from every profile's history."""
+    docs, samples = {}, []
+    for _store_, record in _every_profile():
+        try:
+            doc = trait_history.load(record, master_key)
+        except trait_history.TraitError:
+            continue
+        docs[record["identity_id"]] = doc
+        sample = trait_history.labelled_sample(doc)
+        if sample:
+            samples.append(sample)
+    try:
+        model = trait_history.fit_model(samples)
+    except trait_history.TraitError:
+        model = None
+    return model, len(samples), docs
+
+
+def command_traits(args) -> int:
+    """The camera's look-readings of a profile: calibrate, switch on, show, tell, learn (biometrics/engine/appearance.py,
+    trait_history.py)."""
+    from biometrics.engine import profile_storage
+    action = args.traits_action
+    if action == "calibrate":
+        if args.clear:
+            profile_storage.update(camera_height_cm=None, camera_pitch_deg=None, camera_vfov_deg=None)
+            print("camera calibration cleared: height will not be measured.")
+            return 0
+        given = {"camera_height_cm": args.camera_height_cm, "camera_pitch_deg": args.pitch_deg,
+                 "camera_vfov_deg": args.vfov_deg}
+        if any(v is None for v in given.values()):
+            raise AppError("give all of --camera-height-cm, --pitch-deg and --vfov-deg (or --clear).")
+        for name, value in given.items():
+            low, high = profile_storage.CALIBRATION[name]
+            if not low <= value <= high:
+                raise AppError(f"--{name.replace('camera_', '').replace('_', '-')} must be between {low:g} and {high:g}.")
+        values = profile_storage.update(**given)
+        if profile_storage.calibration(values) is None:
+            raise AppError("the calibration was not saved (a value was refused).")
+        print("saved: camera %.0f cm above the floor, tilted %.1f degrees down, %.0f degrees of vertical view."
+              % (given["camera_height_cm"], given["camera_pitch_deg"], given["camera_vfov_deg"]))
+        print("height is read for a standing person facing the camera, with their eyes at least %d px apart "
+              "(1280 x 720: within about 2.6 m)." % appearance.MIN_D_FOR_HEIGHT)
+        return 0
+    if action == "read":
+        values = profile_storage.update(read_traits=(args.state == "on"))
+        print(f"Live View {'will' if values['read_traits'] else 'will not'} read and keep appearance traits "
+              "(eye and hair colour, glasses, height and the rest).")
+        return 0
+    keyring = _load_or_create_keyring()
+    master_key = _unlock_keyring(keyring)
+    if action == "learn":
+        model, told, docs = _model_from(master_key)
+        seen = sum(1 for doc in docs.values() if doc["observations"])
+        print(f"{len(docs)} profile(s), {seen} with observations, {told} told a weight.")
+        if model and "coef" in model:
+            print(f"weight model fitted on {model['n']} profile(s): typical error {model['loo_mae']:.1f} kg "
+                  "(leave one out), built from height and face width.")
+        else:
+            print(f"no weight model yet: {trait_history.MIN_LABELLED} profiles need a known weight "
+                  "(`traits tell ID --weight-kg N`); guesses use a population prior from the height alone.")
+        if model and model.get("height_bias_n"):
+            print(f"the camera reads height {model['height_bias_cm']:+.1f} cm off on {model['height_bias_n']} profile(s) "
+                  "whose height is known; readings are corrected for it.")
+        return 0
+    store, record = _find_profile(args.identity_id)
+    doc = trait_history.load(record, master_key)
+    if action == "tell":
+        told = {}
+        if args.weight_kg is not None:
+            told["weight_kg"] = args.weight_kg
+        if args.height_cm is not None:
+            told["height_cm"] = args.height_cm
+        for item in args.trait:
+            name, _eq, value = item.partition("=")
+            told[name.strip()] = value.strip()
+        for name in args.forget:
+            told[name] = None
+        if not told:
+            raise AppError("say something: --weight-kg, --height-cm, --trait NAME=VALUE or --forget NAME.")
+        try:
+            doc = trait_history.set_known(doc, **told)
+            record = trait_history.save(record, doc, master_key)
+        except trait_history.TraitError as exc:
+            raise AppError(str(exc)) from exc
+        store.save(record)
+        print(f"updated {record['identity_id']}: " + ", ".join(f"{k}={'(removed)' if v is None else v}" for k, v in told.items()))
+        return 0
+    model, _told, _docs = _model_from(master_key)
+    print(f"{record.get('label', record['identity_id'])} (id {record['identity_id']})")
+    for line in trait_history.summary_lines(doc, model):
+        print(line)
     return 0
 
 
@@ -2137,6 +2250,33 @@ def build_parser() -> argparse.ArgumentParser:
     photos_export.add_argument("--part", action="append", default=[], metavar="PART",
                                help="only this part (repeat for more); default all.")
     photos.set_defaults(handler=command_photos)
+
+    traits = subparsers.add_parser(
+        "traits", help="how the camera sees a profile: eye and hair colour, glasses, height, weight guess and more.")
+    trait_actions = traits.add_subparsers(dest="traits_action", required=True)
+    cal = trait_actions.add_parser(
+        "calibrate", help="tell the tool the camera's height above the floor, its tilt and its vertical field of "
+                          "view, so a standing person's height can be measured.")
+    cal.add_argument("--camera-height-cm", type=float, default=None, help="lens height above the floor.")
+    cal.add_argument("--pitch-deg", type=float, default=None, help="tilt below horizontal (0 = level).")
+    cal.add_argument("--vfov-deg", type=float, default=None, help="vertical field of view of the picture.")
+    cal.add_argument("--clear", action="store_true", help="forget the calibration (height is then not measured).")
+    read = trait_actions.add_parser("read", help="switch reading and keeping appearance traits in Live View on or off.")
+    read.add_argument("state", choices=["on", "off"])
+    show = trait_actions.add_parser("show", help="what the camera has seen of one profile (needs the passphrase).")
+    show.add_argument("identity_id", help="a profile's id or exact name.")
+    tell = trait_actions.add_parser(
+        "tell", help="tell the tool what is true of a profile: its weight, height or a trait (needs the passphrase).")
+    tell.add_argument("identity_id", help="a profile's id or exact name.")
+    tell.add_argument("--weight-kg", type=float, default=None, help="this profile's real weight.")
+    tell.add_argument("--height-cm", type=float, default=None, help="this profile's real height.")
+    tell.add_argument("--trait", action="append", default=[], metavar="NAME=VALUE",
+                      help="e.g. eye_colour=brown, hair_length=long (repeat for more).")
+    tell.add_argument("--forget", action="append", default=[], metavar="NAME", help="remove something told earlier.")
+    trait_actions.add_parser(
+        "learn", help="fit the weight model and the camera's height correction from every profile that has been told a "
+                      "weight or a height (needs the passphrase).")
+    traits.set_defaults(handler=command_traits)
 
     auto = subparsers.add_parser("auto-profiles", help="sort unlabelled captures into profiles automatically.")
     auto.add_argument("paths", nargs="*", help="files or folders of photos, WAV/CSV recordings and video clips.")

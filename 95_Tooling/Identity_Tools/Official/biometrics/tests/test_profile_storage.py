@@ -63,6 +63,31 @@ class ProfileStorageTests(unittest.TestCase):
     def values(self, **changes):
         return ps.update(location=os.path.join(self.tmp.name, "store"), folders=[self.linked], **changes)
 
+    def test_reading_traits_is_off_and_the_camera_is_uncalibrated_until_set(self):
+        values = ps.load()
+        self.assertIs(values["read_traits"], False)
+        self.assertIn("read_traits", ps.FLAGS)
+        self.assertEqual([values[k] for k in ps.CALIBRATION], [None, None, None])
+        self.assertIsNone(ps.calibration(values))
+
+    def test_the_three_calibration_numbers_are_kept_together_and_dropped_together(self):
+        good = {"camera_height_cm": 150, "camera_pitch_deg": 8, "camera_vfov_deg": 50}
+        self.assertEqual(ps.calibration(ps.update(**good)),
+                         {"camera_height_cm": 150.0, "camera_pitch_deg": 8.0, "camera_vfov_deg": 50.0})
+        for bad in ({"camera_vfov_deg": 500}, {"camera_pitch_deg": True}, {"camera_height_cm": "tall"},
+                    {"camera_height_cm": float("nan")}, {"camera_height_cm": 10}, {"camera_pitch_deg": -90}, {"camera_vfov_deg": None}):
+            with self.subTest(bad=bad):
+                values = ps.update(**dict(good, **bad))
+                self.assertIsNone(ps.calibration(values))
+                self.assertEqual([values[k] for k in ps.CALIBRATION], [None, None, None])     # never half a calibration
+
+    def test_a_hand_edited_settings_file_cannot_inject_a_calibration(self):
+        with open(ps.path(), "w", encoding="utf-8") as handle:
+            handle.write('{"camera_height_cm": 150, "camera_pitch_deg": 8, "camera_vfov_deg": "fifty", "read_traits": "yes"}')
+        values = ps.load()
+        self.assertIsNone(ps.calibration(values))
+        self.assertIs(values["read_traits"], False)                    # only a real true or false counts
+
     def test_combined_records_keep_one_copy_per_id(self):
         class S:
             def __init__(self, records):

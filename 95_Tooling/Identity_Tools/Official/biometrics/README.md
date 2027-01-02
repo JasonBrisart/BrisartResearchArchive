@@ -516,6 +516,66 @@ own colour. There is no face finder, so each face must fill one box; the
 percentage is the matcher's similarity, not a probability, and 1:N
 identification makes a wrong match more likely as more people are enrolled.
 
+## Appearance traits, height and a weight guess
+
+Besides the fifty biometrics, Live View can read a person's *look* from the camera
+(`engine/appearance.py`) and keep it on their profile (`engine/trait_history.py`). These are **soft
+biometrics**: eye colour, hair colour and length, facial hair, glasses, a smile and whether teeth show (and
+their shade), earrings, a nose ring, freckles and moles, the width of the face, and -- from a hand the hand
+finder found -- how long the nails are and whether there is ink on the palm. With the camera's height, tilt and
+field of view set, also how tall a standing person is. Many change in a week (hair, beard, glasses, earrings,
+nails) and none separates two people the way a fingerprint does, so they are read with a confidence, kept as a history,
+and used to **describe** a person and narrow a search, never to decide who they are. They are switched on with
+`biometrics traits read on` or the "Read appearance" box in Live View, and are off until a lab turns them on.
+
+Every reading is placed from the two eyes, with the distance between the pupils as the unit. The person's own
+forehead and cheeks are the skin reference, so hair, beard and jewellery are "unlike this person's skin" whatever their skin tone
+(a fixed skin-colour range would call blond hair skin), and the white of the eye is the white reference: its colour
+corrects a warm or cool light and its brightness corrects a dim or bright one before any colour is named. A trait is read only when the face
+has enough pixels -- about 60 px between the eyes for the colour of the iris, about 40 for the lips, teeth, earrings, a nose
+ring and freckles -- and is reported *unavailable, with the reason* below that, not guessed.
+
+What is **not** read: breasts, buttocks, the abdomen or any bare body area. Measuring a person's body under or in place of their clothes is
+not something this tool does, and the body-shape and posture biometrics remain file-based silhouettes.
+
+**History and comparison.** Each profile keeps one sealed attachment of observations (`appearance-traits.json`, sealed like a template and
+not listed as a picture), the weight and height a person has told the tool, and its weight guesses. The *aggregate* is the value the evidence
+agrees on with how much of it agrees, how many observations, and a number's spread; recent observations count more for traits that change
+(half-life 30 days), so a dyed head of hair is described by the new colour once it has been seen enough, while eye colour is not affected by age. A
+fresh look is compared with a profile's aggregate to a score from 0 to 1: eye colour, height and face width count most, hair, facial hair, glasses,
+earrings and freckles count little, a smile and teeth showing count for nothing. Live View shows that score beside a face as "look vs profile"; it never
+changes a decision.
+
+**Height** is geometry, not a guess from the size of a head: the distance to the face comes from the pixels between the eyes against a typical 63 mm, the
+direction from where the eyes sit in the picture, and the camera's height, tilt and field of view (`biometrics traits calibrate --camera-height-cm 150
+--pitch-deg 8 --vfov-deg 50`) turn that into the eyes' height above the floor; a standing person is 11.5 cm taller than that. It assumes a standing
+person facing the camera, refuses when the eyes are under 24 px apart (at 1280 x 720 with a 50 degree lens, a person beyond about 2.6 m), and states its
+uncertainty -- 4 to 5 cm, because it allows for the tilt being a degree and the camera height 1.5 cm out (KI-065).
+
+**Weight is a guess, and is labelled as one.** A camera cannot see weight. Until profiles teach the tool otherwise it is a population prior from the height
+alone (about 81 kg give or take 15 at 1.75 m, the same for everyone of that height). Tell the tool a real weight and, if you like, a real height
+(`biometrics traits tell Ana --weight-kg 72 --height-cm 176`) and it learns from **all** the profiles together: with eight or more profiles told a weight, a
+ridge regression on height and face width replaces the prior and its leave-one-out error, widened for a person unlike the fitted ones and cut with Student's t,
+is the interval given; with five or more told a height, it also learns how far the camera's height reading runs from the truth and corrects for it. The more
+profiles, and the more observations of each, the better the guess and the narrower its interval; the guess history shows how it moved, and once a true weight
+is told `traits show` says how far the guesses were out. Only numbers cross profiles (height, face width, weight), never another profile's pictures. On a
+*simulated* population built to contain the relationship, the mean error fell from about 9.5 kg (prior) to 5.9 kg with 8 profiles, 5.2 with 20 and 4.9 with 80,
+and the stated 90 percent interval held 89 to 90 percent of the time on average -- but only 71 to 85 percent in the worst tenth of training sets, so a small
+fit can be badly wrong about strangers without knowing it. That shows the method works, not that a real face's width says much about a real person's weight
+(KI-064). A weight is health information: it is sealed with the keyring like a template and is never used to refuse anyone.
+
+    biometrics traits read on
+    biometrics traits calibrate --camera-height-cm 150 --pitch-deg 8 --vfov-deg 50
+    biometrics traits show Ana
+    biometrics traits tell Ana --weight-kg 72 --height-cm 176 --trait eye_colour=hazel
+    biometrics traits learn
+
+On drawn heads and hands (flat colour, with noise, a colour cast, dim or bright light, or a blur added; twelve scenes at each of three sizes) every trait was
+right with the eyes 42, 55 and 90 px apart under noise of 16 levels, a warm or cool cast and dim or bright light, and across 315 combinations of eye colour,
+hair colour, hair length and three skin tones eye colour and hair colour were right 315 times each. What failed was what a blur removes: the nose ring at every
+size, earrings and freckles at 42 px. These are drawn faces, not a camera: how often any reading is wrong on real video is unmeasured (KI-063), and the hand
+traits (nails, ink) are weak readings of a palm-side view.
+
 ## Hands in Live View
 
 With Hand shape or Palm print ticked under Scan for, Live View finds the hands

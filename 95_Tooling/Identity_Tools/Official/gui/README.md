@@ -78,7 +78,10 @@ colour with name and match percentage, coloured boxes on the parts read
 "Scan for" ticks choosing which parts are identified and enrolled. With
 Hand shape or Palm print ticked it also finds each hand (a ring on the palm and
 a line to each fingertip), reads it, and names it by its own print or by the face
-beside it (see biometrics/README.md, "Hands in Live View").
+beside it (see biometrics/README.md, "Hands in Live View"). With "Read appearance"
+ticked it also reads each face's look -- eye and hair colour, glasses, height once the
+camera is calibrated and the rest -- and keeps it on the profile (see "Appearance
+traits, height and a weight guess").
 Enrolment is automatic while a vault is unlocked. Its
 FrameReader is the camera reader face unlock uses too.
 

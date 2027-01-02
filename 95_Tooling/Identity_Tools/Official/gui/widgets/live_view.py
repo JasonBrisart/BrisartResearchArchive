@@ -87,6 +87,18 @@ second person's hand near the same face is never mixed into a template that
 has one). A hand that matched one profile beside another's face is flagged and
 nothing is saved from it. Nothing of a hand is saved without an open vault.
 
+Appearance. With "Read appearance" ticked (the ``read_traits`` setting; off until a lab turns it
+on) Live View also reads each face's look from the eyes it is already following
+(biometrics.engine.appearance): eye colour, hair colour and length, facial hair, glasses, smile,
+teeth, earrings, a nose ring, freckles and face width, and -- once ``biometrics traits calibrate``
+has told it the camera's height, tilt and field of view -- how tall the person is. The readings are
+listed under "Picking up" with their confidence, and when the face matched a profile a "look vs
+profile" row says how well the look fits that profile's history (a description, never a decision).
+While a vault is open each face's readings -- and the nail length and ink of hands that are its
+owner's -- are added to the sealed history of the profile the face is tied to
+(biometrics.engine.trait_history) at most every TRAIT_SECONDS, together with a weight guess from
+the height unless a weight was told. Nothing here changes who is identified.
+
 Right-hand side, top to bottom: controls; the decision line; "Profiles in
 view" (one row per face followed: profile, likelihood, result, in that
 person's box colour); "Picking up" (each face and face part -- eyes, irises,
@@ -97,6 +109,9 @@ profile name and percentage on top of the rectangle.
 Public interface:
 - colour_ppm(frame, max_width) -> colour preview for RGB/BGR(A) frames, or
   None; region_caption(region) -> a region box's label.
+- trait_summary(measured) -> "eye brown, hair black short, beard, glasses, about 178 cm"; trait_rows(
+  tracked, measured, fits, locked) -> the "Picking up" rows for each face's appearance readings and
+  how well the look fits the profile it matched. TRAIT_SECONDS, TRAIT_SHOW.
 - hand_style(number, result, locked, held=False) -> (colour, caption) for a
   followed hand; hand_caption(region) -> one hand reading's label;
   hand_people_rows(hands, results, locked), hand_parts_rows(hands, results,
@@ -128,6 +143,7 @@ Public interface:
 Communication / relationships
 -----------------------------
 Depends on (project modules):
+- biometrics.engine.appearance (measure, measure_hand) and trait_history (the sealed look history)
 - biometrics.engine.hand_finder (find_hands, HandTracker) and
   live_identify.identify_hands (hands)
 - hardware.connectors.loader, contracts (reading frames)
@@ -160,6 +176,8 @@ Settings / parameters
   its answer is taken up on the next frame (_follow_hands). HAND_GREY -- a hand
   followed but not yet read. CAMERA_PARTS = face, brows & eyelids, iris, ears
   and HAND_PARTS (hand shape, palm print).
+- TRAIT_SECONDS = 10 -- a profile's appearance history gains an observation at most this often;
+  TRAIT_SHOW -- the readings listed under "Picking up" (the rest are kept, not listed).
 - MERGE_MARGIN = 0.15 -- a closest profile scoring this far under its
   threshold is taken as the same person (another view of them).
 - FACE_TALL = 1.3 -- a face box with no eyes found is cut to at most this
@@ -191,6 +209,11 @@ Settings / parameters
 
 Edge cases
 ----------
+- Appearance is read on the identification thread, from the eyes the window already holds steady for
+  each face (``_eyes``), so a face whose eyes were not found this time has no reading. A profile's
+  history is loaded, added to and saved each TRAIT_SECONDS; the weight model across profiles
+  (``_trait_model``) is rebuilt only when some profile's history has changed, and a damaged history is
+  skipped. A trait problem is said once in the activity list and never stops the faces.
 - A hand is followed by hand_finder.HandTracker (numbers kept while it moves,
   held for up to KEEP_SEARCHES searches when missed, drawn grey "out of view");
   only hands seen in the latest search are read or enrolled. With no hand part
@@ -219,6 +242,12 @@ Edge cases
 
 Known limitations
 -----------------
+- Reading appearance costs tens to a few hundred milliseconds per face (more with a larger face) on the
+  identification thread, in addition to the faces' own identification.
+- The appearance readings were made and tested on drawn heads only (KI-063); height needs a calibrated
+  camera and a standing person (KI-065); the weight guess is a population prior until eight or more
+  profiles have been told a weight (KI-064). The Read appearance box, the new rows and the history saving
+  were exercised against a stand-in for Tk, never on a display.
 - The hand finder, the hand overlay, the hand rows and the hand enrolment here
   have been run against drawn hands and a stand-in for Tk, never on a display
   with a camera and a real hand (KI-060). The pure parts (hand_style, the rows,
@@ -266,7 +295,7 @@ import time
 import tkinter as tk
 from tkinter import ttk
 
-from biometrics.engine import catalogue, live_identify
+from biometrics.engine import appearance, catalogue, live_identify, trait_history
 
 PREVIEW_WIDTH = 640
 IDENTIFY_SECONDS = 2.0
@@ -284,6 +313,9 @@ HAND_PARTS = ("hand_geometry", "palmprint")            # read from a hand the ca
 CAMERA_PARTS = ("face", "periocular", "iris", "ear") + HAND_PARTS   # read from the live picture today
 HAND_SECONDS = 0.3         # hands are searched for at most this often, on a worker thread
 HAND_GREY = "#607d8b"      # a hand followed but not yet read
+TRAIT_SECONDS = 10         # a profile's appearance history gains an observation at most this often
+TRAIT_SHOW = ("eye_colour", "hair_colour", "hair_length", "facial_hair", "glasses", "height_cm", "smile",
+              "earrings", "nose_ring", "skin_marks")   # the readings listed under "Picking up" (the rest are kept)
 CAPTURE_NOTE = ("A part joins a profile from its first readable picture. Each part's template holds up to "
                 "5 captures: the first stays as the anchor and the newest 4 rotate in, so new angles and light "
                 "keep it current. Matching is steadiest once a part has all 5.")
@@ -520,6 +552,48 @@ def hand_face_pairs(hands: list, results: dict) -> list:
             if results.get(number) and results[number].get("slot") is not None]
 
 
+def trait_summary(measured: dict) -> str:
+    """One line of what was read of a face: "eye brown, hair black short, beard, glasses, about 178 cm"; "" when
+    nothing was."""
+    traits = (measured or {}).get("traits", {})
+    bits = []
+    if "eye_colour" in traits:
+        bits.append(f"eye {appearance.describe(traits['eye_colour'])}")
+    hair = [appearance.describe(traits[k]) for k in ("hair_colour", "hair_length") if k in traits]
+    if hair:
+        bits.append("hair " + " ".join(hair))
+    if traits.get("facial_hair", {}).get("value") not in (None, "none"):
+        bits.append(appearance.describe(traits["facial_hair"]))
+    if traits.get("glasses", {}).get("value") == "yes":
+        bits.append("glasses")
+    if "height_cm" in traits:
+        bits.append(appearance.describe(traits["height_cm"]))
+    return ", ".join(bits)
+
+
+def trait_rows(tracked: list, measured: dict, fits: dict, locked) -> list:
+    """(person, part, modality, what it found) rows for the "Picking up" table: each trait read of each face
+    followed, and -- when the face matched a profile -- how well the look fits that profile."""
+    rows = []
+    for slot, _box in tracked:
+        name = f"person {slot}"
+        found = measured.get(slot)
+        if found is None:
+            continue
+        for trait in TRAIT_SHOW:
+            reading = found["traits"].get(trait)
+            if reading is not None:
+                rows.append((name, trait.replace("_", " "), "appearance",
+                             f"{appearance.describe(reading)} ({int(reading['confidence'] * 100)}%)"))
+        fit = fits.get(slot)
+        if fit and fit.get("score") is not None:
+            rows.append((name, "look vs profile", "appearance",
+                         f"{fit['label']}: {int(fit['score'] * 100)}% over {fit['used']} traits"))
+        if "height_cm" in found["unavailable"] and "height_cm" in TRAIT_SHOW and not locked:
+            rows.append((name, "height", "appearance", found["unavailable"]["height_cm"]))
+    return rows
+
+
 class FrameReader:
     """Reads checked frames from a camera source on a background thread and
     keeps only the newest: .latest is (frame, time) or None, .error the
@@ -600,6 +674,8 @@ class LiveViewWindow(tk.Toplevel):
         self._hand_tracker, self._hands = hand_finder.HandTracker(), []     # [(hand number, hand)] followed
         self._hand_results = {}               # hand number -> its latest identification, kept while followed
         self._hands_found, self._hands_busy, self._hands_at = None, False, 0.0
+        self._trait_results, self._trait_fits = {}, {}      # person number -> what was read / how it fits its profile
+        self._trait_times, self._trait_stamp, self._trait_fitted = {}, None, None
         self._locked = None                   # why identification cannot run (keyring locked), or None
         self._table_at = 0.0
         self._build()
@@ -678,7 +754,8 @@ class LiveViewWindow(tk.Toplevel):
         self.parts.delete(*self.parts.get_children())
         groups = {}                                          # one package per person, parts inside it
         for row in (parts_rows(self._tracked, self._results, frame["width"], frame["height"], locked)
-                    + hand_parts_rows(self._hands, self._hand_results, locked)):
+                    + hand_parts_rows(self._hands, self._hand_results, locked)
+                    + trait_rows(self._tracked, self._trait_results, self._trait_fits, locked)):
             if row[0] not in groups:
                 groups[row[0]] = self.parts.insert("", "end", values=(row[0], "all parts", "", ""), open=True)
             self.parts.insert(groups[row[0]], "end", values=("",) + tuple(row[1:]))
@@ -790,6 +867,13 @@ class LiveViewWindow(tk.Toplevel):
                             + ". The others are read from their own devices or files (Biometrics tab) and "
                               "are kept ticked for them.",
                   wraplength=520, justify="left").pack(fill="x", pady=(4, 0))
+        from biometrics.engine import profile_storage
+        self._traits_var = tk.BooleanVar(value=bool(profile_storage.load().get("read_traits")))
+        tk.Checkbutton(box, text="Read appearance: eye and hair colour, hair length, facial hair, glasses, smile, earrings, "
+                                 "freckles, and height once the camera is calibrated (biometrics traits calibrate). "
+                                 "Kept on the profile while a vault is open.",
+                       variable=self._traits_var, command=self._traits_changed, wraplength=520, justify="left",
+                       anchor="w").pack(fill="x", pady=(6, 0))
         self._show_scan_rows()
 
     def _show_scan_rows(self):
@@ -815,6 +899,12 @@ class LiveViewWindow(tk.Toplevel):
                                                       for m, n in counts.items()))
         return "\n".join(lines + [CAPTURE_NOTE])
 
+    def _traits_changed(self):
+        from biometrics.engine import profile_storage
+        on = bool(self._traits_var.get())
+        profile_storage.update(read_traits=on)
+        self._log("appearance traits " + ("are read and kept" if on else "are not read"))
+
     def _scan_changed(self):
         from gui.core import preferences
         self._scan_parts = [m for m, var in self._scan_vars.items() if var.get()]
@@ -825,7 +915,7 @@ class LiveViewWindow(tk.Toplevel):
     def _start_reader(self):
         self._reader.start()
 
-    def _identify(self, frame, boxes, parts, can_save=False, hands=()):
+    def _identify(self, frame, boxes, parts, can_save=False, hands=(), looks=()):
         """Identify every followed face, then -- while a vault is open --
         enrol it automatically. A face that matches a profile, or whose
         closest profile is within MERGE_MARGIN of a match, or that is still
@@ -846,9 +936,89 @@ class LiveViewWindow(tk.Toplevel):
                 for person in result["people"]:
                     result["made"] += self._enrol(frame, person, records, key, store, parts)
             result["hands"] = self._identify_hands(frame, boxes, parts, hands, records, key, store, result, can_save)
+            self._read_traits(frame, looks, hands, records, key, store, result, can_save)
         except Exception as exc:                            # noqa: BLE001 - shown in the window
             result = {"error": str(exc)}
         self.after(0, lambda: self._show_result(result))
+
+    def _trait_model(self, records, key):
+        """The weight model and height correction fitted across every profile's appearance history, rebuilt only when
+        some profile's history has changed."""
+        stamp = tuple(sorted((r["identity_id"], ((r.get("attachments") or {}).get(trait_history.ATTACHMENT) or {})
+                              .get("sha256", "")) for r in records))
+        if stamp != self._trait_stamp:
+            samples = []
+            for record in records:
+                try:
+                    sample = trait_history.labelled_sample(trait_history.load(record, key))
+                except trait_history.TraitError:
+                    continue
+                if sample:
+                    samples.append(sample)
+            try:
+                model = trait_history.fit_model(samples)
+            except trait_history.TraitError:
+                model = None
+            self._trait_stamp, self._trait_fitted = stamp, model
+        return self._trait_fitted
+
+    def _read_traits(self, frame, looks, hands, records, key, store, result, can_save):
+        """Read the look of every face followed (appearance.measure), say how well it fits the profile it matched, and
+        -- while a vault is open -- add it to the history of the profile the face is tied to. Off unless the
+        ``read_traits`` setting is on; a problem is said in the activity list and never stops the faces."""
+        from biometrics.engine import profile_storage
+        values = profile_storage.load()
+        if not values.get("read_traits") or not looks:
+            return
+        try:
+            calibration = profile_storage.calibration(values)
+            measured, fits = {}, {}
+            for slot, eyes in looks:
+                measured[slot] = appearance.measure(frame, eyes, calibration=calibration)
+            hand_traits = {number: appearance.measure_hand(frame, hand)["traits"] for number, hand in hands}
+            by_id = {r["identity_id"]: r for r in records}
+            for person in result["people"]:
+                slot, best = person["slot"], person.get("best") or {}
+                target = best.get("identity_id") if person["decision"] == "match" else self._owners.get(slot)
+                if slot in measured and target in by_id:
+                    agg = trait_history.aggregate(trait_history.load(by_id[target], key))
+                    fit = trait_history.compare(measured[slot]["traits"], agg)
+                    fits[slot] = dict(fit, label=by_id[target].get("label", target))
+            result["traits"], result["trait_fits"] = measured, fits
+            if can_save:
+                result["made"] += self._keep_traits(measured, hand_traits, result.get("hands", []), records, key, store)
+        except Exception as exc:                            # noqa: BLE001 - traits must not stop the faces
+            result.setdefault("hand_errors", []).append(f"appearance: {exc}")
+
+    def _keep_traits(self, measured, hand_traits, hand_results, records, key, store) -> list:
+        """Add what was read of each face (and of the hands that are its owner's) to the history of the profile the face is
+        tied to, with a fresh weight guess, at most every TRAIT_SECONDS per profile."""
+        lines = []
+        for slot, found in measured.items():
+            who = self._owners.get(slot)
+            record = next((r for r in records if r["identity_id"] == who), None)
+            if record is None or not found["traits"] or time.monotonic() - self._trait_times.get(who, -1e9) < TRAIT_SECONDS:
+                continue
+            readings = dict(found["traits"])
+            for entry in hand_results:
+                if entry.get("owner") == who and not entry.get("conflict") and entry["hand"] in hand_traits:
+                    readings.update(hand_traits[entry["hand"]])
+            self._trait_times[who] = time.monotonic()
+            doc = trait_history.observe(trait_history.load(record, key), readings)
+            agg = trait_history.aggregate(doc)
+            model = self._trait_model(records, key)
+            if "height_cm" in agg and not agg["height_cm"].get("known"):
+                height = trait_history.correct_height(float(agg["height_cm"]["value"]), model)
+            else:
+                height = (agg.get("height_cm") or {}).get("value")
+            if height is not None and doc["known"].get("weight_kg") is None:
+                doc = trait_history.record_guess(doc, trait_history.estimate_weight(
+                    {"height_cm": height, "face_width_ratio": (agg.get("face_width_ratio") or {}).get("value")}, model))
+            record = trait_history.save(record, doc, key)
+            self._store_for(who, store).save(record)
+            records[:] = [record if r["identity_id"] == who else r for r in records]
+            lines.append(f"{record.get('label', who)}: {len(readings)} appearance reading(s) noted")
+        return lines
 
     def _identify_hands(self, frame, boxes, parts, hands, records, key, store, result, can_save) -> list:
         """Identify every hand followed and, while a vault is open, add what was read of each hand to the
@@ -1294,7 +1464,8 @@ class LiveViewWindow(tk.Toplevel):
             self._log("vault open: enrolling and saving automatically")
         boxes = list(self._follow(latest[0]))
         hands = [(n, h) for n, h in self._hands if not h.get("held")]
-        threading.Thread(target=self._identify, args=(latest[0], boxes, list(self._scan_parts), can_save, hands),
+        looks = [(slot, eyes) for slot, eyes in getattr(self, "_eyes", {}).items() if eyes]
+        threading.Thread(target=self._identify, args=(latest[0], boxes, list(self._scan_parts), can_save, hands, looks),
                          daemon=True).start()
 
     def _show_result(self, result):
@@ -1322,6 +1493,13 @@ class LiveViewWindow(tk.Toplevel):
         for entry in result.get("hands", []):
             if entry["hand"] in hands_followed:
                 self._hand_results[entry["hand"]] = entry
+        for slot, found in result.get("traits", {}).items():
+            if slot in following:
+                self._trait_results[slot] = found
+                if slot in result.get("trait_fits", {}):
+                    self._trait_fits[slot] = result["trait_fits"][slot]
+        self._trait_results = {k: v for k, v in self._trait_results.items() if k in following}
+        self._trait_fits = {k: v for k, v in self._trait_fits.items() if k in following}
         for line in result.get("hand_errors", []):
             if line != getattr(self, "_said_hand_error", None):
                 self._said_hand_error = line
@@ -1336,6 +1514,10 @@ class LiveViewWindow(tk.Toplevel):
         else:
             known = sum(1 for p in result["people"] if p["decision"] == "match")
             text = f"{len(result['people'])} people in view: {known} identified."
+        looks = [f"person {slot}: {trait_summary(found)}" for slot, found in sorted(result.get("traits", {}).items())
+                 if slot in following and trait_summary(found)]
+        if looks:
+            text += "\n" + "; ".join(looks)
         hands = [entry for entry in result.get("hands", []) if entry["hand"] in hands_followed]
         if hands:
             text += "\n" + "; ".join(hand_style(e["hand"], e, False)[1] for e in hands)
